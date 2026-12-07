@@ -5496,3 +5496,41 @@ b39067d9-6e85-4261-92b2-1ba89025d874,2026-11-14,decisions 2026-11-14,open_data_c
 6c836431-eaa0-4f34-b918-845347fa75dc,2026-11-14,decisions 2026-11-14,kherroubi,name,Best practices for computational model sharing (Kherroubi et al.),Best practices for computational model sharing (Kherroubi Garcia et al.),JH,Crossref metadata of doi:10.1371/journal.pcbi.1012702 (read 14 Nov 2026): the family name of the first author is Kherroubi Garcia
 1ef14808-1316-4e6d-bc96-6662437d4120,2026-11-14,decisions 2026-11-14,kherroubi,alternateName,Kherroubi et al.,,JH,decision of 14 Nov 2026 (JH): an author citation is not a name of the resource
 b65faf7f-ba44-4eca-95f4-f1f1314537b3,2026-11-14,decisions 2026-11-14,kherroubi,reviewedBy,JH,,JH,"decision of 14 Nov 2026 (JH): Reviewed by is emptied after the change, to be signed again in the sheet"
+47fae540-b241-400c-84bd-5877bb30de56,2026-12-07,curation sheet 2026-12-07,isa-tox-ro-crate,(row),(new),ISA-Tox RO-Crate Profile,,curation-sheet.xlsx
+b19b5bf9-cbe1-4214-9788-095302a95f1e,2026-12-07,curation sheet 2026-12-07,kherroubi,name,Best practices for computational model sharing (Kherroubi Garcia et al.),Best practices for computational model sharing,JH,curation-sheet.xlsx
+d15c49b5-a6df-40d8-a483-ce134ba70bff,2026-12-07,curation sheet 2026-12-07,kherroubi,reviewedBy,,JH,JH,curation-sheet.xlsx
+483000ed-03fb-4d17-9104-150887cbc44f,2026-12-07,curation sheet 2026-12-07,mit_license,reviewedBy,,JH,JH,curation-sheet.xlsx
+a50c7985-b6f5-4dcf-8894-8b9fc75339cc,2026-12-07,curation sheet 2026-12-07,nanopharos,decision,undecided,exclude,JH,curation-sheet.xlsx
+adef1182-fde6-4d19-9e5f-cbf7b7f92042,2026-12-07,curation sheet 2026-12-07,nanopharos,exclusionReason,,E6,JH,curation-sheet.xlsx
+d17b54ab-48a4-4a4d-b3a1-2af696f76d53,2026-12-07,curation sheet 2026-12-07,nanopharos,coveredBy,,nanopharos_database,JH,curation-sheet.xlsx
+bcc15565-8487-4a82-a8ab-a060468a08af,2026-12-07,curation sheet 2026-12-07,nanopharos,reviewedBy,,JH,JH,curation-sheet.xlsx
+17fc9cda-0a06-4eb9-bba4-7e94f6adbed0,2026-12-07,curation sheet 2026-12-07,nanopharos,note,,Excluded by JH on 27 Nov 2026: a duplicate of nanopharos_database.,JH,curation-sheet.xlsx
+b0ad79a8-653a-452c-bdb8-ae7207cbe97b,2026-12-07,curation sheet 2026-12-07,open_data_commons_open_database,reviewedBy,,JH,JH,curation-sheet.xlsx
+27f25bb9-913e-4b38-801a-54bc27f0aa6c,2026-12-07,curation sheet 2026-12-07,ammar_mi,relation,(new),uses rdf,JH,curation-sheet.xlsx
+3b560c4d-696d-4fca-aec6-e33f92037b67,2026-12-07,curation sheet 2026-12-07,aopwiki,relation,(new),related_to aop_ec,JH,curation-sheet.xlsx
+7b7bee26-4476-4637-b9dd-ee49c131bea4,2026-12-07,curation sheet 2026-12-07,aopwiki,relation,(new),related_to aopxml,JH,curation-sheet.xlsx
+1b096c6c-dfe4-4a4e-b2a4-aacc6afea524,2026-12-07,curation sheet 2026-12-07,arrayexpress,relation,(new),implements minseqe,JH,curation-sheet.xlsx
+059fe855-ad5d-45ee-ac49-176206588cae,2026-12-07,curation sheet 2026-12-07,arrayexpress,relation,(new),related_to ena,JH,curation-sheet.xlsx
+d6326835-5279-4edb-8bc5-a070d7dc2de3,2026-12-07,curation sheet 2026-12-07,arrayexpress,relation,(new),related_to geo,JH,curation-sheet.xlsx
+a8e1ce03-600e-42b2-9b66-2cfc7d71388f,2026-12-07,curation sheet 2026-12-07,biosd,relation,(new),related_to arrayexpress,JH,curation-sheet.xlsx
+eeb002b7-ae93-4364-90cf-07589f630764,2026-12-07,curation sheet 2026-12-07,cl,relation,(new),related_to isatab,JH,curation-sheet.xlsx
+9832e415-f675-4bfe-a976-064d21b22dc6,2026-12-07,curation sheet 2026-12-07,effectopedia,relation,(new),related_to aopxml,JH,curation-sheet.xlsx
+253f6761-feed-4b62-94ab-f5425b035ccc,2026-12-07,curation sheet 2026-12-07,ega,relation,(new),implements miame,JH,curation-sheet.xlsx
+af968738-6051-44a6-ae30-d8f8b2d275be,2026-12-07,curation sheet 2026-12-07,enm_ont,relation,(new),extends envo,JH,curation-sheet.xlsx
+bfb39f32-b95a-4873-9920-ee38a88340c2,2026-12-07,curation sheet 2026-12-07,enm_ont,relation,(new),extends go,JH,curation-sheet.xlsx
+d1533de4-84cf-47c7-8f20-f843fb404304,2026-12-07,curation sheet 2026-12-07,enm_ont,relation,(new),extends uberon,JH,curation-sheet.xlsx
+3f8aeb92-de59-423d-be41-6e80f9081426,2026-12-07,curation sheet 2026-12-07,hgnc,relation,(new),related_to isatab,JH,curation-sheet.xlsx
+ffdaf4a2-59df-435b-8eeb-ccb1ac336704,2026-12-07,curation sheet 2026-12-07,isatab,relation,(new),profiles chebi,JH,curation-sheet.xlsx
+c279c9a5-4be1-4d38-bfab-c0b7b508d790,2026-12-07,curation sheet 2026-12-07,isatab,relation,(new),profiles doi,JH,curation-sheet.xlsx
+0be89f12-d853-448b-a142-643554b6aa2a,2026-12-07,curation sheet 2026-12-07,isatab,relation,(new),profiles mesh,JH,curation-sheet.xlsx
+0967d469-306c-4ce4-a01b-957309e012ef,2026-12-07,curation sheet 2026-12-07,isatab,relation,(new),profiles obi,JH,curation-sheet.xlsx
+773f8d4a-59f8-45d6-9e0f-95069c5fce94,2026-12-07,curation sheet 2026-12-07,metabolights,relation,(new),implements isatab,JH,curation-sheet.xlsx
+451da9c9-2860-46eb-971e-882f5fffac2a,2026-12-07,curation sheet 2026-12-07,miame,relation,(new),related_to isatab,JH,curation-sheet.xlsx
+3c8602a4-4b34-4fb2-9c5f-f5bbba620e17,2026-12-07,curation sheet 2026-12-07,miate,relation,(new),related_to isatab,JH,curation-sheet.xlsx
+28fde785-8027-4100-bf04-b025a3b1e7ba,2026-12-07,curation sheet 2026-12-07,minseqe,relation,(new),extends miame,JH,curation-sheet.xlsx
+da5bdb52-d399-47e1-962b-f6c7d382c312,2026-12-07,curation sheet 2026-12-07,minseqe,relation,(new),related_to isatab,JH,curation-sheet.xlsx
+06ad398a-e014-4e99-a8f8-f3b56973d48f,2026-12-07,curation sheet 2026-12-07,oorf,relation,(new),related_to arrayexpress,JH,curation-sheet.xlsx
+aa89eccf-4517-4f92-a58f-0d4a919312b0,2026-12-07,curation sheet 2026-12-07,oorf,relation,(new),related_to isatab,JH,curation-sheet.xlsx
+7368f51a-19f5-4aa3-83d9-6f89ab5492f7,2026-12-07,curation sheet 2026-12-07,compoundcloud,relation related_to wikidata reviewedBy,,JH,JH,curation-sheet.xlsx
+8a3f786c-81c1-4a40-94c3-cd5726a91ab3,2026-12-07,curation sheet 2026-12-07,simpletox,relation related_to arraytrack reviewedBy,,JH,JH,curation-sheet.xlsx
+3b0eb933-109a-496f-a215-08de84ef19c0,2026-12-07,fairsharing import 2026-12-07,isa-tox-ro-crate,fairsharingMatch,,no record,fairtox fairsharing,https://api.fairsharing.org/search/fairsharing_records

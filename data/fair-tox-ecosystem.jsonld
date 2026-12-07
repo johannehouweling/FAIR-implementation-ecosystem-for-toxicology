@@ -250,7 +250,7 @@
  "name": "FAIR implementation ecosystem for toxicology",
  "description": "Standards, databases, policies and tools used in toxicology, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource, curated by the ELIXIR Toxicology Community together with the FAIRsharing Toxicology collection, with first publication dates, FAIRsharing types, lifecycle phases, sub-domains and relations.",
  "version": "1.2.3",
- "dateModified": "2026-11-14",
+ "dateModified": "2026-12-07",
  "license": {
   "@id": "https://creativecommons.org/licenses/by-sa/4.0/",
   "@type": "schema:CreativeWork",
@@ -892,6 +892,15 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "In silico research"
+    }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "uses",
+     "evidence": "curator",
+     "reviewedBy": "JH",
+     "note": "Proposed by Egon as implements; uses, as the indicators are written in RDF. JH, 23 Nov 2026."
     }
    ]
   },
@@ -1761,6 +1770,14 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://w3id.org/fair-tox/dataset#aop_ec",
+     "hadRole": "related_to",
+     "evidence": "literature",
+     "source": "https://doi.org/10.1089/aivt.2017.0017",
+     "reviewedBy": "JH",
+     "note": "Proposed by MM as implements; related to, as AOP-Wiki (2014) predates Event Components (2017). JH, 23 Nov 2026."
+    },
+    {
      "relation": "https://w3id.org/fair-tox/dataset#aop_wiki_id",
      "hadRole": "implements",
      "evidence": "curator"
@@ -1778,6 +1795,14 @@
      "evidence": "literature",
      "source": "https://doi.org/10.5620/eht.e2018002",
      "reviewedBy": "MM"
+    },
+    {
+     "relation": "https://w3id.org/fair-tox/dataset#aopxml",
+     "hadRole": "related_to",
+     "evidence": "literature",
+     "source": "https://github.com/swandle06/AopXml",
+     "reviewedBy": "JH",
+     "note": "Proposed by MM as implements; related to, as AOP-Wiki (2014) predates AOP-XML (2017). JH, 23 Nov 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.1x53qk",
@@ -2140,6 +2165,30 @@
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkg091",
      "note": "Brazma et al. 2003: ArrayExpress uses the annotation standard MIAME."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.5hc8vt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ArrayExpress, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.a55z32",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ArrayExpress, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.dj8nt8",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ArrayExpress, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.x964fb",
@@ -2804,6 +2853,16 @@
    ],
    "fsr": [
     "https://fairsharing.org/10.25504/FAIRsharing.ewjdq6"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ArrayExpress, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    }
    ]
   },
   {
@@ -3731,6 +3790,16 @@
    "principles": [
     "I2",
     "I3"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    }
    ]
   },
   {
@@ -3909,6 +3978,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://compoundcloud.wikibase.cloud/entity/P5",
+     "reviewedBy": "JH",
      "note": "Added by GB on 30 Oct 2026 as implements; changed to uses by JH on 31 Oct 2026, as implements is not possible from a terminology to a database. Checked 31 Oct 2026 through the Compound Cloud API: its compounds carry a Wikidata Q identifier (property P5; aflatoxin B1 is Wikidata Q4689278) and its base items carry Wikidata's descriptions, so it builds on Wikidata."
     },
     {
@@ -5924,6 +5994,14 @@
      "reviewedBy": "MM"
     },
     {
+     "relation": "https://w3id.org/fair-tox/dataset#aopxml",
+     "hadRole": "related_to",
+     "evidence": "literature",
+     "source": "https://sourceforge.net/projects/effectopedia/files",
+     "reviewedBy": "JH",
+     "note": "Proposed by MM as implements; related to, as Effectopedia (2009) predates AOP-XML (2017). JH, 23 Nov 2026."
+    },
+    {
      "relation": "https://w3id.org/fair-tox/dataset#oht",
      "hadRole": "implements",
      "evidence": "literature",
@@ -6064,6 +6142,16 @@
    "principles": [
     "F1",
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.32b10v",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.32b10v",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of MIAME, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    }
    ]
   },
   {
@@ -6530,6 +6618,14 @@
      "note": "Checked 5 Oct 2026: The eNanoMapper ontology build imports a slimmed OBI module (obi.owl, about 1,900 OBI classes in the published slim)."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2gpf81",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of eNanoMapper ontology, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
      "hadRole": "extends",
      "evidence": "literature",
@@ -6537,9 +6633,25 @@
      "note": "Checked 5 Oct 2026: The eNanoMapper ontology build imports a slimmed ChEBI module (from chebi_lite.obo, several hundred ChEBI classes in the published slim)."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2gpf81",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of eNanoMapper ontology, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
      "hadRole": "implements",
      "evidence": "curator"
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.azqskx",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2gpf81",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of eNanoMapper ontology, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.j9y503",
@@ -9608,6 +9720,16 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "I2"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    }
    ]
   },
   {
@@ -10257,6 +10379,41 @@
    "fairsharingMatch": "no record"
   },
   {
+   "@id": "https://w3id.org/fair-tox/dataset#isa-tox-ro-crate",
+   "identifier": "https://w3id.org/fair-tox/dataset#isa-tox-ro-crate",
+   "schemaType": "schema:CreativeWork",
+   "key": "isa-tox-ro-crate",
+   "name": "ISA-Tox RO-Crate Profile",
+   "decision": "undecided",
+   "origin": "Toxicology",
+   "phase": "Data generation",
+   "span": [
+    "Data generation"
+   ],
+   "creatorType": [
+    "In silico research",
+    "Regulator"
+   ],
+   "subdomains": [
+    "conventional toxicology"
+   ],
+   "dateSource": "https://vitro-crate.github.io/isa-tox-ro-crate-profile/1.0/",
+   "url": "https://vitro-crate.github.io/isa-tox-ro-crate-profile/1.0/",
+   "maintained": "active",
+   "manuscript": "absent",
+   "fairsharingMatch": "no record",
+   "qualifiedAttribution": [
+    {
+     "@type": "prov:Attribution",
+     "hadRole": "In silico research"
+    },
+    {
+     "@type": "prov:Attribution",
+     "hadRole": "Regulator"
+    }
+   ]
+  },
+  {
    "@id": "https://w3id.org/fair-tox/dataset#isa_ext",
    "identifier": "https://w3id.org/fair-tox/dataset#isa_ext",
    "schemaType": "schema:CreativeWork",
@@ -10421,11 +10578,43 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.ak8p5g",
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btq415",
      "note": "Rocca-Serra et al. 2010: ISA-Tab complements and extends the existing omics formats and shares its syntax and tab-delimited files with ArrayExpress' MAGE-Tab."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qnkw45",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
     }
    ]
   },
@@ -10792,7 +10981,7 @@
    "identifier": "https://w3id.org/fair-tox/dataset#kherroubi",
    "schemaType": "schema:CreativeWork",
    "key": "kherroubi",
-   "name": "Best practices for computational model sharing (Kherroubi Garcia et al.)",
+   "name": "Best practices for computational model sharing",
    "decision": "include",
    "fairsharingType": "Standard: principle",
    "fsrType": [
@@ -10810,6 +10999,7 @@
    "manuscript": "cited",
    "manuscriptEvidence": "III Computational; L147",
    "fairsharingMatch": "no record",
+   "reviewedBy": "JH",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Supporting-Resource"
   },
   {
@@ -11286,6 +11476,16 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    }
    ]
   },
   {
@@ -11323,6 +11523,16 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F2"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    }
    ]
   },
   {
@@ -11443,6 +11653,16 @@
      "@type": "prov:Attribution",
      "hadRole": "Wet-lab research"
     }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    }
    ]
   },
   {
@@ -11473,7 +11693,25 @@
    "fairsharingMatch": "confirmed",
    "reviewedBy": "JH",
    "note": "Surfaced by PARC Toxicology FAIR Implementation Profile declaration https://w3id.org/np/RAEfS0m4jZChoh8x10BosuHJcFy966Fr8xeTQ8rNRuLI4/declaration; screen against I1-I5. Retrieved 2026-10-08. Proposed 9 Oct 2026: Declared for F2: a minimum-information checklist specifying the metadata needed to describe high-throughput sequencing experiments. Research 1 Nov 2026 (medium confidence): FGED's MINSEQE page lists the 'draft proposal, 1 April 2008' (from the FGED/MGED workshop in Berkeley, March 2008) and 'version 1.0, June 2012'; a web-archive capture of www.mged.org/minseqe/ of 30 Aug 2008 shows the draft dated April 1, 2008, confirming 2008 public availability; Zenodo record publication date 2012-06-01 (version 1.0).",
-   "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Supporting-Resource"
+   "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Supporting-Resource",
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.32b10v",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.32b10v",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of MIAME, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    }
+   ]
   },
   {
    "@id": "https://doi.org/10.25504/FAIRsharing.ap169a",
@@ -11575,6 +11813,7 @@
    "description": "A short permissive license that lets anyone use, copy, change and redistribute software, also commercially, on condition that the copyright and permission notice is kept. It states reuse terms for code plainly and has a standard identifier (SPDX: MIT).",
    "maintained": "active",
    "fairsharingMatch": "no record",
+   "reviewedBy": "JH",
    "note": "Surfaced by PARC Toxicology FAIR Implementation Profile declaration https://w3id.org/np/RA1kZtzg9KRtjmZkQrv1QLBwSenrs902pQjVl7YrwLokk/declaration; screen against I1-I5. Retrieved 2026-10-08. Proposed 9 Oct 2026: Declared in a FIP for R1.1 as a permissive licence stating the legal terms under which data and software may be reused. Research 1 Nov 2026 (medium confidence): Saltzer, 'The Origin of the “MIT License”', IEEE Annals of the History of Computing 42(4), 2020 (DOI 10.1109/MAHC.2020.3020234), documents that the MIT-LCS copyright and permission notice was first used for the 1 February 1984 distribution of PC/IP and calls it probably the first notice that can be called the MIT License; a reworded version was first applied to X Window System X10R3 on 22 February 1986, which the name sometimes refers to specifically. The OSI text on the row's URL is a later descendant whose first date was not established.",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
@@ -12088,9 +12327,13 @@
    "schemaType": "schema:CreativeWork",
    "key": "nanopharos",
    "name": "nanoPharos",
-   "decision": "undecided",
+   "decision": "exclude",
+   "exclusionReason": "E6",
+   "coveredBy": "nanopharos_database",
    "manuscript": "absent",
-   "fairsharingMatch": "no record"
+   "fairsharingMatch": "no record",
+   "reviewedBy": "JH",
+   "note": "Excluded by JH on 27 Nov 2026: a duplicate of nanopharos_database."
   },
   {
    "@id": "https://w3id.org/fair-tox/dataset#nanopharos_database",
@@ -13391,6 +13634,22 @@
      "evidence": "literature",
      "source": "https://doi.org/10.1016/j.yrtph.2021.105020",
      "note": "Checked 5 Oct 2026: Harrill et al. 2021 cite R-ODAF as the parallel initiative that prescribes omics analysis steps, while the OORF covers reporting, so the two are related but independent."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ArrayExpress, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
     }
    ]
   },
@@ -13415,6 +13674,7 @@
    "description": "An open license from Open Data Commons for databases. Anyone may share, adapt and reuse a database under it, provided they credit the source and release adapted databases under the same terms, so the conditions for reusing data are explicit.",
    "maintained": "active",
    "fairsharingMatch": "no record",
+   "reviewedBy": "JH",
    "note": "Surfaced by PARC Toxicology FAIR Implementation Profile declaration https://w3id.org/np/RA2JNDITBax4q6wB58XKcBAiL9BBJBbaQmVtlmjexur-s/declaration; screen against I1-I5. Retrieved 2026-10-08. Proposed 9 Oct 2026: A FAIR Implementation Profile declares it for R1.1: an open licence setting the legal terms for reusing databases. Research 1 Nov 2026 (high confidence): Rufus Pollock announced the release of ODbL v1.0 on behalf of the Open Data Commons Advisory Council on Monday 29 June 2009 (odc-discuss, the Open Knowledge Foundation's own list archive), after an 18-month development and 6-month consultation. The original announcement page on opendatacommons.org (2009/06/29) now returns 404.",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
@@ -15560,6 +15820,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1186/1479-7364-4-6-428",
+     "reviewedBy": "JH",
      "note": "Xu et al. 2010: SimpleTox is ArrayTrack's data import format; ArrayTrack is older, so the link is not drawn as lineage."
     },
     {
