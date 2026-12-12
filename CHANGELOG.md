@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.4.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.3.2...v1.4.0) (2026-12-12)
+
+
+### Data
+
+* **site:** add transition and panning and remove scrollbar on network ([1b7a92c](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/1b7a92c0b48a514c168f2f8362b3be721bfaad0f))
+* **site:** laneboundary and lane highlightable ([9516c43](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/9516c434e46b9fbce0043ea7519dcb651c17ce72))
+
+
+### Dashboard and code
+
+* **site:** detach property card to offcanvas/drawer with side switchable by user ([2c02175](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/2c0217515ad1bb18aa57a47e4be668e68b6460c9))
+
 ## [1.3.2](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.3.1...v1.3.2) (2026-12-12)
 
 
