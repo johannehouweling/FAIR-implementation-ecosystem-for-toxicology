@@ -249,7 +249,10 @@ td:nth-child(4) { white-space: nowrap; }
 .season-tree iframe { position: absolute; top: 0; left: 0; pointer-events: none; background: var(--bg); }
 @media (hover: hover) { .season-tree:not(.finished):hover :is(img, iframe) { filter: none; } }
 .season-tree:not(.finished):has(button:focus-visible) :is(img, iframe), .season-tree.playing :is(img, iframe) { filter: none; }
-@media (prefers-reduced-motion: no-preference) { .season-tree.finished :is(img, iframe) { transition: filter 1100ms ease-out; } }
+@media (prefers-reduced-motion: no-preference) {
+  .season-tree :is(img, iframe) { transition: filter 300ms ease-out; }
+  .season-tree.finished :is(img, iframe) { transition-duration: 800ms; }
+}
 .season-caption { display: block; text-align: center; font-size: 12.5px; color: var(--ink-2); }
 .season-tree:has(iframe) .season-caption { opacity: 0; } /* keep the button's name and layout after play */
 .season-tree button:disabled { cursor: default; }
