@@ -92,3 +92,47 @@ keywords:
   - FAIRsharing
   - FAIR supporting resources
   - research data management
+references:
+  - type: article
+    status: preprint
+    title: 10 years of FAIR implementation in Toxicology
+    authors:
+      - given-names: Jente
+        family-names: Houweling
+      - given-names: Indrani
+        family-names: Mahapatra
+      - given-names: Gerhard
+        family-names: Burger
+      - given-names: Arif
+        family-names: Dönmez
+      - given-names: Danyel
+        family-names: Jennen
+      - given-names: Saurav
+        family-names: Kumar
+      - given-names: Vikas
+        family-names: Kumar
+      - given-names: Anne
+        family-names: Kienhuis
+      - given-names: Giulia
+        family-names: Callegaro
+      - given-names: Karine
+        family-names: Audouze
+      - given-names: Marc
+        family-names: Teunis
+      - given-names: Rob
+        family-names: Stierum
+      - given-names: Iseult
+        family-names: Lynch
+      - given-names: Chris
+        family-names: Evelo
+      - given-names: Marvin
+        family-names: Martens
+      - given-names: Egon
+        family-names: Willighagen
+      - given-names: Sara
+        family-names: Morsy
+    year: 2026
+    publisher:
+      name: American Chemical Society (ACS)
+    doi: 10.26434/chemrxiv.15013000/v1
+    url: https://doi.org/10.26434/chemrxiv.15013000/v1

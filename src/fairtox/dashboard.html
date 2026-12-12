@@ -265,6 +265,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <section aria-labelledby="cite-h">
       <h2 id="cite-h">How to cite</h2>
       <p><span id="cite"></span> <button id="b-cite" class="copy" type="button" title="Copy the citation" aria-label="Copy the citation"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3v-.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1H3"/></svg></button> <span id="cite-msg" class="m" role="status"></span></p>
+      <p id="paper"></p>
       <p id="repo"></p>
     </section>
     <section aria-labelledby="lic-h">
@@ -1107,6 +1108,8 @@ function header() {
       $('pill').href = 'https://doi.org/' + hit.doi;
     }).catch(() => {});   // offline, or no answer: the DOI of all versions stays
   // the source code behind GitHub's mark (Octicons mark-github-16, MIT)
+  const paper = META.preprint;   // the paper that describes the dataset
+  $('paper').innerHTML = paper ? `Described in the preprint ${link(paper.url, paper.title)} (${esc(paper.server)}, ${esc(paper.year)}).` : '';
   $('repo').innerHTML = `<a class="mark" href="${esc(META.repo)}" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="Source code on GitHub">` +
     '<svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg></a>';
   $('lane-defs').innerHTML = [...META.lanes, ...META.creatorLanes].map(l => `<dt>${esc(l)}</dt><dd>${esc(LANE_DEF[l])}</dd>`).join('');

@@ -112,4 +112,6 @@ doi:10.1093/bioinformatics/btv557).
 
 Cite the dataset with the metadata in [CITATION.cff](CITATION.cff) and credit FAIRsharing. Zenodo archives its
 versions: https://doi.org/10.5281/zenodo.24215047 stands for all of them, and each version has a DOI of its own.
+The dataset is described in the preprint *10 years of FAIR implementation in Toxicology* (ChemRxiv, 2026,
+https://doi.org/10.26434/chemrxiv.15013000/v1).
 Built by the ELIXIR Toxicology Community.

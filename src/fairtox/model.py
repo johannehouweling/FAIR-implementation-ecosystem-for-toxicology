@@ -33,6 +33,10 @@ NANOPUB_RE = re.compile(r'^https?://(w3id|purl)\.org/np/')
 COLLECTION_ID = 3496
 COLLECTION_DOI = 'https://doi.org/10.25504/FAIRsharing.f60a10'
 DOI = 'https://doi.org/10.5281/zenodo.24215047'   # the dataset on Zenodo: this DOI stands for all its versions
+# the paper that describes the dataset, a preprint on ChemRxiv (its DOI record of 30 Nov 2026; only the version DOI
+# resolves)
+PREPRINT = {'url': 'https://doi.org/10.26434/chemrxiv.15013000/v1',
+            'title': '10 years of FAIR implementation in Toxicology', 'server': 'ChemRxiv', 'year': 2026}
 FAIRSHARING_CREDIT = ('Contains information from FAIRsharing (https://fairsharing.org), licensed CC BY-SA 4.0 '
                       '(https://creativecommons.org/licenses/by-sa/4.0/).')
 
