@@ -552,4 +552,12 @@
     <g class="flurry" opacity="0"><circle cx="26" cy="113" r="2.3"/><circle cx="81" cy="24" r="1.6"/><circle cx="187" cy="23" r="2"/><circle cx="211" cy="156" r="2.2"/><circle cx="271" cy="48" r="1.8"/><circle cx="107" cy="202" r="1.4"/></g>
     <g class="flurry" opacity="0" style="--lag: .52s"><circle cx="35" cy="116" r="1.6"/><circle cx="130" cy="135" r="2"/><circle cx="173" cy="24" r="1.5"/><circle cx="216" cy="157" r="1.6"/><circle cx="246" cy="210" r="1.8"/><circle cx="302" cy="121" r="2.2"/></g>
   </g>
+  <script>
+    // Notify the embedding page after the entire year, including delayed leaves and buds.
+    if (parent !== window) requestAnimationFrame(() => {
+      Promise.allSettled(document.getAnimations().map(animation => animation.finished)).then(() => {
+        parent.postMessage('fairtox:seasons-finished', '*');
+      });
+    });
+  </script>
 </svg>

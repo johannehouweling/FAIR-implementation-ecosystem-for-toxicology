@@ -247,8 +247,9 @@ td:nth-child(4) { white-space: nowrap; }
 .season-tree button { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
 .season-tree img, .season-tree iframe { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 0; filter: grayscale(1); }
 .season-tree iframe { position: absolute; top: 0; left: 0; pointer-events: none; background: var(--bg); }
-@media (hover: hover) { .season-tree:hover :is(img, iframe) { filter: none; } }
-.season-tree:has(button:focus-visible) :is(img, iframe) { filter: none; }
+@media (hover: hover) { .season-tree:not(.finished):hover :is(img, iframe) { filter: none; } }
+.season-tree:not(.finished):has(button:focus-visible) :is(img, iframe), .season-tree.playing :is(img, iframe) { filter: none; }
+@media (prefers-reduced-motion: no-preference) { .season-tree.finished :is(img, iframe) { transition: filter 800ms ease-out; } }
 .season-caption { display: block; text-align: center; font-size: 12.5px; color: var(--ink-2); }
 .season-tree button:disabled { cursor: default; }
 .dict { margin-top: 18px; overflow-wrap: anywhere; }
@@ -1829,9 +1830,19 @@ $('f-src').addEventListener('change', ev => { state.src = ev.target.value; rende
 const seasonTree = $('season-tree');
 function resetSeasonTree() {
   seasonTree.querySelector('iframe')?.remove();
+  seasonTree.classList.remove('playing', 'finished');
   $('play-seasons').disabled = lessMotion.matches;
   $('season-caption').textContent = lessMotion.matches ? 'Resource tree · reduced motion' : 'Play the seasons';
 }
+// An embedded SVG signals when its last (possibly staggered) animation ends.
+// Match the current frame, so a replay or navigation discards stale completions.
+window.addEventListener('message', ev => {
+  if (ev.data !== 'fairtox:seasons-finished' || ev.source !== seasonTree.querySelector('iframe')?.contentWindow) return;
+  seasonTree.classList.replace('playing', 'finished');
+});
+// Even if the pointer stays put, finish in gray. A new hover or keyboard focus previews color again.
+seasonTree.addEventListener('pointerenter', () => seasonTree.classList.remove('finished'));
+seasonTree.addEventListener('focusin', () => seasonTree.classList.remove('finished'));
 $('play-seasons').addEventListener('click', () => {
   if (lessMotion.matches) return;
   // A fresh document starts the SVG timeline at zero, including on replay and file:// builds.
@@ -1841,6 +1852,8 @@ $('play-seasons').addEventListener('click', () => {
   frame.title = 'Resource tree through the seasons';
   frame.tabIndex = -1;
   frame.setAttribute('aria-hidden', 'true');
+  seasonTree.classList.remove('finished');
+  seasonTree.classList.add('playing');
   seasonTree.append(frame);
   $('season-caption').textContent = 'Replay the seasons';
 });
