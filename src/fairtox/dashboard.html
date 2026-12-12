@@ -1030,7 +1030,8 @@ function paint(animateNetwork = networkOn()) {
   if (cy && !animateNetwork) cy.style().selector('node, edge').style('transition-duration', fadeTime()).update();
   if (cy && networkOn()) {
     net.dataset.activeNodes = cy.nodes().not('.off').not('.dim').length;
-    net.dataset.activeLinks = cy.edges().not('.off').not('.decl').not('.dim').length;
+    // a filter hides a line by hiding its ends, without marking the line itself
+    net.dataset.activeLinks = cy.edges().not('.off').not('.decl').not('.dim').filter(e => !e.source().hasClass('off') && !e.target().hasClass('off')).length;
   }
   updateCounts();
 }
