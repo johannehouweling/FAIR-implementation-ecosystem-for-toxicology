@@ -74,6 +74,21 @@ class ModelTest(TempDir):
         doc['hasPart'][1]['qualifiedRelation'][0]['hadRole'] = 'part_of'
         self.assertTrue(any('not an allowed label' in e for e in model.check(model.normalise(doc))[0]))
 
+    def test_one_function_adds_changes_and_drops_a_relation(self):
+        doc = model.normalise(fixture())
+        line = lambda: [x for x in model.relation_rows(doc) if (x['subject'], x['target']) == ('oecd_gd', 'exo')]
+        q = model.set_relation(doc, 'oecd_gd', 'recommends', 'exo', evidence='curator', reviewedBy='JH', note='seen')
+        # FAIRsharing reports it later: the one relation takes its evidence, no second line, and as a confirmed value
+        # changed, a curator confirms it again
+        self.assertIs(model.set_relation(doc, 'oecd_gd', 'recommends', 'exo', evidence='FAIRsharing'), q)
+        self.assertEqual(line(), [{'subject': 'oecd_gd', 'hadRole': 'recommends', 'target': 'exo',
+                                   'evidence': 'FAIRsharing', 'source': '', 'reviewedBy': '', 'note': 'seen'}])
+        model.set_relation(doc, 'oecd_gd', 'recommends', 'exo', reviewedBy='JH')
+        model.set_relation(doc, 'oecd_gd', 'recommends', 'exo', evidence='FAIRsharing')   # nothing new: stays confirmed
+        self.assertEqual(line()[0]['reviewedBy'], 'JH')
+        self.assertIsNone(model.set_relation(doc, 'oecd_gd', 'recommends', 'exo', keep=False))
+        self.assertEqual(line(), [])
+
     def test_a_relation_must_be_possible(self):
         def warns(subject, role, target, **types):
             doc = fixture()

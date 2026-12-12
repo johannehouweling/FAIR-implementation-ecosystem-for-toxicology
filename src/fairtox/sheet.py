@@ -718,16 +718,8 @@ def ingest(doc, path, force=False, read_back=(), refused=None):
             gone = by_key[was[0]].get('qualifiedRelation', [])
             gone[:] = [q for q in gone if (q['hadRole'], q['relation']) != (was[1], id_of[was[2]])]
         rel_by[triple] = reviewed
-        rels = by_key[subject].setdefault('qualifiedRelation', [])
-        existing = next((q for q in rels if q['relation'] == id_of[target] and q['hadRole'] == label), None)
-        if keep == 'remove':
-            if existing:
-                rels.remove(existing)
-            continue
-        q = existing or {'relation': id_of[target], 'hadRole': label}
-        q.update(evidence=evidence or q.get('evidence') or 'curator', source=source, reviewedBy=reviewed, note=note)
-        if existing is None:
-            rels.append(q)
+        model.set_relation(new, subject, label, target, keep=keep != 'remove', evidence=evidence, source=source,
+                           reviewedBy=reviewed, note=note)
     absent = sorted(set(base) - on_sheet - moved)
     if absent:
         notes.append(f'{len(absent)} relations are not in the sheet and were left unchanged: '

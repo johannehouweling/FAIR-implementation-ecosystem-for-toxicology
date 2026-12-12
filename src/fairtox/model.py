@@ -943,6 +943,29 @@ def relation_rows(doc):
             for r in doc['hasPart'] for q in r.get('qualifiedRelation', [])]
 
 
+def set_relation(doc, subject, role, target, keep=True, **fields):
+    """Add the relation from subject to target, change the one there is, or with keep False drop it: the one place where
+    the sheet, the editor and any import change a relation. Each field given (evidence, source, reviewedBy, note)
+    replaces its value and the others stay; an empty evidence keeps the one there is, else curator. A change to a
+    confirmed relation that comes without initials empties its Reviewed by, so that a curator confirms it again.
+    Returns the relation, or None when it went."""
+    rows = {r['key']: r for r in doc['hasPart']}
+    rels, to = rows[subject].setdefault('qualifiedRelation', []), rows[target]['@id']
+    q = next((x for x in rels if (x['relation'], x['hadRole']) == (to, role)), None)
+    if not keep:
+        if q is not None:
+            rels.remove(q)
+        return None
+    if q is None:
+        q = {'relation': to, 'hadRole': role}
+        rels.append(q)
+    fields['evidence'] = fields.get('evidence') or q.get('evidence') or 'curator'
+    if q.get('reviewedBy') and 'reviewedBy' not in fields and any(q.get(k, '') != v for k, v in fields.items()):
+        fields['reviewedBy'] = ''
+    q.update(fields)
+    return q
+
+
 def diff(old, new):
     """Field-level differences in curated fields and relations: (key, field, old, new)."""
     out = []
