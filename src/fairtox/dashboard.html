@@ -67,15 +67,9 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .group > legend { flex: none; width: 56px; margin: 0 0 0 -62px; }
 
 .viz { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-/* on a wide screen the details rise from the bottom of the window as a sheet as wide as the page, over the view, which
-   keeps its size; they flow in columns, so that the sheet stays low, and it scrolls when they are long */
 @media (min-width: 1340px) {
-  .dock { position: fixed; z-index: 3; bottom: 0; left: max(16px, calc((100vw - 1600px) / 2 + 16px)); right: max(16px, calc((100vw - 1600px) / 2 + 16px));
-    max-height: 45vh; overflow-y: auto; filter: drop-shadow(0 -2px 12px rgb(0 0 0 / .12)); }
-  .dock .panel { columns: 260px; column-gap: 32px; border-bottom: 0; border-radius: 8px 8px 0 0; }
-  .dock .p-head { column-span: all; }
-  .dock .panel dl, .dock .rel li { break-inside: avoid; }
-  .dock .panel h3 { break-after: avoid; }
+  .viz.open { grid-template-columns: minmax(0, 1fr) 320px; }
+  .panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
 }
 .figure { background: var(--bg); border: 1px solid var(--grid); border-radius: 8px; overflow-x: auto; }
 /* at least 1080 px wide, so that it fits a laptop screen, also beside the details, with labels of 8 px or more; where
@@ -215,7 +209,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   <div class="viz" id="viz">
     <a class="skip fig-skip" href="#list">Skip the figure</a>
     <div class="figure"><svg id="fig" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Timeline of the FAIR implementation ecosystem for toxicology"></svg><svg id="alluvial" xmlns="http://www.w3.org/2000/svg" role="group" hidden></svg><div id="net" role="img" aria-describedby="how-net" hidden></div></div>
-    <div class="dock"><aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside></div>
+    <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
   </div>
   <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations.</p>
   <p class="notes" id="how-net" hidden>Related resources lie close together; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other.</p>
@@ -780,14 +774,6 @@ function select(key) {
   paint();
   light(null);
   $('p-name').focus();
-  uncover(key);
-}
-// the sheet at the bottom of a wide window does not hide the resource it describes: the page scrolls that into the open
-function uncover(key) {
-  const top = document.querySelector('.dock').getBoundingClientRect().top, dot = networkOn() && cy && cy.getElementById(key);
-  const y = dot && dot.nonempty() ? net.getBoundingClientRect().top + dot.renderedPosition().y + 16
-    : fig.querySelector('.node.sel')?.getBoundingClientRect().bottom;
-  if (y > top - 16) scrollBy({top: y - top + 48, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function closePanel() {
   // back to what was chosen: in the FER typology view the principle (a band's too) or the origin, also from a
