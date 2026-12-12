@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.4.0...v1.5.0) (2026-12-12)
+
+
+### Data
+
+* **data:** write the VHP4Safety grant number as NWO does ([60763fc](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/60763fc0c83502e0c08e67b2e0a4126f8ad04a8b))
+
+
+### Dashboard and code
+
+* **site:** say how the Network view places resources ([681941d](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/681941de72ec691bf09c5103ff258feb9756b81f))
+* **site:** tooltips are now in site style ([4007619](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/40076193506324020001c346f2f24c1ae742b6f2))
+
 ## [1.4.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.3.2...v1.4.0) (2026-12-12)
 
 
