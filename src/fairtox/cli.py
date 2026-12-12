@@ -142,6 +142,13 @@ def cmd_site(a):
     return 0
 
 
+def cmd_edit(a):
+    from fairtox import edit, fairsharing, site
+    data = fairsharing.read(None, None, offline=True)
+    edit.serve(lambda out: site.build(fairsharing.enrich(_load(), data), out, offline=True), a.by, a.port)
+    return 0
+
+
 def cmd_export(a):
     from fairtox import fairsharing
     counts = fairsharing.write_submission(_enriched(a), a.outdir)
@@ -229,6 +236,11 @@ def main(argv=None):
     s.add_argument('--offline', action='store_true', help='read FAIRsharing and the FIP declarations from the local '
                                                           'caches in build/fairsharing and build/fip')
     s.set_defaults(run=cmd_site)
+    s = sub.add_parser('edit', help='the dashboard on this computer only, built from the local caches, where a line '
+                                    'drawn between two dots of the Network view is saved as a relation in the dataset')
+    s.add_argument('--by', required=True, metavar='INITIALS', help='the curator who signs the relations')
+    s.add_argument('--port', type=int, default=8000)
+    s.set_defaults(run=cmd_edit)
     s = sub.add_parser('export-fairsharing', help='write what could be added to FAIRsharing (nothing is posted)')
     s.add_argument('outdir')
     s.add_argument('--offline', action='store_true', help='read FAIRsharing from the local cache in build/fairsharing')

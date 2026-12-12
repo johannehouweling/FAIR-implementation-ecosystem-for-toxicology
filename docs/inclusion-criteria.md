@@ -190,7 +190,10 @@ Each excluded row carries exactly one code.
    listed in the pull request. So does a row or relation that changed in the dataset after the Sheet was made, other
    than by an earlier read-back, until the Sheet is updated. A relation line whose resource, relation or target is
    edited replaces its relation; a relation whose line is deleted is left unchanged and listed in the pull request, and
-   Keep set to remove drops it.
+   Keep set to remove drops it. A curator can also add a relation by drawing it between two dots of the Network view on
+   their own computer (`fairtox edit`, with their initials): it takes only a label that adds no error or warning, is
+   signed with those initials, with evidence curator, and is logged with source network editor; its line is written
+   to the Sheet the same day.
 5. **Release.** A version is released by merging the release pull request (README, Data flow); CI makes the release
    only after the tests pass and `fairtox validate --strict` finds no error or warning. The dashboard changes only
    with a release, once for each version, and Zenodo archives that version, so the dashboard shows a version Zenodo
@@ -255,6 +258,7 @@ Each excluded row carries exactly one code.
 | 20 Nov 2026 | The middle number of a version rises when the data changed and the last number for any other change (dashboard, code, documentation), because the data matter most to who cites the dataset. Until 1.2.0 a new feature raised the middle number and a data refresh the last. | Jente Houweling |
 | 23 Nov 2026 | The dashboard gets a Network view: the resources of the timeline that have a relation to another of them, placed by their relations with the force layout of Cytoscape.js from a fixed start, so that the picture is the same at every visit. Colour gives the infrastructure as in the timeline, the regulatory infrastructure in its own colour, and size the number of relations; a resource that is dragged returns to its place. Cytoscape.js is shipped with the dashboard, unchanged, so that the page and the copy Zenodo archives need no other website. The labels of toxicology resources building on FAIR are no longer set in italics; the details of a resource still state it. | Jente Houweling |
 | 26 Nov 2026 | Each change in `data/changes.csv` has its own UUID, made when it is logged and never changed: date, round, key and field together do not identify a change, and a whole line changes when it is corrected. The changes logged earlier got theirs on 26 Nov 2026. | Jente Houweling |
+| 12 Dec 2026 | A curator can add a relation by drawing it between two dots of the Network view on their own computer (`fairtox edit`): it takes only a label that adds no error or warning, is signed with the curator's initials with evidence curator, and is logged with source network editor; its line is written to the Sheet the same day. | Jente Houweling |
 
 ## 9. Limitations
 
