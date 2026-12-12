@@ -1,5 +1,6 @@
-"""Build the static dashboard: index.html with the data embedded, plus the dataset and CSV downloads, and the
-vocabulary (terms.ttl, terms.jsonld) and JSON-LD context (context.jsonld) that the dataset's own IRIs resolve to.
+"""Build the static dashboard: index.html with the data embedded, plus the dataset and CSV downloads, the
+vocabulary (terms.ttl, terms.jsonld) and JSON-LD context (context.jsonld) that the dataset's own IRIs resolve to,
+and Cytoscape.js (cytoscape.min.js), which draws the page's Network view.
 
 The build, deployed to GitHub Pages, holds the included resources only, without curation fields.
 """
@@ -258,7 +259,7 @@ FIELDS = [
      'layout by creator they set its lane (Made jointly for two or more). In the JSON-LD each is a qualified '
      'attribution whose role (hadRole) is the kind of creator.', 'creatorType'),
     ('buildsOnFair', f'Derived: true for a toxicology resource first published in {model.FAIR_PUBLISHED} or later that implements, '
-                     'extends or profiles a generic resource. Its label is in italics.', None),
+                     'extends or profiles a generic resource.', None),
     ('subdomains', 'Toxicology sub-domains the resource serves.', 'subdomains'),
     ('datePublished, dateReleased, dateAdopted, dateCreated, date',
      'When the resource first became public: YYYY, YYYY-MM or YYYY-MM-DD, in the field of what the date refers to '
@@ -347,8 +348,8 @@ def _csv(fields, rows):
 
 def build(doc, outdir, offline=False):
     """Write index.html, the dataset, two CSV files, the vocabulary and the context into outdir from the dataset with
-    FAIRsharing added (fairsharing.enrich). The FIP declarations, read online or from the local cache, are added to a
-    copy of the dataset, which is not saved."""
+    FAIRsharing added (fairsharing.enrich), and Cytoscape.js as released next to them. The FIP declarations, read
+    online or from the local cache, are added to a copy of the dataset, which is not saved."""
     doc = model.normalise(fip.enrich(copy.deepcopy(doc), fip.read(offline)))
     names = pids.names([c for r in doc['hasPart'] if r.get('decision') == 'include'
                         for c in re.split(r';\s*', r.get('creator', ''))], offline)
@@ -381,4 +382,5 @@ def build(doc, outdir, offline=False):
     Path(outdir).mkdir(parents=True, exist_ok=True)
     for name, text in out.items():
         (Path(outdir) / name).write_text(text, encoding='utf-8', newline='')
+    (Path(outdir) / 'cytoscape.min.js').write_bytes(files('fairtox').joinpath('cytoscape.min.js').read_bytes())
     return len(nodes), len(links)
