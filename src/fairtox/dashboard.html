@@ -243,6 +243,16 @@ td:nth-child(4) { white-space: nowrap; }
 #venn .combo { cursor: pointer; outline: none; }
 #venn .hit { fill: var(--bg); fill-opacity: 0; stroke: var(--ink); stroke-opacity: 0; }
 #venn .combo:hover .hit, #venn .combo:focus-visible .hit { fill-opacity: .85; stroke-opacity: .5; }
+.season-tree { position: relative; width: min(100%, 280px); margin: 16px auto 0; }
+.season-tree button { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
+.season-tree img, .season-tree iframe { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 0; filter: grayscale(1); }
+.season-tree iframe { position: absolute; top: 0; left: 0; pointer-events: none; background: var(--bg); }
+@media (hover: hover) { .season-tree:hover :is(img, iframe) { filter: none; } }
+.season-tree:has(button:focus-visible) :is(img, iframe) { filter: none; }
+.season-caption { display: block; text-align: center; font-size: 12.5px; color: var(--ink-2); }
+.season-tree button:disabled { cursor: default; }
+.dict { margin-top: 18px; overflow-wrap: anywhere; }
+.dict summary { cursor: pointer; width: fit-content; }
 .dict summary h3 { display: inline; }
 .dict > p { max-width: 90ch; }
 .dict dd > dl { margin: 2px 0 8px; padding-left: 12px; border-left: 1px solid var(--grid); }
@@ -354,6 +364,12 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
           <li><b><a href="#fer-typology">FER typology</a></b> — Maps FAIR-Enabling Resources (FERs) to the FAIR principles they enable, distinguishing their origins.</li>
         </ul>
       </div>
+      <div class="season-tree" id="season-tree">
+        <button id="play-seasons" type="button">
+          <img src="icon.svg" width="280" height="280" alt="FAIR implementation ecosystem for toxicology resource tree">
+          <span class="season-caption" id="season-caption">Play the seasons</span>
+        </button>
+      </div>
     </div>
 
     <div class="pair" id="selection">
@@ -375,6 +391,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
         <p class="note">Sources overlap. Each candidate counts once per source and once in the total. Each FAIR Implementation Profile (FIP) contributes its declaring community and the resources it declares. Domain experts contributed the initial inventory and subsequent additions. <span id="retrieval"></span></p>
       </div>
     </div>
+<<<<<<< HEAD
 
     <div class="pair">
       <div>
@@ -390,7 +407,6 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       </div>
       <div class="tablewrap">
         <table id="type-counts"><caption>Timeline resources by type and origin</caption></table>
-      </div>
     </div>
 
     <div class="pair" id="infrastructure">
@@ -1805,6 +1821,32 @@ for (const d of document.querySelectorAll('.menu')) d.addEventListener('keydown'
 const fipIn = {timeline: false, relations: true};
 let fipView = null;
 $('t-fip').addEventListener('change', () => { fipIn[fipView] = $('t-fip').checked; });
+for (const s of META.subdomains) $('f-sub').append(new Option(capital(s), s));
+for (const s of META.sourceList) $('f-src').append(new Option(s));
+$('f-type').addEventListener('change', ev => { state.type = ev.target.value; render(); });
+$('f-sub').addEventListener('change', ev => { state.sub = ev.target.value; render(); });
+$('f-src').addEventListener('change', ev => { state.src = ev.target.value; render(); });
+const seasonTree = $('season-tree');
+function resetSeasonTree() {
+  seasonTree.querySelector('iframe')?.remove();
+  $('play-seasons').disabled = lessMotion.matches;
+  $('season-caption').textContent = lessMotion.matches ? 'Resource tree · reduced motion' : 'Play the seasons';
+}
+$('play-seasons').addEventListener('click', () => {
+  if (lessMotion.matches) return;
+  // A fresh document starts the SVG timeline at zero, including on replay and file:// builds.
+  seasonTree.querySelector('iframe')?.remove();
+  const frame = document.createElement('iframe');
+  frame.src = 'tree-resource-seasons.svg';
+  frame.title = 'Resource tree through the seasons';
+  frame.tabIndex = -1;
+  frame.setAttribute('aria-hidden', 'true');
+  seasonTree.append(frame);
+  $('season-caption').textContent = 'Replay the seasons';
+});
+lessMotion.addEventListener('change', resetSeasonTree);
+resetSeasonTree();
+
 $('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
 ['t-fip', 't-lone', 't-group'].forEach(id => $(id).addEventListener('change', render));
 $('t-links').addEventListener('change', () => {
@@ -1885,7 +1927,8 @@ function render() {
   $('list').hidden = view !== 'resources';
   $('about').hidden = view !== 'about';
   if (view === 'about' && !$('source-rows').childElementCount) about();
-  $('more').hidden = $('more-b').hidden = $('q').parentNode.hidden = view === 'about';
+  $('meta').hidden = $('more').hidden = $('more-b').hidden = $('q').parentNode.hidden = view === 'about';
+  if ($('about').hidden && seasonTree.querySelector('iframe')) resetSeasonTree();
   $('b-export').parentNode.hidden = !timeline && !on;   // the exports are of the figure in view,
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations

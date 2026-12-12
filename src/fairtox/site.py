@@ -490,6 +490,6 @@ def build(doc, outdir, offline=False):
     Path(outdir).mkdir(parents=True, exist_ok=True)
     for name, text in out.items():
         (Path(outdir) / name).write_text(text, encoding='utf-8', newline='')
-    for name in ('cytoscape.min.js', 'icon.svg', 'icon-dark.svg'):
+    for name in ('cytoscape.min.js', 'icon.svg', 'icon-dark.svg', 'tree-resource-seasons.svg'):
         (Path(outdir) / name).write_bytes(files('fairtox').joinpath(name).read_bytes())
     return len(nodes), len(links)
