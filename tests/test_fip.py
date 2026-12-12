@@ -163,7 +163,7 @@ class FipTest(TempDir):
                           ['Emerging community', 'FAIR Implementation Community', 'Mature community']))
         # the Class filter; the FIP switches, off on load, the lines never in the export; communities never drawn
         for code in ('(!n.fsrCategory || state.cls.has(n.fsrCategory))', '<input type="checkbox" id="t-fip">',
-                     "const fipOn = !G.print && $('t-fip').checked", '<select id="f-src"',
+                     "const fipOn = !G.print && $('t-fip').checked", '<details id="f-src"',
                      'n.fsrType.some(t => META.communities.includes(t))',
                      "=> dated(n) && laneNames().includes(laneOf(n)) && !community(n) && !outOfScope(n);"):
             self.assertIn(code, html)
