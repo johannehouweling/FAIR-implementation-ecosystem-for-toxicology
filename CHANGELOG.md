@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.3.1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.3.0...v1.3.1) (2026-12-12)
+
+
+### Dashboard and code
+
+* **edit:** draw a relation between two dots of the network on this computer ([2871683](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/2871683e264997c248496fb8d3888e882afb8640))
+* **model:** one function adds, changes or drops a relation ([aee1a55](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/aee1a552b44a7375ecdcbe1f39fba68f46d92d4c))
+* **site:** add a Network view and give each view its own options ([3f9afdb](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/3f9afdb6987fc1e7d900978e7395a7c7ab51f2df))
+* **site:** move the search to the title line and the dropdowns under Filters ([06c8d2b](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/06c8d2bc4dd301d59414bcd609e1c78f41ed4fbc))
+* **site:** open the details beside the view again ([f844762](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/f84476296d6a12800ce0185075fbca5591f82905))
+
 ## [1.3.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.2.3...v1.3.0) (2026-12-08)
 
 
