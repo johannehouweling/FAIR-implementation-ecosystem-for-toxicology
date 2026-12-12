@@ -76,11 +76,23 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #fig { display: block; width: 100%; min-width: 1080px; height: auto; }
 @media (max-width: 1113px) { #fig { min-width: 1440px; } }
 #fig .node { cursor: pointer; }
+#fig .lane-choice { cursor: pointer; }
+#fig .lane-choice:focus, #fig .lane-choice:focus-visible { outline: none; }
+#fig .lane-choice:hover text { fill: var(--ink-2); }
+#fig .lane-choice:focus-visible text { stroke: var(--ink-2); stroke-width: .5px; }
+#fig .lane-choice:focus-visible .lane-bar { stroke-width: 12px; }
+#fig .lane-choice.dim text { fill: var(--ink-2); }
+#fig .lane-bar.dim { opacity: .16; }
+#fig .boundary { cursor: pointer; }
+#fig .boundary:focus, #fig .boundary:focus-visible { outline: none; }
+#fig .boundary .line { stroke: var(--grid); }
+#fig .boundary:hover .line, #fig .boundary:focus-visible .line, #fig .boundary.active .line { stroke: var(--ink-2); stroke-width: 2px; }
 #fig .node > :not(text), #fig .edge { transition: opacity 600ms ease; }
 #fig .node text { transition: fill 600ms ease; }
-#fig.drawing .node > :not(text), #fig.drawing .node text, #fig.drawing .edge { transition: none; }
+#fig .lane-bar { transition: opacity 600ms ease; }
+#fig.drawing .node > :not(text), #fig.drawing .node text, #fig.drawing .edge, #fig.drawing .lane-bar { transition: none; }
 @media (prefers-reduced-motion: reduce) {
-  #fig .node > :not(text), #fig .node text, #fig .edge { transition: none; }
+  #fig .node > :not(text), #fig .node text, #fig .edge, #fig .lane-bar { transition: none; }
 }
 #fig .node.sel .mark { stroke: var(--ink); stroke-width: 2.4px; }
 /* dimmed by a search or a selection: the marks fade, the label stays legible in the secondary ink */
@@ -234,7 +246,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
     <button type="button" id="panel-side" class="side" aria-label="Move details to the left" title="Move details to the left"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations.</p>
+  <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations. Select lane names to highlight one or more lanes, or a line between lanes to highlight the relations crossing it.</p>
   <p class="notes" id="how-net" hidden>Related resources lie close together<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
@@ -400,7 +412,7 @@ function shape(type, x, y, r, parent) {  // circle = standard, square = database
   return el('path', {d: `M${x} ${y - r * 1.2}L${x + r * 1.15} ${y + r * .9}L${x - r * 1.15} ${y + r * .9}Z`}, parent);
 }
 
-const state = {lanes: new Set([...META.lanes, ...META.creatorLanes]), cls: new Set(META.classes), type: '', sub: '', src: '', q: [], sel: null, pick: null, col: 3, dir: 1};
+const state = {lanes: new Set([...META.lanes, ...META.creatorLanes]), selectedLanes: new Set(), cls: new Set(META.classes), type: '', sub: '', src: '', q: [], sel: null, pick: null, boundary: null, col: 3, dir: 1};
 // resources without an FSR type pass the Class filter
 const passes = n => (!laneOf(n) || state.lanes.has(laneOf(n))) && (!state.type || n.registry === state.type) &&
   (!state.sub || n.subdomains.includes(state.sub)) && (!state.src || n.sources.includes(state.src)) &&
@@ -540,7 +552,18 @@ function figure(G, svg) {
   const arrow = (x, y, parent, deg) => el('path', {d: `M${x} ${y}l${-a} ${-a / 2}v${a}Z`, fill: ARROW,
     ...(deg ? {transform: `rotate(${deg} ${x} ${y})`} : {})}, parent);
 
-  for (const b of lanes.slice(1)) el('path', {d: `M${G.M + 4 * u} ${b.y0 - G.SEP / 2}H${G.W - G.RIGHT}`, stroke: C.grid, 'stroke-width': sw}, svg);
+  const boundaries = el('g', {}, svg);
+  for (const [i, b] of lanes.slice(1).entries()) {
+    const d = `M${G.M + 4 * u} ${b.y0 - G.SEP / 2}H${G.W - G.RIGHT}`;
+    if (G.print || !$('t-links').checked) el('path', {d, stroke: C.grid, 'stroke-width': sw}, boundaries);
+    else {
+      const above = lanes[i].lane, below = b.lane;
+      const g = el('g', {class: 'boundary', 'data-above': above, 'data-below': below, tabindex: 0, role: 'button',
+        'aria-label': 'Highlight relations crossing this boundary', 'aria-pressed': 'false'}, boundaries);
+      el('path', {d, class: 'line', fill: 'none', stroke: C.grid, 'stroke-width': sw, 'pointer-events': 'none'}, g);
+      el('path', {d, class: 'boundary-hit', fill: 'none', stroke: 'transparent', 'stroke-width': 12 * u, 'pointer-events': 'stroke'}, g);
+    }
+  }
   // the x axis: ticks every two years from 2000, and on screen also at its end, the year after the latest one; the
   // column of earlier years has none and sits behind a break
   const yA = (lanes.length ? lanes[lanes.length - 1].y1 : G.TOP + G.HEAD) + G.SEP / 2;
@@ -613,9 +636,15 @@ function figure(G, svg) {
     clear(n.flip ? n.x - dx : n.x + dx, n.y + G.FS * .35, G.FS, n.text, {'text-anchor': n.flip ? 'end' : 'start'}, g);
     if (!G.print) el('circle', {cx: n.x, cy: n.y, r: 12, fill: 'transparent'}, g);
   }
-  // lane titles, on screen in italics, apart from the bold names along the bars
-  for (const b of lanes) if (b.title) clear(G.M + 12 * u, b.y0 + G.HEAD * .62, G.BIG, b.title,
-    G.print ? {'font-weight': bold} : {'font-style': 'italic'}, svg, bold + ' ');
+  // Lane names remain visible when unselected, so another lane can be selected.
+  const laneChoice = (kind, name, parent) => G.print ? parent : el('g', {class: 'lane-choice', 'data-kind': kind, 'data-name': name,
+    tabindex: 0, role: 'checkbox', 'aria-checked': 'false', 'aria-label': `Highlight ${name} resources`}, parent);
+  for (const b of lanes) if (b.title) {
+    const g = laneChoice(TOX.has(b.lane) ? 'lane' : 'origin', TOX.has(b.lane) ? b.lane : origin(b.lane), svg);
+    clear(G.M + 12 * u, b.y0 + G.HEAD * .62, G.BIG, b.title,
+      G.print ? {'font-weight': bold} : {'font-style': 'italic'}, g, bold + ' ');
+  }
+  if (!G.print) svg.appendChild(boundaries);   // above relation strokes, so the whole divider remains clickable
   // a bar in the colour of each infrastructure, along its lanes, on screen as wide as the bars of the FER typology,
   // and its name, reading upwards, where it fits and the title of a generic lane does not stand in for it
   const runs = [];
@@ -625,10 +654,12 @@ function figure(G, svg) {
   }
   for (const {name, y0, y1, said} of runs) {
     const x = G.M - 8 * u, mid = (y0 + y1) / 2, len = textWidth(name, G.BIG, bold + ' ', G.FACES) + 2;
-    el('path', {d: `M${G.M} ${y0}V${y1}`, stroke: HUE[name], 'stroke-width': G.print ? sw * 3 : A.NW}, svg);
+    const g = laneChoice('origin', name, svg);
+    el('path', {d: `M${G.M} ${y0}V${y1}`, stroke: HUE[name], 'stroke-width': G.print ? sw * 3 : A.NW,
+      ...(G.print ? {} : {class: 'lane-bar', 'data-name': name})}, g);
     if (said || len > y1 - y0) continue;
-    el('rect', {x: x - G.BIG * .8, y: mid - len / 2, width: G.BIG * 1.06, height: len, fill: C.bg}, svg);   // as behind labels
-    text(x, mid, G.BIG, name, {transform: `rotate(-90 ${x} ${mid})`, 'text-anchor': 'middle', 'font-weight': bold});
+    el('rect', {x: x - G.BIG * .8, y: mid - len / 2, width: G.BIG * 1.06, height: len, fill: C.bg}, g);   // as behind labels
+    text(x, mid, G.BIG, name, {transform: `rotate(-90 ${x} ${mid})`, 'text-anchor': 'middle', 'font-weight': bold}, g);
   }
 
   const finish = H => {
@@ -669,14 +700,19 @@ function figure(G, svg) {
 function draw() {  // the screen figure
   fig.classList.add('drawing');   // a redraw restores the current highlight without replaying its transition
   const {shown, lanes, nLinks} = figure(SCREEN, fig);
+  const available = new Set([...fig.querySelectorAll('.lane-choice')].map(g => `${g.dataset.kind}:${g.dataset.name}`));
+  for (const key of state.selectedLanes) if (!available.has(key)) state.selectedLanes.delete(key);
+  if (state.boundary && (!$('t-links').checked || !lanes.some((b, i) => i && lanes[i - 1].lane === state.boundary.above && b.lane === state.boundary.below))) {
+    state.boundary = null;   // the boundary no longer exists after a filter or layout change
+  }
   fig.dataset.nodes = shown.length;
   fig.dataset.links = nLinks;
   fig.dataset.overlaps = overlaps(fig);
   fig.setAttribute('aria-label', `Timeline of ${plural(shown.length, 'resource', 'resources')} for toxicology, ${Y0} to ${Y1 - 1}, ` +
     `in ${plural(lanes.length, 'lane', 'lanes')} (${lanes.map(b => b.lane).join(', ')}), with ${plural(nLinks, 'relation', 'relations')} drawn. ` +
     'The Resources view lists the same resources.');
-  notes();
   paint();
+  notes();
   fig.getBoundingClientRect();   // apply the current styles before enabling transitions for later selections
   fig.classList.remove('drawing');
 }
@@ -694,23 +730,57 @@ window.publicationSVG = () => printFigure().svg;
 function notes() {   // under the figure in view, the timeline or the network
   const hits = NODES.filter(n => n.pass && matches(n)).length, match = state.q.length ? `${plural(hits, 'resource matches', 'resources match')} the search.` : '';
   const seen = plural(NODES.filter(n => n.shown).length, 'resource', 'resources'), k = +net.dataset.nodes, more = 'Select a resource for its details.';
-  $('notes').textContent = (!networkOn() ? [match, offText(NODES.filter(n => n.pass)), more]
+  const boundary = state.boundary && !fig.hidden ? `${plural(+fig.dataset.crossingLines, 'relation crosses', 'relations cross')} this boundary, involving ${plural(+fig.dataset.crossingNodes, 'resource', 'resources')}. Select the boundary again or press Escape to clear.` : '';
+  const lanes = state.selectedLanes.size && !fig.hidden ? `${plural(+fig.dataset.selectedLaneNodes, 'resource highlighted', 'resources highlighted')} in the selected lanes. Select a label again to remove it or press Escape to clear.` : '';
+  $('notes').textContent = (!networkOn() ? [match, boundary, lanes, offText(NODES.filter(n => n.pass)), more]
     : k ? [match]   // what the network draws is counted in its corner
     : [`None of the ${seen} in the timeline has a relation to another of them.`]).filter(Boolean).join(' ');
 }
 
-// Search dims the resources that do not match; a selection dims all but the selected resource and its neighbours.
+// Search dims non-matches; a resource selection or boundary selection keeps its relevant nodes and lines lit.
 function paint(animateNetwork = networkOn()) {
   const sel = state.sel, near = new Set(sel ? [sel] : []);
   if (sel) for (const l of $('t-fip').checked ? [...LINKS, ...DECLS] : LINKS) { if (l.src === sel) near.add(l.dst); if (l.dst === sel) near.add(l.src); }
-  const lit = k => matches(byKey[k]) && (!sel || near.has(k));
+  const boundary = state.boundary, order = laneNames(), cut = boundary ? order.indexOf(boundary.below) : -1;
+  const crosses = (a, b) => cut >= 0 && byKey[a] && byKey[b] &&
+    (order.indexOf(laneOf(byKey[a])) < cut) !== (order.indexOf(laneOf(byKey[b])) < cut);
+  const crossing = new Set();
+  let crossingLines = 0;
+  if (boundary) fig.querySelectorAll('.edge').forEach(g => {
+    const a = g.dataset.src, b = g.dataset.dst;
+    if (crosses(a, b) && matches(byKey[a]) && matches(byKey[b])) { crossing.add(a).add(b); crossingLines++; }
+  });
+  fig.dataset.crossingNodes = crossing.size;
+  fig.dataset.crossingLines = crossingLines;
+  const laneSelected = n => state.selectedLanes.has(`lane:${laneOf(n)}`) || state.selectedLanes.has(`origin:${origin(laneOf(n))}`);
+  const lit = k => matches(byKey[k]) && (boundary ? crossing.has(k) : state.selectedLanes.size ? laneSelected(byKey[k]) : !sel || near.has(k));
+  fig.dataset.selectedLaneNodes = [...fig.querySelectorAll('.node')].filter(g => lit(g.dataset.key)).length;
+  fig.querySelectorAll('.lane-choice').forEach(g => {
+    const active = state.selectedLanes.has(`${g.dataset.kind}:${g.dataset.name}`);
+    g.classList.toggle('active', active);
+    g.classList.toggle('dim', state.selectedLanes.size > 0 && !active);
+    g.setAttribute('aria-checked', String(active));
+  });
+  fig.querySelectorAll('.lane-bar').forEach(g => {
+    const active = !state.selectedLanes.size || [...state.selectedLanes].some(choice => {
+      const [kind, name] = choice.split(':');
+      return g.dataset.name === (kind === 'origin' ? name : origin(name));
+    });
+    g.classList.toggle('dim', !active);
+  });
+  fig.querySelectorAll('.boundary').forEach(g => {
+    const active = !!boundary && g.dataset.above === boundary.above && g.dataset.below === boundary.below;
+    g.classList.toggle('active', active);
+    g.setAttribute('aria-pressed', String(active));
+  });
   fig.querySelectorAll('.node').forEach(g => {
     g.classList.toggle('dim', !lit(g.dataset.key));
     g.classList.toggle('sel', g.dataset.key === sel);
   });
   fig.querySelectorAll('.edge').forEach(g => {
-    const on = sel ? g.dataset.src === sel || g.dataset.dst === sel : lit(g.dataset.src) && lit(g.dataset.dst);
-    g.style.opacity = !on ? .05 : sel ? .95 : '';
+    const on = boundary ? crosses(g.dataset.src, g.dataset.dst) && lit(g.dataset.src) && lit(g.dataset.dst)
+      : sel ? g.dataset.src === sel || g.dataset.dst === sel : lit(g.dataset.src) && lit(g.dataset.dst);
+    g.style.opacity = !on ? .05 : sel || boundary ? .95 : '';
   });
   // the network: neighbours by the lines it shows, the declarations among them when they are on; a selected resource that it does not draw
   // dims nothing. What stays lit during a search or a selection is named where there is room, and the lines of the
@@ -745,16 +815,51 @@ const hideTip = () => { $('tip').hidden = true; };
 const nodeOf = ev => { const g = ev.target.closest && ev.target.closest('.node'); return g ? byKey[g.dataset.key] : null; };
 const tipOf = (n, ev) => showTip([n.name], [n.year, n.fairsharingType], ev.clientX, ev.clientY);
 fig.addEventListener('pointermove', ev => {
-  const n = nodeOf(ev);
-  if (n) tipOf(n, ev); else hideTip();
+  const n = nodeOf(ev), boundary = ev.target.closest && ev.target.closest('.boundary'), lane = ev.target.closest && ev.target.closest('.lane-choice');
+  if (n) tipOf(n, ev);
+  else if (boundary) showTip(['Lane boundary'], ['Select to highlight relations crossing this boundary'], ev.clientX, ev.clientY);
+  else if (lane) showTip([lane.dataset.name], [lane.getAttribute('aria-checked') === 'true' ? 'Remove from highlighted lanes' : 'Highlight this lane'], ev.clientX, ev.clientY);
+  else hideTip();
 });
 fig.addEventListener('pointerleave', hideTip);
-fig.addEventListener('click', ev => { const n = nodeOf(ev); if (n) select(n.key); });
-fig.addEventListener('keydown', ev => {
-  const n = nodeOf(ev);
-  if (n && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); select(n.key); }
+function chooseBoundary(g) {
+  if (!$('t-links').checked) return;
+  const {above, below} = g.dataset, same = state.boundary && state.boundary.above === above && state.boundary.below === below;
+  if (state.sel || state.pick) closePanel();
+  state.selectedLanes.clear();
+  state.boundary = same ? null : {above, below};
+  hideTip();
+  paint();
+  notes();
+}
+function chooseLane(g) {
+  const key = `${g.dataset.kind}:${g.dataset.name}`;
+  if (state.sel || state.pick) closePanel();
+  state.boundary = null;
+  if (state.selectedLanes.has(key)) state.selectedLanes.delete(key); else state.selectedLanes.add(key);
+  hideTip();
+  paint();
+  notes();
+}
+fig.addEventListener('click', ev => {
+  const boundary = ev.target.closest && ev.target.closest('.boundary'), lane = ev.target.closest && ev.target.closest('.lane-choice'), n = nodeOf(ev);
+  if (boundary) chooseBoundary(boundary); else if (lane) chooseLane(lane); else if (n) select(n.key);
 });
-document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { hideTip(); if ((state.sel || state.pick) && !$('viz').hidden) closePanel(); } });
+fig.addEventListener('keydown', ev => {
+  const boundary = ev.target.closest && ev.target.closest('.boundary'), lane = ev.target.closest && ev.target.closest('.lane-choice'), n = nodeOf(ev);
+  if ((boundary || lane || n) && (ev.key === 'Enter' || ev.key === ' ')) {
+    ev.preventDefault();
+    if (boundary) chooseBoundary(boundary); else if (lane) chooseLane(lane); else select(n.key);
+  }
+});
+$('t-links').addEventListener('change', () => { if (!$('t-links').checked) state.boundary = null; });
+document.addEventListener('keydown', ev => {
+  if (ev.key !== 'Escape') return;
+  hideTip();
+  if (state.boundary && !fig.hidden) { state.boundary = null; paint(); notes(); }
+  else if (state.selectedLanes.size && !fig.hidden) { state.selectedLanes.clear(); paint(); notes(); }
+  else if ((state.sel || state.pick) && !$('viz').hidden) closePanel();
+});
 
 function panelHead(title) {
   return `<div class="p-head"><h2 id="p-name" tabindex="-1">${title}</h2>` +
@@ -808,6 +913,8 @@ $('panel-side').addEventListener('click', () => {
 });
 function select(key) {
   if (!byKey[key]) return;
+  state.boundary = null;
+  state.selectedLanes.clear();
   state.sel = key;
   state.pick = null;
   $('panel').innerHTML = details(byKey[key]);
@@ -816,6 +923,7 @@ function select(key) {
   hideTip();
   paint();
   light(null);
+  notes();
   $('p-name').focus({preventScroll: true});
 }
 function closePanel() {
@@ -942,6 +1050,8 @@ alluv.addEventListener('keydown', ev => {
 function pick(s, focus = true) {
   const lists = ORIGINS.filter(o => !s.o || o === s.o).map(o => [o, enablers(s.p, o).sort(byName)]).filter(([, ns]) => ns.length);
   state.pick = state.last = s;
+  state.boundary = null;
+  state.selectedLanes.clear();
   state.sel = null;
   $('panel').innerHTML = `<div class="p-head"><h2 id="p-name" tabindex="-1">${parts(heading(s).map(esc))}</h2><button type="button" class="close" data-close aria-label="Close the details">×</button></div>` +
     `<p class="m">${plural(lists.reduce((k, [, ns]) => k + ns.length, 0), 'resource', 'resources')} whose FSR types enable ${s.p ? link(META.principleIri[s.p], s.p) : 'a FAIR principle'}</p>` +
@@ -1318,9 +1428,9 @@ $('f-src').addEventListener('change', ev => { state.src = ev.target.value; rende
 $('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
 ['t-links', 't-fip', 't-lone', 't-group'].forEach(id => $(id).addEventListener('change', render));
 $('f-mode').addEventListener('change', render);
-$('view').addEventListener('change', () => { alluv.parentNode.scrollLeft = 0; render(); });   // a new view starts at its left
+$('view').addEventListener('change', () => { state.boundary = null; state.selectedLanes.clear(); alluv.parentNode.scrollLeft = 0; render(); });   // a new view starts at its left
 // the skip links lead to the list, a view of its own
-for (const a of document.querySelectorAll('.skip')) a.addEventListener('click', () => { $('v-list').checked = true; render(); });
+for (const a of document.querySelectorAll('.skip')) a.addEventListener('click', () => { state.boundary = null; state.selectedLanes.clear(); $('v-list').checked = true; render(); });
 $('q').addEventListener('input', ev => {   // the timeline and the network dim what does not match; the FER typology counts what does
   state.q = ev.target.value.toLowerCase().split(/\s+/).filter(Boolean);
   if (typologyOn()) return render();
@@ -1338,6 +1448,10 @@ function svgText() {  // the screen figure in view as drawn, without the search 
   const cur = typologyOn() ? alluv : fig, svg = cur.cloneNode(true), box = cur.viewBox.baseVal;
   svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
   svg.querySelectorAll('[style]').forEach(e => e.removeAttribute('style'));
+  svg.querySelectorAll('.boundary-hit').forEach(e => e.remove());
+  svg.querySelectorAll('.boundary').forEach(e => { e.removeAttribute('class'); e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-pressed'); });
+  svg.querySelectorAll('.lane-choice').forEach(e => { e.removeAttribute('class'); e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-checked'); });
+  svg.querySelectorAll('.lane-bar').forEach(e => e.removeAttribute('class'));
   return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
 }
 $('b-export').addEventListener('click', () => {
