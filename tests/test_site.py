@@ -107,6 +107,7 @@ class SiteTest(TempDir):
                 got.append(page.evaluate(
                     '({version: cytoscape.version, at: cy.nodes().map(n => [n.id(), n.position()]), lines: '
                     'cy.edges(":visible").map(e => [e.data("source"), e.data("target")]).sort()})'))
+            row = page.evaluate("['ctd', 'oecd_gd'].map(k => where('origin', false).at[k].x)")
             places = 'cy.nodes().map(n => [n.id(), Math.round(n.position().x), Math.round(n.position().y)])'
             box = page.locator('#net').bounding_box()
             dot = page.evaluate('cy.nodes()[0].renderedPosition()')
@@ -122,6 +123,7 @@ class SiteTest(TempDir):
             browser.close()
         self.assertEqual((got[0]['version'], got[0]['lines']), ('3.35.0', want))
         self.assertEqual(got[0]['at'], got[1]['at'])
+        self.assertLess(*row)   # grouped by infrastructure, the toxicology resource lies left of the regulatory one
         self.assertTrue(all(a[1:] != b[1:] for a, b in zip(before, dragged)), (before, dragged))   # both moved
         self.assertEqual((after, selected), (before, None))                                       # and are back; no click
 

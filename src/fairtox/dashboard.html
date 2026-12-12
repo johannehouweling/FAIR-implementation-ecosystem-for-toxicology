@@ -46,6 +46,7 @@ header p { margin: 0; max-width: 80ch; }
 input[type=search], select { box-sizing: border-box; height: 32px; max-width: 100%; padding: 4px 9px; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; }
 input[type=search] { width: 172px; }
 select { cursor: pointer; }
+#t-group { height: 30px; border-radius: 15px; }   /* beside the chips, and as round */
 /* as wide as its longest value, so that nothing moves when one is chosen; the long sub-domains get an ellipsis */
 #f-sub { width: 190px; text-overflow: ellipsis; }
 fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -190,6 +191,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   </fieldset>
   <div class="local" role="group" aria-label="View options">
     <p id="count" class="count" aria-live="polite"></p>
+    <select id="t-group" aria-label="Group the network by" title="Draws the resources of each origin near a place of their own, in a row from left to right; their relations still pull them together"><option value="">Ungrouped</option><option value="origin" selected>By origin</option></select>
     <label class="chip"><input type="checkbox" id="t-links" checked> Relations</label>
     <label class="chip" title="Dotted lines from each toxicology FAIR Implementation Profile (FIP) to the resources it declares"><input type="checkbox" id="t-fip"> FIP declarations</label>
     <label class="chip" title="Also the resources of the timeline that have no relation to another one, in rows below the network"><input type="checkbox" id="t-lone"> Isolated</label>
@@ -210,7 +212,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
   </div>
   <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations.</p>
-  <p class="notes" id="how-net" hidden>Related resources lie close together; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. Outlined dots are the FAIR Implementation Profiles (FIPs); with FIP declarations on, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
+  <p class="notes" id="how-net" hidden>Related resources lie close together<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. Outlined dots are the FAIR Implementation Profiles (FIPs); with FIP declarations on, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
   <section id="list" class="list" tabindex="-1" aria-labelledby="list-h">
@@ -241,7 +243,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <h3>First published</h3>
       <p>When a resource first became public: the online publication of the paper that first describes it, its first release, or the adoption of a guidance or policy. Each date links to its source. Resources without a known date are in the Resources list but not in the timeline.</p>
       <h3>Network</h3>
-      <p>The Network view draws the resources in the timeline that have a relation to another of them, placed by those relations with <a href="https://js.cytoscape.org">Cytoscape.js</a>, which is published with this page under its own MIT licence; it follows the filters and the search.</p>
+      <p>The Network view draws the resources in the timeline that have a relation to another of them, placed by those relations, and near the place of their origin when grouped, with <a href="https://js.cytoscape.org">Cytoscape.js</a>, which is published with this page under its own MIT licence; it follows the filters and the search.</p>
     </div>
     </div>
     <details class="dict">
@@ -916,10 +918,12 @@ function pick(s, focus = true) {
 // by Cytoscape.js (cytoscape.min.js, published next to this page). A dot is a resource, in the colour of its lane as
 // in the timeline and with an area in proportion to its number of relations; a line is a relation, running from
 // the colour of one resource to that of the other. The layout is the library's own (cose, with weaker springs between
-// two much-related resources, so that these lie apart with the little-related ones around them), worked out once for
-// all resources that the timeline can show, from a fixed start in a fixed box of W by H units: the largest network
-// above, turned to lie along the width, the small groups in a row of ROW units below it. So it is the same at every visit
-// and on every screen; a filter hides dots and lines and moves none. Names and lines keep their size on screen at any
+// two much-related resources, so that these lie apart with the little-related ones around them), worked out for all
+// resources that the timeline can show, from a fixed start, on a copy off screen: the largest network in its own
+// proportions, as large as a box of W by H units allows, and the small groups in slots of SLOT units beside or below
+// it. Grouped, every origin is a fixed dot in a row, FOCI units from the next and in the order of the colours,
+// and a line with a spring of TIE ties each resource to its own; ungrouped, the network is turned to lie along the
+// width. So it is the same at every visit and on every screen; a filter hides dots and lines and moves none. Names and lines keep their size on screen at any
 // zoom (px) and dots grow with its square root (dot), so that zooming in parts them. A name shows where there is room
 // for it: from a zoom of HUBS screen pixels to a unit for a dot with NAMED relations or more and for one that a search
 // or a selection leaves lit, from NEAR for every dot. The view shows the whole network, or the selected resource with
@@ -927,9 +931,9 @@ function pick(s, focus = true) {
 // of its way and theirs by PULL of that, and on letting go every dot swings back to its own place on the library's own
 // spring, in SWING milliseconds. So a drag leaves the picture as it was.
 const net = $('net'), networkOn = () => $('v-network').checked;
-const N = {W: 1200, H: 600, ROW: 100, PAD: 24, NAMED: 6, HUBS: .6, NEAR: 1.4, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24};
+const N = {W: 1200, H: 600, PAD: 24, NAMED: 6, HUBS: .6, NEAR: 1.4, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500};
 const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') / Math.sqrt(e.cy().zoom());
-let cy = null, drawn = null, moved = false, at = '', declShown = false;
+let cy = null, drawn = null, moved = false, at = '', declShown = false, groupShown = '', where = null;
 // the dots that a dot's shown lines reach, and a dot with its shown lines and the dots they reach
 const ties = n => n.connectedEdges().not('.off').connectedNodes().not('.off');
 const ring = n => { const t = n.connectedEdges().not('.off'); return n.union(t).union(t.connectedNodes()); };
@@ -943,19 +947,21 @@ function fit() {
   at = me.id() || '';
   moved = false;
 }
-// the FIP declarations switch was turned: the dots move to their places in the other layout and the view with them, in
-// step; turned on, the declarations and the resources only they bring fade in once the dots are there; with the system
-// setting for less motion at once
-function glide(on) {
-  declShown = on;
+// the declarations or the grouping were switched: the dots move to their places in that layout and the view
+// with them, in step; switched on, the declarations and the resources only they bring fade in once the dots are
+// there; with the system setting for less motion at once
+function glide(group, decl) {
+  const lit = decl && !declShown, to = where(group, decl).at;
+  declShown = decl;
+  groupShown = group;
   cy.stop();
   cy.elements().stop(true);   // a click while the dots move: they go on from where they are
   const from = cy.nodes().map(n => ({...n.position()})), z = cy.zoom(), p = {...cy.pan()};
-  cy.nodes().forEach(n => n.scratch('_home', {...n.scratch(on ? '_b' : '_a')}));
+  cy.nodes().forEach(n => n.scratch('_home', {...to[n.id()]}));
   fit();   // the dots in their places, and the view of them
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const view = {zoom: cy.zoom(), pan: {...cy.pan()}}, step = {duration: N.GLIDE, easing: 'ease-in-out-cubic'};
-  const lines = on ? cy.edges('.decl').not('.off') : cy.collection(), brought = $('t-lone').checked ? cy.collection() : lines.connectedNodes('[?lone]'), later = lines.union(brought);
+  const lines = lit ? cy.edges('.decl').not('.off') : cy.collection(), brought = $('t-lone').checked ? cy.collection() : lines.connectedNodes('[?lone]'), later = lines.union(brought);
   cy.nodes().forEach((n, i) => brought.has(n) || n.position(from[i]));
   cy.viewport({zoom: z, pan: p});
   later.style('opacity', 0);
@@ -979,11 +985,12 @@ function network() {
   if (set !== drawn) {
     drawn = set;
     // every dot starts at a place of its own, by its turn in the data, so that the layout leaves nothing to chance
-    const start = i => ({x: N.W / 2 + 14 * Math.sqrt(i + .5) * Math.cos(i * 2.4), y: N.H / 2 + 14 * Math.sqrt(i + .5) * Math.sin(i * 2.4)});
+    const start = i => ({x: 14 * Math.sqrt(i + .5) * Math.cos(i * 2.4), y: 14 * Math.sqrt(i + .5) * Math.sin(i * 2.4)});
+    const keys = [...Object.keys(many), ...lone.map(n => n.key)], across = k => 8 * Math.sqrt(many[k] || .5);
     cy = cytoscape({
       container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
-      elements: [...[...Object.keys(many), ...lone.map(n => n.key)].map((k, i) => ({position: start(i),
-          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: 8 * Math.sqrt(many[k] || .5), hue: HUE[origin(byKey[k].lane)], lone: !many[k], rank: i}})),
+      elements: [...keys.map((k, i) => ({position: start(i), classes: fips.has(k) ? 'fip' : '',
+          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: across(k), hue: HUE[origin(byKey[k].lane)], lone: !many[k]}})),
         ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage}})),
         ...decls.map(d => ({data: {source: d.src, target: d.dst}, classes: 'decl'}))],
       layout: {name: 'preset'},
@@ -993,7 +1000,7 @@ function network() {
           'z-index': 'data(many)', 'text-wrap': 'wrap', 'text-max-width': px(104)}},
         {selector: 'node.named', style: {label: 'data(name)'}},
         // a FAIR Implementation Profile is a ring, always named, and what it declares is a dotted line
-        {selector: 'node.fip', style: {'background-color': C.bg, 'border-color': 'data(hue)', 'border-width': px(3.5), label: 'data(name)', 'font-weight': 600}},
+        {selector: 'node.fip', style: {'background-color': C.bg, 'border-color': 'data(hue)', 'border-width': px(3.5), label: 'data(name)', 'font-weight': 600, 'z-index': 1000}},   // above every dot, which stacks by its relations
         // a line runs from the colour of one resource to the colour of the other
         {selector: 'edge', style: {'curve-style': 'straight', width: px(1.2), 'line-fill': 'linear-gradient', 'line-opacity': .55,
           'line-gradient-stop-colors': e => [e.source().data('hue'), e.target().data('hue')], 'target-arrow-color': C.ink, 'arrow-scale': px(.3)}},
@@ -1006,54 +1013,83 @@ function network() {
         {selector: '.off', style: {display: 'none'}},
       ],
     });
-    // a layout of the dots by the lines in eles, from the start each time: the largest network, the small groups and the
-    // dots without a line as below; the same rule gives the network by its relations, and with the declarations
-    const place = eles => {
-      cy.nodes().forEach(n => n.position(start(n.data('rank'))));
-      const [large] = eles.components().sort((a, b) => b.length - a.length), cose = {name: 'cose', animate: false, randomize: false, fit: false,
-        nodeRepulsion: n => 15000 * Math.max(1, n.data('many')), nodeOverlap: 20, idealEdgeLength: () => 60, edgeElasticity: e => 100 * (2 + Math.min(e.source().data('many'), e.target().data('many')) ** 2), gravity: 25, componentSpacing: 60};
-      if (large) {
-        // the largest network is laid out in a square, turned so that its longest direction lies along the width, and
-        // spread over the box above the row
-        large.layout({...cose, boundingBox: {x1: 0, y1: 0, w: N.W, h: N.W}}).run();
-        const ns = large.nodes(), sum = f => ns.reduce((s, n) => s + f(n.position()), 0), mx = sum(p => p.x) / ns.length, my = sum(p => p.y) / ns.length;
-        const th = Math.atan2(2 * sum(p => (p.x - mx) * (p.y - my)), sum(p => (p.x - mx) ** 2 - (p.y - my) ** 2)) / 2;
-        const to = ns.map(n => { const {x, y} = n.position(); return [(x - mx) * Math.cos(th) + (y - my) * Math.sin(th), (y - my) * Math.cos(th) - (x - mx) * Math.sin(th)]; });
-        const fill = (k, size) => { const v = to.map(p => p[k]), lo = Math.min(...v), d = Math.max(...v) - lo; return p => d ? (p[k] - lo) / d * size : size / 2; };
-        const fx = fill(0, N.W), fy = fill(1, N.H - N.ROW);
-        ns.positions((n, i) => ({x: fx(to[i]), y: fy(to[i])}));
-        // each small group on a circle of its own, in a row of slots, the largest first: a pair lies flat, and a larger
-        // group has its most related resource on top
-        const small = eles.not(large).components().filter(c => c.nodes().length > 1).sort((a, b) => b.nodes().length - a.nodes().length), slot = Math.min(N.SLOT, N.W / small.length);
-        small.forEach((c, i) => {
-          const ns = c.nodes(), top = ns.toArray().indexOf(ns.max(n => n.data('many')).ele);
-          c.layout({name: 'circle', animate: false, fit: false, radius: N.SLOT / 4, startAngle: ns.length > 2 ? Math.PI * (1.5 - 2 * top / ns.length) : Math.PI,
-            boundingBox: {x1: (N.W - slot * small.length) / 2 + i * slot, y1: N.H - N.ROW * .7, w: slot, h: N.ROW * .7}}).run();
-        });
+    // A layout, grouped or not and with or without the declarations as lines, by the rules above. It is worked out on
+    // a copy off screen: the window, the zoom and what is shown leave it alone, and the library does not fit it to a
+    // box, which would stretch it. Each one is made when it is first asked for.
+    const place = (group, decl, ref) => {
+      if (!keys.length) return {at: {}, big: new Set()};
+      const spot = {}, copy = cytoscape({headless: true, styleEnabled: true, layout: {name: 'preset'},
+        style: [{selector: 'node', style: {width: 'data(size)', height: 'data(size)'}}],
+        elements: [...keys.map((k, i) => ({position: start(i), data: {id: k, many: many[k] || 0, size: across(k), rank: i}})),
+          ...[...all, ...(decl ? decls : [])].map(l => ({data: {source: l.src, target: l.dst}}))]});
+      const comps = copy.elements().components().sort((a, b) => b.length - a.length), large = comps[0], ids = large.nodes().map(n => n.id());
+      const small = comps.slice(1).filter(c => c.nodes().length > 1).sort((a, b) => b.nodes().length - a.nodes().length);
+      const alone = copy.nodes().filter(n => n.connectedEdges().empty()).sort((a, b) => a.data('rank') - b.data('rank'));
+      // grouped, every origin that the resources of the largest network have is a fixed dot in a row, FOCI apart
+      // and in the order of the colours, and a line with a spring of TIE ties a resource to its own; the layout is the same
+      const mine = k => origin(byKey[k].lane), groups = group ? Object.keys(HUE).filter(g => ids.some(k => mine(k) === g)) : [];
+      const extra = copy.add([...groups.map((g, i) => ({locked: true, position: {x: (i - (groups.length - 1) / 2) * N.FOCI, y: 0}, data: {id: `group ${g}`, many: 0, size: 1}})),
+        ...(group ? ids.map(k => ({data: {source: k, target: `group ${mine(k)}`, tie: 1}})) : [])]);
+      large.union(extra).layout({name: 'cose', animate: false, randomize: false, fit: false, nodeRepulsion: n => 15000 * Math.max(1, n.data('many')), nodeOverlap: 20,
+        idealEdgeLength: () => 60, edgeElasticity: e => e.data('tie') ? N.TIE : 100 * (2 + Math.min(e.source().data('many'), e.target().data('many')) ** 2), gravity: 25, componentSpacing: 60}).run();
+      const ps = large.nodes().map(n => ({...n.position()}));
+      // ungrouped, it is turned so that its longest direction lies along the width, or, when it follows a first layout
+      // (ref), by the turn and mirror that bring the dots they share closest to their places in that one (Procrustes);
+      // grouped, the row is left as it is, or mirrored top to bottom where that follows the first layout closer
+      const shared = ref ? ids.flatMap((k, i) => ref.big.has(k) ? [i] : []) : [], both = shared.length ? shared : ids.map((k, i) => i);
+      const mean = f => both.reduce((t, i) => t + f(i), 0) / both.length, mx = mean(i => ps[i].x), my = mean(i => ps[i].y);
+      let turn = (u, v) => [u, v];
+      if (shared.length && groups.length) {
+        const ay = mean(i => ref.at[ids[i]].y), m = Math.sign(mean(i => (ps[i].y - my) * (ref.at[ids[i]].y - ay))) || 1;
+        turn = (u, v) => [u, m * v];
+      } else if (shared.length) {
+        const ax = mean(i => ref.at[ids[i]].x), ay = mean(i => ref.at[ids[i]].y);
+        const [m, th] = [1, -1].map(m => {
+          let c = 0, d = 0;
+          for (const i of both) { const u = ps[i].x - mx, v = m * (ps[i].y - my), p = ref.at[ids[i]].x - ax, q = ref.at[ids[i]].y - ay; c += u * p + v * q; d += u * q - v * p; }
+          return [m, Math.atan2(d, c), Math.hypot(c, d)];
+        }).sort((x, y) => y[2] - x[2])[0];
+        turn = (u, v) => [u * Math.cos(th) - m * v * Math.sin(th), u * Math.sin(th) + m * v * Math.cos(th)];
+      } else if (!groups.length) {
+        const th = Math.atan2(2 * mean(i => (ps[i].x - mx) * (ps[i].y - my)), mean(i => (ps[i].x - mx) ** 2 - (ps[i].y - my) ** 2)) / 2;
+        turn = (u, v) => [u * Math.cos(th) + v * Math.sin(th), v * Math.cos(th) - u * Math.sin(th)];
       }
-      // the dots without a line in rows of their own below
-      const per = Math.floor(N.W / N.GRID);
-      cy.nodes().filter(n => n.connectedEdges().intersection(eles).empty()).sort((a, b) => a.data('rank') - b.data('rank'))
-        .positions((n, i) => ({x: (i % per + .5) * N.GRID, y: N.H + N.GRID * (1 + Math.floor(i / per))}));
-      return {at: Object.fromEntries(cy.nodes().map(n => [n.id(), {...n.position()}])), big: new Set(large ? large.nodes().map(n => n.id()) : [])};
+      const to = ps.map(p => turn(p.x - mx, p.y - my));
+      // it keeps its own proportions: one scale for both directions, the largest at which it fits the box together with
+      // the small groups, which stand in slots beside it or below it, whichever leaves it larger
+      const span = k => { const v = to.map(p => p[k]), lo = Math.min(...v), hi = Math.max(...v); return [(lo + hi) / 2, hi - lo || 1]; };
+      const [[ox, dx], [oy, dy]] = [span(0), span(1)], cols = Math.ceil(small.length / Math.floor(N.H / N.SLOT)), rows = Math.ceil(small.length / Math.floor(N.W / N.SLOT));
+      const side = Math.min((N.W - (small.length ? (cols + .5) * N.SLOT : 0)) / dx, N.H / dy), under = Math.min(N.W / dx, (N.H - rows * N.SLOT) / dy);
+      const beside = side >= under, s = Math.max(side, under), w = dx * s, mid = {x: N.W / 2, y: (beside ? N.H : N.H - rows * N.SLOT) / 2};
+      ids.forEach((k, i) => { spot[k] = {x: mid.x + (to[i][0] - ox) * s, y: mid.y + (to[i][1] - oy) * s}; });
+      // each small group on a circle of its own, the largest first, in columns or rows of equal length: a pair lies
+      // flat, and a larger group has its most related resource on top
+      const per = Math.ceil(small.length / (beside ? cols : rows));
+      small.forEach((c, i) => {
+        const g = c.nodes(), top = g.toArray().indexOf(g.max(n => n.data('many')).ele), [a, b] = beside ? [Math.floor(i / per), i % per] : [i % per, Math.floor(i / per)];
+        c.layout({name: 'circle', animate: false, fit: false, radius: N.SLOT / 4, startAngle: g.length > 2 ? Math.PI * (1.5 - 2 * top / g.length) : Math.PI,
+          boundingBox: beside ? {x1: mid.x + w / 2 + (a + .5) * N.SLOT, y1: N.H / 2 + (b - per / 2) * N.SLOT, w: N.SLOT, h: N.SLOT}
+            : {x1: mid.x + (a - per / 2) * N.SLOT, y1: N.H - (rows - b) * N.SLOT, w: N.SLOT, h: N.SLOT}}).run();
+        g.forEach(n => { spot[n.id()] = {...n.position()}; });
+      });
+      // the dots without a line in rows of their own below, as wide as the drawing
+      const wide = w + (beside && small.length ? (cols + .5) * N.SLOT : 0), n = Math.max(1, Math.floor(wide / N.GRID)), left = mid.x - w / 2 + (wide - n * N.GRID) / 2;
+      alone.forEach((e, i) => { spot[e.id()] = {x: left + (i % n + .5) * N.GRID, y: N.H + N.GRID * (1 + Math.floor(i / n))}; });
+      copy.destroy();
+      return {at: spot, big: new Set(ids)};
     };
-    const a = place(cy.elements().not('.decl')), b = decls.length ? place(cy.elements()) : a;
-    // the layout with the declarations is mirrored across the width or the height of the box where that moves the dots
-    // least, so that the switch does not turn the picture over
-    if (b !== a) {
-      const both = [...b.big].filter(k => a.big.has(k)), h = N.H - N.ROW, flip = (m, v, w) => m ? w - v : v;
-      const cost = ([mx, my]) => both.reduce((t, k) => t + (flip(mx, b.at[k].x, N.W) - a.at[k].x) ** 2 + (flip(my, b.at[k].y, h) - a.at[k].y) ** 2, 0);
-      const [mx, my] = [[0, 0], [1, 0], [0, 1], [1, 1]].sort((p, q) => cost(p) - cost(q))[0];
-      for (const k of b.big) b.at[k] = {x: flip(mx, b.at[k].x, N.W), y: flip(my, b.at[k].y, h)};
-    }
-    cy.nodes().forEach(n => { n.scratch('_a', a.at[n.id()]); n.scratch('_b', b.at[n.id()]); });
-    // the FIPs get their ring once laid out: the layout reads the size of a dot with its border
-    cy.nodes().filter(n => fips.has(n.id())).addClass('fip');
+    const places = {};
+    where = (group, decl) => {
+      decl &&= decls.length > 0;   // without declarations the two layouts are one
+      return places[group + decl] ??= place(group, decl, decl ? where(group, false) : null);   // with them, it follows the one without
+    };
     // a dot that is caught takes the dots around it along from where they are, also while they still swing, as far as
     // the filters show them; with the system setting for less motion all are back at once
     let was;
     declShown = $('t-fip').checked;
-    cy.nodes().forEach(n => { const p = n.scratch(declShown ? '_b' : '_a'); n.position(p); n.scratch('_home', {...p}); });
+    groupShown = $('t-group').value;
+    const first = where(groupShown, declShown).at;
+    cy.nodes().forEach(n => { n.position(first[n.id()]); n.scratch('_home', {...first[n.id()]}); });
     cy.on('grab', 'node', ev => { hideTip(); cy.nodes().stop(); was = {...ev.target.position()}; });
     cy.on('drag', 'node', ev => {
       const me = ev.target, {x, y} = me.position(), dx = x - was.x, dy = y - was.y, near = ties(me).not(me);
@@ -1095,8 +1131,11 @@ function network() {
     (declared.length ? ` and ${plural(declared.length, 'FIP declaration', 'FIP declarations')}.` : '.'));
   notes();
   paint();
-  // choosing the view or a filter shows the whole network again, or the selected resource; the switch glides there
-  if (declOn !== declShown) glide(declOn); else fit();
+  // choosing the view or a filter shows the whole network again, or the selected resource; a switch of the
+  // declarations or of the grouping glides to its layout
+  const group = $('t-group').value;
+  $('net-groups').textContent = group ? ', grouped by origin from left to right' : '';
+  if (declOn !== declShown || group !== groupShown) glide(group, declOn); else fit();
   window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
 for (const e of document.querySelectorAll('#how-net .dot')) e.style.background = HUE[e.dataset.o];
@@ -1210,7 +1249,7 @@ $('f-type').addEventListener('change', ev => { state.type = ev.target.value; ren
 $('f-sub').addEventListener('change', ev => { state.sub = ev.target.value; render(); });
 $('f-src').addEventListener('change', ev => { state.src = ev.target.value; render(); });
 $('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
-['t-links', 't-fip', 't-lone'].forEach(id => $(id).addEventListener('change', render));
+['t-links', 't-fip', 't-lone', 't-group'].forEach(id => $(id).addEventListener('change', render));
 $('f-mode').addEventListener('change', render);
 $('view').addEventListener('change', () => { alluv.parentNode.scrollLeft = 0; render(); });   // a new view starts at its left
 // the skip links lead to the list, a view of its own
@@ -1269,7 +1308,7 @@ function render() {
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
   for (const e of [$('how'), $('t-links').parentNode]) e.hidden = !timeline;
   $('t-fip').parentNode.hidden = !timeline && !web;   // the declarations, in the timeline and in the network
-  $('t-lone').parentNode.hidden = !web;
+  $('t-lone').parentNode.hidden = $('t-group').hidden = !web;
   if (timeline) draw(); else if (on) alluvial(); else if (web) network(); else mark();
   table();
   const k = (e, links) => parts([metric(+e.dataset.nodes, 'resource', 'resources'), links && metric(+e.dataset.links, 'relation', 'relations'),
