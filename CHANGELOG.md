@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.3.2](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.3.1...v1.3.2) (2026-12-12)
+
+
+### Dashboard and code
+
+* **site:** group the network by origin and lay it out off screen ([df00e72](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/df00e727967e1b9eb2f9ede4f2d8a9d857764acb))
+* **site:** outline the FIPs only while their declarations are shown ([0a0e91d](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/0a0e91dfafdfd33b75e6d694018360b9c8b727d2))
+* **site:** show the FIPs' declarations in the Network view ([75ae4a2](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/75ae4a2b0f784d29f94489ae9733e7f25e0ba46e))
+
+
+### Documentation
+
+* link the preprint that describes the dataset ([66335c8](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/66335c8d92166a4fe00e0db0d29ac65aab98e650))
+
 ## [1.3.1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.3.0...v1.3.1) (2026-12-12)
 
 
