@@ -193,6 +193,7 @@ def page_meta(doc):
         'termAnchors': {name: {v: model.concept(name, v)[len(model.TERMS):] for v in model.VOCABULARIES[name]
                                if v not in model.SAME.get(name, {})} for name in model.TERM_SETS},
         'doi': doc.get('identifier', ''), 'collection': model.COLLECTION_DOI, 'fields': FIELDS,
+        'preprint': model.PREPRINT,
     }
 
 
@@ -221,7 +222,7 @@ def zenodo(doc):
     """What Zenodo is told when it archives a release of the dashboard repository through its GitHub link
     (.zenodo.json, published with the dataset): the dataset's title, description, version and licence, its authors
     in the dataset's order with ORCID iD and affiliations, the community as research group, the grants that
-    Zenodo's award list holds, and links to the code and to the FAIRsharing collection."""
+    Zenodo's award list holds, and links to the code, to the FAIRsharing collection and to the preprint."""
     return {'title': doc['name'], 'upload_type': 'dataset', 'description': doc['description'],
             'version': doc['version'], 'license': 'cc-by-sa-4.0', 'language': 'eng', 'access_right': 'open',
             'keywords': KEYWORDS,
@@ -231,7 +232,9 @@ def zenodo(doc):
             'grants': [{'id': g} for g in ZENODO_GRANTS],
             'related_identifiers': [{'identifier': REPO, 'relation': 'isCompiledBy', 'resource_type': 'software'},
                                     {'identifier': model.COLLECTION_DOI, 'relation': 'isDerivedFrom',
-                                     'resource_type': 'dataset'}]}
+                                     'resource_type': 'dataset'},
+                                    {'identifier': model.PREPRINT['url'], 'relation': 'isSupplementTo',
+                                     'resource_type': 'publication-preprint'}]}
 
 
 # The data dictionary, one entry per field or group of fields: names, definition, and the controlled list it takes.
