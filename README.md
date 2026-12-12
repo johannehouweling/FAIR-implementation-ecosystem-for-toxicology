@@ -8,13 +8,26 @@
 
 A curated dataset of the resources used in toxicology to make data and metadata findable, accessible, interoperable
 and reusable, with the code to curate it and to publish its dashboard. It underlies Figures 1 and 2 of the ELIXIR
-Toxicology Community paper on ten years of the FAIR principles in toxicology (in preparation). The dataset combines the
-resources named in the paper, the FAIRsharing Toxicology collection and the resources declared in two toxicology
-FAIR Implementation Profiles (FIPs). For each resource it records when it was first published, its FAIRsharing type,
-its types in the FIP ontology, its toxicology life-cycle phase and span, its sub-domains and its relations to other
+Toxicology Community [preprint](https://doi.org/10.26434/chemrxiv.15013000/v1). The dataset draws on community
+publications, expert contributions, the FAIRsharing Toxicology collection and toxicology FAIR Implementation
+Profiles (FIPs). For each resource it records when it was first published, its FAIRsharing type,
+its types in the FIP ontology, the data life cycle phases it supports, its sub-domains and its relations to other
 resources.
 
 Dashboard: https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxicology-timeline/
+
+The [About tab](https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxicology-timeline/#about)
+describes how the dataset is built and counts it before any filter: candidates by screening decision for each source
+(the FAIRsharing Toxicology collection, each FIP, the community white paper, each published INTOXICOM workshop
+report, the FAIRsharing community report and domain experts), resources by type and origin, toxicology resources
+linked to generic and life-science infrastructure by phase and, for the
+[life-science links](https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxicology-timeline/#life-sciences), by relation type, toxicology
+resources by the combination of phases they support (a Venn diagram that lists each region's resources) and by
+sub-domain and phase. Each build derives these counts from the same records, relations and source snapshots;
+reordering them leaves the counts unchanged. Only aggregate counts appear on the page, and the downloads omit
+individual confirmation status. Its [glossary](https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxicology-timeline/#subdomain-glossary)
+takes the sub-domains, phases, origins, relation labels and FAIRsharing registries it uses from the data
+dictionary and links each to its entry there.
 
 ## Contents
 
@@ -29,7 +42,7 @@ Dashboard: https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxi
 - `CHANGELOG.md`: what changed in each version; versions are tagged (`v0.2.0`).
 - `src/fairtox/`: the `fairtox` command line tool, with the dashboard's page, its editor for this computer
   (`edit.py`, `editor.js`) and the Cytoscape.js
-  (`cytoscape.min.js`, version 3.35.0, unchanged) that draws its Relations view; `tests/`: its tests; two of them open
+  (`cytoscape.min.js`, version 3.35.0, unchanged) that draws its Relations view. The browser tests in `tests/` open
   the dashboard in Google Chrome and are skipped without the figures group (`uv sync --all-groups`).
 - `figures/`: Figures 1 and 2 of the paper, as SVG and PDF, with the two scripts that make them from the built
   dashboard and the dataset; `ro-crate-metadata.json` describes the folder as an RO-Crate. The scripts need Arial, and

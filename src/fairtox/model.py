@@ -85,6 +85,17 @@ TYPES = {
     'Collection': ('Collection', 'collection', 15, 'Curated collection of standards, databases and policies.'),
     'Tool': ('Tool', None, None, 'Software or service; FAIRsharing does not register these.'),
 }
+# FAIRsharing's registries in its own words, without its examples: Getting started, "What belongs in FAIRsharing?",
+# https://fairsharing.gitbook.io/fairsharing (read 12 Dec 2026). Tool is ours.
+REGISTRIES = {
+    'Standard': 'Standards, including reporting guidelines, terminology artefacts (ontologies, controlled vocabularies), '
+                'identifier schemas, and models and formats.',
+    'Database': 'Databases, including knowledgebases and repositories.',
+    'Policy': 'Data policies, including those from journals, journal publishers, funders and other organisations.',
+    'Collection': 'Groupings of records across the standards, databases and policies registries, collated according '
+                  'to specific criteria.',
+    'Tool': TYPES['Tool'][3],
+}
 # Where a resource comes from: the layer that others build on.
 ORIGIN = {
     'Generic': 'Infrastructure not specific to a research domain, including FAIR resources such as the FIP.',

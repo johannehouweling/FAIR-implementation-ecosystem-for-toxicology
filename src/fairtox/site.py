@@ -8,6 +8,7 @@ import copy
 import csv
 import hashlib
 import io
+import itertools
 import json
 import re
 from importlib.resources import files
@@ -39,6 +40,17 @@ CLASS_DEF = {model.FER: 'Essential to the operationalisation of the FAIR princip
                         'that puts FAIR into action.',
              model.FSR: 'Any other resource that supports FAIR implementation.'}   # as the criteria define them
 COLLECTION = 'FAIRsharing Toxicology collection'   # the collection as a source, named as in the criteria
+
+# Short scope notes for the dashboard. The curation lists group some sub-domains by activity.
+SUBDOMAIN_SCOPE = {
+    'conventional toxicology': 'Experimental assessment of toxicity in living organisms (in vivo) or isolated biological systems (in vitro).',
+    'nanotoxicology': 'Adverse effects of nanoparticles, their mechanisms and their dependence on exposure.',
+    'exposome': 'The totality of exposures over an individual’s lifetime and their associations with health.',
+    'eco-toxicology': 'Effects of environmental contaminants on organisms, populations and ecosystems.',
+    'toxicogenomics': 'Changes in gene expression, proteins and metabolites associated with exposure to chemicals.',
+    'AOP-based mechanistic knowledge': 'Evidence linking a molecular initiating event to an adverse outcome through a sequence of key events in an adverse outcome pathway (AOP).',
+    'computational and predictive toxicology': 'Mathematical and computational models that predict chemical toxicity or describe its mechanisms.',
+}
 
 
 NOT_A_NAME = re.compile(r'^[a-z]+\d+[a-z]?$|^Issue #|FAIRsharing\.')   # citation keys, issue numbers, record codes
@@ -164,6 +176,92 @@ def public(doc):
     return out
 
 
+def screening_counts(doc):
+    """Count distinct candidates per source before removing the curation fields."""
+    rows = doc['hasPart']
+    decisions = {r['key']: r['decision'] for r in rows}
+
+    def tally(keys):
+        return [len(keys), *(sum(decisions[k] == d for k in keys) for d in ('include', 'exclude', 'undecided'))]
+
+    collection = {r['key'] for r in rows if (r.get('fairsharing') or {}).get('inCollection')}
+    sources = [(COLLECTION, model.COLLECTION_DOI, tally(collection))]
+    external = collection.copy()
+    # For screening, each profile contributes its declaring community and its declared resources.
+    by_key = {r['key']: r for r in rows}
+    profiles = doc.get('sources', {}).get('fip', {})
+    for key in sorted(profiles, key=lambda k: (label(by_key[k]), k)):
+        profile = by_key[key]
+        members = {r['key'] for r in rows if profile['@id'] in r.get('declaredIn', [])
+                   or r['@id'] == profile.get('declared-by')}
+        external.update(members)
+        if profile['decision'] == 'include':
+            sources.append((label(profile), profiles[key]['nanopub'], tally(members)))
+
+    # Mentions in each published community document, one row per document.
+    papers = {k: 'https://doi.org/' + doi[1] for k, citation in model.ETC_DOCUMENTS.items()
+              if (doi := re.search(r'\bdoi (10\.\d+/\S+)\.$', citation))}
+
+    def mentions(document):
+        return tally({r['key'] for r in rows if document in r.get('mentionedIn', [])})
+
+    expert = {r['key'] for r in rows if r.get('manuscript', 'absent') != 'absent' or r['key'] not in external}
+    sources.append(('ELIXIR Toxicology Community white paper', papers['Whitepaper'], mentions('Whitepaper')))
+    sources.extend((f'INTOXICOM workshop {k.split()[1]} report', url, mentions(k))
+                   for k, url in papers.items() if k.startswith('INTOXICOM '))
+    sources.extend([
+        ('FAIRsharing community report', papers['FAIRSharing'], mentions('FAIRSharing')),
+        ('Domain experts', '', tally(expert)),
+    ])
+    return {'sources': sources, 'total': tally(decisions)}
+
+
+def about_counts(doc):
+    """Unfiltered counts for About. Only aggregate counts leave the curation record."""
+    rows = doc['hasPart']
+    drawn = {r['key']: r for r in rows if model.in_figure(r)}
+    tox = {k: r for k, r in drawn.items() if r['origin'] == 'Toxicology'}
+    included = {r['key']: r for r in rows if r['decision'] == 'include'}
+    relations = [e for e in model.relation_rows(doc) if e['subject'] in included and e['target'] in included]
+    edges = [e for e in relations if e['subject'] in drawn and e['target'] in drawn]
+    # Both origins and all years count here. The narrower buildsOnFair field is unchanged.
+    links = [e for e in edges if e['subject'] in tox and e['hadRole'] in model.BUILDS_ON
+             and drawn[e['target']]['origin'] in ('Generic', 'Life Sciences')]
+    life_links = [e for e in links if drawn[e['target']]['origin'] == 'Life Sciences']
+    life = {e['subject'] for e in life_links}
+    generic = {e['subject'] for e in links if drawn[e['target']]['origin'] == 'Generic'}
+    linked = life | generic
+    phases = {p: {k for k, r in tox.items() if p in r.get('span', [])} for p in model.PHASES}
+    spans = {ps: [] for size in range(1, len(phases) + 1) for ps in itertools.combinations(phases, size)}
+    for k in sorted(tox):
+        spans[tuple(p for p in phases if k in phases[p])].append(k)
+    domains = [s for s in model.SUBDOMAINS if s not in model.OUTSIDE_MANUSCRIPT_SCOPE]
+    groups = {s: {k for k, r in tox.items() if s in r.get('subdomains', [])} for s in domains}
+    multiple = {k for k in tox if sum(k in group for group in groups.values()) > 1}
+    groups['Multiple sub-domains'] = multiple
+    groups['No sub-domain assigned'] = set(tox).difference(*groups.values())
+    groups['All resources'] = set(tox)
+    types = {v[0]: [] for v in model.TYPES.values()}
+    for r in drawn.values():
+        types.setdefault(model.registry(r) or 'Unclassified', []).append(r)
+    types['All resources'] = list(drawn.values())
+
+    def life_counts(items):   # subjects, targets, links, and links with a curator's initials
+        return [len({e['subject'] for e in items}), len({e['target'] for e in items}),
+                len(items), sum(bool((e.get('reviewedBy') or '').strip()) for e in items)]
+
+    return {
+        'screening': screening_counts(doc),
+        'types': {t: [sum(r['origin'] == o for r in rs) for o in model.ORIGIN] + [len(rs)] for t, rs in types.items()},
+        'spans': [[list(ps), keys] for ps, keys in spans.items()],
+        'subdomains': {s: [len(keys & group) for group in phases.values()] + [len(keys)] for s, keys in groups.items()},
+        'links': {p: [len(keys), len(keys & life), len(keys & generic), len(keys & linked)]
+                  for p, keys in {**phases, 'All phases': set(tox)}.items()},
+        'lifeLinks': {role: life_counts([e for e in life_links if e['hadRole'] == role])
+                      for role in model.BUILDS_ON} | {'All types': life_counts(life_links)},
+    }
+
+
 def page_meta(doc):
     return {
         'title': doc['name'], 'version': doc['version'], 'dateModified': doc.get('dateModified', ''),
@@ -183,9 +281,13 @@ def page_meta(doc):
         'communities': sorted(v[0] for v in model.fsr_types().values() if v[1] == model.FIC),   # never drawn
         'creatorLanes': list(model.CREATOR_LANE_DEF), 'creatorLaneDef': model.CREATOR_LANE_DEF,
         'subdomains': list(model.SUBDOMAINS),
+        'concepts': {name: {v: model.concept(name, v) for v in model.VOCABULARIES[name]}
+                     for name in ('subdomains', 'phase', 'origin', 'hadRole')},
+        'buildsOn': list(model.BUILDS_ON),
         'outOfScope': list(model.OUTSIDE_MANUSCRIPT_SCOPE),   # listed, not drawn; the page never names the manuscript
         'relations': {k: {'id': v[0], 'lineage': v[1], 'definition': v[2]} for k, v in model.RELATIONS.items()},
-        'vocab': doc.get('vocabularies', model.VOCABULARIES), 'repo': PUBLIC_REPO, 'pages': PAGES,   # source is private
+        'vocab': {**doc.get('vocabularies', model.VOCABULARIES), 'subdomains': SUBDOMAIN_SCOPE, 'registry': model.REGISTRIES},
+        'repo': PUBLIC_REPO, 'pages': PAGES, 'criteria': CRITERIA,   # source is private
         # field -> term, for the data dictionary; the prefixes (full IRIs) are not fields
         'terms': {f: model.term(f) for f in model.CONTEXT if f[0] != '@' and model.term(f)
                   and not model.term(f).startswith(('http', '@'))},
@@ -247,6 +349,8 @@ FIELDS = [
                    'FAIRsharing DOI, else https://w3id.org/fair-tox/dataset#key.', None),
     ('fairsharingType', 'FAIRsharing registry and record type, or Tool for software and services, which FAIRsharing '
                         'does not register.', 'fairsharingType'),
+    ('registry', "The FAIRsharing registry of the type, in FAIRsharing's words, or Tool; a column of resources.csv only.",
+     'registry'),
     ('fsrType', 'FAIR Supporting Resource (FSR) types in the FIP ontology, every one that applies, by the typing rule '
                 'of the criteria. IRIs in the JSON-LD, labels in resources.csv.', None),
     ('fsrCategory', 'Derived from the FSR types: FAIR-Enabling Resource when one of them is, else FAIR Supporting '
@@ -255,9 +359,9 @@ FIELDS = [
                    'enable none.', None),
     ('origin', 'Where the resource comes from, what it was made for: generic FAIR, generic life-science or toxicology '
                'infrastructure.', 'origin'),
-    ('phase', 'The data life-cycle phase a toxicology resource acts on, the earliest if several. It sets the lane.',
+    ('phase', 'The earliest data life cycle phase supported by a toxicology resource. It determines the timeline lane.',
      'phase'),
-    ('span', 'Every data life-cycle phase a toxicology resource acts on, its phase first.', None),
+    ('span', 'All data life cycle phases supported by a toxicology resource, in chronological order.', None),
     ('creatorType, qualifiedAttribution', 'Creator types: who made a toxicology resource; several may apply. In the '
      'layout by creator they set its lane (Made jointly for two or more). In the JSON-LD each is a qualified '
      'attribution whose role (hadRole) is the kind of creator.', 'creatorType'),
@@ -357,6 +461,7 @@ def build(doc, outdir, offline=False):
     names = pids.names([c for r in doc['hasPart'] if r.get('decision') == 'include'
                         for c in re.split(r';\s*', r.get('creator', ''))], offline)
     nodes, links, declarations = nodes_links(doc, names)
+    about = about_counts(doc)
     doc = public(doc)
     keep = {r['key'] for r in doc['hasPart']}
     nodes = [n for n in nodes if n['key'] in keep]
@@ -373,7 +478,7 @@ def build(doc, outdir, offline=False):
     jsonld['@graph'].sort(key=lambda node: node['@id'])     # one order, so an unchanged build publishes nothing new
     page = page.replace('__SCHEMA__', _script_json(schema_org(doc)))
     page = page.replace('__DATA__', _script_json({'nodes': nodes, 'links': links, 'declarations': declarations,
-                                                  'meta': page_meta(doc)}))
+                                                  'meta': {**page_meta(doc), 'about': about}}))
     out = {'index.html': page, 'resources.csv': _csv(NODE_FIELDS, nodes),
            'relations.csv': _csv(RELATION_FIELDS, model.relation_rows(doc)), 'terms.ttl': terms.serialize(format='turtle'),
            'terms.jsonld': model.dumps(jsonld), 'context.jsonld': model.dumps({'@context': model.CONTEXT}),
