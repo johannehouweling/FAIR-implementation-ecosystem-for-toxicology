@@ -42,7 +42,7 @@ header p { margin: 0; max-width: 80ch; }
 .lede { color: var(--ink-2); font-size: 15px; }
 .meta { color: var(--ink-2); font-size: 12.5px; }
 
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }   /* the title, and the search for every view */
 input[type=search], select { box-sizing: border-box; height: 32px; max-width: 100%; padding: 4px 9px; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; }
 input[type=search] { width: 172px; }
 select { cursor: pointer; }
@@ -58,7 +58,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .mode { padding-right: 8px; border-right: 1px solid var(--grid); }   /* how the toxicology lanes go, before the lanes */
 /* the filters most visits leave alone fold away behind a button at the end of the search row and open below it; each
    row of the fold has its label in a column of its own */
-.more { flex-basis: 100%; display: grid; gap: 8px; }
+.more { display: grid; gap: 8px; font-size: 13px; }
 .more:not(.open) { display: none; }
 .more-b { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .more-b::before { content: '\25B8\a0'; }
@@ -168,24 +168,14 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 <a class="skip" href="#list">Skip to the list</a>
 <div class="page">
   <header>
-    <h1><span id="title">FAIR implementation ecosystem for toxicology</span> <a class="pill num" id="pill" title="Version of the dataset" target="_blank" rel="noopener"></a></h1>
+    <div class="top">
+      <h1><span id="title">FAIR implementation ecosystem for toxicology</span> <a class="pill num" id="pill" title="Version of the dataset" target="_blank" rel="noopener"></a></h1>
+      <div role="search" aria-label="Search the resources"><input id="q" type="search" placeholder="Search" title="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false"></div>
+    </div>
     <p class="lede">Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable (FAIR), curated by the <a href="https://elixir-europe.org/communities/toxicology">ELIXIR Toxicology Community</a>.</p>
     <p class="meta" id="meta"></p>
   </header>
 
-  <div class="controls" role="search" aria-label="Search and filter the resources">
-    <!-- tooltips are titles: on hover only, so each label stands on its own -->
-    <input id="q" type="search" placeholder="Search" title="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false">
-    <select id="f-type" aria-label="Type" title="The kind of resource, as FAIRsharing registers it: standard, database, policy or collection; tools are the software and services FAIRsharing does not register"><option value="">Types</option><option>Standard</option><option>Database</option><option>Policy</option><option>Collection</option><option>Tool</option></select>
-    <select id="f-sub" aria-label="Sub-domain" title="The toxicology sub-domain a resource serves"><option value="">Sub-domains</option></select>
-    <select id="f-src" aria-label="Source" title="Where a resource was found: the curation of the ELIXIR Toxicology Community, the FAIRsharing Toxicology collection, or a toxicology FAIR Implementation Profile (FIP) that declares it"><option value="">Sources</option></select>
-    <button type="button" id="more-b" class="more-b" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
-    <div id="more" class="more">
-      <fieldset id="f-class" class="group"><legend>Class</legend></fieldset>
-      <!-- the lane chips change with the layout, so they come after the controls that do not -->
-      <fieldset id="f-lanes" class="group"><legend>Origin</legend><fieldset id="f-tox" class="tox"><legend>Toxicology</legend><fieldset id="f-mode" class="mode"><legend class="sr">Toxicology lanes by</legend><label class="chip" title="Toxicology resources in the lane of the data life-cycle phase they act on, the earliest if several"><input type="radio" name="mode" checked> Phase</label><label class="chip" title="Toxicology resources in the lane of the creator type that made them, or of two or more together"><input type="radio" name="mode" id="by-creator"> Creator</label></fieldset></fieldset></fieldset>
-    </div>
-  </div>
 
   <!-- the fragment with a view's value shows that view: #network, #fer-typology, #resources, #about -->
   <!-- the views, and beside them the switches of the view that is shown: the timeline's alone have any -->
@@ -203,7 +193,15 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <label class="chip"><input type="checkbox" id="t-links" checked> Relations</label>
     <label class="chip" title="Dotted lines from each toxicology FAIR Implementation Profile (FIP) to the resources it declares"><input type="checkbox" id="t-fip"> Declarations</label>
     <label class="chip" title="Also the resources of the timeline that have no relation to another one, in rows below the network"><input type="checkbox" id="t-lone"> Isolated</label>
+    <button type="button" id="more-b" class="more-b" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
   </div>
+  </div>
+  <div id="more" class="more" role="group" aria-label="Filters">
+    <!-- tooltips are titles: on hover only, so each label stands on its own -->
+    <fieldset class="group"><legend class="sr">Type, sub-domain and source</legend><select id="f-type" aria-label="Type" title="The kind of resource, as FAIRsharing registers it: standard, database, policy or collection; tools are the software and services FAIRsharing does not register"><option value="">Types</option><option>Standard</option><option>Database</option><option>Policy</option><option>Collection</option><option>Tool</option></select><select id="f-sub" aria-label="Sub-domain" title="The toxicology sub-domain a resource serves"><option value="">Sub-domains</option></select><select id="f-src" aria-label="Source" title="Where a resource was found: the curation of the ELIXIR Toxicology Community, the FAIRsharing Toxicology collection, or a toxicology FAIR Implementation Profile (FIP) that declares it"><option value="">Sources</option></select></fieldset>
+    <fieldset id="f-class" class="group"><legend>Class</legend></fieldset>
+    <!-- the lane chips change with the layout, so they come after the controls that do not -->
+    <fieldset id="f-lanes" class="group"><legend>Origin</legend><fieldset id="f-tox" class="tox"><legend>Toxicology</legend><fieldset id="f-mode" class="mode"><legend class="sr">Toxicology lanes by</legend><label class="chip" title="Toxicology resources in the lane of the data life-cycle phase they act on, the earliest if several"><input type="radio" name="mode" checked> Phase</label><label class="chip" title="Toxicology resources in the lane of the creator type that made them, or of two or more together"><input type="radio" name="mode" id="by-creator"> Creator</label></fieldset></fieldset></fieldset>
   </div>
 
   <div class="viz" id="viz">
@@ -1192,7 +1190,8 @@ function render() {
   hideTip();
   $('f-tox').querySelectorAll('.chip[data-lane]').forEach(c => { c.hidden = !laneNames().includes(c.dataset.lane); });
   // closed, the fold still says how many of its filters hide resources
-  const set = [...$('more').querySelectorAll('input[type=checkbox]')].filter(i => i.checked !== i.defaultChecked && !i.closest('[hidden]')).length;
+  const set = [...$('more').querySelectorAll('input[type=checkbox]')].filter(i => i.checked !== i.defaultChecked && !i.closest('[hidden]')).length +
+    [...$('more').querySelectorAll('select')].filter(e => e.value).length;
   $('more-n').textContent = set ? ` (${set} active)` : '';
   // one view at a time: a figure with its note, the list, or the text about the data, which nothing filters
   const view = document.querySelector('#view :checked').value, timeline = view === 'timeline', on = typologyOn(), web = networkOn();
