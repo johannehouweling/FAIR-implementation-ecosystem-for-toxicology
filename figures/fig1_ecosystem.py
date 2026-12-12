@@ -18,6 +18,7 @@ with sync_playwright() as pw:
     page = browser.new_page()
     page.goto(sys.argv[1] if sys.argv[1:] else Path('build/site/index.html').resolve().as_uri(),
               wait_until='domcontentloaded')
+    page.check('#t-links')   # the relations, switched off when the page opens
     SVG.write_text(page.evaluate('publicationSVG()'), encoding='utf-8')
     page.goto(SVG.resolve().as_uri())
     height = page.evaluate('document.documentElement.getAttribute("height")')
