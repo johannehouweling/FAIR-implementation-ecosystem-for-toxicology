@@ -17,6 +17,8 @@
   --panel-inset: 12px;
   --bg: #ffffff; --ink: #0b0b0b; --ink-2: #52514e; --grid: #e1e0d9; --rule: #898781; --edge: #898781;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%230b0b0b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 7.5 6 4l3.5 3.5' fill='none' stroke='%230b0b0b' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 }
 [hidden] { display: none !important; }
 html { scrollbar-gutter: stable; }
@@ -44,20 +46,32 @@ h3 { font-size: 13.5px; font-weight: 600; margin: 0; }
 header { display: grid; gap: 6px; }
 header p { margin: 0; max-width: 80ch; }
 .lede { color: var(--ink-2); font-size: 15px; }
-.meta { color: var(--ink-2); font-size: 12.5px; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }   /* the title, and the search for every view */
-input[type=search], select { box-sizing: border-box; height: 32px; max-width: 100%; padding: 4px 9px; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; }
+/* a box in a 1 px rule of the ink with 3 px corners; a box that opens a list ends in a chevron, which turns up while
+   the list is open, and a filter that is set shows its value in bold */
+input[type=search], select, .drop { box-sizing: border-box; height: 32px; max-width: 100%; padding: 4px 9px; color: var(--ink); background: var(--bg); border: 1px solid var(--ink); border-radius: 3px; }
 input[type=search] { width: 172px; }
-select { cursor: pointer; }
-#t-group { height: 30px; border-radius: 15px; }   /* beside the chips, and as round */
+select, .drop { appearance: none; padding-right: 28px; background: var(--bg) var(--down) no-repeat right 9px center / 12px; cursor: pointer; }
+.drop[aria-expanded=true], [open] > .drop { background-image: var(--up); }
+summary.drop { display: block; line-height: 22px; list-style: none; }
+summary.drop::-webkit-details-marker { display: none; }
+.menu:has(:checked) > .drop { font-weight: 600; }
 /* as wide as its longest value, so that nothing moves when one is chosen; the long sub-domains get an ellipsis */
-#f-sub { width: 190px; text-overflow: ellipsis; }
-fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.chip { box-sizing: border-box; display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 2px 10px 2px 8px; border: 1px solid var(--rule); border-radius: 15px; background: var(--bg); cursor: pointer; }
-.chip:has(input:not(:checked)) { color: var(--ink-2); border-style: dashed; }
+.menu > .drop { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#f-type > .drop { width: 120px; }
+#f-sub > .drop { width: 190px; }
+#f-src > .drop { width: 230px; }
+/* several types, sub-domains or sources at once: ticked in a list below the box, which closes on a click outside it or on Escape */
+.menu { position: relative; }
+.menu > div { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; display: grid; width: max-content; padding: 6px 12px;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); }
+.menu .chip { min-height: 26px; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+/* on or off: a checkbox, or a radio button where one of a few choices holds, before its label */
+.chip { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; cursor: pointer; }
 .chip input { margin: 0; accent-color: var(--ink); }
-.tox { padding: 2px 3px 2px 10px; border: 1px solid var(--grid); border-radius: 18px; }
+.tox { padding: 2px 10px; border: 1px solid var(--grid); border-radius: 3px; }
 .tox legend, .group > legend { float: left; padding: 0; margin-right: 2px; color: var(--ink-2); font-size: 12px; }
 .tox .chip { min-height: 26px; }
 .mode { padding-right: 8px; border-right: 1px solid var(--grid); }   /* how the toxicology lanes go, before the lanes */
@@ -65,9 +79,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
    row of the fold has its label in a column of its own */
 .more { display: grid; gap: 8px; font-size: 13px; }
 .more:not(.open) { display: none; }
-.more-b { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.more-b::before { content: '\25B8\a0'; }
-.more-b[aria-expanded=true]::before { content: '\25BE\a0'; }
 .group { padding-left: 62px; }
 .group > legend { flex: none; width: 56px; margin: 0 0 0 -62px; }
 
@@ -85,6 +96,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #fig .lane-choice:focus-visible text { stroke: var(--ink-2); stroke-width: .5px; }
 #fig .lane-choice:focus-visible .lane-bar { stroke-width: 12px; }
 #fig .lane-choice.dim text { fill: var(--ink-2); }
+#fig .lane-choice[data-kind=type]:hover text, #fig .lane-choice[data-kind=type].active text, #fig .lane-choice[data-kind=type].active > :not(text, .hit) { fill: var(--ink); }
+#fig .lane-choice[data-kind=type].dim > :not(text, .hit) { opacity: .3; }
 #fig .lane-bar.dim { opacity: .16; }
 #fig .boundary { cursor: pointer; }
 #fig .boundary:focus, #fig .boundary:focus-visible { outline: none; }
@@ -106,12 +119,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .tabs { gap: 4px 22px; font-size: 15px; }
 .viewbar { display: grid; gap: 8px; min-width: 0; }
 /* what the view in sight draws, aligned to the right of its options */
-.count { margin: 0 0 0 auto; font-size: 13px; color: var(--ink-2); }
-.count b { color: var(--ink); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.count .active-count { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid var(--grid); border-radius: 999px;
-  color: var(--ink-2); font-size: 11.5px; line-height: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.count .active-count strong { color: var(--ink); font-weight: 600; }
-.local { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; min-height: 32px; overflow-x: auto; font-size: 13px; }
+.count { margin: 0 0 0 auto; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.local { display: flex; flex-wrap: nowrap; align-items: center; gap: 14px; min-width: 0; min-height: 32px; overflow-x: auto; font-size: 13px; }
 .local > * { flex: none; }
 .tabs label { padding: 2px 0 5px; color: var(--ink-2); cursor: pointer; }
 .tabs label:has(:checked) { padding-bottom: 3px; color: var(--ink); border-bottom: 2px solid; }
@@ -124,6 +133,9 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
    within limits, and lower than the screen, so that on a phone the page above and below it stays within reach of a finger */
 #net { width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; }
+#how p { margin: 0; }
+#how p + p { margin-top: 6px; }
+.key svg { vertical-align: middle; }
 
 /* Details overlay the figure rather than changing its width; the figure remains interactive beside the drawer. */
 .panel { position: fixed; z-index: 6; inset: var(--panel-inset) var(--panel-inset) var(--panel-inset) auto;
@@ -265,7 +277,6 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <div role="search" aria-label="Search the resources"><input id="q" type="search" placeholder="Search" data-tooltip="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false"></div>
     </div>
     <p class="lede">Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable (FAIR), curated by the <a href="https://elixir-europe.org/communities/toxicology">ELIXIR Toxicology Community</a>.</p>
-    <p class="meta" id="meta"></p>
   </header>
 
 
@@ -281,17 +292,17 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <label><input class="sr" type="radio" name="view" value="about" id="v-about"> About</label>
   </fieldset>
   <div class="local" role="group" aria-label="View options">
-    <select id="t-group" aria-label="Group the network by" data-tooltip="Draws the resources of each origin near a place of their own, in a row from left to right; their relations still pull them together"><option value="">Ungrouped</option><option value="origin" selected>By origin</option></select>
+    <select id="t-group" aria-label="Group the network by" data-tooltip="Draws the resources of each origin near a place of their own, in a row from left to right; their relations still pull them together"><option value="">Ungrouped</option><option value="origin">By origin</option></select>
     <label class="chip"><input type="checkbox" id="t-links" checked> Show relations</label>
     <label class="chip"><input type="checkbox" id="t-fip"> FIP declarations</label>
     <label class="chip" data-tooltip="Also the resources of the timeline that have no relation to another one, in rows below the network"><input type="checkbox" id="t-lone"> Isolated</label>
-    <button type="button" id="more-b" class="more-b" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
+    <button type="button" id="more-b" class="drop" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
     <p id="count" class="count" aria-live="polite"></p>
   </div>
   </div>
   <div id="more" class="more" role="group" aria-label="Filters">
     <!-- tooltips are titles: on hover only, so each label stands on its own -->
-    <fieldset class="group"><legend class="sr">Type, sub-domain and source</legend><select id="f-type" aria-label="Type" data-tooltip="The kind of resource, as FAIRsharing registers it: standard, database, policy or collection; tools are the software and services FAIRsharing does not register"><option value="">Types</option><option>Standard</option><option>Database</option><option>Policy</option><option>Collection</option><option>Tool</option></select><select id="f-sub" aria-label="Sub-domain" data-tooltip="The toxicology sub-domain a resource serves"><option value="">Sub-domains</option></select><select id="f-src" aria-label="Source" data-tooltip="Where a resource was found: the curation of the ELIXIR Toxicology Community, the FAIRsharing Toxicology collection, or a toxicology FAIR Implementation Profile (FIP) that declares it"><option value="">Sources</option></select></fieldset>
+    <fieldset class="group"><legend class="sr">Type, sub-domain and source</legend><details id="f-type" class="menu"><summary class="drop" data-tooltip="The kind of resource, as FAIRsharing registers it: standard, database, policy or collection; tools are the software and services FAIRsharing does not register; with several ticked, a resource of any of them is shown"><span class="sr">Type filter: </span><span id="f-type-v">Types</span></summary><div role="group" aria-label="Types"></div></details><details id="f-sub" class="menu"><summary class="drop" data-tooltip="The toxicology sub-domains a resource serves; with several ticked, a resource that serves any of them is shown"><span class="sr">Sub-domain filter: </span><span id="f-sub-v">Sub-domains</span></summary><div role="group" aria-label="Sub-domains"></div></details><details id="f-src" class="menu"><summary class="drop" data-tooltip="Where a resource was found: the curation of the ELIXIR Toxicology Community, the FAIRsharing Toxicology collection, or a toxicology FAIR Implementation Profile (FIP) that declares it; with several ticked, a resource found in any of them is shown"><span class="sr">Source filter: </span><span id="f-src-v">Sources</span></summary><div role="group" aria-label="Sources"></div></details></fieldset>
     <fieldset id="f-class" class="group"><legend>Class</legend></fieldset>
     <!-- the lane chips change with the layout, so they come after the controls that do not -->
     <fieldset id="f-lanes" class="group"><legend>Origin</legend><fieldset id="f-tox" class="tox"><legend>Toxicology</legend><fieldset id="f-mode" class="mode"><legend class="sr">Toxicology lanes by</legend><label class="chip" data-tooltip="Toxicology resources in the lane of the data life-cycle phase they act on, the earliest if several"><input type="radio" name="mode" checked> Phase</label><label class="chip" data-tooltip="Toxicology resources in the lane of the creator type that made them, or of two or more together"><input type="radio" name="mode" id="by-creator"> Creator</label></fieldset></fieldset></fieldset>
@@ -303,7 +314,12 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
     <button type="button" id="panel-side" class="side" aria-label="Move details to the left" data-tooltip="Move details to the left"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations. Select lane names to highlight one or more lanes, or a line between lanes to highlight the relations crossing it.</p>
+  <div class="notes" id="how">
+    <p>Timeline of the FAIR implementation ecosystem for toxicology. Toxicology is represented as a boundary domain between the <a href="#g-origin-life-sciences">life sciences</a> and regulatory decision-making, relying on shared infrastructure for the generation and integration of evidence for chemical risk assessment.</p>
+    <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. An arrow <span class="key" id="k-arrow"></span> from A to B indicates that B builds on or uses A. Lighter lines <span class="key" id="k-light"></span> denote other relationships.</p>
+    <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding sub-domain. FAIR Implementation Communities are included in the resource inventory but omitted from the figure.</p>
+    <p>Interactive controls. Select a resource to inspect its metadata, a group name to highlight its resources, or a dividing line to highlight relationships crossing it. Select again to remove a highlight or press Escape to clear all selections.</p>
+  </div>
   <p class="notes" id="how-net" hidden>Each resource is placed by its relations, which pull it towards the resources it relates to<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
@@ -321,7 +337,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <div class="pair">
       <div>
         <p>Toxicology builds on infrastructure developed across disciplines and within the life sciences, adapting it to the requirements of chemical risk assessment.</p>
-        <p>This interactive overview accompanies the preprint <a id="about-preprint"></a>. It traces the evolution of the ecosystem, its interdependencies and its contributions to FAIR implementation. The underlying dataset is maintained by the ELIXIR Toxicology Community and updated through versioned releases.</p>
+        <p>This interactive overview accompanies the preprint <a id="about-preprint"></a>. The underlying dataset is maintained by the ELIXIR Toxicology Community and updated through versioned releases.</p>
         <h3>Scope</h3>
         <p>This dataset maps the resources used to share and reuse toxicology data in assessments of chemical risks to human health. It covers experimental and computational studies, from data generation and integration to regulatory assessment.</p>
         <p>Sub-domains describe the scientific context of a resource: <span id="scope-subdomains"></span>. Resources specific to <span id="scope-partial"></span> remain in the dataset but appear on the timeline only when that sub-domain is selected. Data life cycle phases describe the tasks a resource supports: <span id="scope-phases"></span>. A resource may span several sub-domains and phases.</p>
@@ -432,17 +448,6 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       </div>
     </div>
 
-    <div class="pair">
-      <div>
-        <h3>Limitations</h3>
-        <p>Coverage depends on the sources consulted and the expertise of participating curators. First publication dates indicate availability. The dataset does not measure uptake or the FAIRness of individual datasets.</p>
-      </div>
-      <div>
-        <h3>Data availability and reuse</h3>
-        <p>Each release is archived on Zenodo. The JSON-LD file contains the resources, their relations and FIP declarations. Separate CSV files provide resource and relation tables.</p>
-        <p>FAIRsharing metadata, FIP declarations and creator names associated with ORCID and ROR identifiers are read when the page is built.</p>
-      </div>
-    </div>
     <div class="pair" id="subdomain-glossary">
       <div>
         <h3>Glossary</h3>
@@ -498,7 +503,6 @@ const link = (href, text) => isUrl(href) ? `<a href="${esc(href)}" target="_blan
 const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 // items side by side with a thin line between them, from HTML that is already escaped
 const parts = xs => xs.filter(Boolean).map(x => `<span class="part">${x}</span>`).join('');
-const metric = (k, one, many) => `<b>${k}</b> ${k === 1 ? one : many}`;   // a count with its number set off
 const words = s => String(s).replace(/_/g, ' ');
 const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -521,7 +525,7 @@ const laneNames = () => byCreator() ? [...GENERIC, ...META.creatorLanes] : META.
 const dated = n => Number.isInteger(n.year);
 const community = n => n.fsrType.some(t => META.communities.includes(t));   // listed, never drawn
 // listed; drawn only when the Sub-domain filter asks for one of its sub-domains
-const outOfScope = n => n.subdomains.length > 0 && n.subdomains.every(s => META.outOfScope.includes(s)) && !n.subdomains.includes(state.sub);
+const outOfScope = n => n.subdomains.length > 0 && n.subdomains.every(s => META.outOfScope.includes(s)) && !n.subdomains.some(s => state.sub.has(s));
 const placed = n => dated(n) && laneNames().includes(laneOf(n)) && !community(n) && !outOfScope(n);
 const TOX = new Set([...META.toxLanes, ...META.creatorLanes]);
 const LANE_DEF = {...META.laneDef, ...META.creatorLaneDef};
@@ -582,17 +586,22 @@ function shape(type, x, y, r, parent) {  // circle = standard, square = database
   return el('path', {d: `M${x} ${y - r * 1.2}L${x + r * 1.15} ${y + r * .9}L${x - r * 1.15} ${y + r * .9}Z`}, parent);
 }
 
-const state = {lanes: new Set([...META.lanes, ...META.creatorLanes]), selectedLanes: new Set(), cls: new Set(META.classes), type: '', sub: '', src: '', q: [], sel: null, pick: null, boundary: null, col: 3, dir: 1};
+const state = {lanes: new Set([...META.lanes, ...META.creatorLanes]), selectedLanes: new Set(), cls: new Set(META.classes), type: new Set(), sub: new Set(), src: new Set(), q: [], sel: null, pick: null, boundary: null, col: 3, dir: 1};
 // resources without an FSR type pass the Class filter
-const passes = n => (!laneOf(n) || state.lanes.has(laneOf(n))) && (!state.type || n.registry === state.type) &&
-  (!state.sub || n.subdomains.includes(state.sub)) && (!state.src || n.sources.includes(state.src)) &&
+const passes = n => (!laneOf(n) || state.lanes.has(laneOf(n))) && (!state.type.size || state.type.has(n.registry)) &&
+  (!state.sub.size || n.subdomains.some(s => state.sub.has(s))) && (!state.src.size || n.sources.some(s => state.src.has(s))) &&
   (!n.fsrCategory || state.cls.has(n.fsrCategory));
 const matches = n => state.q.every(w => hay[n.key].includes(w));
 // what the filters let pass, for the list, and what of that the figures draw
 const mark = () => { for (const n of NODES) { n.pass = passes(n); n.shown = n.pass && placed(n); } };
 // the relations between two resources that both are ok: what the timeline and the network draw of what is shown
 const between = ok => LINKS.filter(l => [l.src, l.dst].every(k => byKey[k] && ok(byKey[k])));
-const selectedBy = (n, choices) => choices.has(`lane:${laneOf(n)}`) || choices.has(`origin:${origin(laneOf(n))}`);
+// chosen: in a chosen lane or origin, when one is chosen, and of a chosen type, when one is chosen in the key
+const selectedBy = (n, choices) => {
+  const types = [...choices].filter(c => c.startsWith('type:')).length;
+  return choices.size > 0 && (types === choices.size || choices.has(`lane:${laneOf(n)}`) || choices.has(`origin:${origin(laneOf(n))}`)) &&
+    (!types || choices.has(`type:${kind(n)}`));
+};
 let laneReveal = [];
 function clearLaneReveal() {
   for (const a of laneReveal) a.cancel();
@@ -628,7 +637,7 @@ const offText = ns => {  // why some resources are listed but not drawn in the t
   const parts = [u && `${plural(u, 'resource has', 'resources have')} no known date`, l && `${plural(l, 'resource has', 'resources have')} no lane`,
     s && plural(s, `resource serves only ${only}`, `resources serve only ${only}`),
     c && plural(c, 'resource is a FAIR Implementation Community', 'resources are FAIR Implementation Communities')].filter(Boolean);
-  return parts.length ? `${parts.join(', ').replace(/, (?=[^,]*$)/, ' and ')}; ${u + l + s + c === 1 ? 'it is' : 'they are'} in the Resources list but not in the timeline or the FER typology.${s ? ` Choose ${only} as the sub-domain to show that sub-domain's resources in both.` : ''}` : '';
+  return parts.length ? `${parts.join(', ').replace(/, (?=[^,]*$)/, ' and ')}; ${u + l + s + c === 1 ? 'it is' : 'they are'} in the Resources list but not in the timeline or the FER typology.${s ? ` Select ${only} under Sub-domains to show that sub-domain's resources in both.` : ''}` : '';
 };
 
 // Stacking: the fewest tracks a lane needs so that no labels overlap (first fit by left edge), then a few sweeps in
@@ -874,11 +883,13 @@ function figure(G, svg) {
   const step = 16 * u, mid = G.SMALL * .35;
   let lx = x0, ly = yTitle + G.SMALL * 2.2 + 8 * u;
   const row = () => { lx = x0; ly += G.SMALL * 1.7 + 4 * u; };
-  const item = (w, sym, s) => {
+  const item = (w, sym, s, parent = svg) => {
     const tw = textWidth(s, G.SMALL);
     if (lx > x0 && lx + w + 6 * u + tw > G.W - G.RIGHT) row();
-    sym(lx, ly - mid);
-    text(lx + w + 6 * u, ly, G.SMALL, s, {fill: C.ink2});
+    // a choice is hit anywhere on its symbol, its label or the gap between them
+    if (parent !== svg) el('rect', {class: 'hit', x: lx - 3 * u, y: ly - G.SMALL - 2 * u, width: w + tw + 12 * u, height: G.SMALL + 6 * u, fill: 'transparent'}, parent);
+    sym(lx, ly - mid, parent);
+    text(lx + w + 6 * u, ly, G.SMALL, s, {fill: C.ink2}, parent);
     lx += w + 6 * u + tw + step;
   };
   const sample = arrowed => (x, y) => {   // the two kinds of line as drawn: the arrow, and a light line in the four tints
@@ -887,10 +898,11 @@ function figure(G, svg) {
     el('path', {d: `M${x} ${y}H${end - a / 2}`, stroke: ARROW, 'stroke-width': sw * 1.2}, svg);
     arrow(end, y, svg);
   };
-  for (const [k, name] of TYPES) item(2 * G.R, (x, y) => {
-    const s = shape(k, x + G.R, y, G.R, svg);
+  // a type in the key is chosen as a lane name is: it highlights the resources of that type
+  for (const [k, name] of TYPES) item(2 * G.R, (x, y, p) => {
+    const s = shape(k, x + G.R, y, G.R, p);
     s.setAttribute('fill', C.ink2); s.setAttribute('stroke', C.bg); s.setAttribute('stroke-width', G.RING_W);
-  }, name);
+  }, name, laneChoice('type', k, svg));
   lx += step;
   item(textWidth('†', G.SMALL), (x, y) => text(x, y + mid, G.SMALL, '†', {fill: C.ink2}), 'No longer maintained');
   item(28 * u, sample(true), 'Within toxicology: points to the resource that builds on or uses the other');
@@ -936,7 +948,7 @@ function notes() {   // under the figure in view, the timeline or the network
   const hits = NODES.filter(n => n.pass && matches(n)).length, match = state.q.length ? `${plural(hits, 'resource matches', 'resources match')} the search.` : '';
   const seen = plural(NODES.filter(n => n.shown).length, 'resource', 'resources'), k = +net.dataset.nodes, more = 'Select a resource for its details.';
   const boundary = state.boundary && !fig.hidden ? `${plural(+fig.dataset.crossingLines, 'relation crosses', 'relations cross')} this boundary, involving ${plural(+fig.dataset.crossingNodes, 'resource', 'resources')}. Select the boundary again or press Escape to clear.` : '';
-  const lanes = state.selectedLanes.size && !fig.hidden ? `${plural(+fig.dataset.selectedLaneNodes, 'resource highlighted', 'resources highlighted')} in the selected lanes. Select a label again to remove it or press Escape to clear.` : '';
+  const lanes = state.selectedLanes.size && !fig.hidden ? `${plural(+fig.dataset.selectedLaneNodes, 'resource highlighted', 'resources highlighted')}. Select a label again to remove it or press Escape to clear.` : '';
   $('notes').textContent = (!networkOn() ? [match, boundary, lanes, offText(NODES.filter(n => n.pass)), more]
     : k ? [match]   // what the network draws is counted in its corner
     : [`None of the ${seen} in the timeline has a relation to another of them.`]).filter(Boolean).join(' ');
@@ -960,14 +972,16 @@ function paint(animateNetwork = networkOn()) {
   fig.dataset.crossingLines = crossingLines;
   const lit = k => matches(byKey[k]) && (boundary ? crossing.has(k) : state.selectedLanes.size ? selectedBy(byKey[k], state.selectedLanes) : !sel || near.has(k));
   fig.dataset.selectedLaneNodes = [...fig.querySelectorAll('.node')].filter(g => lit(g.dataset.key)).length;
+  // a choice dims the other choices of its kind: the lanes and origins, or the types in the key
+  const types = [...state.selectedLanes].filter(c => c.startsWith('type:')), places = [...state.selectedLanes].filter(c => !types.includes(c));
   fig.querySelectorAll('.lane-choice').forEach(g => {
     const active = state.selectedLanes.has(`${g.dataset.kind}:${g.dataset.name}`);
     g.classList.toggle('active', active);
-    g.classList.toggle('dim', state.selectedLanes.size > 0 && !active);
+    g.classList.toggle('dim', (g.dataset.kind === 'type' ? types : places).length > 0 && !active);
     g.setAttribute('aria-checked', String(active));
   });
   fig.querySelectorAll('.lane-bar').forEach(g => {
-    const active = !state.selectedLanes.size || [...state.selectedLanes].some(choice => {
+    const active = !places.length || places.some(choice => {
       const [kind, name] = choice.split(':');
       return g.dataset.name === (kind === 'origin' ? name : origin(name));
     });
@@ -1013,7 +1027,8 @@ function paint(animateNetwork = networkOn()) {
   if (cy && !animateNetwork) cy.style().selector('node, edge').style('transition-duration', fadeTime()).update();
   if (cy && networkOn()) {
     net.dataset.activeNodes = cy.nodes().not('.off').not('.dim').length;
-    net.dataset.activeLinks = cy.edges().not('.off').not('.decl').not('.dim').length;
+    // a filter hides a line by hiding its ends, without marking the line itself
+    net.dataset.activeLinks = cy.edges().not('.off').not('.decl').not('.dim').filter(e => !e.source().hasClass('off') && !e.target().hasClass('off')).length;
   }
   updateCounts();
 }
@@ -1031,7 +1046,7 @@ const hideTip = () => { $('tip').hidden = true; };
 let tooltipId = 0, tooltipOwner = null, tooltipHover = null, tooltipDismissed = null;
 function tooltipTarget(target) { return target.closest && target.closest('[data-tooltip]'); }
 function tooltipDescription(owner) {
-  const control = owner.matches('input, select, button, a') ? owner : owner.querySelector('input, select, button, a');
+  const control = owner.matches('input, select, button, a, summary') ? owner : owner.querySelector('input, select, button, a');
   if (!control) return;
   let description = owner.dataset.tooltipDescription && $(owner.dataset.tooltipDescription);
   if (!description) {
@@ -1596,6 +1611,10 @@ function network(restoring = false) {
   window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
 for (const e of document.querySelectorAll('#how-net .dot')) e.style.background = HUE[e.dataset.o];
+// the two kinds of line in the text under the timeline, in the colours of its key
+$('k-arrow').innerHTML = `<svg width="28" height="8" viewBox="0 0 28 8" aria-hidden="true"><path d="M0 4H24.5" stroke="${ARROW}" stroke-width="1.2"/><path d="M28 4l-7-3.5v7Z" fill="${ARROW}"/></svg>`;
+$('k-light').innerHTML = `<svg width="28" height="8" viewBox="0 0 28 8" aria-hidden="true">${Object.values(HUE).map((c, i) =>
+  `<path d="M${i * 7} 4h7" stroke="${tint(c)}" stroke-width="1.5"/>`).join('')}</svg>`;   // thicker than in the key, to be seen in text
 
 // The list: the resources that pass the filters and match the search, sortable by any column.
 const COLS = [
@@ -1716,7 +1735,6 @@ function header() {
   const doi = META.doi ? (isUrl(META.doi) ? META.doi : 'https://doi.org/' + META.doi) : '';   // of all versions
   $('pill').textContent = `v${META.version}`;
   if (doi) $('pill').href = doi;
-  $('meta').textContent = plural(NODES.length, 'resource', 'resources');
   // the dataset and ontology versions shown in About
   $('version').innerHTML = link(doi, META.version);
   $('updated').textContent = META.dateModified || '';
@@ -1761,9 +1779,9 @@ function dictionary() {
     `<dl>${Object.entries(vocab[v]).map(([k, d]) => `<dt id="${esc(dictId(v, k))}">${esc(k)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>` : '') + '</dd>').join('');
 }
 
-function addChip(parent, text, on, before = null) {
+function addChip(parent, text, on, before = null, checked = true) {
   const l = document.createElement('label'), i = document.createElement('input');
-  l.className = 'chip'; i.type = 'checkbox'; i.defaultChecked = true;
+  l.className = 'chip'; i.type = 'checkbox'; i.defaultChecked = checked;
   i.addEventListener('change', () => { on(i.checked); render(); });
   l.append(i, ' ' + text); parent.insertBefore(l, before);
   return l;
@@ -1779,11 +1797,21 @@ for (const c of META.classes) addChip($('f-class'), c, on => on ? state.cls.add(
 $('t-links').parentNode.dataset.tooltip = `Lines for the relations: ${Object.keys(META.relations).map(words).join(', ')}`;
 $('t-fip').parentNode.dataset.tooltip = 'Dotted lines from each toxicology FAIR Implementation Profile (FIP) to the resources it declares';
 for (const owner of document.querySelectorAll('[data-tooltip]')) tooltipDescription(owner);
-for (const s of META.subdomains) $('f-sub').append(new Option(capital(s), s));
-for (const s of META.sourceList) $('f-src').append(new Option(s));
-$('f-type').addEventListener('change', ev => { state.type = ev.target.value; render(); });
-$('f-sub').addEventListener('change', ev => { state.sub = ev.target.value; render(); });
-$('f-src').addEventListener('change', ev => { state.src = ev.target.value; render(); });
+// Type, Sub-domain and Source: lists of checkboxes, several at once; a resource passes when it has any of those ticked
+const MENUS = [['f-type', state.type, ['Standard', 'Database', 'Policy', 'Collection', 'Tool'], 'types'],
+  ['f-sub', state.sub, META.subdomains, 'sub-domains'], ['f-src', state.src, META.sourceList, 'sources']];
+for (const [id, set, values] of MENUS) for (const v of values) addChip($(id).lastChild, capital(v), on => on ? set.add(v) : set.delete(v), null, false);
+// a list closes on a click outside it, and on Escape, which then does nothing else
+addEventListener('click', ev => { for (const d of document.querySelectorAll('.menu[open]')) if (!d.contains(ev.target)) d.open = false; });
+for (const d of document.querySelectorAll('.menu')) d.addEventListener('keydown', ev => {
+  if (ev.key !== 'Escape' || !d.open) return;
+  ev.stopPropagation(); hideTip(); d.open = false; d.firstChild.focus();
+});
+// the FIP declarations are off when the timeline opens and on when the Relations view does; each view keeps its own
+// setting from then on
+const fipIn = {timeline: false, relations: true};
+let fipView = null;
+$('t-fip').addEventListener('change', () => { fipIn[fipView] = $('t-fip').checked; });
 $('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
 ['t-fip', 't-lone', 't-group'].forEach(id => $(id).addEventListener('change', render));
 $('t-links').addEventListener('change', () => {
@@ -1811,7 +1839,7 @@ function svgText() {  // the screen figure in view as drawn, without the search 
   const cur = typologyOn() ? alluv : fig, svg = cur.cloneNode(true), box = cur.viewBox.baseVal;
   svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
   svg.querySelectorAll('[style]').forEach(e => e.removeAttribute('style'));
-  svg.querySelectorAll('.boundary-hit').forEach(e => e.remove());
+  svg.querySelectorAll('.boundary-hit, .hit').forEach(e => e.remove());
   svg.querySelectorAll('.boundary').forEach(e => { e.removeAttribute('class'); e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-pressed'); });
   svg.querySelectorAll('.lane-choice').forEach(e => { e.removeAttribute('class'); e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-checked'); });
   svg.querySelectorAll('.lane-bar').forEach(e => e.removeAttribute('class'));
@@ -1835,24 +1863,25 @@ $('b-print').addEventListener('click', () => {
 function updateCounts() {
   const view = document.querySelector('#view :checked').value;
   const e = view === 'timeline' ? fig : view === 'relations' ? net : view === 'fer-typology' ? alluv : view === 'resources' ? $('list') : null;
-  if (!e) { $('count').innerHTML = ''; return; }
+  if (!e) { $('count').textContent = ''; return; }
   const interactive = view === 'timeline' || view === 'relations';
-  const metricWithActive = (total, active, one, many) => metric(total, one, many) +
-    (interactive && active !== undefined && +active !== total ? ` <span class="active-count"><strong>${+active}</strong> active</span>` : '');
-  $('count').innerHTML = parts([
-    metricWithActive(+e.dataset.nodes || 0, e.dataset.activeNodes, 'resource', 'resources'),
-    interactive && metricWithActive(+e.dataset.links || 0, e.dataset.activeLinks, 'relation', 'relations'),
-    +e.dataset.decls > 0 && metric(+e.dataset.decls, 'FIP declaration', 'FIP declarations')]);
+  const count = (total, active, one, many) => plural(total, one, many) +
+    (interactive && active !== undefined && +active !== total ? ` (${+active} active)` : '');
+  $('count').textContent = [count(+e.dataset.nodes || 0, e.dataset.activeNodes, 'resource', 'resources'),
+    interactive && count(+e.dataset.links || 0, e.dataset.activeLinks, 'relation', 'relations'),
+    +e.dataset.decls > 0 && plural(+e.dataset.decls, 'FIP declaration', 'FIP declarations')]
+    .filter(Boolean).join(', ');
 }
 function render() {
   hideTip();
   $('f-tox').querySelectorAll('.chip[data-lane]').forEach(c => { c.hidden = !laneNames().includes(c.dataset.lane); });
   // closed, the fold still says how many of its filters hide resources
-  const set = [...$('more').querySelectorAll('input[type=checkbox]')].filter(i => i.checked !== i.defaultChecked && !i.closest('[hidden]')).length +
-    [...$('more').querySelectorAll('select')].filter(e => e.value).length;
+  const set = [...$('more').querySelectorAll('input[type=checkbox]')].filter(i => i.checked !== i.defaultChecked && !i.closest('[hidden]')).length;
   $('more-n').textContent = set ? ` (${set} active)` : '';
+  for (const [id, set, , many] of MENUS) $(`${id}-v`).textContent = set.size > 1 ? `${set.size} ${many}` : capital([...set][0] || many);
   // one view at a time: a figure with its note, the list, or the text about the data, which nothing filters
   const view = document.querySelector('#view :checked').value, timeline = view === 'timeline', on = typologyOn(), web = networkOn();
+  if (view in fipIn && view !== fipView) { fipView = view; $('t-fip').checked = fipIn[view]; }
   $('more-b').hidden = $('more').hidden = view === 'about';
   const restoreNetwork = web && net.hidden;
   fig.toggleAttribute('hidden', !timeline);
@@ -1863,7 +1892,7 @@ function render() {
   $('list').hidden = view !== 'resources';
   $('about').hidden = view !== 'about';
   if (view === 'about' && !$('source-rows').childElementCount) about();
-  $('meta').hidden = $('more').hidden = $('more-b').hidden = $('q').parentNode.hidden = view === 'about';
+  $('more').hidden = $('more-b').hidden = $('q').parentNode.hidden = view === 'about';
   $('b-export').parentNode.hidden = !timeline && !on;   // the exports are of the figure in view,
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
@@ -1883,16 +1912,19 @@ addEventListener('click', ev => {
   const a = ev.target.closest?.('a[href^="#"]'), id = a ? a.hash.slice(1) : '';
   const view = id && document.querySelector(`#view [value="${CSS.escape(id)}"]`), t = id && document.getElementById(id);
   if (view) { view.checked = true; render(); }
-  else if (t && $('dict').contains(t)) $('dict').closest('details').open = true;
+  // a term in About opens About first, when the link is in another view; the glossary (g-…) is made when About opens
+  else if (id && $('about').hidden && (t ? $('about').contains(t) : id.startsWith('g-'))) { $('v-about').checked = true; render(); }
+  if (t && $('dict').contains(t)) $('dict').closest('details').open = true;
 });
 // The fragment opens its resource (https://w3id.org/fair-tox/dataset#ctd) or its term in the data dictionary
-// (https://w3id.org/fair-tox/terms#phase-data-generation), or shows a view (#fer-typology); any other fragment
+// (https://w3id.org/fair-tox/terms#phase-data-generation) or glossary (#g-phase-data-generation), or shows a view (#fer-typology); any other fragment
 // does nothing.
 const hash = location.hash.slice(1), term = $(hash), view = hash === 'list' ? $('v-list') : document.querySelector(`#view [value="${CSS.escape(hash)}"]`);   // #list: where the skip links lead
 if (Object.hasOwn(byKey, hash)) select(hash);
 else if (term && $('dict').contains(term)) { $('v-about').checked = term.closest('details').open = true; render(); term.scrollIntoView(); }
 else if (view) { view.checked = true; render(); }
 else if (term && $('about').contains(term)) { $('v-about').checked = true; render(); term.scrollIntoView(); }
+else if (hash.startsWith('g-')) { $('v-about').checked = true; render(); $(hash)?.scrollIntoView(); }   // a glossary term
 addEventListener('pageshow', ev => {
   if (!ev.persisted) { render(); revealVisibleRelations(); }   // restore controls, then animate the initial timeline once
 });

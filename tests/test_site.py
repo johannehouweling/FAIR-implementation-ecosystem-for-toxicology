@@ -353,14 +353,14 @@ class SiteTest(TempDir):
         self.assertEqual(nodes['newtox']['sources'], [site.COLLECTION])   # its only source; exo is also curated
         self.assertEqual(nodes['exo']['sources'][:2], [data['meta']['creator'], site.COLLECTION])
         self.assertEqual(data['meta']['sourceList'][:2], [data['meta']['creator'], site.COLLECTION])
-        self.assertIn("(!state.src || n.sources.includes(state.src))", html)
+        self.assertIn("(!state.src.size || n.sources.some(s => state.src.has(s)))", html)
 
     def test_resources_outside_the_manuscript_scope_are_listed_but_not_drawn(self):
         html = self.build()[1]['index.html']
         data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))
         self.assertEqual(data['meta']['outOfScope'], list(model.OUTSIDE_MANUSCRIPT_SCOPE))
         self.assertLessEqual(set(model.OUTSIDE_MANUSCRIPT_SCOPE), set(model.SUBDOMAINS))   # a misspelt one would leave nothing out
-        self.assertIn('!n.subdomains.includes(state.sub)', html)   # drawn when a visitor chooses their sub-domain
+        self.assertIn('!n.subdomains.some(s => state.sub.has(s))', html)   # drawn when a visitor chooses their sub-domain
 
     def test_build_follows_the_journal_figure_rules(self):
         # Scientific Data: white only, one sans-serif face, sentence-case labels, the 183 mm export, a data dictionary
@@ -373,9 +373,9 @@ class SiteTest(TempDir):
                      'Regulatory assessment', 'Year first published',
                      'Before 2000', 'window.publicationSVG', '183mm', 'Data dictionary',
                      'Data and figures', 'with Creator chosen under Filters', '> Phase</label>',
-                     'assigned to the earliest data life-cycle phase they act on', "row('Phase'", "row('Span'",
-                     "{t: 'Span'", "{t: 'FSR type'", 'FIP declarations', '>Sources</option>',
-                     'Magagna et al. 2024, CEUR-WS Vol-3882', 'are read when the page is built',
+                     'the earliest data life cycle phase they support', "row('Phase'", "row('Span'",
+                     "{t: 'Span'", "{t: 'FSR type'", 'FIP declarations', '<span id="f-src-v">Sources</span>',
+                     'Magagna et al. 2024, CEUR-WS Vol-3882',
                      *model.CREATOR_LANE_DEF):
             self.assertIn(text, html, text)
 
