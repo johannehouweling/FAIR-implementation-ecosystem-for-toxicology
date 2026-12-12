@@ -22,11 +22,16 @@ SCRIPTS = [('https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js',
             'sha384-ngG8OYN6HHni2WlvaOkG+9oyrGHFKl2YdsFeq+2tCR9kPeq+tk9poeIHr/Gi5LW9')]
 
 
+def _there(doc, subject, target):
+    return {x['hadRole'] for x in model.relation_rows(doc) if (x['subject'], x['target']) == (subject, target)}
+
+
 def _with(doc, subject, role, target, by):
+    """A copy of the dataset with the relation added. The editor only adds: it never changes a relation there is."""
+    if role in _there(doc, subject, target):
+        raise ValueError(f'{subject} {role} {target} is in the dataset already')
     new = copy.deepcopy(doc)
-    rows = {r['key']: r for r in new['hasPart']}
-    rows[subject].setdefault('qualifiedRelation', []).append(
-        {'relation': rows[target]['@id'], 'hadRole': role, 'evidence': 'curator', 'reviewedBy': by})
+    model.set_relation(new, subject, role, target, evidence='curator', reviewedBy=by)
     return new
 
 
@@ -38,7 +43,9 @@ def _worse(doc, new):
 
 def labels(doc, subject, target, by):
     """The labels a relation from subject to target can take: those that add no error or warning."""
-    return [role for role in model.RELATIONS if not _worse(doc, _with(doc, subject, role, target, by))]
+    there = _there(doc, subject, target)
+    return [role for role in model.RELATIONS
+            if role not in there and not _worse(doc, _with(doc, subject, role, target, by))]
 
 
 def add(subject, role, target, by, dataset=model.DATASET, changes=model.CHANGES):
