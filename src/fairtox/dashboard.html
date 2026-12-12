@@ -422,6 +422,35 @@ const matches = n => state.q.every(w => hay[n.key].includes(w));
 const mark = () => { for (const n of NODES) { n.pass = passes(n); n.shown = n.pass && placed(n); } };
 // the relations between two resources that both are ok: what the timeline and the network draw of what is shown
 const between = ok => LINKS.filter(l => [l.src, l.dst].every(k => byKey[k] && ok(byKey[k])));
+const selectedBy = (n, choices) => choices.has(`lane:${laneOf(n)}`) || choices.has(`origin:${origin(laneOf(n))}`);
+let laneReveal = [];
+function clearLaneReveal() {
+  for (const a of laneReveal) a.cancel();
+  laneReveal = [];
+}
+function revealRelations(edges, first) {
+  if (!edges.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const speed = 400, delayAt = x => 1000 * Math.max(0, x - first) / speed;
+  for (const edge of edges) {
+    const path = edge.querySelector('path');
+    if (!path) continue;
+    const length = path.getTotalLength();
+    if (!length) continue;
+    const startNode = byKey[edge.dataset.drawSrc || edge.dataset.src], start = delayAt(startNode.x), duration = length / speed * 1000;
+    const tip = edge.querySelectorAll('path')[1];
+    if (tip) laneReveal.push(tip.animate([{opacity: 0}, {opacity: 1}],
+      {id: 'lane-reveal', delay: start + duration * .9, duration: duration * .1, fill: 'backwards'}));
+    laneReveal.push(path.animate([{strokeDasharray: `${length} ${length}`, strokeDashoffset: length},
+      {strokeDasharray: `${length} ${length}`, strokeDashoffset: 0}],
+      {id: 'lane-reveal', delay: start, duration, fill: 'backwards', easing: 'linear'}));
+  }
+}
+function revealVisibleRelations() {
+  if (!$('t-links').checked || fig.hidden) return;
+  const edges = [...fig.querySelectorAll('g.edge')].filter(edge => +getComputedStyle(edge).opacity > .05);
+  if (edges.length) revealRelations(edges, Math.min(...edges.map(edge => byKey[edge.dataset.drawSrc || edge.dataset.src].x)));
+}
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', ev => { if (ev.matches) clearLaneReveal(); });
 const offText = ns => {  // why some resources are listed but not drawn in the timeline, and so not counted in the FER typology
   const c = ns.filter(community).length, s = ns.filter(n => !community(n) && outOfScope(n)).length;
   const rest = ns.filter(n => !community(n) && !outOfScope(n)), only = META.outOfScope.join(' or ');
@@ -614,7 +643,7 @@ function figure(G, svg) {
     const d = arch ? `M${pt(p0)}Q${pt([p0[0] + side * j, yr])} ${pt([p0[0] + 2 * side * j, yr])}H${e[0] - 2 * j}Q${pt([e[0] - j, yr])} ${pt(e)}`
       : rise ? `M${pt(p0)}C${pt([p0[0], p0[1] + .55 * (e[1] - p0[1])])} ${pt([e[0] - .55 * (e[0] - p0[0]), e[1]])} ${pt(e)}`   // a quarter ellipse
       : `M${pt(p0)}C${pt([p0[0] + side * c, p0[1]])} ${pt(v ? [e[0] - m, e[1] - v * m] : [e[0] - c, e[1]])} ${pt(e)}`;
-    const g = el('g', G.print ? {} : {class: 'edge', 'data-src': l.src, 'data-dst': l.dst}, gLinks);
+    const g = el('g', G.print ? {} : {class: 'edge', 'data-src': l.src, 'data-dst': l.dst, 'data-draw-src': s.key}, gLinks);
     const ink = dark(l) ? ARROW : tint(HUE[origin(laneOf(s.y < t.y ? s : t))]);
     const p = el('path', {d, stroke: ink, 'stroke-width': sw * (dark(l) ? 1.2 : .7)}, g);
     if (dark(l)) arrow(tip[0], tip[1], g, 45 * v);
@@ -698,6 +727,7 @@ function figure(G, svg) {
 }
 
 function draw() {  // the screen figure
+  clearLaneReveal();
   fig.classList.add('drawing');   // a redraw restores the current highlight without replaying its transition
   const {shown, lanes, nLinks} = figure(SCREEN, fig);
   const available = new Set([...fig.querySelectorAll('.lane-choice')].map(g => `${g.dataset.kind}:${g.dataset.name}`));
@@ -739,6 +769,7 @@ function notes() {   // under the figure in view, the timeline or the network
 
 // Search dims non-matches; a resource selection or boundary selection keeps its relevant nodes and lines lit.
 function paint(animateNetwork = networkOn()) {
+  clearLaneReveal();
   const sel = state.sel, near = new Set(sel ? [sel] : []);
   if (sel) for (const l of $('t-fip').checked ? [...LINKS, ...DECLS] : LINKS) { if (l.src === sel) near.add(l.dst); if (l.dst === sel) near.add(l.src); }
   const boundary = state.boundary, order = laneNames(), cut = boundary ? order.indexOf(boundary.below) : -1;
@@ -752,8 +783,7 @@ function paint(animateNetwork = networkOn()) {
   });
   fig.dataset.crossingNodes = crossing.size;
   fig.dataset.crossingLines = crossingLines;
-  const laneSelected = n => state.selectedLanes.has(`lane:${laneOf(n)}`) || state.selectedLanes.has(`origin:${origin(laneOf(n))}`);
-  const lit = k => matches(byKey[k]) && (boundary ? crossing.has(k) : state.selectedLanes.size ? laneSelected(byKey[k]) : !sel || near.has(k));
+  const lit = k => matches(byKey[k]) && (boundary ? crossing.has(k) : state.selectedLanes.size ? selectedBy(byKey[k], state.selectedLanes) : !sel || near.has(k));
   fig.dataset.selectedLaneNodes = [...fig.querySelectorAll('.node')].filter(g => lit(g.dataset.key)).length;
   fig.querySelectorAll('.lane-choice').forEach(g => {
     const active = state.selectedLanes.has(`${g.dataset.kind}:${g.dataset.name}`);
@@ -834,12 +864,29 @@ function chooseBoundary(g) {
 }
 function chooseLane(g) {
   const key = `${g.dataset.kind}:${g.dataset.name}`;
+  const adding = !state.selectedLanes.has(key), before = new Set(state.selectedLanes);
   if (state.sel || state.pick) closePanel();
   state.boundary = null;
   if (state.selectedLanes.has(key)) state.selectedLanes.delete(key); else state.selectedLanes.add(key);
   hideTip();
   paint();
   notes();
+  if (adding && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const fresh = [...fig.querySelectorAll('.node')].filter(g => {
+      const n = byKey[g.dataset.key];
+      return matches(n) && selectedBy(n, state.selectedLanes) && !selectedBy(n, before);
+    });
+    if (!fresh.length) return;
+    // Nodes use the normal highlight fade; solid relation paths grow from their origins.
+    const first = Math.min(...fresh.map(g => byKey[g.dataset.key].x));
+    const eligible = (n, choices) => matches(n) && (!choices.size || selectedBy(n, choices));
+    const edges = [...fig.querySelectorAll('.edge')].filter(edge => {
+      const a = byKey[edge.dataset.src], b = byKey[edge.dataset.dst];
+      return !edge.matches('path') && a && b && eligible(a, state.selectedLanes) && eligible(b, state.selectedLanes) &&
+        !(before.size && eligible(a, before) && eligible(b, before));
+    }).sort((a, b) => byKey[a.dataset.drawSrc || a.dataset.src].x - byKey[b.dataset.drawSrc || b.dataset.src].x);
+    revealRelations(edges, first);
+  }
 }
 fig.addEventListener('click', ev => {
   const boundary = ev.target.closest && ev.target.closest('.boundary'), lane = ev.target.closest && ev.target.closest('.lane-choice'), n = nodeOf(ev);
@@ -1426,7 +1473,11 @@ $('f-type').addEventListener('change', ev => { state.type = ev.target.value; ren
 $('f-sub').addEventListener('change', ev => { state.sub = ev.target.value; render(); });
 $('f-src').addEventListener('change', ev => { state.src = ev.target.value; render(); });
 $('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
-['t-links', 't-fip', 't-lone', 't-group'].forEach(id => $(id).addEventListener('change', render));
+['t-fip', 't-lone', 't-group'].forEach(id => $(id).addEventListener('change', render));
+$('t-links').addEventListener('change', () => {
+  render();
+  revealVisibleRelations();
+});
 $('f-mode').addEventListener('change', render);
 $('view').addEventListener('change', () => { state.boundary = null; state.selectedLanes.clear(); alluv.parentNode.scrollLeft = 0; render(); });   // a new view starts at its left
 // the skip links lead to the list, a view of its own
@@ -1508,7 +1559,9 @@ const hash = location.hash.slice(1), term = $(hash), view = hash === 'list' ? $(
 if (Object.hasOwn(byKey, hash)) select(hash);
 else if (term && $('dict').contains(term)) { $('v-about').checked = term.closest('details').open = true; render(); term.scrollIntoView(); }
 else if (view) { view.checked = true; render(); }
-addEventListener('pageshow', ev => ev.persisted || render());   // a return by the history restores the controls after this script ran
+addEventListener('pageshow', ev => {
+  if (!ev.persisted) { render(); revealVisibleRelations(); }   // restore controls, then animate the initial timeline once
+});
 addEventListener('DOMContentLoaded', () => networkOn() && render());   // Cytoscape.js has run by now: the network, when the page opens on it
 </script>
 </body>
