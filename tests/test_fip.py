@@ -187,7 +187,7 @@ class FipTest(TempDir):
                      '`<li>${btn(d.src, short(byKey[d.src]))}</li>`)),',    # the declaring FIP opens its own details, no principle
                      "isNanopub(n.identifier) && link(n.identifier, 'Nanopublication')",   # a community's; a FIP's is its URL
                      "const made = n => (n.creatorType || []).join(', ');",   # Made by shows each value as stored, as Span does
-                     "const date = n.date ? esc(n.date) + (isUrl(n.dateSource) ? ` · ${link(n.dateSource, 'source')}` : '')\n"
+                     "const date = n.date ? parts([esc(n.date), isUrl(n.dateSource) && link(n.dateSource, 'source')])\n"
                      "    : '<span class=\"m\">not known</span>';",   # the date and its source, without the date basis
                      "$('onto').innerHTML = fip.ontology ? link(META.ontologyIri, fip.ontology) : ''"):   # the About text
             self.assertIn(code, html)

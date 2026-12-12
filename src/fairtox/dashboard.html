@@ -6,6 +6,7 @@
 <title>FAIR implementation ecosystem for toxicology</title>
 <meta name="description" content="Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable, on a timeline with the relations between them.">
 <script type="application/ld+json">__SCHEMA__</script>
+<script src="cytoscape.min.js" defer></script>
 <style>
 /* The journal's figure rules hold for the whole page: white only, one sans-serif face, text in two inks (at least
    4.5:1 on white), colour carried by the markers. */
@@ -28,6 +29,10 @@ button, input, select { font: inherit; }
 .skip.fig-skip:not(:focus) { clip-path: inset(50%); }
 .m { color: var(--ink-2); }
 .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.part + .part { margin-left: 7px; padding-left: 7px; border-left: 1px solid var(--grid); }
+.pill { display: inline-block; vertical-align: middle; margin-left: 4px; padding: 0 8px; border: 1px solid var(--rule); border-radius: 999px;
+  font-size: 12.5px; line-height: 20px; font-weight: 500; letter-spacing: 0; color: var(--ink-2); text-decoration: none; }
+a.pill[href]:hover { color: var(--ink); border-color: var(--ink); }
 .page { box-sizing: border-box; max-width: 1600px; margin: 0 auto; padding: 28px 16px 40px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 h1 { font-size: 25px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
 h2 { font-size: 16px; font-weight: 600; margin: 0; }
@@ -50,16 +55,27 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .tox { padding: 2px 3px 2px 10px; border: 1px solid var(--grid); border-radius: 18px; }
 .tox legend, .group > legend { float: left; padding: 0; margin-right: 2px; color: var(--ink-2); font-size: 12px; }
 .tox .chip { min-height: 26px; }
-/* the filters most visits leave alone fold into one line; each row of the fold has its label in a column of its own */
-.more { flex-basis: 100%; }
-.more > div { display: grid; gap: 8px; padding-top: 8px; }
+.mode { padding-right: 8px; border-right: 1px solid var(--grid); }   /* how the toxicology lanes go, before the lanes */
+/* the filters most visits leave alone fold away behind a button at the end of the search row and open below it; each
+   row of the fold has its label in a column of its own */
+.more { flex-basis: 100%; display: grid; gap: 8px; }
+.more:not(.open) { display: none; }
+.more-b { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.more-b::before { content: '\25B8\a0'; }
+.more-b[aria-expanded=true]::before { content: '\25BE\a0'; }
 .group { padding-left: 62px; }
 .group > legend { flex: none; width: 56px; margin: 0 0 0 -62px; }
 
 .viz { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
+/* on a wide screen the details rise from the bottom of the window as a sheet as wide as the page, over the view, which
+   keeps its size; they flow in columns, so that the sheet stays low, and it scrolls when they are long */
 @media (min-width: 1340px) {
-  .viz.open { grid-template-columns: minmax(0, 1fr) 320px; }
-  .panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
+  .dock { position: fixed; z-index: 3; bottom: 0; left: max(16px, calc((100vw - 1600px) / 2 + 16px)); right: max(16px, calc((100vw - 1600px) / 2 + 16px));
+    max-height: 45vh; overflow-y: auto; filter: drop-shadow(0 -2px 12px rgb(0 0 0 / .12)); }
+  .dock .panel { columns: 260px; column-gap: 32px; border-bottom: 0; border-radius: 8px 8px 0 0; }
+  .dock .p-head { column-span: all; }
+  .dock .panel dl, .dock .rel li { break-inside: avoid; }
+  .dock .panel h3 { break-after: avoid; }
 }
 .figure { background: var(--bg); border: 1px solid var(--grid); border-radius: 8px; overflow-x: auto; }
 /* at least 1080 px wide, so that it fits a laptop screen, also beside the details, with labels of 8 px or more; where
@@ -72,8 +88,13 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #fig .node.dim > :not(text) { opacity: .16; }
 #fig .node.dim text { fill: var(--ink-2); }
 .notes { margin: -6px 0 0; color: var(--ink-2); font-size: 13px; max-width: 110ch; }
-/* one view at a time, the timeline, the FER typology, the list or the text about the data: a radio group, set as tabs, shows it */
+/* one view at a time, the timeline, the network, the FER typology, the list or the text about the data: a radio group, set as tabs, shows it */
 .tabs { gap: 4px 22px; margin-bottom: -8px; font-size: 15px; }
+.viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
+/* what the view in sight draws, first among its options, as journals count an article's metrics: the number set off */
+.count { margin: 0 8px 0 0; font-size: 13px; color: var(--ink-2); }
+.count b { color: var(--ink); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.local { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; }
 .tabs label { padding: 2px 0 5px; color: var(--ink-2); cursor: pointer; }
 .tabs label:has(:checked) { padding-bottom: 3px; color: var(--ink); border-bottom: 2px solid; }
 .tabs label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -81,6 +102,10 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #alluvial { display: block; width: 100%; min-width: 640px; max-width: 800px; height: auto; margin: 0 auto; }
 #alluvial .band, #alluvial .pick { cursor: pointer; }
 #alluvial:has(.on) .band:not(.on) { opacity: .16; }
+/* the network is drawn by Cytoscape.js, which needs a box with a height: half its width, as the network is laid out,
+   within limits, and lower than the screen, so that on a phone the page above and below it stays within reach of a finger */
+#net { height: clamp(260px, 50vw, min(80vh, 720px)); }
+.dot { display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; }
 
 .panel { box-sizing: border-box; padding: 14px 16px 16px; background: var(--bg); border: 1px solid var(--grid); border-radius: 8px; font-size: 13.5px; overflow-wrap: anywhere; }
 .panel p { margin: 4px 0 0; }
@@ -119,7 +144,7 @@ td:nth-child(4) { white-space: nowrap; }
 .about dt { margin-top: 6px; color: var(--ink); font-weight: 500; }
 .about dd { margin: 0; }
 .dict { margin-top: 18px; overflow-wrap: anywhere; }
-.dict summary, .more summary { cursor: pointer; width: fit-content; }
+.dict summary { cursor: pointer; width: fit-content; }
 .dict summary h3 { display: inline; }
 .dict > p { max-width: 90ch; }
 .dict dd > dl { margin: 2px 0 8px; padding-left: 12px; border-left: 1px solid var(--grid); }
@@ -129,66 +154,77 @@ footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1f
 footer h2 { margin-bottom: 6px; font-size: 13.5px; color: var(--ink); }
 footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-button.btn { padding: 3px 11px; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; cursor: pointer; }
-button.btn:hover { border-color: var(--ink); }
+/* every download a link of its own line: the three files of the data, and the two exports of the figure in view,
+   buttons that look like the links */
+.btn { padding: 0; color: inherit; background: none; border: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--ink-2); text-underline-offset: 2px; }
+.btn:hover { text-decoration-color: var(--ink); }
 .copy { padding: 0 2px; color: var(--ink-2); background: none; border: 0; cursor: pointer; vertical-align: -2px; }
 .copy:hover { color: var(--ink); }
+.mark { display: inline-block; color: var(--ink-2); }
+.mark:hover { color: var(--ink); }
+.mark svg { display: block; }
 .credit img { height: 30px; width: auto; margin-right: 8px; padding: 2px 6px; vertical-align: middle; background: #fff; border-radius: 4px; }
 #tip { position: fixed; z-index: 4; pointer-events: none; box-sizing: border-box; max-width: min(320px, calc(100vw - 16px)); padding: 6px 10px; background: var(--bg); color: var(--ink);
   border: 1px solid var(--rule); border-radius: 6px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); }
 #tip b { display: block; font-weight: 600; }
-#tip span { color: var(--ink-2); }
+#tip > span { color: var(--ink-2); }
 </style>
 </head>
 <body>
 <a class="skip" href="#list">Skip to the list</a>
 <div class="page">
   <header>
-    <h1 id="title">FAIR implementation ecosystem for toxicology</h1>
+    <h1><span id="title">FAIR implementation ecosystem for toxicology</span> <a class="pill num" id="pill" title="Version of the dataset" target="_blank" rel="noopener"></a></h1>
     <p class="lede">Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable (FAIR), curated by the <a href="https://elixir-europe.org/communities/toxicology">ELIXIR Toxicology Community</a>.</p>
     <p class="meta" id="meta"></p>
   </header>
 
   <div class="controls" role="search" aria-label="Search and filter the resources">
     <!-- tooltips are titles: on hover only, so each label stands on its own -->
-    <input id="q" type="search" placeholder="Search resources" title="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false">
-    <select id="f-type" aria-label="Type" title="The kind of resource, as FAIRsharing registers it: standard, database, policy or collection; tools are the software and services FAIRsharing does not register"><option value="">All types</option><option>Standard</option><option>Database</option><option>Policy</option><option>Collection</option><option>Tool</option></select>
-    <select id="f-sub" aria-label="Sub-domain" title="The toxicology sub-domain a resource serves"><option value="">All sub-domains</option></select>
-    <select id="f-src" aria-label="Source" title="Where a resource was found: the curation of the ELIXIR Toxicology Community, the FAIRsharing Toxicology collection, or a toxicology FAIR Implementation Profile (FIP) that declares it"><option value="">All sources</option></select>
-    <fieldset id="f-mode" class="tox"><legend>Toxicology lanes</legend><label class="chip" title="Toxicology resources in the lane of the data life-cycle phase they act on, the earliest if several"><input type="radio" name="mode" checked> Phase</label><label class="chip" title="Toxicology resources in the lane of the creator type that made them, or of two or more together"><input type="radio" name="mode" id="by-creator"> Creator</label></fieldset>
-    <label class="chip"><input type="checkbox" id="t-links" checked> Relations</label>
-    <label class="chip" title="Dotted lines from each toxicology FAIR Implementation Profile (FIP) to the resources it declares"><input type="checkbox" id="t-fip"> FIP declarations</label>
-    <details id="more" class="more">
-      <summary>More filters<span id="more-n"></span></summary>
-      <div>
-        <fieldset id="f-class" class="group"><legend>Class</legend></fieldset>
-        <!-- the lane chips change with the layout, so they come after the controls that do not -->
-        <fieldset id="f-lanes" class="group"><legend>Lanes</legend><fieldset id="f-tox" class="tox"><legend>Toxicology</legend></fieldset></fieldset>
-      </div>
-    </details>
+    <input id="q" type="search" placeholder="Search" title="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false">
+    <select id="f-type" aria-label="Type" title="The kind of resource, as FAIRsharing registers it: standard, database, policy or collection; tools are the software and services FAIRsharing does not register"><option value="">Types</option><option>Standard</option><option>Database</option><option>Policy</option><option>Collection</option><option>Tool</option></select>
+    <select id="f-sub" aria-label="Sub-domain" title="The toxicology sub-domain a resource serves"><option value="">Sub-domains</option></select>
+    <select id="f-src" aria-label="Source" title="Where a resource was found: the curation of the ELIXIR Toxicology Community, the FAIRsharing Toxicology collection, or a toxicology FAIR Implementation Profile (FIP) that declares it"><option value="">Sources</option></select>
+    <button type="button" id="more-b" class="more-b" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
+    <div id="more" class="more">
+      <fieldset id="f-class" class="group"><legend>Class</legend></fieldset>
+      <!-- the lane chips change with the layout, so they come after the controls that do not -->
+      <fieldset id="f-lanes" class="group"><legend>Origin</legend><fieldset id="f-tox" class="tox"><legend>Toxicology</legend><fieldset id="f-mode" class="mode"><legend class="sr">Toxicology lanes by</legend><label class="chip" title="Toxicology resources in the lane of the data life-cycle phase they act on, the earliest if several"><input type="radio" name="mode" checked> Phase</label><label class="chip" title="Toxicology resources in the lane of the creator type that made them, or of two or more together"><input type="radio" name="mode" id="by-creator"> Creator</label></fieldset></fieldset></fieldset>
+    </div>
   </div>
 
-  <!-- the fragment with a view's value shows that view: #fer-typology, #resources, #about -->
+  <!-- the fragment with a view's value shows that view: #network, #fer-typology, #resources, #about -->
+  <!-- the views, and beside them the switches of the view that is shown: the timeline's alone have any -->
+  <div class="viewbar">
   <fieldset id="view" class="tabs">
     <legend class="sr">View</legend>
     <label><input class="sr" type="radio" name="view" value="timeline" checked> Timeline</label>
+    <label><input class="sr" type="radio" name="view" value="network" id="v-network"> Network</label>
     <label><input class="sr" type="radio" name="view" value="fer-typology" id="v-typology"> FER typology</label>
     <label><input class="sr" type="radio" name="view" value="resources" id="v-list"> Resources</label>
     <label><input class="sr" type="radio" name="view" value="about" id="v-about"> About</label>
   </fieldset>
+  <div class="local" role="group" aria-label="View options">
+    <p id="count" class="count" aria-live="polite"></p>
+    <label class="chip"><input type="checkbox" id="t-links" checked> Relations</label>
+    <label class="chip" title="Dotted lines from each toxicology FAIR Implementation Profile (FIP) to the resources it declares"><input type="checkbox" id="t-fip"> Declarations</label>
+    <label class="chip" title="Also the resources of the timeline that have no relation to another one, in rows below the network"><input type="checkbox" id="t-lone"> Isolated</label>
+  </div>
+  </div>
 
   <div class="viz" id="viz">
     <a class="skip fig-skip" href="#list">Skip the figure</a>
-    <div class="figure"><svg id="fig" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Timeline of the FAIR implementation ecosystem for toxicology"></svg><svg id="alluvial" xmlns="http://www.w3.org/2000/svg" role="group" hidden></svg></div>
-    <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
+    <div class="figure"><svg id="fig" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Timeline of the FAIR implementation ecosystem for toxicology"></svg><svg id="alluvial" xmlns="http://www.w3.org/2000/svg" role="group" hidden></svg><div id="net" role="img" aria-describedby="how-net" hidden></div></div>
+    <div class="dock"><aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside></div>
   </div>
   <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations.</p>
+  <p class="notes" id="how-net" hidden>Related resources lie close together; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
   <section id="list" class="list" tabindex="-1" aria-labelledby="list-h">
     <h2 id="list-h" class="sr">Resources</h2>
     <div class="tablewrap"><table>
-      <caption id="cap" aria-live="polite"></caption>
+      <caption id="cap" class="sr" aria-live="polite"></caption>   <!-- not shown, still read out: the table's name, and each new count -->
       <thead><tr id="thead"></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
@@ -200,18 +236,20 @@ button.btn:hover { border-color: var(--ink); }
     <div>
       <p>Standards, databases, policies and guidance, collections, and tools or services that make data or metadata findable, accessible, interoperable or reusable, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource. Projects, initiatives and communities are not listed themselves, only the resources they made, except communities with a registered FAIR Implementation Community nanopublication: these are in the Resources list but not in the timeline.</p>
       <h3>Sources and types</h3>
-      <p>Curation by the ELIXIR Toxicology Community, the <a id="coll" href="https://fairsharing.org">FAIRsharing Toxicology collection</a> and the toxicology FAIR Implementation Profiles (FIPs), whose declarations name the resources their communities use; the Source filter shows the resources of one source. Types follow the FAIRsharing registries; software and services, which FAIRsharing does not register, are listed as tools. FAIRsharing metadata, the FIP declarations and the registered names of creators given as ORCID or ROR links are read when the page is built; this version read FAIRsharing on <span class="num" id="fs-read"></span> and the FIPs on <span class="num" id="fip-read"></span>.</p>
+      <p>Curation by the ELIXIR Toxicology Community, the <a id="coll" href="https://fairsharing.org">FAIRsharing Toxicology collection</a> and the toxicology FAIR Implementation Profiles (FIPs), whose declarations name the resources their communities use; the Source filter shows the resources of one source. Types follow the FAIRsharing registries; software and services, which FAIRsharing does not register, are listed as tools. FAIRsharing metadata, the FIP declarations and the registered names of creators given as ORCID or ROR links are read when the page is built; this version, <span class="num" id="version"></span>, last updated <span class="num" id="updated"></span>, read FAIRsharing on <span class="num" id="fs-read"></span> and the FIPs (<span id="fip-src"></span>) on <span class="num" id="fip-read"></span>.</p>
       <h3>FSR types and FIP declarations</h3>
-      <p>Resources are typed in the FIP ontology (<span id="onto"></span>), after the typology of FAIR Supporting Resources (FSRs) of <a href="https://ceur-ws.org/Vol-3882/foam-5.pdf">Magagna et al. 2024, CEUR-WS Vol-3882</a>: FAIR-Enabling Resource (FER) or other FAIR Supporting Resource, with each type that applies. A FIP declares which resources its community uses for each FAIR principle. The FIP declarations switch draws dotted lines from each FIP to the resources it declares; the details of a resource name the FIPs that declare it, link the nanopublication that declares the resource as an FSR, and link its FSR type and class to their terms in the FIP ontology and the principles those types enable to the FAIR principles. The FER typology view counts, for each FAIR principle, the resources in the timeline one of whose FSR types enables it, by origin; it follows the filters and the search.</p>
+      <p>Resources are typed in the FIP ontology (<span id="onto"></span>), after the typology of FAIR Supporting Resources (FSRs) of <a href="https://ceur-ws.org/Vol-3882/foam-5.pdf">Magagna et al. 2024, CEUR-WS Vol-3882</a>: FAIR-Enabling Resource (FER) or other FAIR Supporting Resource, with each type that applies. A FIP declares which resources its community uses for each FAIR principle. The Declarations switch draws dotted lines from each FIP to the resources it declares; the details of a resource name the FIPs that declare it, link the nanopublication that declares the resource as an FSR, and link its FSR type and class to their terms in the FIP ontology and the principles those types enable to the FAIR principles. The FER typology view counts, for each FAIR principle, the resources in the timeline one of whose FSR types enables it, by origin; it follows the filters and the search.</p>
     </div>
     <div>
       <h3>Lanes</h3>
-      <p>Generic and life-science resources have a lane each. The toxicology lanes arrange toxicology resources by the data life-cycle phase they act on, the earliest if several (the span lists them all), or, with Toxicology lanes set to Creator, by who made them. Data generation and data integration together form the toxicology infrastructure; regulatory assessment stands apart.</p>
+      <p>Generic and life-science resources have a lane each. The toxicology lanes arrange toxicology resources by the data life-cycle phase they act on, the earliest if several (the span lists them all), or, with Creator chosen under Filters, by who made them. Data generation and data integration together form the toxicology infrastructure; regulatory assessment stands apart.</p>
       <dl id="lane-defs"></dl>
     </div>
     <div>
       <h3>First published</h3>
       <p>When a resource first became public: the online publication of the paper that first describes it, its first release, or the adoption of a guidance or policy. Each date links to its source. Resources without a known date are in the Resources list but not in the timeline.</p>
+      <h3>Network</h3>
+      <p>The Network view draws the resources in the timeline that have a relation to another of them, placed by those relations with <a href="https://js.cytoscape.org">Cytoscape.js</a>, which is published with this page under its own MIT licence; it follows the filters and the search.</p>
     </div>
     </div>
     <details class="dict">
@@ -225,11 +263,11 @@ button.btn:hover { border-color: var(--ink); }
     <section aria-labelledby="dl-h">
       <h2 id="dl-h">Download</h2>
       <ul class="plain">
-        <li><a href="fair-tox-ecosystem.jsonld" download>Data (JSON-LD)</a></li>
-        <li><a href="resources.csv" download>Resources (CSV)</a></li>
-        <li><a href="relations.csv" download>Relations (CSV)</a></li>
-        <li><button id="b-export" class="btn" type="button">Export the figure (SVG)</button> <span id="export-msg" class="m" role="status"></span></li>
-        <li><button id="b-print" class="btn" type="button">Export for publication (SVG, 183 mm)</button> <span id="print-msg" class="m" role="status"></span></li>
+        <li><a class="btn" href="fair-tox-ecosystem.jsonld" download>Data (JSON-LD)</a></li>
+        <li><a class="btn" href="resources.csv" download>Resources (CSV)</a></li>
+        <li><a class="btn" href="relations.csv" download>Relations (CSV)</a></li>
+        <li><button id="b-export" class="btn" type="button">Figure (SVG)</button> <span id="export-msg" class="m" role="status"></span></li>
+        <li><button id="b-print" class="btn" type="button">Publication (SVG, 183 mm)</button> <span id="print-msg" class="m" role="status"></span></li>
       </ul>
     </section>
     <section aria-labelledby="cite-h">
@@ -239,7 +277,7 @@ button.btn:hover { border-color: var(--ink); }
     </section>
     <section aria-labelledby="lic-h">
       <h2 id="lic-h">Licences</h2>
-      <p>Data and figures: <span id="lic"></span>, as required by the FAIRsharing data they include. Code: <a href="https://opensource.org/license/mit">MIT</a>.</p>
+      <p><span class="part">Data and figures <span id="lic"></span></span><span class="part">Code <a href="https://opensource.org/license/mit">MIT</a></span></p>
       <p class="credit"><a href="https://fairsharing.org"><img src="https://api.fairsharing.org/img/fairsharing-attribution.svg" alt="FAIRsharing"></a> Contains information from FAIRsharing, licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></p>
     </section>
   </footer>
@@ -258,6 +296,9 @@ const isUrl = s => /^https?:\/\//.test(s || '');
 const isNanopub = s => /\/np\/RA[\w-]{43}/.test(s || '');   // a nanopublication IRI, at w3id.org or purl.org
 const link = (href, text) => isUrl(href) ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
 const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
+// items side by side with a thin line between them, from HTML that is already escaped
+const parts = xs => xs.filter(Boolean).map(x => `<span class="part">${x}</span>`).join('');
+const metric = (k, one, many) => `<b>${k}</b> ${k === 1 ? one : many}`;   // a count with its number set off
 const words = s => String(s).replace(/_/g, ' ');
 const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -266,10 +307,9 @@ const short = n => n.label || n.name;
 const SHAPE = {Standard: 'standard', Database: 'database', Collection: 'database', Policy: 'policy', Tool: 'tool'};
 const kind = n => SHAPE[n.registry] || 'tool';
 const TYPES = [['standard', 'Standard'], ['database', 'Database or collection'], ['policy', 'Policy'], ['tool', 'Tool']];
-const italic = n => n.buildsOnFair === true;
+const builds = n => n.buildsOnFair === true;
+// labels in print are plain, without the dagger, which the list and the details still show
 const dagger = n => n.maintained === 'discontinued' ? ' †' : '';
-// labels in print are plain, without the dagger and the italics, which the list and the details still show
-const slant = (n, G) => !G.print && italic(n);
 const laneText = n => n.phase || n.lane || '—';   // toxicology resources show their phase
 // creator types in sentence case: "In silico research, regulator"
 const made = n => (n.creatorType || []).join(', ');   // each value as stored, as Span and FSR type
@@ -350,6 +390,8 @@ const passes = n => (!laneOf(n) || state.lanes.has(laneOf(n))) && (!state.type |
 const matches = n => state.q.every(w => hay[n.key].includes(w));
 // what the filters let pass, for the list, and what of that the figures draw
 const mark = () => { for (const n of NODES) { n.pass = passes(n); n.shown = n.pass && placed(n); } };
+// the relations between two resources that both are ok: what the timeline and the network draw of what is shown
+const between = ok => LINKS.filter(l => [l.src, l.dst].every(k => byKey[k] && ok(byKey[k])));
 const offText = ns => {  // why some resources are listed but not drawn in the timeline, and so not counted in the FER typology
   const c = ns.filter(community).length, s = ns.filter(n => !community(n) && outOfScope(n)).length;
   const rest = ns.filter(n => !community(n) && !outOfScope(n)), only = META.outOfScope.join(' or ');
@@ -373,7 +415,7 @@ function layout(shown, links, G) {
     const ns = shown.filter(n => laneOf(n) === lane);
     if (!ns.length) continue;
     for (const n of ns) {
-      const w = s => textWidth(s, G.FS, slant(n, G) ? 'italic ' : '', G.FACES), col = n.year < YB, mark = G.print ? '' : dagger(n);
+      const w = s => textWidth(s, G.FS, '', G.FACES), col = n.year < YB, mark = G.print ? '' : dagger(n);
       n.x = X(G, n.year + .5);
       n.text = short(n) + mark;
       if (col) {
@@ -439,7 +481,7 @@ function overlaps(svg) {  // O(n^2) over label boxes, fine for a few hundred lab
 }
 
 const aria = n => [`${n.name}${n.abbr ? ` (${n.abbr})` : ''}`, `first published ${n.date}`, n.fairsharingType || 'type not set', laneText(n),
-  made(n) && 'made by ' + made(n).toLowerCase(), italic(n) && 'builds on FAIR', dagger(n) && 'no longer maintained'].filter(Boolean).join(', ');
+  made(n) && 'made by ' + made(n).toLowerCase(), builds(n) && 'builds on FAIR', dagger(n) && 'no longer maintained'].filter(Boolean).join(', ');
 
 // The links without the lineage relations that a chain of other lineage relations implies (a transitive reduction).
 function reduced(links) {
@@ -462,7 +504,7 @@ function reduced(links) {
 function figure(G, svg) {
   mark();
   const shown = NODES.filter(n => n.shown);
-  const pairs = LINKS.filter(l => byKey[l.src] && byKey[l.src].shown && byKey[l.dst] && byKey[l.dst].shown);
+  const pairs = between(n => n.shown);
   const links = G.print ? reduced(pairs) : pairs;
   const lanes = layout(shown, links, G), u = G.u, sw = G.SW, dx = G.R + 5 * u, a = 7 * u;
   const bold = G.print ? 'bold' : 600;   // in print a weight every editor maps to Helvetica or Arial Bold
@@ -481,11 +523,13 @@ function figure(G, svg) {
     ...(deg ? {transform: `rotate(${deg} ${x} ${y})`} : {})}, parent);
 
   for (const b of lanes.slice(1)) el('path', {d: `M${G.M + 4 * u} ${b.y0 - G.SEP / 2}H${G.W - G.RIGHT}`, stroke: C.grid, 'stroke-width': sw}, svg);
-  // the x axis: ticks every two years from 2000; the column of earlier years has none and sits behind a break
+  // the x axis: ticks every two years from 2000, and on screen also at its end, the year after the latest one; the
+  // column of earlier years has none and sits behind a break
   const yA = (lanes.length ? lanes[lanes.length - 1].y1 : G.TOP + G.HEAD) + G.SEP / 2;
   const col = Y0 < YB, x0 = XU(G, 0), xc = XU(G, COL), xs = X(G, YB), x1 = X(G, Y1), xb = (xc + xs) / 2;
   const gap = 2.5 * u, tick = 5 * u, yrs = [];
   for (let yr = YB; yr < Y1; yr += 2) yrs.push(yr);
+  if (!G.print) yrs.push(Y1);   // in print, 183 mm wide, two years one apart would touch
   el('path', {d: (col ? `M${x0} ${yA}H${xb - gap}M${xb + gap} ${yA}` : `M${xs} ${yA}`) + `H${x1}` +
     yrs.map(yr => `M${X(G, yr)} ${yA}v${tick}`).join('') +
     (col ? [xb - gap, xb + gap].map(x => `M${x - 1.5 * u} ${yA + 4 * u}l${3 * u} ${-8 * u}`).join('') : ''),
@@ -498,7 +542,7 @@ function figure(G, svg) {
   if (Y0 < fair && fair < Y1) {
     const x = X(G, fair);
     el('path', {d: `M${x} ${G.TOP - G.FS * 1.5}V${yA}`, stroke: C.ink2, 'stroke-width': sw * 1.2, 'stroke-dasharray': `${4 * u} ${3 * u}`}, svg);
-    text(x + 4 * u, G.TOP - G.FS * .6, G.FS, `FAIR principles published, ${fair}`, {'font-weight': bold});
+    text(x + 4 * u, G.TOP - G.FS * .6, G.FS, `FAIR principles, ${fair}`, {'font-weight': bold});
   }
 
   // Links run from the earlier resource (src) to the one that builds on or uses it (dst); related_to links, which have no
@@ -548,8 +592,7 @@ function figure(G, svg) {
     const s = shape(k, n.x, n.y, G.R, g);
     for (const [attr, v] of [['fill', col], ['stroke', C.bg], ['stroke-width', G.RING_W]]) s.setAttribute(attr, v);
     if (!G.print) s.setAttribute('class', 'mark');
-    const t = clear(n.flip ? n.x - dx : n.x + dx, n.y + G.FS * .35, G.FS, n.text, {'text-anchor': n.flip ? 'end' : 'start',
-      ...(slant(n, G) ? {'font-style': 'italic'} : {})}, g, slant(n, G) ? 'italic ' : '');
+    clear(n.flip ? n.x - dx : n.x + dx, n.y + G.FS * .35, G.FS, n.text, {'text-anchor': n.flip ? 'end' : 'start'}, g);
     if (!G.print) el('circle', {cx: n.x, cy: n.y, r: 12, fill: 'transparent'}, g);
   }
   // lane titles, on screen in italics, apart from the bold names along the bars
@@ -599,8 +642,6 @@ function figure(G, svg) {
   }, name);
   lx += step;
   item(textWidth('†', G.SMALL), (x, y) => text(x, y + mid, G.SMALL, '†', {fill: C.ink2}), 'No longer maintained');
-  if (shown.some(italic)) item(textWidth('Italic', G.SMALL, 'italic '), (x, y) => text(x, y + mid, G.SMALL, 'Italic', {fill: C.ink2, 'font-style': 'italic'}),
-    'label: toxicology resource building on FAIR');
   item(28 * u, sample(true), 'Within toxicology: points to the resource that builds on or uses the other');
   item(28 * u, sample(false), 'Other relations, in the colour of the upper lane');
   if (fipOn) item(28 * u, (x, y) => el('path', {d: `M${x} ${y}H${x + 28 * u}`, ...dots}, svg), 'Declared in a FIP');
@@ -629,11 +670,12 @@ function printFigure() {
 }
 window.publicationSVG = () => printFigure().svg;
 
-function notes() {
-  const hits = NODES.filter(n => n.pass && matches(n)).length;
-  $('notes').textContent = [`${plural(+fig.dataset.nodes, 'resource', 'resources')} and ${plural(+fig.dataset.links, 'relation', 'relations')} in the timeline` +
-    (state.q.length ? `; ${plural(hits, 'resource matches', 'resources match')} the search.` : '.'), offText(NODES.filter(n => n.pass)), 'Select a resource for its details.']
-    .filter(Boolean).join(' ');
+function notes() {   // under the figure in view, the timeline or the network
+  const hits = NODES.filter(n => n.pass && matches(n)).length, match = state.q.length ? `${plural(hits, 'resource matches', 'resources match')} the search.` : '';
+  const seen = plural(NODES.filter(n => n.shown).length, 'resource', 'resources'), k = +net.dataset.nodes, more = 'Select a resource for its details.';
+  $('notes').textContent = (!networkOn() ? [match, offText(NODES.filter(n => n.pass)), more]
+    : k ? [match]   // what the network draws is counted in its corner
+    : [`None of the ${seen} in the timeline has a relation to another of them.`]).filter(Boolean).join(' ');
 }
 
 // Search dims the resources that do not match; a selection dims all but the selected resource and its neighbours.
@@ -649,11 +691,25 @@ function paint() {
     const on = sel ? g.dataset.src === sel || g.dataset.dst === sel : lit(g.dataset.src) && lit(g.dataset.dst);
     g.style.opacity = !on ? .05 : sel ? .95 : '';
   });
+  // the network: neighbours by its own lines, without the FIP declarations; a selected resource that it does not draw
+  // dims nothing. What stays lit during a search or a selection is named where there is room, and the lines of the
+  // selected resource turn dark, with an arrowhead where one builds on the other.
+  if (cy) cy.batch(() => {
+    const me = cy.getElementById(sel || '').not('.off'), hood = me.closedNeighborhood(), tell = me.nonempty() || state.q.length > 0;
+    const ok = n => matches(byKey[n.id()]) && (me.empty() || hood.has(n));
+    cy.nodes().forEach(n => n.toggleClass('dim', !ok(n)).toggleClass('lit', tell && ok(n)).toggleClass('sel', me.has(n)));
+    cy.edges().forEach(e => {
+      const on = me.empty() ? ok(e.source()) && ok(e.target()) : hood.has(e);
+      e.toggleClass('dim', !on).toggleClass('lit', on && me.nonempty());
+    });
+    naming();
+    if ((me.id() || '') !== at && networkOn()) fit();   // a resource was selected or let go: the view goes to it, or back to the whole
+  });
 }
 
 function showTip(title, text, x, y) {
   const t = $('tip');
-  t.innerHTML = `<b>${esc(title)}</b><span>${esc(text)}</span>`;
+  t.innerHTML = `<b>${parts(title.map(esc))}</b><span>${parts(text.map(esc))}</span>`;
   t.hidden = false;
   const bw = t.offsetWidth, bh = t.offsetHeight;
   t.style.left = Math.max(8, Math.min(x + 14, innerWidth - bw - 8)) + 'px';
@@ -661,9 +717,10 @@ function showTip(title, text, x, y) {
 }
 const hideTip = () => { $('tip').hidden = true; };
 const nodeOf = ev => { const g = ev.target.closest && ev.target.closest('.node'); return g ? byKey[g.dataset.key] : null; };
+const tipOf = (n, ev) => showTip([n.name], [n.year, n.fairsharingType], ev.clientX, ev.clientY);
 fig.addEventListener('pointermove', ev => {
   const n = nodeOf(ev);
-  if (n) showTip(n.name, [n.year, n.fairsharingType].filter(Boolean).join(' · '), ev.clientX, ev.clientY); else hideTip();
+  if (n) tipOf(n, ev); else hideTip();
 });
 fig.addEventListener('pointerleave', hideTip);
 fig.addEventListener('click', ev => { const n = nodeOf(ev); if (n) select(n.key); });
@@ -686,7 +743,7 @@ function details(n) {
     isNanopub(n.identifier) && link(n.identifier, 'Nanopublication'),   // a community's identifier is its FIC nanopublication
     n.fairsharing && link(n.fairsharing, 'FAIRsharing record'),
     ...n.fsrNanopublication.map(u => link(u, 'FSR declaration'))].filter(Boolean);   // the nanopublication that declares a resource as an FSR
-  const date = n.date ? esc(n.date) + (isUrl(n.dateSource) ? ` · ${link(n.dateSource, 'source')}` : '')
+  const date = n.date ? parts([esc(n.date), isUrl(n.dateSource) && link(n.dateSource, 'source')])
     : '<span class="m">not known</span>';
   // each creator links to its identifier (its own ORCID or ROR link, else the contact points' RORs, in the same
   // order); any other count stays text
@@ -702,9 +759,9 @@ function details(n) {
       row('Principles', n.principles.map(p => termLink(META.principleIri, p)).join(', ')) +
       row('Declarations', fip && `${fip.declarations}, of which ${own} to resources in this dataset`) +
       row('Lane', !TOX.has(n.lane) && esc(n.lane)) + row('Phase', esc(n.phase)) + row('Span', esc(n.span.join(', '))) +
-      row('Made by', esc(made(n))) + row('Builds on FAIR', italic(n) && 'Yes') + row('Sub-domains', esc(n.subdomains.join(', '))) +
+      row('Made by', esc(made(n))) + row('Builds on FAIR', builds(n) && 'Yes') + row('Sub-domains', esc(n.subdomains.join(', '))) +
       row('First published', date) + row('Creator', creator) + row('Status', status) + '</dl>',
-    urls.length && `<p class="links">${urls.join(' · ')}</p>`,
+    urls.length && `<p class="links">${parts(urls)}</p>`,
     list('Declared usage in', DECLS.filter(d => d.dst === n.key).map(d => `<li>${btn(d.src, short(byKey[d.src]))}</li>`)),
     list('Declared by', n.declaredBy ? [item(n.declaredBy)] : []),
     list('Builds on', LINKS.filter(l => l.lineage && l.dst === n.key).map(l => item(l.src, words(l.label)))),
@@ -723,13 +780,21 @@ function select(key) {
   paint();
   light(null);
   $('p-name').focus();
+  uncover(key);
+}
+// the sheet at the bottom of a wide window does not hide the resource it describes: the page scrolls that into the open
+function uncover(key) {
+  const top = document.querySelector('.dock').getBoundingClientRect().top, dot = networkOn() && cy && cy.getElementById(key);
+  const y = dot && dot.nonempty() ? net.getBoundingClientRect().top + dot.renderedPosition().y + 16
+    : fig.querySelector('.node.sel')?.getBoundingClientRect().bottom;
+  if (y > top - 16) scrollBy({top: y - top + 48, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 function closePanel() {
   // back to what was chosen: in the FER typology view the principle (a band's too) or the origin, also from a
   // resource of its list when the panel is closed from inside it, not when a filter closes it; else the resource
   const s = state.pick || typologyOn() && $('panel').contains(document.activeElement) && state.last;
   const g = s ? alluv.querySelector(s.p ? `.pick[data-p="${s.p}"]` : `.pick[data-o="${s.o}"]`)
-    : typologyOn() ? $('panel').contains(document.activeElement) && $('v-typology')   // a resource of the timeline closed here: the tab
+    : fig.hasAttribute('hidden') ? $('panel').contains(document.activeElement) && document.querySelector('#view :checked')   // a resource closed outside the timeline: the tab of the view
     : fig.querySelector(`.node[data-key="${CSS.escape(state.sel)}"]`);
   state.sel = state.pick = null;
   $('panel').hidden = true;
@@ -755,7 +820,7 @@ const ENABLED_BY = Object.assign({}, ...Object.values(META.principles));   // F1
 // the resources in the timeline that match the search and enable principle p (any, without p), of origin o (any, without o)
 const enablers = (p, o) => NODES.filter(n => n.shown && matches(n) && (!o || n.origin === o) &&
   (p ? n.principles.includes(p) : n.principles.some(q => q in ENABLED_BY)));
-const heading = s => s.p && s.o ? `${s.p} · ${oName(s.o)}` : s.p ? `${s.p} · ${ENABLED_BY[s.p].join(', ')}` : oName(s.o);
+const heading = s => s.p && s.o ? [s.p, oName(s.o)] : s.p ? [s.p, ENABLED_BY[s.p].join(', ')] : [oName(s.o)];
 const A = {W: 800, U: 2.2, SLOT: 16, GAP: 5, GROUP: 14, TOP: 40, XB: 20, XC: 30, XL: 322, XR: 630, NW: 7};
 function alluvial() {
   mark();
@@ -816,6 +881,7 @@ function alluvial() {
   text(A.XC, 16, SCREEN.SMALL, 'FAIR principle and the FER type that enables it', {fill: C.ink2});
   text(xr, 16, SCREEN.SMALL, 'Origin', {fill: C.ink2});
   const H = Math.ceil(bottom + 14), all = enablers().length, seen = NODES.filter(n => n.shown && matches(n)).length;
+  alluv.dataset.nodes = all;
   bg.setAttribute('height', H);
   alluv.setAttribute('viewBox', `0 0 ${A.W} ${H}`);
   alluv.setAttribute('aria-label', `FAIR principles that ${plural(all, 'resource', 'resources')} of the timeline${state.q.length ? ' matching the search' : ''} ` +
@@ -833,7 +899,7 @@ const chosen = ev => { const g = ev.target.closest && ev.target.closest('.band, 
 alluv.addEventListener('pointermove', ev => {
   const s = chosen(ev);
   light(s || state.pick);
-  if (s) showTip(heading(s), plural(enablers(s.p, s.o).length, 'resource', 'resources'), ev.clientX, ev.clientY); else hideTip();
+  if (s) showTip(heading(s), [plural(enablers(s.p, s.o).length, 'resource', 'resources')], ev.clientX, ev.clientY); else hideTip();
 });
 alluv.addEventListener('pointerleave', () => { hideTip(); light(state.pick); });
 // on the box, not the figure: a figure that listens for the focus becomes a stop of its own for the Tab key
@@ -849,9 +915,9 @@ function pick(s, focus = true) {
   const lists = ORIGINS.filter(o => !s.o || o === s.o).map(o => [o, enablers(s.p, o).sort(byName)]).filter(([, ns]) => ns.length);
   state.pick = state.last = s;
   state.sel = null;
-  $('panel').innerHTML = `<div class="p-head"><h2 id="p-name" tabindex="-1">${esc(heading(s))}</h2><button type="button" class="close" data-close aria-label="Close the details">×</button></div>` +
+  $('panel').innerHTML = `<div class="p-head"><h2 id="p-name" tabindex="-1">${parts(heading(s).map(esc))}</h2><button type="button" class="close" data-close aria-label="Close the details">×</button></div>` +
     `<p class="m">${plural(lists.reduce((k, [, ns]) => k + ns.length, 0), 'resource', 'resources')} whose FSR types enable ${s.p ? link(META.principleIri[s.p], s.p) : 'a FAIR principle'}</p>` +
-    lists.map(([o, ns]) => (s.o ? '' : `<h3>${esc(oName(o))} · ${ns.length}</h3>`) +
+    lists.map(([o, ns]) => (s.o ? '' : `<h3>${parts([esc(oName(o)), ns.length])}</h3>`) +
       `<ul class="rel">${ns.map(n => `<li><button type="button" data-key="${esc(n.key)}"><u>${esc(n.name)}</u></button></li>`).join('')}</ul>`).join('');
   $('panel').hidden = false;
   $('viz').classList.add('open');
@@ -860,6 +926,134 @@ function pick(s, focus = true) {
   light(s);
   if (focus) $('p-name').focus();
 }
+
+// The Network view: the resources of the timeline that have a relation to another of them, and those relations, drawn
+// by Cytoscape.js (cytoscape.min.js, published next to this page). A dot is a resource, in the colour of its lane as
+// in the timeline and with an area in proportion to its number of relations; a line is a relation, running from
+// the colour of one resource to that of the other. The layout is the library's own (cose, with weaker springs between
+// two much-related resources, so that these lie apart with the little-related ones around them), worked out once for
+// all resources that the timeline can show, from a fixed start in a fixed box of W by H units: the largest network
+// above, turned to lie along the width, the small groups in a row of ROW units below it. So it is the same at every visit
+// and on every screen; a filter hides dots and lines and moves none. Names and lines keep their size on screen at any
+// zoom (px) and dots grow with its square root (dot), so that zooming in parts them. A name shows where there is room
+// for it: from a zoom of HUBS screen pixels to a unit for a dot with NAMED relations or more and for one that a search
+// or a selection leaves lit, from NEAR for every dot. The view shows the whole network, or the selected resource with
+// its neighbours, at a zoom of FOCUS at most. A dot can be dragged: the dots it has a relation with come along by PULL
+// of its way and theirs by PULL of that, and on letting go every dot swings back to its own place on the library's own
+// spring, in SWING milliseconds. So a drag leaves the picture as it was.
+const net = $('net'), networkOn = () => $('v-network').checked;
+const N = {W: 1200, H: 600, ROW: 100, PAD: 24, NAMED: 6, HUBS: .6, NEAR: 1.4, FOCUS: 3, PULL: .5, SWING: 1500, SLOT: 64, GRID: 24};
+const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') / Math.sqrt(e.cy().zoom());
+let cy = null, drawn = null, moved = false, at = '';
+const naming = () => cy.nodes().forEach(n => n.toggleClass('named', cy.zoom() >= (n.data('many') >= N.NAMED || n.hasClass('lit') ? N.HUBS : N.NEAR)));
+const home = () => cy.nodes().stop().positions(n => n.scratch('_home'));
+function fit() {
+  home();   // the view is taken from the dots in their places, not in a swing
+  const me = cy.getElementById(state.sel || '').not('.off'), hood = me.closedNeighborhood();
+  cy.fit(me.nonempty() ? hood : cy.elements(':visible'), me.nonempty() ? 2 * N.PAD : N.PAD);
+  if (cy.zoom() > N.FOCUS) cy.zoom(N.FOCUS).center(hood);
+  at = me.id() || '';
+  moved = false;
+}
+function network() {
+  mark();
+  if (!window.cytoscape) {   // the library runs after this script: the page draws again when the document is ready
+    if (document.readyState !== 'loading') $('notes').textContent = 'The network is drawn by Cytoscape.js (cytoscape.min.js, published next to this page), which did not load.';
+    return;
+  }
+  // the resources of the timeline without a relation are there too, for the switch that shows them, by lane and name
+  const all = between(placed), many = {};
+  for (const l of all) for (const k of [l.src, l.dst]) many[k] = (many[k] || 0) + 1;
+  const lone = NODES.filter(n => placed(n) && !many[n.key]).sort((a, b) => laneIndex(a) - laneIndex(b) || byName(a, b));
+  const set = all.map(l => `${l.src} ${l.dst}`).join() + '|' + lone.map(n => n.key).join();
+  if (set !== drawn) {
+    drawn = set;
+    cy = cytoscape({
+      container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
+      // every dot starts at a place of its own, by its turn in the data, so that the layout leaves nothing to chance
+      elements: [...Object.keys(many).map((k, i) => ({
+          position: {x: N.W / 2 + 14 * Math.sqrt(i + .5) * Math.cos(i * 2.4), y: N.H / 2 + 14 * Math.sqrt(i + .5) * Math.sin(i * 2.4)},
+          data: {id: k, name: short(byKey[k]), many: many[k], size: 8 * Math.sqrt(many[k]), hue: HUE[origin(byKey[k].lane)]}})),
+        ...lone.map(n => ({data: {id: n.key, name: short(n), many: 0, size: 8 * Math.sqrt(.5), hue: HUE[origin(n.lane)], lone: true}})),
+        ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage}}))],
+      layout: {name: 'preset'},
+      style: [
+        {selector: 'node', style: {width: dot, height: dot, 'background-color': 'data(hue)', 'border-width': px(1.5), 'border-color': C.bg,
+          'font-family': C.sans, 'font-size': px(SCREEN.FS), color: C.ink, 'text-valign': 'top', 'text-margin-y': px(-2), 'text-outline-color': C.bg, 'text-outline-width': px(2), 'overlay-opacity': 0,
+          'z-index': 'data(many)', 'text-wrap': 'wrap', 'text-max-width': px(104)}},
+        {selector: 'node.named', style: {label: 'data(name)'}},
+        // a line runs from the colour of one resource to the colour of the other
+        {selector: 'edge', style: {'curve-style': 'straight', width: px(1.2), 'line-fill': 'linear-gradient', 'line-opacity': .55,
+          'line-gradient-stop-colors': e => [e.source().data('hue'), e.target().data('hue')], 'target-arrow-color': C.ink, 'arrow-scale': px(.3)}},
+        {selector: 'edge.lit', style: {'line-fill': 'solid', 'line-color': C.ink, 'line-opacity': 1}},
+        {selector: 'edge.lit[?lineage]', style: {'target-arrow-shape': 'triangle'}},
+        {selector: '.dim', style: {opacity: .16, 'text-opacity': 0}},
+        {selector: 'edge.dim', style: {opacity: .05}},
+        {selector: 'node.sel', style: {'border-color': C.ink, 'border-width': px(2.4)}},
+        {selector: '.off', style: {display: 'none'}},
+      ],
+    });
+    const [large] = cy.elements().components().sort((a, b) => b.length - a.length), cose = {name: 'cose', animate: false, randomize: false, fit: false,
+      nodeRepulsion: n => 15000 * n.data('many'), nodeOverlap: 20, idealEdgeLength: () => 60, edgeElasticity: e => 100 * (2 + Math.min(e.source().data('many'), e.target().data('many')) ** 2), gravity: 25, componentSpacing: 60};
+    if (large) {
+      // the largest network is laid out in a square, turned so that its longest direction lies along the width, and
+      // spread over the box above the row
+      large.layout({...cose, boundingBox: {x1: 0, y1: 0, w: N.W, h: N.W}}).run();
+      const ns = large.nodes(), sum = f => ns.reduce((s, n) => s + f(n.position()), 0), mx = sum(p => p.x) / ns.length, my = sum(p => p.y) / ns.length;
+      const th = Math.atan2(2 * sum(p => (p.x - mx) * (p.y - my)), sum(p => (p.x - mx) ** 2 - (p.y - my) ** 2)) / 2;
+      const to = ns.map(n => { const {x, y} = n.position(); return [(x - mx) * Math.cos(th) + (y - my) * Math.sin(th), (y - my) * Math.cos(th) - (x - mx) * Math.sin(th)]; });
+      const fill = (k, size) => { const v = to.map(p => p[k]), lo = Math.min(...v), d = Math.max(...v) - lo; return p => d ? (p[k] - lo) / d * size : size / 2; };
+      const fx = fill(0, N.W), fy = fill(1, N.H - N.ROW);
+      ns.positions((n, i) => ({x: fx(to[i]), y: fy(to[i])}));
+      // each small group on a circle of its own, in a row of slots, the largest first: a pair lies flat, and a larger
+      // group has its most related resource on top
+      const small = cy.elements().not(large).not('[?lone]').components().sort((a, b) => b.nodes().length - a.nodes().length), slot = Math.min(N.SLOT, N.W / small.length);
+      small.forEach((c, i) => {
+        const ns = c.nodes(), top = ns.toArray().indexOf(ns.max(n => n.data('many')).ele);
+        c.layout({name: 'circle', animate: false, fit: false, radius: N.SLOT / 4, startAngle: ns.length > 2 ? Math.PI * (1.5 - 2 * top / ns.length) : Math.PI,
+          boundingBox: {x1: (N.W - slot * small.length) / 2 + i * slot, y1: N.H - N.ROW * .7, w: slot, h: N.ROW * .7}}).run();
+      });
+    }
+    // the resources without a relation in rows of their own below
+    const per = Math.floor(N.W / N.GRID);
+    cy.nodes('[?lone]').positions((n, i) => ({x: (i % per + .5) * N.GRID, y: N.H + N.GRID * (1 + Math.floor(i / per))}));
+    // a dot that is caught takes the dots around it along from where they are, also while they still swing, as far as
+    // the filters show them; with the system setting for less motion all are back at once
+    let was;
+    cy.nodes().forEach(n => n.scratch('_home', {...n.position()}));
+    cy.on('grab', 'node', ev => { hideTip(); cy.nodes().stop(); was = {...ev.target.position()}; });
+    cy.on('drag', 'node', ev => {
+      const me = ev.target, {x, y} = me.position(), dx = x - was.x, dy = y - was.y, near = me.neighborhood('node').not('.off');
+      near.shift({x: N.PULL * dx, y: N.PULL * dy});
+      near.neighborhood('node').not('.off').not(near).not(me).shift({x: N.PULL ** 2 * dx, y: N.PULL ** 2 * dy});
+      was = {x, y};
+    });
+    cy.on('free', 'node', () => matchMedia('(prefers-reduced-motion: reduce)').matches ? home()
+      : cy.nodes().forEach(n => n.animate({position: n.scratch('_home')}, {duration: N.SWING, easing: 'spring(200, 10)'})));
+    cy.on('tap', 'node', ev => select(ev.target.id()));
+    // the cursor is set on the library's layers in the box: a change to the box itself is a new size to the library,
+    // and the view would be taken again in the middle of a drag
+    cy.on('mouseover', 'node', ev => { net.firstChild.style.cursor = 'pointer'; tipOf(byKey[ev.target.id()], ev.originalEvent); });
+    cy.on('mouseout', () => { net.firstChild.style.cursor = ''; hideTip(); });
+    cy.on('dragpan pinchzoom scrollzoom', () => { moved = true; });
+    cy.on('zoom', () => { cy.style().update(); naming(); });
+    // the details opened beside the box, or the window changed: the whole network again, unless the visitor moved it
+    // or holds a dot
+    cy.on('resize', () => moved || cy.$(':grabbed').nonempty() || fit());
+  }
+  // what the filters hide: a resource that is not shown, or that has no relation left to one that is
+  const lines = between(n => n.shown), on = new Set(lines.flatMap(l => [l.src, l.dst])), alone = $('t-lone').checked;
+  cy.nodes().forEach(n => n.toggleClass('off', !(on.has(n.id()) || alone && n.data('lone') && byKey[n.id()].shown)));
+  cy.resize();   // the box was hidden, or is new: the library measures it again
+  const dots = cy.nodes().not('.off').length;
+  net.dataset.nodes = dots;
+  net.dataset.links = lines.length;
+  net.setAttribute('aria-label', `Network of ${plural(dots, 'resource', 'resources')} of the timeline, linked by ${plural(lines.length, 'relation', 'relations')}.`);
+  notes();
+  paint();
+  fit();   // choosing the view or a filter shows the whole network again, or the selected resource
+}
+for (const e of document.querySelectorAll('#how-net .dot')) e.style.background = HUE[e.dataset.o];
 
 // The list: the resources that pass the filters and match the search, sortable by any column.
 const COLS = [
@@ -891,6 +1085,7 @@ function table() {
     th.querySelector('span').textContent = i === state.col ? (state.dir > 0 ? ' ↑' : ' ↓') : '';
   });
   $('tbody').innerHTML = rows.map(n => `<tr${rowAttr(n)}>` + COLS.map((k, i) => i ? `<td>${k.c(n)}</td>` : `<th scope="row">${k.c(n)}</th>`).join('') + '</tr>').join('');
+  $('list').dataset.nodes = rows.length;
   $('cap').textContent = [(rows.length === NODES.length ? `All ${NODES.length} resources,` : `${rows.length} of ${NODES.length} resources match the search and filters;`) +
     ` sorted by ${col.by || col.t.replace(/^[A-Z](?=[a-z])/, s => s.toLowerCase())}${state.dir < 0 ? ', descending' : ''}.`, offText(rows), 'Sort by clicking a column heading.'].filter(Boolean).join(' ');
 }
@@ -899,19 +1094,20 @@ function header() {
   document.title = $('title').textContent = META.title;
   $('lic').innerHTML = link(META.license.url, META.license.name);
   const fs = (META.sources || {}).fairsharing, fip = Object.values(FIPS)[0] || {};
-  $('meta').innerHTML = [plural(NODES.length, 'resource', 'resources'), `version <span class="num" id="version">${esc(META.version)}</span>`,
-    META.dateModified && `last updated <span class="num">${esc(META.dateModified)}</span>`,
-    // each source links to itself: the FAIRsharing collection, and the nanopublication of each FIP that was read
-    fs && fs.retrieved && `${link(META.collection, 'FAIRsharing resources')} retrieved <span class="num">${esc(String(fs.retrieved).slice(0, 10))}</span>`,
-    fip.retrieved && `FIP declarations (${Object.keys(FIPS).filter(k => byKey[k]).map(k => link(byKey[k].url, short(byKey[k]))).join(', ')}) ` +
-      `retrieved <span class="num">${esc(fip.retrieved)}</span>`].filter(Boolean).join(' · ');
+  const doi = META.doi ? (isUrl(META.doi) ? META.doi : 'https://doi.org/' + META.doi) : '';   // of all versions
+  $('pill').textContent = `v${META.version}`;
+  if (doi) $('pill').href = doi;
+  $('meta').textContent = plural(NODES.length, 'resource', 'resources');
+  // the version and what it read are told in About, each FIP linking to the nanopublication that was read
+  $('version').innerHTML = link(doi, META.version);
+  $('updated').textContent = META.dateModified || '';
   $('fs-read').textContent = String((fs || {}).retrieved || '').slice(0, 10);
+  $('fip-src').innerHTML = Object.keys(FIPS).filter(k => byKey[k]).map(k => link(byKey[k].url, short(byKey[k]))).join(', ');
   $('fip-read').textContent = fip.retrieved || '';
   $('onto').innerHTML = fip.ontology ? link(META.ontologyIri, fip.ontology) : '';
   // the citation as Zenodo gives it: Authors (year). Title (Version) [Dataset]. Zenodo. DOI. The DOI is that of all
-  // versions until Zenodo, asked when the page opens, names the DOI and the year of the version shown, to which the
-  // version above then links too: Zenodo gives a version its DOI when it archives the release, after the page is built.
-  const doi = META.doi ? (isUrl(META.doi) ? META.doi : 'https://doi.org/' + META.doi) : '';
+  // versions, to which the version above links too, until Zenodo, asked when the page opens, names the DOI and the year
+  // of the version shown: Zenodo gives a version its DOI when it archives the release, after the page is built.
   const cite = (where, url, year = String(META.dateModified || '').slice(0, 4) || new Date().getFullYear()) => {
     $('cite').innerHTML = `${esc(META.authors)} (${esc(year)}). ${esc(META.title)} (Version ${esc(META.version)}) [Dataset]. ${where}. ${link(url, url)}`;
   };
@@ -923,8 +1119,11 @@ function header() {
       if (!hit) return;
       cite('Zenodo', 'https://doi.org/' + hit.doi, (hit.metadata.publication_date || '').slice(0, 4) || undefined);
       $('version').innerHTML = link('https://doi.org/' + hit.doi, META.version);
+      $('pill').href = 'https://doi.org/' + hit.doi;
     }).catch(() => {});   // offline, or no answer: the DOI of all versions stays
-  $('repo').innerHTML = `Repository: ${link(META.repo, 'GitHub')}`;
+  // the source code behind GitHub's mark (Octicons mark-github-16, MIT)
+  $('repo').innerHTML = `<a class="mark" href="${esc(META.repo)}" target="_blank" rel="noopener" title="Source code on GitHub" aria-label="Source code on GitHub">` +
+    '<svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg></a>';
   $('lane-defs').innerHTML = [...META.lanes, ...META.creatorLanes].map(l => `<dt>${esc(l)}</dt><dd>${esc(LANE_DEF[l])}</dd>`).join('');
   if (isUrl(META.collection)) $('coll').href = META.collection;
 }
@@ -962,12 +1161,13 @@ for (const s of META.sourceList) $('f-src').append(new Option(s));
 $('f-type').addEventListener('change', ev => { state.type = ev.target.value; render(); });
 $('f-sub').addEventListener('change', ev => { state.sub = ev.target.value; render(); });
 $('f-src').addEventListener('change', ev => { state.src = ev.target.value; render(); });
-['t-links', 't-fip'].forEach(id => $(id).addEventListener('change', render));
+$('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
+['t-links', 't-fip', 't-lone'].forEach(id => $(id).addEventListener('change', render));
 $('f-mode').addEventListener('change', render);
 $('view').addEventListener('change', () => { alluv.parentNode.scrollLeft = 0; render(); });   // a new view starts at its left
 // the skip links lead to the list, a view of its own
 for (const a of document.querySelectorAll('.skip')) a.addEventListener('click', () => { $('v-list').checked = true; render(); });
-$('q').addEventListener('input', ev => {   // the timeline dims what does not match; the FER typology counts what does
+$('q').addEventListener('input', ev => {   // the timeline and the network dim what does not match; the FER typology counts what does
   state.q = ev.target.value.toLowerCase().split(/\s+/).filter(Boolean);
   if (typologyOn()) return render();
   paint(); table(); notes();
@@ -1003,24 +1203,27 @@ $('b-print').addEventListener('click', () => {
 
 function render() {
   hideTip();
-  $('f-tox').querySelectorAll('.chip').forEach(c => { c.hidden = !laneNames().includes(c.dataset.lane); });
+  $('f-tox').querySelectorAll('.chip[data-lane]').forEach(c => { c.hidden = !laneNames().includes(c.dataset.lane); });
   // closed, the fold still says how many of its filters hide resources
-  const set = [...$('more').querySelectorAll('input')].filter(i => i.checked !== i.defaultChecked && !i.closest('[hidden]')).length;
+  const set = [...$('more').querySelectorAll('input[type=checkbox]')].filter(i => i.checked !== i.defaultChecked && !i.closest('[hidden]')).length;
   $('more-n').textContent = set ? ` (${set} active)` : '';
   // one view at a time: a figure with its note, the list, or the text about the data, which nothing filters
-  const view = document.querySelector('#view :checked').value, timeline = view === 'timeline', on = typologyOn();
+  const view = document.querySelector('#view :checked').value, timeline = view === 'timeline', on = typologyOn(), web = networkOn();
   fig.toggleAttribute('hidden', !timeline);
   alluv.toggleAttribute('hidden', !on);
-  $('viz').hidden = $('notes').hidden = !timeline && !on;
+  net.hidden = $('how-net').hidden = !web;
+  $('viz').hidden = $('notes').hidden = !timeline && !on && !web;
   $('list').hidden = view !== 'resources';
   $('about').hidden = view !== 'about';
-  document.querySelector('.controls').hidden = view === 'about';
   $('b-export').parentNode.hidden = !timeline && !on;   // the exports are of the figure in view,
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
-  for (const e of [$('how'), $('f-mode'), $('t-links').parentNode, $('t-fip').parentNode]) e.hidden = !timeline;
-  if (timeline) draw(); else if (on) alluvial(); else mark();
+  for (const e of [$('how'), $('t-links').parentNode, $('t-fip').parentNode]) e.hidden = !timeline;
+  $('t-lone').parentNode.hidden = !web;
+  if (timeline) draw(); else if (on) alluvial(); else if (web) network(); else mark();
   table();
+  const k = (e, links) => parts([metric(+e.dataset.nodes, 'resource', 'resources'), links && metric(+e.dataset.links, 'relation', 'relations')]);
+  $('count').innerHTML = timeline ? k(fig, true) : web ? k(net, true) : on ? k(alluv) : view === 'resources' ? k($('list')) : '';
   if (state.sel && !byKey[state.sel].pass) closePanel();   // a filter hid the selected resource: undim the figure
   if (state.pick) on ? pick(state.pick, false) : closePanel();   // what was chosen keeps its panel, with its resources now
 }
@@ -1033,6 +1236,7 @@ if (Object.hasOwn(byKey, hash)) select(hash);
 else if (term && $('dict').contains(term)) { $('v-about').checked = term.closest('details').open = true; render(); term.scrollIntoView(); }
 else if (view) { view.checked = true; render(); }
 addEventListener('pageshow', ev => ev.persisted || render());   // a return by the history restores the controls after this script ran
+addEventListener('DOMContentLoaded', () => networkOn() && render());   // Cytoscape.js has run by now: the network, when the page opens on it
 </script>
 </body>
 </html>

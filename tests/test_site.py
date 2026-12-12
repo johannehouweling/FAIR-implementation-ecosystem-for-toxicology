@@ -1,5 +1,6 @@
 """Tests of fairtox.site: the dashboard, the published dataset and its terms."""
 import csv
+import hashlib
 import io
 import json
 import pathlib
@@ -35,13 +36,15 @@ class SiteTest(TempDir):
         self.assertEqual((meta.get('fairPublished'), (meta.get('license') or {}).get('name')),
                          (model.FAIR_PUBLISHED, model.LICENSE['name']))
         self.assertIn(str(model.FAIR_PUBLISHED), dict((f, d) for f, d, v in site.FIELDS)['buildsOnFair'])
-        self.assertNotIn('FAIR principles published, 2016', html)   # the marker is drawn from META.fairPublished
+        self.assertNotIn('FAIR principles, 2016', html)   # the marker is drawn from META.fairPublished
         # the FER typology view draws the model's principles, each named by the FSR types that enable it alone
         self.assertEqual({g: list(ps) for g, ps in meta['principles'].items()}, model.PRINCIPLES)
         self.assertEqual(meta['principles']['Findable']['F4'], ['Registry'])
-        for code in ('const fair = META.fairPublished;', '`FAIR principles published, ${fair}`',
+        for code in ('const fair = META.fairPublished;', '`FAIR principles, ${fair}`',
                      "$('lic').innerHTML = link(META.license.url, META.license.name);",
-                     'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"'):
+                     'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
+                     'value="network"', '> Network</label>', '<div id="net" ',
+                     '<script src="cytoscape.min.js" defer></script>'):
             self.assertIn(code, html)
 
     def test_the_page_counts_principles_as_the_figure_script_does(self):
@@ -67,6 +70,60 @@ class SiteTest(TempDir):
             browser.close()
         self.assertEqual(got, want)
         self.assertEqual(want['F4']['Toxicology'], 1)
+
+    def test_the_build_ships_cytoscape_as_released(self):
+        # dist/cytoscape.min.js of cytoscape 3.35.0 as the npm registry publishes it (MIT), which draws the Network
+        # view: a newer release replaces the file and this checksum together
+        self.build()
+        lib = pathlib.Path(self.path('site'), 'cytoscape.min.js').read_bytes()
+        self.assertEqual(hashlib.sha256(lib).hexdigest(),
+                         '71fa9ebec21a7ca2c40cff6aacc30d1f6464e363662ad4b2c197e1adc770cd94')
+
+    def test_the_network_draws_the_relations_between_the_resources_of_the_figure(self):
+        # run in a browser: the Network view draws each relation whose two resources the figure draws
+        # (model.in_figure) and no other, with the Cytoscape.js the build ships, and places the resources alike
+        # whatever the width of the window; a resource that is dragged takes its neighbour along and both come back
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest('needs the figures group and Google Chrome: uv sync --all-groups')
+        doc = fixture()
+        next(r for r in doc['hasPart'] if r['key'] == 'oecd_gd')['qualifiedRelation'] = [
+            {'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}]
+        self.build(doc)
+        doc = model.normalise(doc)
+        drawn = {r['key'] for r in doc['hasPart'] if model.in_figure(r)}   # ctd and oecd_gd; not exo, exposome only
+        want = sorted([x['target'], x['subject']] for x in model.relation_rows(doc)
+                      if {x['target'], x['subject']} <= drawn)
+        self.assertEqual(want, [['ctd', 'oecd_gd']])                        # ctd implements exo stays out
+        address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#network'
+        got = []
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel='chrome')
+            for width in (1440, 800):
+                page = browser.new_page(offline=True, viewport={'width': width, 'height': 900})
+                page.goto(address)
+                page.wait_for_function('cy && cy.nodes().length')
+                got.append(page.evaluate(
+                    '({version: cytoscape.version, at: cy.nodes().map(n => [n.id(), n.position()]), lines: '
+                    'cy.edges(":visible").map(e => [e.data("source"), e.data("target")]).sort()})'))
+            places = 'cy.nodes().map(n => [n.id(), Math.round(n.position().x), Math.round(n.position().y)])'
+            box = page.locator('#net').bounding_box()
+            dot = page.evaluate('cy.nodes()[0].renderedPosition()')
+            x, y = box['x'] + dot['x'], box['y'] + dot['y']
+            before = page.evaluate(places)
+            page.mouse.move(x, y)
+            page.mouse.down()
+            page.mouse.move(x + 60, y + 40, steps=6)
+            dragged = page.evaluate(places)
+            page.mouse.up()
+            page.wait_for_timeout(2500)
+            after, selected = page.evaluate(places), page.evaluate('state.sel')
+            browser.close()
+        self.assertEqual((got[0]['version'], got[0]['lines']), ('3.35.0', want))
+        self.assertEqual(got[0]['at'], got[1]['at'])
+        self.assertTrue(all(a[1:] != b[1:] for a, b in zip(before, dragged)), (before, dragged))   # both moved
+        self.assertEqual((after, selected), (before, None))                                       # and are back; no click
 
     def test_public_build_holds_included_resources_only(self):
         doc = fixture()
@@ -123,13 +180,15 @@ class SiteTest(TempDir):
         rows = {r['key']: r for r in csv.DictReader(io.StringIO(text['resources.csv']))}
         self.assertEqual((rows['ctd']['creatorType'], rows['oecd_gd']['buildsOnFair'], rows['ctd']['buildsOnFair']),
                          ('Wet-lab research; In silico research', 'True', 'False'))
-        # the two-option layout toggle, the creator lanes, and italics from buildsOnFair rather than the origin
-        self.assertIn('<legend>Toxicology lanes</legend>', html)
+        # the two-option layout toggle and the creator lanes; building on FAIR is in the details, no label in italics
+        self.assertIn('<fieldset id="f-mode" class="mode"><legend class="sr">Toxicology lanes by</legend>', html)
         self.assertEqual(len(re.findall(r'<input type="radio" name="mode"', html)), 2)
         for name in ('checked> Phase</label>', 'Creator', *model.CREATOR_LANE_DEF):
             self.assertIn(name, html)
-        self.assertRegex(html, r'const italic = n => n\.buildsOnFair\b')
-        self.assertIn('label: toxicology resource building on FAIR', html)
+        self.assertRegex(html, r'const builds = n => n\.buildsOnFair\b')
+        self.assertIn("row('Builds on FAIR', builds(n) && 'Yes')", html)
+        for gone in ('slant', 'label: toxicology resource building on FAIR', 'Its label is in italics'):
+            self.assertNotIn(gone, html)
         for name, t in text.items():   # no single stakeholder field is left, and no "intended use" or "main use"
             self.assertNotRegex(t, r'(?i)\bstakeholder\b|intended use|main use', name)
             self.assertNotIn('Toxicology building on FAIR', t, name)
@@ -164,9 +223,9 @@ class SiteTest(TempDir):
         for text in ('Generic infrastructure', 'Life sciences infrastructure', 'Data generation', 'Data integration',
                      'Regulatory assessment', 'Year first published',
                      'Before 2000', 'window.publicationSVG', '183mm', 'Data dictionary',
-                     'as required by the FAIRsharing data they include', 'Toxicology lanes', '> Phase</label>',
+                     'Data and figures', 'with Creator chosen under Filters', '> Phase</label>',
                      'assigned to the earliest data life-cycle phase they act on', "row('Phase'", "row('Span'",
-                     "{t: 'Span'", "{t: 'FSR type'", 'FIP declarations', 'All sources',
+                     "{t: 'Span'", "{t: 'FSR type'", 'FIP declarations', '>Sources</option>',
                      'Magagna et al. 2024, CEUR-WS Vol-3882', 'are read when the page is built',
                      *model.CREATOR_LANE_DEF):
             self.assertIn(text, html, text)
