@@ -295,7 +295,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <label><input class="sr" type="radio" name="view" value="about" id="v-about"> About</label>
   </fieldset>
   <div class="local" role="group" aria-label="View options">
-    <select id="t-group" aria-label="Group the network by" data-tooltip="Draws the resources of each origin near a place of their own, in a row from left to right; their relations still pull them together"><option value="">Ungrouped</option><option value="origin" selected>By origin</option></select>
+    <select id="t-group" aria-label="Group the network by" data-tooltip="Draws the resources of each origin near a place of their own, in a row from left to right; their relations still pull them together"><option value="">Ungrouped</option><option value="origin">By origin</option></select>
     <label class="chip"><input type="checkbox" id="t-links" checked> Show relations</label>
     <label class="chip"><input type="checkbox" id="t-fip"> FIP declarations</label>
     <label class="chip" data-tooltip="Also the resources of the timeline that have no relation to another one, in rows below the network"><input type="checkbox" id="t-lone"> Isolated</label>
@@ -1813,6 +1813,11 @@ for (const d of document.querySelectorAll('.menu')) d.addEventListener('keydown'
   if (ev.key !== 'Escape' || !d.open) return;
   ev.stopPropagation(); hideTip(); d.open = false; d.firstChild.focus();
 });
+// the FIP declarations are off when the timeline opens and on when the Relations view does; each view keeps its own
+// setting from then on
+const fipIn = {timeline: false, relations: true};
+let fipView = null;
+$('t-fip').addEventListener('change', () => { fipIn[fipView] = $('t-fip').checked; });
 $('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
 ['t-fip', 't-lone', 't-group'].forEach(id => $(id).addEventListener('change', render));
 $('t-links').addEventListener('change', () => {
@@ -1882,6 +1887,7 @@ function render() {
   for (const [id, set, , many] of MENUS) $(`${id}-v`).textContent = set.size > 1 ? `${set.size} ${many}` : capital([...set][0] || many);
   // one view at a time: a figure with its note, the list, or the text about the data, which nothing filters
   const view = document.querySelector('#view :checked').value, timeline = view === 'timeline', on = typologyOn(), web = networkOn();
+  if (view in fipIn && view !== fipView) { fipView = view; $('t-fip').checked = fipIn[view]; }
   $('more-b').hidden = $('more').hidden = view === 'about';
   const restoreNetwork = web && net.hidden;
   fig.toggleAttribute('hidden', !timeline);
