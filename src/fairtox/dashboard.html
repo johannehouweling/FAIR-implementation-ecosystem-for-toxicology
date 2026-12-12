@@ -182,6 +182,7 @@ button.btn:hover { border-color: var(--ink); }
     <div class="figure"><svg id="fig" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Timeline of the FAIR implementation ecosystem for toxicology"></svg><svg id="alluvial" xmlns="http://www.w3.org/2000/svg" role="group" hidden></svg></div>
     <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
   </div>
+  <p class="notes" id="count" aria-live="polite"></p>
   <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
@@ -630,11 +631,11 @@ function printFigure() {
 }
 window.publicationSVG = () => printFigure().svg;
 
-function notes() {
+function notes() {   // the counts on a line of their own under the timeline, then what it does not draw
   const hits = NODES.filter(n => n.pass && matches(n)).length;
-  $('notes').textContent = [`${plural(+fig.dataset.nodes, 'resource', 'resources')} and ${plural(+fig.dataset.links, 'relation', 'relations')} in the timeline` +
-    (state.q.length ? `; ${plural(hits, 'resource matches', 'resources match')} the search.` : '.'), offText(NODES.filter(n => n.pass)), 'Select a resource for its details and relations.']
-    .filter(Boolean).join(' ');
+  $('count').textContent = [plural(+fig.dataset.nodes, 'resource', 'resources'), +fig.dataset.links && plural(+fig.dataset.links, 'relation', 'relations')]
+    .filter(Boolean).join(', ') + (state.q.length ? `; ${plural(hits, 'matches', 'match')} the search` : '');
+  $('notes').textContent = [offText(NODES.filter(n => n.pass)), 'Select a resource for its details and relations.'].filter(Boolean).join(' ');
 }
 
 // With the relations switched off, a selection redraws the timeline, which then draws the selected resource's relations.
@@ -904,12 +905,13 @@ function header() {
   document.title = $('title').textContent = META.title;
   $('lic').innerHTML = link(META.license.url, META.license.name);
   const fs = (META.sources || {}).fairsharing, fip = Object.values(FIPS)[0] || {};
-  $('meta').innerHTML = [plural(NODES.length, 'resource', 'resources'), `version <span class="num" id="version">${esc(META.version)}</span>`,
-    META.dateModified && `last updated <span class="num">${esc(META.dateModified)}</span>`,
+  // one sentence: the dataset, then each source it was read from
+  $('meta').innerHTML = [[plural(NODES.length, 'resource', 'resources'), `version <span class="num" id="version">${esc(META.version)}</span>`,
+    META.dateModified && `last updated <span class="num">${esc(META.dateModified)}</span>`].filter(Boolean).join(', '),
     // each source links to itself: the FAIRsharing collection, and the nanopublication of each FIP that was read
     fs && fs.retrieved && `${link(META.collection, 'FAIRsharing resources')} retrieved <span class="num">${esc(String(fs.retrieved).slice(0, 10))}</span>`,
     fip.retrieved && `FIP declarations (${Object.keys(FIPS).filter(k => byKey[k]).map(k => link(byKey[k].url, short(byKey[k]))).join(', ')}) ` +
-      `retrieved <span class="num">${esc(fip.retrieved)}</span>`].filter(Boolean).join(' · ');
+      `retrieved <span class="num">${esc(fip.retrieved)}</span>`].filter(Boolean).join('; ') + '.';
   $('fs-read').textContent = String((fs || {}).retrieved || '').slice(0, 10);
   $('fip-read').textContent = fip.retrieved || '';
   $('onto').innerHTML = fip.ontology ? link(META.ontologyIri, fip.ontology) : '';
@@ -1023,7 +1025,7 @@ function render() {
   $('b-export').parentNode.hidden = !timeline && !on;   // the exports are of the figure in view,
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
-  for (const e of [$('how'), $('f-mode'), $('t-links').parentNode, $('t-fip').parentNode]) e.hidden = !timeline;
+  for (const e of [$('count'), $('how'), $('f-mode'), $('t-links').parentNode, $('t-fip').parentNode]) e.hidden = !timeline;
   if (timeline) draw(); else if (on) alluvial(); else mark();
   table();
   if (state.sel && !byKey[state.sel].pass) closePanel();   // a filter hid the selected resource: undim the figure
