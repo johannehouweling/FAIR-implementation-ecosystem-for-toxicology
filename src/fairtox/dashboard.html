@@ -212,7 +212,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
   </div>
   <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations.</p>
-  <p class="notes" id="how-net" hidden>Related resources lie close together<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. Outlined dots are the FAIR Implementation Profiles (FIPs); with FIP declarations on, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
+  <p class="notes" id="how-net" hidden>Related resources lie close together<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
   <section id="list" class="list" tabindex="-1" aria-labelledby="list-h">
@@ -989,8 +989,8 @@ function network() {
     const keys = [...Object.keys(many), ...lone.map(n => n.key)], across = k => 8 * Math.sqrt(many[k] || .5);
     cy = cytoscape({
       container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
-      elements: [...keys.map((k, i) => ({position: start(i), classes: fips.has(k) ? 'fip' : '',
-          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: across(k), hue: HUE[origin(byKey[k].lane)], lone: !many[k]}})),
+      elements: [...keys.map((k, i) => ({position: start(i),
+          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: across(k), hue: HUE[origin(byKey[k].lane)], lone: !many[k], fip: fips.has(k)}})),
         ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage}})),
         ...decls.map(d => ({data: {source: d.src, target: d.dst}, classes: 'decl'}))],
       layout: {name: 'preset'},
@@ -999,7 +999,8 @@ function network() {
           'font-family': C.sans, 'font-size': px(SCREEN.FS), color: C.ink, 'text-valign': 'top', 'text-margin-y': px(-2), 'text-outline-color': C.bg, 'text-outline-width': px(2), 'overlay-opacity': 0,
           'z-index': 'data(many)', 'text-wrap': 'wrap', 'text-max-width': px(104)}},
         {selector: 'node.named', style: {label: 'data(name)'}},
-        // a FAIR Implementation Profile is a ring, always named, and what it declares is a dotted line
+        // with the declarations shown, a FAIR Implementation Profile is a ring, always named, and what it declares is a
+        // dotted line
         {selector: 'node.fip', style: {'background-color': C.bg, 'border-color': 'data(hue)', 'border-width': px(3.5), label: 'data(name)', 'font-weight': 600, 'z-index': 1000}},   // above every dot, which stacks by its relations
         // a line runs from the colour of one resource to the colour of the other
         {selector: 'edge', style: {'curve-style': 'straight', width: px(1.2), 'line-fill': 'linear-gradient', 'line-opacity': .55,
@@ -1122,6 +1123,7 @@ function network() {
   for (const d of declared) on.add(d.src).add(d.dst);
   cy.nodes().forEach(n => n.toggleClass('off', !(on.has(n.id()) || alone && n.data('lone') && byKey[n.id()].shown)));
   cy.edges('.decl').toggleClass('off', !declOn);
+  cy.nodes('[?fip]').toggleClass('fip', declOn);
   cy.resize();   // the box was hidden, or is new: the library measures it again
   const dots = cy.nodes().not('.off').length;
   net.dataset.nodes = dots;
