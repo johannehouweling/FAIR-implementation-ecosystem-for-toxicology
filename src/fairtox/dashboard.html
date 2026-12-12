@@ -97,6 +97,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #fig .lane-choice:focus-visible text { stroke: var(--ink-2); stroke-width: .5px; }
 #fig .lane-choice:focus-visible .lane-bar { stroke-width: 12px; }
 #fig .lane-choice.dim text { fill: var(--ink-2); }
+#fig .lane-choice[data-kind=type]:hover text, #fig .lane-choice[data-kind=type].active text, #fig .lane-choice[data-kind=type].active > :not(text, .hit) { fill: var(--ink); }
+#fig .lane-choice[data-kind=type].dim > :not(text, .hit) { opacity: .3; }
 #fig .lane-bar.dim { opacity: .16; }
 #fig .boundary { cursor: pointer; }
 #fig .boundary:focus, #fig .boundary:focus-visible { outline: none; }
@@ -604,7 +606,12 @@ const matches = n => state.q.every(w => hay[n.key].includes(w));
 const mark = () => { for (const n of NODES) { n.pass = passes(n); n.shown = n.pass && placed(n); } };
 // the relations between two resources that both are ok: what the timeline and the network draw of what is shown
 const between = ok => LINKS.filter(l => [l.src, l.dst].every(k => byKey[k] && ok(byKey[k])));
-const selectedBy = (n, choices) => choices.has(`lane:${laneOf(n)}`) || choices.has(`origin:${origin(laneOf(n))}`);
+// chosen: in a chosen lane or origin, when one is chosen, and of a chosen type, when one is chosen in the key
+const selectedBy = (n, choices) => {
+  const types = [...choices].filter(c => c.startsWith('type:')).length;
+  return choices.size > 0 && (types === choices.size || choices.has(`lane:${laneOf(n)}`) || choices.has(`origin:${origin(laneOf(n))}`)) &&
+    (!types || choices.has(`type:${kind(n)}`));
+};
 let laneReveal = [];
 function clearLaneReveal() {
   for (const a of laneReveal) a.cancel();
@@ -886,11 +893,13 @@ function figure(G, svg) {
   const step = 16 * u, mid = G.SMALL * .35;
   let lx = x0, ly = yTitle + G.SMALL * 2.2 + 8 * u;
   const row = () => { lx = x0; ly += G.SMALL * 1.7 + 4 * u; };
-  const item = (w, sym, s) => {
+  const item = (w, sym, s, parent = svg) => {
     const tw = textWidth(s, G.SMALL);
     if (lx > x0 && lx + w + 6 * u + tw > G.W - G.RIGHT) row();
-    sym(lx, ly - mid);
-    text(lx + w + 6 * u, ly, G.SMALL, s, {fill: C.ink2});
+    // a choice is hit anywhere on its symbol, its label or the gap between them
+    if (parent !== svg) el('rect', {class: 'hit', x: lx - 3 * u, y: ly - G.SMALL - 2 * u, width: w + tw + 12 * u, height: G.SMALL + 6 * u, fill: 'transparent'}, parent);
+    sym(lx, ly - mid, parent);
+    text(lx + w + 6 * u, ly, G.SMALL, s, {fill: C.ink2}, parent);
     lx += w + 6 * u + tw + step;
   };
   const sample = arrowed => (x, y) => {   // the two kinds of line as drawn: the arrow, and a light line in the four tints
@@ -899,10 +908,11 @@ function figure(G, svg) {
     el('path', {d: `M${x} ${y}H${end - a / 2}`, stroke: ARROW, 'stroke-width': sw * 1.2}, svg);
     arrow(end, y, svg);
   };
-  for (const [k, name] of TYPES) item(2 * G.R, (x, y) => {
-    const s = shape(k, x + G.R, y, G.R, svg);
+  // a type in the key is chosen as a lane name is: it highlights the resources of that type
+  for (const [k, name] of TYPES) item(2 * G.R, (x, y, p) => {
+    const s = shape(k, x + G.R, y, G.R, p);
     s.setAttribute('fill', C.ink2); s.setAttribute('stroke', C.bg); s.setAttribute('stroke-width', G.RING_W);
-  }, name);
+  }, name, laneChoice('type', k, svg));
   lx += step;
   item(textWidth('†', G.SMALL), (x, y) => text(x, y + mid, G.SMALL, '†', {fill: C.ink2}), 'No longer maintained');
   item(28 * u, sample(true), 'Within toxicology: points to the resource that builds on or uses the other');
@@ -948,7 +958,7 @@ function notes() {   // under the figure in view, the timeline or the network
   const hits = NODES.filter(n => n.pass && matches(n)).length, match = state.q.length ? `${plural(hits, 'resource matches', 'resources match')} the search.` : '';
   const seen = plural(NODES.filter(n => n.shown).length, 'resource', 'resources'), k = +net.dataset.nodes, more = 'Select a resource for its details.';
   const boundary = state.boundary && !fig.hidden ? `${plural(+fig.dataset.crossingLines, 'relation crosses', 'relations cross')} this boundary, involving ${plural(+fig.dataset.crossingNodes, 'resource', 'resources')}. Select the boundary again or press Escape to clear.` : '';
-  const lanes = state.selectedLanes.size && !fig.hidden ? `${plural(+fig.dataset.selectedLaneNodes, 'resource highlighted', 'resources highlighted')} in the selected lanes. Select a label again to remove it or press Escape to clear.` : '';
+  const lanes = state.selectedLanes.size && !fig.hidden ? `${plural(+fig.dataset.selectedLaneNodes, 'resource highlighted', 'resources highlighted')}. Select a label again to remove it or press Escape to clear.` : '';
   $('notes').textContent = (!networkOn() ? [match, boundary, lanes, offText(NODES.filter(n => n.pass)), more]
     : k ? [match]   // what the network draws is counted in its corner
     : [`None of the ${seen} in the timeline has a relation to another of them.`]).filter(Boolean).join(' ');
@@ -972,14 +982,16 @@ function paint(animateNetwork = networkOn()) {
   fig.dataset.crossingLines = crossingLines;
   const lit = k => matches(byKey[k]) && (boundary ? crossing.has(k) : state.selectedLanes.size ? selectedBy(byKey[k], state.selectedLanes) : !sel || near.has(k));
   fig.dataset.selectedLaneNodes = [...fig.querySelectorAll('.node')].filter(g => lit(g.dataset.key)).length;
+  // a choice dims the other choices of its kind: the lanes and origins, or the types in the key
+  const types = [...state.selectedLanes].filter(c => c.startsWith('type:')), places = [...state.selectedLanes].filter(c => !types.includes(c));
   fig.querySelectorAll('.lane-choice').forEach(g => {
     const active = state.selectedLanes.has(`${g.dataset.kind}:${g.dataset.name}`);
     g.classList.toggle('active', active);
-    g.classList.toggle('dim', state.selectedLanes.size > 0 && !active);
+    g.classList.toggle('dim', (g.dataset.kind === 'type' ? types : places).length > 0 && !active);
     g.setAttribute('aria-checked', String(active));
   });
   fig.querySelectorAll('.lane-bar').forEach(g => {
-    const active = !state.selectedLanes.size || [...state.selectedLanes].some(choice => {
+    const active = !places.length || places.some(choice => {
       const [kind, name] = choice.split(':');
       return g.dataset.name === (kind === 'origin' ? name : origin(name));
     });
@@ -1828,7 +1840,7 @@ function svgText() {  // the screen figure in view as drawn, without the search 
   const cur = typologyOn() ? alluv : fig, svg = cur.cloneNode(true), box = cur.viewBox.baseVal;
   svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
   svg.querySelectorAll('[style]').forEach(e => e.removeAttribute('style'));
-  svg.querySelectorAll('.boundary-hit').forEach(e => e.remove());
+  svg.querySelectorAll('.boundary-hit, .hit').forEach(e => e.remove());
   svg.querySelectorAll('.boundary').forEach(e => { e.removeAttribute('class'); e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-pressed'); });
   svg.querySelectorAll('.lane-choice').forEach(e => { e.removeAttribute('class'); e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-checked'); });
   svg.querySelectorAll('.lane-bar').forEach(e => e.removeAttribute('class'));
