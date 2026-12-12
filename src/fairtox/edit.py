@@ -143,7 +143,7 @@ def serve(build, by, port, outdir='build/edit'):
 
     page(build, outdir)
     with http.server.ThreadingHTTPServer(('127.0.0.1', port), Handler) as server:
-        print(f'http://127.0.0.1:{port}/#network (Ctrl+C stops)', flush=True)
+        print(f'http://127.0.0.1:{port}/#relations (Ctrl+C stops)', flush=True)
         try:
             server.serve_forever()
         except KeyboardInterrupt:

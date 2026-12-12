@@ -43,7 +43,7 @@ class SiteTest(TempDir):
         for code in ('const fair = META.fairPublished;', '`FAIR principles, ${fair}`',
                      "$('lic').innerHTML = link(META.license.url, META.license.name);",
                      'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
-                     'value="network"', '> Network</label>', '<div id="net" ',
+                     'value="relations"', '> Relations</label>', '> Show relations</label>', '<div id="net" ',
                      '<script src="cytoscape.min.js" defer></script>'):
             self.assertIn(code, html)
 
@@ -96,7 +96,7 @@ class SiteTest(TempDir):
         want = sorted([x['target'], x['subject']] for x in model.relation_rows(doc)
                       if {x['target'], x['subject']} <= drawn)
         self.assertEqual(want, [['ctd', 'oecd_gd']])                        # ctd implements exo stays out
-        address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#network'
+        address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#relations'
         got = []
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')
@@ -219,7 +219,7 @@ class SiteTest(TempDir):
     def test_build_follows_the_journal_figure_rules(self):
         # Scientific Data: white only, one sans-serif face, sentence-case labels, the 183 mm export, a data dictionary
         html = self.build()[1]['index.html']
-        self.assertNotIn('prefers-color-scheme', html)
+        self.assertIn('href="icon-dark.svg" media="(prefers-color-scheme: dark)"', html)
         self.assertNotIn('data-theme', html)
         self.assertNotIn('C[k]', html)                         # no colour by type: colour gives the infrastructure
         self.assertIn('"Helvetica Neue", Helvetica, Arial, sans-serif', html)

@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>FAIR implementation ecosystem for toxicology</title>
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/svg+xml" href="icon-dark.svg" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable, on a timeline with the relations between them.">
 <script type="application/ld+json">__SCHEMA__</script>
 <script src="cytoscape.min.js" defer></script>
@@ -17,6 +19,7 @@
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 [hidden] { display: none !important; }
+html { scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-2); text-underline-offset: 2px; }
 a:hover { text-decoration-color: var(--ink); }
@@ -100,12 +103,16 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #fig .node.dim text { fill: var(--ink-2); }
 .notes { margin: -6px 0 0; color: var(--ink-2); font-size: 13px; max-width: 110ch; }
 /* one view at a time, the timeline, the network, the FER typology, the list or the text about the data: a radio group, set as tabs, shows it */
-.tabs { gap: 4px 22px; margin-bottom: -8px; font-size: 15px; }
-.viewbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; }
-/* what the view in sight draws, first among its options, as journals count an article's metrics: the number set off */
-.count { margin: 0 8px 0 0; font-size: 13px; color: var(--ink-2); }
+.tabs { gap: 4px 22px; font-size: 15px; }
+.viewbar { display: grid; gap: 8px; min-width: 0; }
+/* what the view in sight draws, aligned to the right of its options */
+.count { margin: 0 0 0 auto; font-size: 13px; color: var(--ink-2); }
 .count b { color: var(--ink); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.local { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; font-size: 13px; }
+.count .active-count { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid var(--grid); border-radius: 999px;
+  color: var(--ink-2); font-size: 11.5px; line-height: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.count .active-count strong { color: var(--ink); font-weight: 600; }
+.local { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; min-height: 32px; overflow-x: auto; font-size: 13px; }
+.local > * { flex: none; }
 .tabs label { padding: 2px 0 5px; color: var(--ink-2); cursor: pointer; }
 .tabs label:has(:checked) { padding-bottom: 3px; color: var(--ink); border-bottom: 2px solid; }
 .tabs label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
@@ -212,24 +219,24 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   </header>
 
 
-  <!-- the fragment with a view's value shows that view: #network, #fer-typology, #resources, #about -->
+  <!-- the fragment with a view's value shows that view: #relations, #fer-typology, #resources, #about -->
   <!-- the views, and beside them the switches of the view that is shown: the timeline's alone have any -->
   <div class="viewbar">
   <fieldset id="view" class="tabs">
     <legend class="sr">View</legend>
     <label><input class="sr" type="radio" name="view" value="timeline" checked> Timeline</label>
-    <label><input class="sr" type="radio" name="view" value="network" id="v-network"> Network</label>
+    <label><input class="sr" type="radio" name="view" value="relations" id="v-network"> Relations</label>
     <label><input class="sr" type="radio" name="view" value="fer-typology" id="v-typology"> FER typology</label>
     <label><input class="sr" type="radio" name="view" value="resources" id="v-list"> Resources</label>
     <label><input class="sr" type="radio" name="view" value="about" id="v-about"> About</label>
   </fieldset>
   <div class="local" role="group" aria-label="View options">
-    <p id="count" class="count" aria-live="polite"></p>
     <select id="t-group" aria-label="Group the network by" data-tooltip="Draws the resources of each origin near a place of their own, in a row from left to right; their relations still pull them together"><option value="">Ungrouped</option><option value="origin" selected>By origin</option></select>
-    <label class="chip"><input type="checkbox" id="t-links" checked> Relations</label>
+    <label class="chip"><input type="checkbox" id="t-links" checked> Show relations</label>
     <label class="chip"><input type="checkbox" id="t-fip"> FIP declarations</label>
     <label class="chip" data-tooltip="Also the resources of the timeline that have no relation to another one, in rows below the network"><input type="checkbox" id="t-lone"> Isolated</label>
     <button type="button" id="more-b" class="more-b" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
+    <p id="count" class="count" aria-live="polite"></p>
   </div>
   </div>
   <div id="more" class="more" role="group" aria-label="Filters">
@@ -277,8 +284,8 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <div>
       <h3>First published</h3>
       <p>When a resource first became public: the online publication of the paper that first describes it, its first release, or the adoption of a guidance or policy. Each date links to its source. Resources without a known date are in the Resources list but not in the timeline.</p>
-      <h3>Network</h3>
-      <p>The Network view draws the resources in the timeline that have a relation to another of them, placed by those relations, and near the place of their origin when grouped, with <a href="https://js.cytoscape.org">Cytoscape.js</a>, which is published with this page under its own MIT licence; it follows the filters and the search.</p>
+      <h3>Relations</h3>
+      <p>The Relations view draws the resources in the timeline that have a relation to another of them, placed by those relations, and near the place of their origin when grouped, with <a href="https://js.cytoscape.org">Cytoscape.js</a>, which is published with this page under its own MIT licence; it follows the filters and the search.</p>
     </div>
     </div>
     <details class="dict">
@@ -626,7 +633,7 @@ function figure(G, svg) {
   // tint of the colour of the upper lane it links, drawn first, under the arrows.
   const dark = l => l.lineage && [l.src, l.dst].every(k => origin(laneOf(byKey[k])) === 'Toxicology');
   const gLinks = el('g', {fill: 'none'}, svg), pt = xy => xy.join(' '), q = Math.SQRT1_2, j = 4 * u;
-  let nLinks = 0;
+  let nLinks = 0, nDecls = 0;
   if ($('t-links').checked) for (const l of links.sort((x, y) => dark(x) - dark(y))) {
     let s = byKey[l.src], t = byKey[l.dst];
     if (!l.lineage && t.x < s.x) [s, t] = [t, s];
@@ -653,7 +660,10 @@ function figure(G, svg) {
   const fipOn = !G.print && $('t-fip').checked, dots = {fill: 'none', stroke: C.edge, 'stroke-width': 1.3, 'stroke-dasharray': '0 3', 'stroke-linecap': 'round'};
   if (fipOn) for (const d of DECLS) {
     const s = byKey[d.src], t = byKey[d.dst];
-    if (s.shown && t.shown) el('path', {d: `M${s.x} ${s.y}L${t.x} ${t.y}`, class: 'edge', 'data-src': d.src, 'data-dst': d.dst, ...dots}, gLinks);
+    if (s.shown && t.shown) {
+      el('path', {d: `M${s.x} ${s.y}L${t.x} ${t.y}`, class: 'edge', 'data-src': d.src, 'data-dst': d.dst, ...dots}, gLinks);
+      nDecls++;
+    }
   }
   const gNodes = el('g', {}, svg);
   for (const b of lanes) for (const n of b.nodes) {
@@ -694,7 +704,7 @@ function figure(G, svg) {
   const finish = H => {
     bg.setAttribute('height', H);
     svg.setAttribute('viewBox', `0 0 ${+G.W.toFixed(2)} ${H}`);
-    return {H, shown, lanes, nLinks};
+    return {H, shown, lanes, nLinks, nDecls};
   };
   if (G.print) return finish(Math.ceil(yTitle + G.BIG * .3 + 10 * u));   // no key in print: it ends under the axis title
   // the key, inside the SVG so that an export carries it
@@ -729,7 +739,7 @@ function figure(G, svg) {
 function draw() {  // the screen figure
   clearLaneReveal();
   fig.classList.add('drawing');   // a redraw restores the current highlight without replaying its transition
-  const {shown, lanes, nLinks} = figure(SCREEN, fig);
+  const {shown, lanes, nLinks, nDecls} = figure(SCREEN, fig);
   const available = new Set([...fig.querySelectorAll('.lane-choice')].map(g => `${g.dataset.kind}:${g.dataset.name}`));
   for (const key of state.selectedLanes) if (!available.has(key)) state.selectedLanes.delete(key);
   if (state.boundary && (!$('t-links').checked || !lanes.some((b, i) => i && lanes[i - 1].lane === state.boundary.above && b.lane === state.boundary.below))) {
@@ -737,9 +747,11 @@ function draw() {  // the screen figure
   }
   fig.dataset.nodes = shown.length;
   fig.dataset.links = nLinks;
+  fig.dataset.decls = nDecls;
   fig.dataset.overlaps = overlaps(fig);
   fig.setAttribute('aria-label', `Timeline of ${plural(shown.length, 'resource', 'resources')} for toxicology, ${Y0} to ${Y1 - 1}, ` +
-    `in ${plural(lanes.length, 'lane', 'lanes')} (${lanes.map(b => b.lane).join(', ')}), with ${plural(nLinks, 'relation', 'relations')} drawn. ` +
+    `in ${plural(lanes.length, 'lane', 'lanes')} (${lanes.map(b => b.lane).join(', ')}), with ${plural(nLinks, 'relation', 'relations')} drawn` +
+    (nDecls ? ` and ${plural(nDecls, 'FIP declaration', 'FIP declarations')}. ` : '. ') +
     'The Resources view lists the same resources.');
   paint();
   notes();
@@ -803,14 +815,19 @@ function paint(animateNetwork = networkOn()) {
     g.classList.toggle('active', active);
     g.setAttribute('aria-pressed', String(active));
   });
+  fig.dataset.activeNodes = 0;
   fig.querySelectorAll('.node').forEach(g => {
     g.classList.toggle('dim', !lit(g.dataset.key));
     g.classList.toggle('sel', g.dataset.key === sel);
+    if (lit(g.dataset.key)) fig.dataset.activeNodes++;
   });
+  fig.dataset.activeLinks = 0;
   fig.querySelectorAll('.edge').forEach(g => {
     const on = boundary ? crosses(g.dataset.src, g.dataset.dst) && lit(g.dataset.src) && lit(g.dataset.dst)
-      : sel ? g.dataset.src === sel || g.dataset.dst === sel : lit(g.dataset.src) && lit(g.dataset.dst);
+      : sel ? (g.dataset.src === sel || g.dataset.dst === sel) && matches(byKey[g.dataset.src]) && matches(byKey[g.dataset.dst])
+      : lit(g.dataset.src) && lit(g.dataset.dst);
     g.style.opacity = !on ? .05 : sel || boundary ? .95 : '';
+    if (on && g.matches('g.edge')) fig.dataset.activeLinks++;
   });
   // the network: neighbours by the lines it shows, the declarations among them when they are on; a selected resource that it does not draw
   // dims nothing. What stays lit during a search or a selection is named where there is room, and the lines of the
@@ -831,6 +848,11 @@ function paint(animateNetwork = networkOn()) {
     if ((me.id() || '') !== at && networkOn()) fit(animateNetwork);   // glide to the resource, or back to the whole network
   });
   if (cy && !animateNetwork) cy.style().selector('node, edge').style('transition-duration', fadeTime()).update();
+  if (cy && networkOn()) {
+    net.dataset.activeNodes = cy.nodes().not('.off').not('.dim').length;
+    net.dataset.activeLinks = cy.edges().not('.off').not('.decl').not('.dim').length;
+  }
+  updateCounts();
 }
 
 function showTip(title, text, x, y) {
@@ -1571,6 +1593,18 @@ $('b-print').addEventListener('click', () => {
     (mm > 170 ? ` This figure is ${(Math.ceil(mm * 10) / 10).toFixed(1)} mm tall; journals allow up to 170 mm. Filter it to fewer resources.` : '');
 });
 
+function updateCounts() {
+  const view = document.querySelector('#view :checked').value;
+  const e = view === 'timeline' ? fig : view === 'relations' ? net : view === 'fer-typology' ? alluv : view === 'resources' ? $('list') : null;
+  if (!e) { $('count').innerHTML = ''; return; }
+  const interactive = view === 'timeline' || view === 'relations';
+  const metricWithActive = (total, active, one, many) => metric(total, one, many) +
+    (interactive && active !== undefined && +active !== total ? ` <span class="active-count"><strong>${+active}</strong> active</span>` : '');
+  $('count').innerHTML = parts([
+    metricWithActive(+e.dataset.nodes || 0, e.dataset.activeNodes, 'resource', 'resources'),
+    interactive && metricWithActive(+e.dataset.links || 0, e.dataset.activeLinks, 'relation', 'relations'),
+    +e.dataset.decls > 0 && metric(+e.dataset.decls, 'FIP declaration', 'FIP declarations')]);
+}
 function render() {
   hideTip();
   $('f-tox').querySelectorAll('.chip[data-lane]').forEach(c => { c.hidden = !laneNames().includes(c.dataset.lane); });
@@ -1580,6 +1614,7 @@ function render() {
   $('more-n').textContent = set ? ` (${set} active)` : '';
   // one view at a time: a figure with its note, the list, or the text about the data, which nothing filters
   const view = document.querySelector('#view :checked').value, timeline = view === 'timeline', on = typologyOn(), web = networkOn();
+  $('more-b').hidden = $('more').hidden = view === 'about';
   const restoreNetwork = web && net.hidden;
   fig.toggleAttribute('hidden', !timeline);
   alluv.toggleAttribute('hidden', !on);
@@ -1596,9 +1631,7 @@ function render() {
   $('t-lone').parentNode.hidden = $('t-group').hidden = !web;
   if (timeline) draw(); else if (on) alluvial(); else if (web) network(restoreNetwork); else mark();
   table();
-  const k = (e, links) => parts([metric(+e.dataset.nodes, 'resource', 'resources'), links && metric(+e.dataset.links, 'relation', 'relations'),
-    +e.dataset.decls > 0 && metric(+e.dataset.decls, 'FIP declaration', 'FIP declarations')]);
-  $('count').innerHTML = timeline ? k(fig, true) : web ? k(net, true) : on ? k(alluv) : view === 'resources' ? k($('list')) : '';
+  updateCounts();
   if (state.sel && !byKey[state.sel].pass) closePanel();   // a filter hid the selected resource: undim the figure
   if (state.pick) on ? pick(state.pick, false) : closePanel();   // what was chosen keeps its panel, with its resources now
 }

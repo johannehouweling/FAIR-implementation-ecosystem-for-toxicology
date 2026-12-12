@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <title>FAIR toxicology resource tree</title>
+  <desc>The Toxicology Community diamond grows into a rooted tree connecting resources in the timeline's four infrastructure colors.</desc>
+  <!-- The trunk continues behind the community mark; branches connect the resource shapes. -->
+  <g fill="none" stroke="#172642" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M120 181C118 159 121 128 120 96C119 80 122 68 128 57" stroke-width="7"/>
+    <path d="M120 113C95 107 81 90 69 72M121 108C145 101 157 84 171 70M119 95C102 79 100 65 96 49M122 91C138 75 144 59 149 40" stroke-width="4.5"/>
+    <path d="M120 177C109 195 92 205 70 213M120 177C131 194 149 203 170 211M120 181C120 200 119 211 120 224" stroke-width="4.5"/>
+    <path d="M88 205C80 197 72 194 61 193M150 204C158 194 169 191 181 190M104 216C97 219 91 225 88 229M136 216C143 221 149 225 153 228" stroke-width="3"/>
+  </g>
+  <!-- Resource shapes follow the dashboard's standard, database, tool and policy symbols. -->
+  <circle cx="69" cy="72" r="9" fill="#1baf7a" stroke="#fff" stroke-width="2.5"/>
+  <rect x="163" y="62" width="16" height="16" rx="2" fill="#6250d6" stroke="#fff" stroke-width="2.5"/>
+  <path d="M96 39l9 16H87z" fill="#eb6834" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M149 30l9 10-9 10-9-10z" fill="#a23b8f" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Original orange community diamond and figure, integrated into the trunk. -->
+  <g transform="translate(56.1 62.1) scale(.65)">
+    <rect x="51.34" y="51.34" width="93.92" height="93.92" transform="translate(-40.72 98.3) rotate(-45)" fill="#f47d20" />
+    <path d="M80.65,99c1.06-1.4,1.88-3.69,3.22-4,6.65-1.79,6.32-4.89,4-10.66a40.34,40.34,0,0,1-2.7-18.48c.74-6.7,7.58-10.64,13.73-10,5.83.6,12.49,6.89,12.21,13.06a44.74,44.74,0,0,1-3.79,16.53c-2.69,5.76-2.11,8.37,4.25,9.63,1.75.35,3.19,2.2,4.77,3.36l.15-.06-15.13,6.3c-.84-6.31-1.62-12.2-2.41-18.08l-1.33.06c-.59,5.37-1.19,10.74-2,17.81L80.43,98.77Z" fill="#172642" />
+    <path d="M82.92,98.72a24.19,24.19,0,0,0,2.88,2.93c3,2.17,6,4.21,12.21,9L87.39,119c11.21-3.93,11.27-3.94,12.52,9.29.3,3.2,0,6.45,0,11.37-2.77-2.55-4.57-4.09-6.25-5.76-6.63-6.64-13-13.49-19.9-19.9-3.79-3.55-5-7.85-2.71-11.81,2.47-4.24,7.1-5.64,12.06-3.26Z" fill="#172642" />
+    <path d="M115.63,98.72a25,25,0,0,1-2.89,2.93c-2.95,2.17-6,4.21-12.2,9q5.29,4.19,10.61,8.35c-11.2-3.93-11.27-3.94-12.52,9.29-.3,3.2,0,6.45,0,11.37,2.78-2.55,4.58-4.09,6.25-5.76,6.63-6.64,13.06-13.49,19.9-19.9,3.79-3.55,5-7.85,2.71-11.81-2.47-4.24-7.09-5.64-12-3.26Z" fill="#172642" />
+  </g>
+</svg>
