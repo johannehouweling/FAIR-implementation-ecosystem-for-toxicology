@@ -191,7 +191,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   <div class="local" role="group" aria-label="View options">
     <p id="count" class="count" aria-live="polite"></p>
     <label class="chip"><input type="checkbox" id="t-links" checked> Relations</label>
-    <label class="chip" title="Dotted lines from each toxicology FAIR Implementation Profile (FIP) to the resources it declares"><input type="checkbox" id="t-fip"> Declarations</label>
+    <label class="chip" title="Dotted lines from each toxicology FAIR Implementation Profile (FIP) to the resources it declares"><input type="checkbox" id="t-fip"> FIP declarations</label>
     <label class="chip" title="Also the resources of the timeline that have no relation to another one, in rows below the network"><input type="checkbox" id="t-lone"> Isolated</label>
     <button type="button" id="more-b" class="more-b" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
   </div>
@@ -210,7 +210,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
   </div>
   <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations.</p>
-  <p class="notes" id="how-net" hidden>Related resources lie close together; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other.</p>
+  <p class="notes" id="how-net" hidden>Related resources lie close together; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. Outlined dots are the FAIR Implementation Profiles (FIPs); with FIP declarations on, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
   <section id="list" class="list" tabindex="-1" aria-labelledby="list-h">
@@ -230,7 +230,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <h3>Sources and types</h3>
       <p>Curation by the ELIXIR Toxicology Community, the <a id="coll" href="https://fairsharing.org">FAIRsharing Toxicology collection</a> and the toxicology FAIR Implementation Profiles (FIPs), whose declarations name the resources their communities use; the Source filter shows the resources of one source. Types follow the FAIRsharing registries; software and services, which FAIRsharing does not register, are listed as tools. FAIRsharing metadata, the FIP declarations and the registered names of creators given as ORCID or ROR links are read when the page is built; this version, <span class="num" id="version"></span>, last updated <span class="num" id="updated"></span>, read FAIRsharing on <span class="num" id="fs-read"></span> and the FIPs (<span id="fip-src"></span>) on <span class="num" id="fip-read"></span>.</p>
       <h3>FSR types and FIP declarations</h3>
-      <p>Resources are typed in the FIP ontology (<span id="onto"></span>), after the typology of FAIR Supporting Resources (FSRs) of <a href="https://ceur-ws.org/Vol-3882/foam-5.pdf">Magagna et al. 2024, CEUR-WS Vol-3882</a>: FAIR-Enabling Resource (FER) or other FAIR Supporting Resource, with each type that applies. A FIP declares which resources its community uses for each FAIR principle. The Declarations switch draws dotted lines from each FIP to the resources it declares; the details of a resource name the FIPs that declare it, link the nanopublication that declares the resource as an FSR, and link its FSR type and class to their terms in the FIP ontology and the principles those types enable to the FAIR principles. The FER typology view counts, for each FAIR principle, the resources in the timeline one of whose FSR types enables it, by origin; it follows the filters and the search.</p>
+      <p>Resources are typed in the FIP ontology (<span id="onto"></span>), after the typology of FAIR Supporting Resources (FSRs) of <a href="https://ceur-ws.org/Vol-3882/foam-5.pdf">Magagna et al. 2024, CEUR-WS Vol-3882</a>: FAIR-Enabling Resource (FER) or other FAIR Supporting Resource, with each type that applies. A FIP declares which resources its community uses for each FAIR principle. The FIP declarations switch draws dotted lines from each FIP to the resources it declares; the details of a resource name the FIPs that declare it, link the nanopublication that declares the resource as an FSR, and link its FSR type and class to their terms in the FIP ontology and the principles those types enable to the FAIR principles. The FER typology view counts, for each FAIR principle, the resources in the timeline one of whose FSR types enables it, by origin; it follows the filters and the search.</p>
     </div>
     <div>
       <h3>Lanes</h3>
@@ -684,11 +684,11 @@ function paint() {
     const on = sel ? g.dataset.src === sel || g.dataset.dst === sel : lit(g.dataset.src) && lit(g.dataset.dst);
     g.style.opacity = !on ? .05 : sel ? .95 : '';
   });
-  // the network: neighbours by its own lines, without the FIP declarations; a selected resource that it does not draw
+  // the network: neighbours by the lines it shows, the declarations among them when they are on; a selected resource that it does not draw
   // dims nothing. What stays lit during a search or a selection is named where there is room, and the lines of the
   // selected resource turn dark, with an arrowhead where one builds on the other.
   if (cy) cy.batch(() => {
-    const me = cy.getElementById(sel || '').not('.off'), hood = me.closedNeighborhood(), tell = me.nonempty() || state.q.length > 0;
+    const me = cy.getElementById(sel || '').not('.off'), hood = ring(me), tell = me.nonempty() || state.q.length > 0;
     const ok = n => matches(byKey[n.id()]) && (me.empty() || hood.has(n));
     cy.nodes().forEach(n => n.toggleClass('dim', !ok(n)).toggleClass('lit', tell && ok(n)).toggleClass('sel', me.has(n)));
     cy.edges().forEach(e => {
@@ -927,18 +927,41 @@ function pick(s, focus = true) {
 // of its way and theirs by PULL of that, and on letting go every dot swings back to its own place on the library's own
 // spring, in SWING milliseconds. So a drag leaves the picture as it was.
 const net = $('net'), networkOn = () => $('v-network').checked;
-const N = {W: 1200, H: 600, ROW: 100, PAD: 24, NAMED: 6, HUBS: .6, NEAR: 1.4, FOCUS: 3, PULL: .5, SWING: 1500, SLOT: 64, GRID: 24};
+const N = {W: 1200, H: 600, ROW: 100, PAD: 24, NAMED: 6, HUBS: .6, NEAR: 1.4, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24};
 const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') / Math.sqrt(e.cy().zoom());
-let cy = null, drawn = null, moved = false, at = '';
+let cy = null, drawn = null, moved = false, at = '', declShown = false;
+// the dots that a dot's shown lines reach, and a dot with its shown lines and the dots they reach
+const ties = n => n.connectedEdges().not('.off').connectedNodes().not('.off');
+const ring = n => { const t = n.connectedEdges().not('.off'); return n.union(t).union(t.connectedNodes()); };
 const naming = () => cy.nodes().forEach(n => n.toggleClass('named', cy.zoom() >= (n.data('many') >= N.NAMED || n.hasClass('lit') ? N.HUBS : N.NEAR)));
 const home = () => cy.nodes().stop().positions(n => n.scratch('_home'));
 function fit() {
   home();   // the view is taken from the dots in their places, not in a swing
-  const me = cy.getElementById(state.sel || '').not('.off'), hood = me.closedNeighborhood();
+  const me = cy.getElementById(state.sel || '').not('.off'), hood = ring(me);
   cy.fit(me.nonempty() ? hood : cy.elements(':visible'), me.nonempty() ? 2 * N.PAD : N.PAD);
   if (cy.zoom() > N.FOCUS) cy.zoom(N.FOCUS).center(hood);
   at = me.id() || '';
   moved = false;
+}
+// the FIP declarations switch was turned: the dots move to their places in the other layout and the view with them, in
+// step; turned on, the declarations and the resources only they bring fade in once the dots are there; with the system
+// setting for less motion at once
+function glide(on) {
+  declShown = on;
+  cy.stop();
+  cy.elements().stop(true);   // a click while the dots move: they go on from where they are
+  const from = cy.nodes().map(n => ({...n.position()})), z = cy.zoom(), p = {...cy.pan()};
+  cy.nodes().forEach(n => n.scratch('_home', {...n.scratch(on ? '_b' : '_a')}));
+  fit();   // the dots in their places, and the view of them
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const view = {zoom: cy.zoom(), pan: {...cy.pan()}}, step = {duration: N.GLIDE, easing: 'ease-in-out-cubic'};
+  const lines = on ? cy.edges('.decl').not('.off') : cy.collection(), brought = $('t-lone').checked ? cy.collection() : lines.connectedNodes('[?lone]'), later = lines.union(brought);
+  cy.nodes().forEach((n, i) => brought.has(n) || n.position(from[i]));
+  cy.viewport({zoom: z, pan: p});
+  later.style('opacity', 0);
+  cy.nodes().not(brought).forEach(n => n.animate({position: n.scratch('_home')}, step));
+  cy.animate(view, step);
+  setTimeout(() => later.animate({style: {opacity: 1}}, {duration: N.GLIDE / 2, complete: () => later.removeStyle('opacity')}), N.GLIDE);
 }
 function network() {
   mark();
@@ -946,30 +969,35 @@ function network() {
     if (document.readyState !== 'loading') $('notes').textContent = 'The network is drawn by Cytoscape.js (cytoscape.min.js, published next to this page), which did not load.';
     return;
   }
-  // the resources of the timeline without a relation are there too, for the switch that shows them, by lane and name
+  // the resources of the timeline without a relation are there too, for the switch that shows them, by lane and name,
+  // and the declarations of the toxicology FIPs between resources of the timeline, for the FIP declarations switch
   const all = between(placed), many = {};
   for (const l of all) for (const k of [l.src, l.dst]) many[k] = (many[k] || 0) + 1;
   const lone = NODES.filter(n => placed(n) && !many[n.key]).sort((a, b) => laneIndex(a) - laneIndex(b) || byName(a, b));
-  const set = all.map(l => `${l.src} ${l.dst}`).join() + '|' + lone.map(n => n.key).join();
+  const decls = DECLS.filter(d => [d.src, d.dst].every(k => byKey[k] && placed(byKey[k]))), fips = new Set(decls.map(d => d.src));
+  const set = [all.map(l => `${l.src} ${l.dst}`), lone.map(n => n.key), decls.map(d => `${d.src} ${d.dst}`)].join('|');
   if (set !== drawn) {
     drawn = set;
+    // every dot starts at a place of its own, by its turn in the data, so that the layout leaves nothing to chance
+    const start = i => ({x: N.W / 2 + 14 * Math.sqrt(i + .5) * Math.cos(i * 2.4), y: N.H / 2 + 14 * Math.sqrt(i + .5) * Math.sin(i * 2.4)});
     cy = cytoscape({
       container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
-      // every dot starts at a place of its own, by its turn in the data, so that the layout leaves nothing to chance
-      elements: [...Object.keys(many).map((k, i) => ({
-          position: {x: N.W / 2 + 14 * Math.sqrt(i + .5) * Math.cos(i * 2.4), y: N.H / 2 + 14 * Math.sqrt(i + .5) * Math.sin(i * 2.4)},
-          data: {id: k, name: short(byKey[k]), many: many[k], size: 8 * Math.sqrt(many[k]), hue: HUE[origin(byKey[k].lane)]}})),
-        ...lone.map(n => ({data: {id: n.key, name: short(n), many: 0, size: 8 * Math.sqrt(.5), hue: HUE[origin(n.lane)], lone: true}})),
-        ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage}}))],
+      elements: [...[...Object.keys(many), ...lone.map(n => n.key)].map((k, i) => ({position: start(i),
+          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: 8 * Math.sqrt(many[k] || .5), hue: HUE[origin(byKey[k].lane)], lone: !many[k], rank: i}})),
+        ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage}})),
+        ...decls.map(d => ({data: {source: d.src, target: d.dst}, classes: 'decl'}))],
       layout: {name: 'preset'},
       style: [
         {selector: 'node', style: {width: dot, height: dot, 'background-color': 'data(hue)', 'border-width': px(1.5), 'border-color': C.bg,
           'font-family': C.sans, 'font-size': px(SCREEN.FS), color: C.ink, 'text-valign': 'top', 'text-margin-y': px(-2), 'text-outline-color': C.bg, 'text-outline-width': px(2), 'overlay-opacity': 0,
           'z-index': 'data(many)', 'text-wrap': 'wrap', 'text-max-width': px(104)}},
         {selector: 'node.named', style: {label: 'data(name)'}},
+        // a FAIR Implementation Profile is a ring, always named, and what it declares is a dotted line
+        {selector: 'node.fip', style: {'background-color': C.bg, 'border-color': 'data(hue)', 'border-width': px(3.5), label: 'data(name)', 'font-weight': 600}},
         // a line runs from the colour of one resource to the colour of the other
         {selector: 'edge', style: {'curve-style': 'straight', width: px(1.2), 'line-fill': 'linear-gradient', 'line-opacity': .55,
           'line-gradient-stop-colors': e => [e.source().data('hue'), e.target().data('hue')], 'target-arrow-color': C.ink, 'arrow-scale': px(.3)}},
+        {selector: 'edge.decl', style: {'line-style': 'dotted', 'line-opacity': .8, width: px(1.4)}},
         {selector: 'edge.lit', style: {'line-fill': 'solid', 'line-color': C.ink, 'line-opacity': 1}},
         {selector: 'edge.lit[?lineage]', style: {'target-arrow-shape': 'triangle'}},
         {selector: '.dim', style: {opacity: .16, 'text-opacity': 0}},
@@ -978,39 +1006,59 @@ function network() {
         {selector: '.off', style: {display: 'none'}},
       ],
     });
-    const [large] = cy.elements().components().sort((a, b) => b.length - a.length), cose = {name: 'cose', animate: false, randomize: false, fit: false,
-      nodeRepulsion: n => 15000 * n.data('many'), nodeOverlap: 20, idealEdgeLength: () => 60, edgeElasticity: e => 100 * (2 + Math.min(e.source().data('many'), e.target().data('many')) ** 2), gravity: 25, componentSpacing: 60};
-    if (large) {
-      // the largest network is laid out in a square, turned so that its longest direction lies along the width, and
-      // spread over the box above the row
-      large.layout({...cose, boundingBox: {x1: 0, y1: 0, w: N.W, h: N.W}}).run();
-      const ns = large.nodes(), sum = f => ns.reduce((s, n) => s + f(n.position()), 0), mx = sum(p => p.x) / ns.length, my = sum(p => p.y) / ns.length;
-      const th = Math.atan2(2 * sum(p => (p.x - mx) * (p.y - my)), sum(p => (p.x - mx) ** 2 - (p.y - my) ** 2)) / 2;
-      const to = ns.map(n => { const {x, y} = n.position(); return [(x - mx) * Math.cos(th) + (y - my) * Math.sin(th), (y - my) * Math.cos(th) - (x - mx) * Math.sin(th)]; });
-      const fill = (k, size) => { const v = to.map(p => p[k]), lo = Math.min(...v), d = Math.max(...v) - lo; return p => d ? (p[k] - lo) / d * size : size / 2; };
-      const fx = fill(0, N.W), fy = fill(1, N.H - N.ROW);
-      ns.positions((n, i) => ({x: fx(to[i]), y: fy(to[i])}));
-      // each small group on a circle of its own, in a row of slots, the largest first: a pair lies flat, and a larger
-      // group has its most related resource on top
-      const small = cy.elements().not(large).not('[?lone]').components().sort((a, b) => b.nodes().length - a.nodes().length), slot = Math.min(N.SLOT, N.W / small.length);
-      small.forEach((c, i) => {
-        const ns = c.nodes(), top = ns.toArray().indexOf(ns.max(n => n.data('many')).ele);
-        c.layout({name: 'circle', animate: false, fit: false, radius: N.SLOT / 4, startAngle: ns.length > 2 ? Math.PI * (1.5 - 2 * top / ns.length) : Math.PI,
-          boundingBox: {x1: (N.W - slot * small.length) / 2 + i * slot, y1: N.H - N.ROW * .7, w: slot, h: N.ROW * .7}}).run();
-      });
+    // a layout of the dots by the lines in eles, from the start each time: the largest network, the small groups and the
+    // dots without a line as below; the same rule gives the network by its relations, and with the declarations
+    const place = eles => {
+      cy.nodes().forEach(n => n.position(start(n.data('rank'))));
+      const [large] = eles.components().sort((a, b) => b.length - a.length), cose = {name: 'cose', animate: false, randomize: false, fit: false,
+        nodeRepulsion: n => 15000 * Math.max(1, n.data('many')), nodeOverlap: 20, idealEdgeLength: () => 60, edgeElasticity: e => 100 * (2 + Math.min(e.source().data('many'), e.target().data('many')) ** 2), gravity: 25, componentSpacing: 60};
+      if (large) {
+        // the largest network is laid out in a square, turned so that its longest direction lies along the width, and
+        // spread over the box above the row
+        large.layout({...cose, boundingBox: {x1: 0, y1: 0, w: N.W, h: N.W}}).run();
+        const ns = large.nodes(), sum = f => ns.reduce((s, n) => s + f(n.position()), 0), mx = sum(p => p.x) / ns.length, my = sum(p => p.y) / ns.length;
+        const th = Math.atan2(2 * sum(p => (p.x - mx) * (p.y - my)), sum(p => (p.x - mx) ** 2 - (p.y - my) ** 2)) / 2;
+        const to = ns.map(n => { const {x, y} = n.position(); return [(x - mx) * Math.cos(th) + (y - my) * Math.sin(th), (y - my) * Math.cos(th) - (x - mx) * Math.sin(th)]; });
+        const fill = (k, size) => { const v = to.map(p => p[k]), lo = Math.min(...v), d = Math.max(...v) - lo; return p => d ? (p[k] - lo) / d * size : size / 2; };
+        const fx = fill(0, N.W), fy = fill(1, N.H - N.ROW);
+        ns.positions((n, i) => ({x: fx(to[i]), y: fy(to[i])}));
+        // each small group on a circle of its own, in a row of slots, the largest first: a pair lies flat, and a larger
+        // group has its most related resource on top
+        const small = eles.not(large).components().filter(c => c.nodes().length > 1).sort((a, b) => b.nodes().length - a.nodes().length), slot = Math.min(N.SLOT, N.W / small.length);
+        small.forEach((c, i) => {
+          const ns = c.nodes(), top = ns.toArray().indexOf(ns.max(n => n.data('many')).ele);
+          c.layout({name: 'circle', animate: false, fit: false, radius: N.SLOT / 4, startAngle: ns.length > 2 ? Math.PI * (1.5 - 2 * top / ns.length) : Math.PI,
+            boundingBox: {x1: (N.W - slot * small.length) / 2 + i * slot, y1: N.H - N.ROW * .7, w: slot, h: N.ROW * .7}}).run();
+        });
+      }
+      // the dots without a line in rows of their own below
+      const per = Math.floor(N.W / N.GRID);
+      cy.nodes().filter(n => n.connectedEdges().intersection(eles).empty()).sort((a, b) => a.data('rank') - b.data('rank'))
+        .positions((n, i) => ({x: (i % per + .5) * N.GRID, y: N.H + N.GRID * (1 + Math.floor(i / per))}));
+      return {at: Object.fromEntries(cy.nodes().map(n => [n.id(), {...n.position()}])), big: new Set(large ? large.nodes().map(n => n.id()) : [])};
+    };
+    const a = place(cy.elements().not('.decl')), b = decls.length ? place(cy.elements()) : a;
+    // the layout with the declarations is mirrored across the width or the height of the box where that moves the dots
+    // least, so that the switch does not turn the picture over
+    if (b !== a) {
+      const both = [...b.big].filter(k => a.big.has(k)), h = N.H - N.ROW, flip = (m, v, w) => m ? w - v : v;
+      const cost = ([mx, my]) => both.reduce((t, k) => t + (flip(mx, b.at[k].x, N.W) - a.at[k].x) ** 2 + (flip(my, b.at[k].y, h) - a.at[k].y) ** 2, 0);
+      const [mx, my] = [[0, 0], [1, 0], [0, 1], [1, 1]].sort((p, q) => cost(p) - cost(q))[0];
+      for (const k of b.big) b.at[k] = {x: flip(mx, b.at[k].x, N.W), y: flip(my, b.at[k].y, h)};
     }
-    // the resources without a relation in rows of their own below
-    const per = Math.floor(N.W / N.GRID);
-    cy.nodes('[?lone]').positions((n, i) => ({x: (i % per + .5) * N.GRID, y: N.H + N.GRID * (1 + Math.floor(i / per))}));
+    cy.nodes().forEach(n => { n.scratch('_a', a.at[n.id()]); n.scratch('_b', b.at[n.id()]); });
+    // the FIPs get their ring once laid out: the layout reads the size of a dot with its border
+    cy.nodes().filter(n => fips.has(n.id())).addClass('fip');
     // a dot that is caught takes the dots around it along from where they are, also while they still swing, as far as
     // the filters show them; with the system setting for less motion all are back at once
     let was;
-    cy.nodes().forEach(n => n.scratch('_home', {...n.position()}));
+    declShown = $('t-fip').checked;
+    cy.nodes().forEach(n => { const p = n.scratch(declShown ? '_b' : '_a'); n.position(p); n.scratch('_home', {...p}); });
     cy.on('grab', 'node', ev => { hideTip(); cy.nodes().stop(); was = {...ev.target.position()}; });
     cy.on('drag', 'node', ev => {
-      const me = ev.target, {x, y} = me.position(), dx = x - was.x, dy = y - was.y, near = me.neighborhood('node').not('.off');
+      const me = ev.target, {x, y} = me.position(), dx = x - was.x, dy = y - was.y, near = ties(me).not(me);
       near.shift({x: N.PULL * dx, y: N.PULL * dy});
-      near.neighborhood('node').not('.off').not(near).not(me).shift({x: N.PULL ** 2 * dx, y: N.PULL ** 2 * dy});
+      ties(near).not(near).not(me).shift({x: N.PULL ** 2 * dx, y: N.PULL ** 2 * dy});
       was = {x, y};
     });
     cy.on('free', 'node', () => matchMedia('(prefers-reduced-motion: reduce)').matches ? home()
@@ -1023,20 +1071,32 @@ function network() {
     cy.on('dragpan pinchzoom scrollzoom', () => { moved = true; });
     cy.on('zoom', () => { cy.style().update(); naming(); });
     // the details opened beside the box, or the window changed: the whole network again, unless the visitor moved it
-    // or holds a dot
-    cy.on('resize', () => moved || cy.$(':grabbed').nonempty() || fit());
+    // or holds a dot; the library also reports a resize when only an attribute of the box changed, such as its counts,
+    // and that leaves the view, and a glide, alone
+    let size = '';
+    cy.on('resize', () => {
+      if (size === (size = `${cy.width()} ${cy.height()}`)) return;
+      moved || cy.$(':grabbed').nonempty() || fit();
+    });
   }
-  // what the filters hide: a resource that is not shown, or that has no relation left to one that is
+  // what the filters hide: a resource that is not shown, or that has no relation left to one that is, nor, with the
+  // FIP declarations switch on, a declaration
   const lines = between(n => n.shown), on = new Set(lines.flatMap(l => [l.src, l.dst])), alone = $('t-lone').checked;
+  const declOn = $('t-fip').checked, declared = declOn ? decls.filter(d => byKey[d.src].shown && byKey[d.dst].shown) : [];
+  for (const d of declared) on.add(d.src).add(d.dst);
   cy.nodes().forEach(n => n.toggleClass('off', !(on.has(n.id()) || alone && n.data('lone') && byKey[n.id()].shown)));
+  cy.edges('.decl').toggleClass('off', !declOn);
   cy.resize();   // the box was hidden, or is new: the library measures it again
   const dots = cy.nodes().not('.off').length;
   net.dataset.nodes = dots;
   net.dataset.links = lines.length;
-  net.setAttribute('aria-label', `Network of ${plural(dots, 'resource', 'resources')} of the timeline, linked by ${plural(lines.length, 'relation', 'relations')}.`);
+  net.dataset.decls = declared.length;
+  net.setAttribute('aria-label', `Network of ${plural(dots, 'resource', 'resources')} of the timeline, linked by ${plural(lines.length, 'relation', 'relations')}` +
+    (declared.length ? ` and ${plural(declared.length, 'FIP declaration', 'FIP declarations')}.` : '.'));
   notes();
   paint();
-  fit();   // choosing the view or a filter shows the whole network again, or the selected resource
+  // choosing the view or a filter shows the whole network again, or the selected resource; the switch glides there
+  if (declOn !== declShown) glide(declOn); else fit();
   window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
 for (const e of document.querySelectorAll('#how-net .dot')) e.style.background = HUE[e.dataset.o];
@@ -1207,11 +1267,13 @@ function render() {
   $('b-export').parentNode.hidden = !timeline && !on;   // the exports are of the figure in view,
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
-  for (const e of [$('how'), $('t-links').parentNode, $('t-fip').parentNode]) e.hidden = !timeline;
+  for (const e of [$('how'), $('t-links').parentNode]) e.hidden = !timeline;
+  $('t-fip').parentNode.hidden = !timeline && !web;   // the declarations, in the timeline and in the network
   $('t-lone').parentNode.hidden = !web;
   if (timeline) draw(); else if (on) alluvial(); else if (web) network(); else mark();
   table();
-  const k = (e, links) => parts([metric(+e.dataset.nodes, 'resource', 'resources'), links && metric(+e.dataset.links, 'relation', 'relations')]);
+  const k = (e, links) => parts([metric(+e.dataset.nodes, 'resource', 'resources'), links && metric(+e.dataset.links, 'relation', 'relations'),
+    +e.dataset.decls > 0 && metric(+e.dataset.decls, 'FIP declaration', 'FIP declarations')]);
   $('count').innerHTML = timeline ? k(fig, true) : web ? k(net, true) : on ? k(alluv) : view === 'resources' ? k($('list')) : '';
   if (state.sel && !byKey[state.sel].pass) closePanel();   // a filter hid the selected resource: undim the figure
   if (state.pick) on ? pick(state.pick, false) : closePanel();   // what was chosen keeps its panel, with its resources now
