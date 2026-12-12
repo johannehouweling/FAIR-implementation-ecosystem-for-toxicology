@@ -241,6 +241,8 @@ class SiteTest(TempDir):
         self.assertEqual(meta['contributors'], [{'name': model.CREATOR['name'], 'type': 'ResearchGroup'}])
         self.assertIn({'identifier': site.REPO, 'relation': 'isCompiledBy', 'resource_type': 'software'},
                       meta['related_identifiers'])               # the record links to the code
+        self.assertIn({'identifier': model.PREPRINT['url'], 'relation': 'isSupplementTo',
+                       'resource_type': 'publication-preprint'}, meta['related_identifiers'])   # and to the preprint
 
     def test_vocabulary_context_and_anchors_resolve_our_iris(self):
         import rdflib
