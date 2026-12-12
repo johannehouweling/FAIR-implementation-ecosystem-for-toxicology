@@ -27,7 +27,8 @@ Dashboard: https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxi
 - `queries/`: the SPARQL queries behind the counts of relations, hubs and resources without relations, run with
   `fairtox query` over the resources in the figure.
 - `CHANGELOG.md`: what changed in each version; versions are tagged (`v0.2.0`).
-- `src/fairtox/`: the `fairtox` command line tool, with the dashboard's page and the Cytoscape.js
+- `src/fairtox/`: the `fairtox` command line tool, with the dashboard's page, its editor for this computer
+  (`edit.py`, `editor.js`) and the Cytoscape.js
   (`cytoscape.min.js`, version 3.35.0, unchanged) that draws its Network view; `tests/`: its tests; two of them open
   the dashboard in Google Chrome and are skipped without the figures group (`uv sync --all-groups`).
 - `figures/`: Figures 1 and 2 of the paper, as SVG and PDF, with the two scripts that make them from the built
@@ -63,7 +64,9 @@ version and a link to this repository. The dashboard repository gets its release
 of its own, which the build keeps in place (`.github/dashboard-release.yml`). The dashboard asks Zenodo for the DOI
 of the version it shows when it opens, and links the DOI of all versions until Zenodo has archived that version.
 Co-authors curate in a Google Sheet made with `fairtox sheet`; `fairtox ingest` reads it back row by row, as the
-[criteria](docs/inclusion-criteria.md#7-process) describe. A freshly built sheet, once uploaded, needs "Allow multiple
+[criteria](docs/inclusion-criteria.md#7-process) describe. A curator can also draw a relation between two dots of the
+Network view in `fairtox edit`, the dashboard on their own computer, which saves it in the dataset and the change log;
+its line goes into the Sheet the same day. A freshly built sheet, once uploaded, needs "Allow multiple
 selections" switched on for Sub-domains, FSR type and Phase by hand, because an .xlsx cannot carry it. A workflow
 reads the sheet back once a week, then FAIRsharing, checking each new row against it, and the FIPs, and keeps
 one pull request open with what changed, and each run's report in the open issue "Data refresh report"; the report
@@ -82,6 +85,7 @@ uv run fairtox fip                                             # FIP match repor
 uv run --env-file .env fairtox sheet build/curation.xlsx       # curation workbook, edited as a Google Sheet
 uv run fairtox ingest build/curation-sheet.xlsx                # read the sheet back row by row; --report adds a summary
 uv run --env-file .env fairtox site build/site                 # dashboard, published dataset, CSV files and vocabulary
+uv run fairtox edit --by JH                                    # the dashboard on this computer: draw a relation between two dots
 uv run --env-file .env fairtox export-fairsharing build/       # what FAIRsharing would accept; nothing is posted
 uv run fairtox query queries/hubs.rq                           # a SPARQL query over the resources in the figure; CSV
 uv run --group figures python figures/fig1_ecosystem.py        # Figure 1, from the dashboard in build/site or at an address given

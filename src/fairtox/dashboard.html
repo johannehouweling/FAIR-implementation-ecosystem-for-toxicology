@@ -1052,6 +1052,7 @@ function network() {
   notes();
   paint();
   fit();   // choosing the view or a filter shows the whole network again, or the selected resource
+  window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
 for (const e of document.querySelectorAll('#how-net .dot')) e.style.background = HUE[e.dataset.o];
 
