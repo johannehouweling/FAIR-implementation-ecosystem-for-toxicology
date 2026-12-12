@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.0...v1.5.1) (2026-12-12)
+
+
+### Dashboard and code
+
+* **site:** About reports how each count is made ([c898f0b](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/c898f0bc591dd25d649a9412bd73b7fb0f5d1be1))
+
 ## [1.5.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.4.0...v1.5.0) (2026-12-12)
 
 
