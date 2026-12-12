@@ -373,7 +373,7 @@ class SiteTest(TempDir):
                      'Regulatory assessment', 'Year first published',
                      'Before 2000', 'window.publicationSVG', '183mm', 'Data dictionary',
                      'Data and figures', 'with Creator chosen under Filters', '> Phase</label>',
-                     'assigned to the earliest data life-cycle phase they act on', "row('Phase'", "row('Span'",
+                     'the earliest data life cycle phase they support', "row('Phase'", "row('Span'",
                      "{t: 'Span'", "{t: 'FSR type'", 'FIP declarations', '<span id="f-src-v">Sources</span>',
                      'Magagna et al. 2024, CEUR-WS Vol-3882', 'are read when the page is built',
                      *model.CREATOR_LANE_DEF):
