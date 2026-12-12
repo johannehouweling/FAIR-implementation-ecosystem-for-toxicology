@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.5.2](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.1...v1.5.2) (2026-12-12)
+
+
+### Dashboard and code
+
+* **site:** a new timeline caption, linked to the glossary ([b6ca4c5](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/b6ca4c56ca2288c0ea6555ebe1a8e687b1169aa1))
+* **site:** counts in one plain line ([af0a960](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/af0a960b32779f54613a13d61310182dddbfe0f0))
+* **site:** drop the limitations and data availability sections from About ([e6f8c8f](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/e6f8c8f0fa7f1841d9ee27f59d86546c52403f40))
+* **site:** plainer controls, and filters that take several values ([a300e6e](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/a300e6e2a487a3bfab6d766132465bd495489399))
+* **site:** the caption, not the key, explains the lines ([3289e8c](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/3289e8c469020cdc5a9ee1e0ffa01bedb87fd66b))
+* **site:** the header names the FAIRsharing Toxicology collection ([4747adc](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/4747adc6da0343c508b900ab73607cb2e7f2bc79))
+* **site:** the Relations view counts only the relations it shows as active ([90e5716](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/90e57169f340a85cbd47cd0fb6378195d536725b))
+* **site:** the Relations view opens ungrouped, with FIP declarations ([cd029ba](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/cd029ba4932e524df4ee9eca503acbcf39d37075))
+* **site:** types in the key highlight their resources ([4788ce8](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/4788ce82642ac9eca850cc8242766982f911bb4b))
+
 ## [1.5.1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.0...v1.5.1) (2026-12-12)
 
 
