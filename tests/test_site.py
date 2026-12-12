@@ -146,7 +146,8 @@ class SiteTest(TempDir):
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
         self.assertEqual(schema['@type'], 'Dataset')
         self.assertIn('fairsharing-attribution.svg', html)
-        self.assertIn('Contains information from FAIRsharing', html)
+        self.assertIn('Contains information from <a href="https://fairsharing.org"><img', html)
+        self.assertIn('alt="FAIRsharing"', html)
         self.assertIn(site.PUBLIC_REPO, html)                      # the source repository is private
         self.assertNotIn(site.REPO, html)
         dataset = json.loads(text['fair-tox-ecosystem.jsonld'])
