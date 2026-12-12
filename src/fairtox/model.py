@@ -482,7 +482,7 @@ AUTHORS = [{'@id': 'https://orcid.org/' + orcid, '@type': 'schema:Person', 'name
 FUNDING = [{'@type': 'schema:MonetaryGrant', 'name': name,
             'identifier': grant if grant.startswith('https://') else {'@value': grant}, 'funder': funder}
            for name, grant, funder in (
-               ('Virtual Human Platform for Safety Assessment (VHP4Safety)', 'NWA-ORC 1292.19.272',
+               ('Virtual Human Platform for Safety Assessment (VHP4Safety)', 'NWA.1292.19.272',
                 _org('Dutch Research Council (NWO)', '04jsz6e67')),
                ('ELIXIR implementation study INTOXICOM', 'NL-2023-INTOXICOM', _org('ELIXIR', '044rwnt51')),
                ('European Partnership for the Assessment of Risks from Chemicals',
