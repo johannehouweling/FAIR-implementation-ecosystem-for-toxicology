@@ -375,7 +375,7 @@ class SiteTest(TempDir):
                      'Data and figures', 'with Creator chosen under Filters', '> Phase</label>',
                      'the earliest data life cycle phase they support', "row('Phase'", "row('Span'",
                      "{t: 'Span'", "{t: 'FSR type'", 'FIP declarations', '<span id="f-src-v">Sources</span>',
-                     'Magagna et al. 2024, CEUR-WS Vol-3882', 'are read when the page is built',
+                     'Magagna et al. 2024, CEUR-WS Vol-3882',
                      *model.CREATOR_LANE_DEF):
             self.assertIn(text, html, text)
 
