@@ -17830,7 +17830,7 @@
    "@type": "schema:MonetaryGrant",
    "name": "Virtual Human Platform for Safety Assessment (VHP4Safety)",
    "identifier": {
-    "@value": "NWA-ORC 1292.19.272"
+    "@value": "NWA.1292.19.272"
    },
    "funder": {
     "@id": "https://ror.org/04jsz6e67",
