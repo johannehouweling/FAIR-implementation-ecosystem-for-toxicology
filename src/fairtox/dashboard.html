@@ -73,11 +73,18 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
   .panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
 }
 .figure { background: var(--bg); border: 1px solid var(--grid); border-radius: 8px; overflow-x: auto; }
+/* Only the fixed-width SVG views need scrolling; keep the network canvas inside its viewport. */
+.figure:has(#net:not([hidden])) { overflow: hidden; }
 /* at least 1080 px wide, so that it fits a laptop screen, also beside the details, with labels of 8 px or more; where
    even that does not fit, at the 1440 units it is drawn in, so that labels keep their 11 px, scrolling in its own box */
 #fig { display: block; width: 100%; min-width: 1080px; height: auto; }
 @media (max-width: 1113px) { #fig { min-width: 1440px; } }
 #fig .node { cursor: pointer; }
+#fig .node > :not(text), #fig .edge { transition: opacity 600ms ease; }
+#fig .node text { transition: fill 600ms ease; }
+@media (prefers-reduced-motion: reduce) {
+  #fig .node > :not(text), #fig .node text, #fig .edge { transition: none; }
+}
 #fig .node.sel .mark { stroke: var(--ink); stroke-width: 2.4px; }
 /* dimmed by a search or a selection: the marks fade, the label stays legible in the secondary ink */
 #fig .node.dim > :not(text) { opacity: .16; }
@@ -99,7 +106,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #alluvial:has(.on) .band:not(.on) { opacity: .16; }
 /* the network is drawn by Cytoscape.js, which needs a box with a height: half its width, as the network is laid out,
    within limits, and lower than the screen, so that on a phone the page above and below it stays within reach of a finger */
-#net { height: clamp(260px, 50vw, min(80vh, 720px)); }
+#net { width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; }
 
 .panel { box-sizing: border-box; padding: 14px 16px 16px; background: var(--bg); border: 1px solid var(--grid); border-radius: 8px; font-size: 13.5px; overflow-wrap: anywhere; }
@@ -698,7 +705,7 @@ function paint() {
       e.toggleClass('dim', !on).toggleClass('lit', on && me.nonempty());
     });
     naming();
-    if ((me.id() || '') !== at && networkOn()) fit();   // a resource was selected or let go: the view goes to it, or back to the whole
+    if ((me.id() || '') !== at && networkOn()) fit(true);   // glide to the resource, or back to the whole network
   });
 }
 
@@ -926,26 +933,48 @@ function pick(s, focus = true) {
 // width. So it is the same at every visit and on every screen; a filter hides dots and lines and moves none. Names and lines keep their size on screen at any
 // zoom (px) and dots grow with its square root (dot), so that zooming in parts them. A name shows where there is room
 // for it: from a zoom of HUBS screen pixels to a unit for a dot with NAMED relations or more and for one that a search
-// or a selection leaves lit, from NEAR for every dot. The view shows the whole network, or the selected resource with
-// its neighbours, at a zoom of FOCUS at most. A dot can be dragged: the dots it has a relation with come along by PULL
+// or a selection leaves lit, from NEAR for every dot. The view shows the whole network, or moves to the selected
+// resource and its neighbours, at a zoom of FOCUS at most. A dot can be dragged: the dots it has a relation with come along by PULL
 // of its way and theirs by PULL of that, and on letting go every dot swings back to its own place on the library's own
 // spring, in SWING milliseconds. So a drag leaves the picture as it was.
 const net = $('net'), networkOn = () => $('v-network').checked;
 const N = {W: 1200, H: 600, PAD: 24, NAMED: 6, HUBS: .6, NEAR: 1.4, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500};
 const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') / Math.sqrt(e.cy().zoom());
-let cy = null, drawn = null, moved = false, at = '', declShown = false, groupShown = '', where = null;
+let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, groupShown = '', where = null;
+const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const fadeTime = () => lessMotion.matches ? 0 : 600;
+lessMotion.addEventListener('change', () => {
+  if (cy) {
+    if (lessMotion.matches) cy.elements().stop(true, true);
+    cy.style().selector('node, edge').style('transition-duration', fadeTime()).update();
+    if (lessMotion.matches && focusing) fit();
+  }
+});
 // the dots that a dot's shown lines reach, and a dot with its shown lines and the dots they reach
 const ties = n => n.connectedEdges().not('.off').connectedNodes().not('.off');
 const ring = n => { const t = n.connectedEdges().not('.off'); return n.union(t).union(t.connectedNodes()); };
 const naming = () => cy.nodes().forEach(n => n.toggleClass('named', cy.zoom() >= (n.data('many') >= N.NAMED || n.hasClass('lit') ? N.HUBS : N.NEAR)));
 const home = () => cy.nodes().stop().positions(n => n.scratch('_home'));
-function fit() {
+function fit(animate = false) {
+  cy.stop();   // a new selection or resize continues from the current view
   home();   // the view is taken from the dots in their places, not in a swing
   const me = cy.getElementById(state.sel || '').not('.off'), hood = ring(me);
-  cy.fit(me.nonempty() ? hood : cy.elements(':visible'), me.nonempty() ? 2 * N.PAD : N.PAD);
-  if (cy.zoom() > N.FOCUS) cy.zoom(N.FOCUS).center(hood);
+  const view = cy.getFitViewport(me.nonempty() ? hood : cy.elements(':visible'), me.nonempty() ? 2 * N.PAD : N.PAD);
   at = me.id() || '';
   moved = false;
+  focusing = false;
+  if (!view) return;
+  if (me.nonempty()) {
+    const p = me.position(), box = hood.boundingBox();
+    // Keep the neighbourhood in view even when its selected resource is not at its centre.
+    const w = 2 * Math.max(p.x - box.x1, box.x2 - p.x), h = 2 * Math.max(p.y - box.y1, box.y2 - p.y);
+    view.zoom = Math.max(cy.minZoom(), Math.min(view.zoom, N.FOCUS, (cy.width() - 4 * N.PAD) / w, (cy.height() - 4 * N.PAD) / h));
+    view.pan = {x: cy.width() / 2 - p.x * view.zoom, y: cy.height() / 2 - p.y * view.zoom};
+  }
+  if (animate && !lessMotion.matches) {
+    focusing = true;
+    cy.animate(view, {duration: fadeTime(), easing: 'ease-in-out-cubic', complete: () => { focusing = false; }});
+  } else cy.viewport(view);
 }
 // the declarations or the grouping were switched: the dots move to their places in that layout and the view
 // with them, in step; switched on, the declarations and the resources only they bring fade in once the dots are
@@ -995,6 +1024,8 @@ function network() {
         ...decls.map(d => ({data: {source: d.src, target: d.dst}, classes: 'decl'}))],
       layout: {name: 'preset'},
       style: [
+        {selector: 'node, edge', style: {'transition-property': 'opacity, text-opacity, line-opacity, border-color',
+          'transition-duration': fadeTime(), 'transition-timing-function': 'ease'}},
         {selector: 'node', style: {width: dot, height: dot, 'background-color': 'data(hue)', 'border-width': px(1.5), 'border-color': C.bg,
           'font-family': C.sans, 'font-size': px(SCREEN.FS), color: C.ink, 'text-valign': 'top', 'text-margin-y': px(-2), 'text-outline-color': C.bg, 'text-outline-width': px(2), 'overlay-opacity': 0,
           'z-index': 'data(many)', 'text-wrap': 'wrap', 'text-max-width': px(104)}},
@@ -1105,7 +1136,7 @@ function network() {
     // and the view would be taken again in the middle of a drag
     cy.on('mouseover', 'node', ev => { net.firstChild.style.cursor = 'pointer'; tipOf(byKey[ev.target.id()], ev.originalEvent); });
     cy.on('mouseout', () => { net.firstChild.style.cursor = ''; hideTip(); });
-    cy.on('dragpan pinchzoom scrollzoom', () => { moved = true; });
+    cy.on('dragpan pinchzoom scrollzoom', () => { cy.stop(); focusing = false; moved = true; });
     cy.on('zoom', () => { cy.style().update(); naming(); });
     // the details opened beside the box, or the window changed: the whole network again, unless the visitor moved it
     // or holds a dot; the library also reports a resize when only an attribute of the box changed, such as its counts,
@@ -1113,7 +1144,7 @@ function network() {
     let size = '';
     cy.on('resize', () => {
       if (size === (size = `${cy.width()} ${cy.height()}`)) return;
-      moved || cy.$(':grabbed').nonempty() || fit();
+      moved || cy.$(':grabbed').nonempty() || fit(focusing);
     });
   }
   // what the filters hide: a resource that is not shown, or that has no relation left to one that is, nor, with the
@@ -1302,6 +1333,7 @@ function render() {
   fig.toggleAttribute('hidden', !timeline);
   alluv.toggleAttribute('hidden', !on);
   net.hidden = $('how-net').hidden = !web;
+  if (web) net.parentElement.scrollLeft = 0;   // a previously scrolled timeline must not offset the network
   $('viz').hidden = $('notes').hidden = !timeline && !on && !web;
   $('list').hidden = view !== 'resources';
   $('about').hidden = view !== 'about';
