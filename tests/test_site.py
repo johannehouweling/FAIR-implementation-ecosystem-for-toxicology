@@ -47,6 +47,148 @@ class SiteTest(TempDir):
                      '<script src="cytoscape.min.js" defer></script>'):
             self.assertIn(code, html)
 
+    def test_about_counts_each_resource_once_per_phase_and_subdomain(self):
+        doc = fixture()
+        by = {r['key']: r for r in doc['hasPart']}
+        by['tool'].update(decision='include', date='2000')
+        doc['hasPart'].append({'key': 'schema', 'name': 'Schema', 'decision': 'include', 'date': '2001',
+                               'origin': 'Life Sciences', 'fairsharingType': 'Standard: model/format'})
+        ctd = by['ctd']   # two phases, two sub-domains and two links, only one of them confirmed
+        ctd['subdomains'] = ['nanotoxicology', 'toxicogenomics']
+        ctd['fsrType'] = [model.FIP + 'Persistency-Policy']
+        ctd['qualifiedRelation'] += [{'relation': '#tool', 'hadRole': 'extends', 'reviewedBy': 'AB'},
+                                     {'relation': '#schema', 'hadRole': 'implements'}]
+        by['oecd_gd']['qualifiedRelation'] = [{'relation': '#schema', 'hadRole': 'recommends'},
+                                              {'relation': '#tool', 'hadRole': 'uses'}]
+        by['exo']['qualifiedRelation'] = [{'relation': '#schema', 'hadRole': 'implements'}]   # exposome only
+        a = site.about_counts(model.normalise(doc))
+        self.assertEqual(a['types']['All resources'], [1, 1, 2, 4])
+        self.assertEqual(a['types']['Standard'], [0, 1, 0, 1])
+        self.assertEqual(len(a['spans']), 7)
+        self.assertEqual([s for s in a['spans'] if s[1]], [[['Regulatory assessment'], ['oecd_gd']],
+                                                           [['Data integration', 'Regulatory assessment'], ['ctd']]])
+        for s in ctd['subdomains']:
+            self.assertEqual(a['subdomains'][s], [0, 1, 1, 1])
+        self.assertEqual(a['subdomains']['No sub-domain assigned'], [0, 0, 1, 1])
+        self.assertEqual(a['subdomains']['All resources'], [0, 1, 2, 2])
+        self.assertEqual(a['subdomains']['Multiple sub-domains'], [0, 1, 1, 1])
+        self.assertEqual(a['links'], {'Data generation': [0, 0, 0, 0], 'Data integration': [1, 1, 1, 1],
+                                      'Regulatory assessment': [2, 1, 1, 1], 'All phases': [2, 1, 1, 1]})
+        self.assertEqual(a['lifeLinks']['implements'], [1, 1, 1, 0])
+        self.assertEqual(a['lifeLinks']['extends'], [0, 0, 0, 0])  # the extension targets generic infrastructure
+
+    def test_life_science_links_count_subjects_targets_and_relations_separately(self):
+        doc = fixture()
+        by = {r['key']: r for r in doc['hasPart']}
+        for key in ('schema', 'ontology'):
+            doc['hasPart'].append({'key': key, 'name': key, 'decision': 'include', 'date': '2001',
+                                   'origin': 'Life Sciences', 'fairsharingType': 'Standard: terminology artefact'})
+        by['ctd']['fairsharingType'] = by['oecd_gd']['fairsharingType'] = 'Standard: terminology artefact'
+        by['ctd']['qualifiedRelation'] = [{'relation': '#schema', 'hadRole': 'extends', 'reviewedBy': 'AB'},
+                                          {'relation': '#ontology', 'hadRole': 'extends'}]
+        by['oecd_gd']['qualifiedRelation'] = [{'relation': '#schema', 'hadRole': 'profiles'}]
+        a = site.about_counts(model.normalise(doc))
+        self.assertEqual(a['lifeLinks'], {'implements': [0, 0, 0, 0], 'extends': [1, 2, 2, 1],
+                                          'profiles': [1, 1, 1, 0], 'All types': [2, 2, 3, 1]})
+        self.assertEqual(a['links']['All phases'], [2, 2, 0, 2])
+
+    def test_screening_counts_distinct_candidates(self):
+        doc = model.normalise(fixture())
+        by = {r['key']: r for r in doc['hasPart']}
+        by['exo'].update(mentionedIn=['Whitepaper', 'INTOXICOM 1', 'INTOXICOM 2'], reviewedBy='AB')
+        by['ctd'].update(mentionedIn=['FAIRSharing', 'INTOXICOM 4'], reviewedBy='CD')
+        by['parc']['mentionedIn'] = ['INTOXICOM 2']
+        by['tool']['mentionedIn'] = ['INTOXICOM 3']
+        by['ctd']['qualifiedRelation'].append({'relation': by['tool']['@id'], 'reviewedBy': 'AB', 'hadRole': 'uses'})
+        by['oecd_gd']['declared-by'] = by['parc']['@id']
+        by['exo']['declaredIn'] = [by['oecd_gd']['@id']]
+        doc['sources'] = {'fip': {'oecd_gd': {'nanopub': 'https://example.org/fip'}}}
+        a = site.about_counts(doc)
+        counts = {name: counts for name, url, counts in a['screening']['sources']}
+        self.assertEqual(counts[site.label(by['oecd_gd'])], [2, 1, 1, 0])
+        self.assertEqual(counts['ELIXIR Toxicology Community white paper'], [1, 1, 0, 0])
+        self.assertEqual([counts.get(f'INTOXICOM workshop {n} report') for n in range(1, 6)],
+                         [[1, 1, 0, 0], [2, 1, 1, 0], [1, 0, 0, 1], None, [0, 0, 0, 0]])   # 4 has no DOI
+        self.assertEqual(counts['FAIRsharing community report'], [1, 1, 0, 0])
+        self.assertEqual(a['screening']['total'], [5, 3, 1, 1])
+
+    def test_about_is_independent_of_record_and_annotation_order(self):
+        doc = model.normalise(fixture())
+        by = {r['key']: r for r in doc['hasPart']}
+        doc['sources'] = {'fip': {k: {'nanopub': 'https://example.org/' + k} for k in ('oecd_gd', 'exo')}}
+        by['ctd']['subdomains'] = ['nanotoxicology', 'toxicogenomics']
+        by['ctd']['mentionedIn'] = ['INTOXICOM 2', 'INTOXICOM 1']
+        by['ctd']['qualifiedRelation'].append({'relation': by['oecd_gd']['@id'], 'hadRole': 'uses'})
+        original = json.dumps(site.about_counts(doc))
+        doc['hasPart'].reverse()
+        doc['sources']['fip'] = dict(reversed(doc['sources']['fip'].items()))
+        for field in ('span', 'subdomains', 'mentionedIn', 'qualifiedRelation'):
+            by['ctd'][field].reverse()
+        self.assertEqual(json.dumps(site.about_counts(doc)), original)
+
+    def test_about_shows_the_unfiltered_counts_on_a_narrow_screen(self):
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest('needs the figures group and Google Chrome: uv sync --all-groups')
+        self.build()
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel='chrome')
+            page = browser.new_page(offline=True, viewport={'width': 320, 'height': 800})
+            page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri() + '#resources')
+            self.assertEqual(page.locator('#source-rows tr').count(), 0)
+            self.assertEqual(page.locator('#tbody tr').count(), 3)
+            page.locator('#q').fill('ontology')
+            page.locator('label:has(#v-about)').click()
+            self.assertTrue(page.locator('#q').is_hidden())
+            source_count = int(page.locator('#source-rows tr:last-child td').first.inner_text())
+            self.assertEqual(page.locator('#domain-counts tfoot td').all_inner_texts(), ['0', '1', '2', '2'])
+            self.assertEqual(page.locator('#venn .region').evaluate_all('labels => labels.map(t => t.firstChild.data)'), ['0', '0', '1', '0', '0', '1', '0'])
+            self.assertTrue(page.locator('#meta').is_hidden())
+            self.assertTrue(page.locator('#venn .region').first.evaluate('t => t.classList.contains("empty")'))
+            self.assertEqual(page.locator('#about p [id$="-count"]').count(), 0)
+            self.assertEqual(page.locator('#about table').count(), 5)
+            self.assertTrue(page.locator('#about table').evaluate_all(
+                'tables => tables.every(t => t.scrollWidth <= t.parentElement.clientWidth)'))
+            self.assertTrue(page.locator('#domain-counts').evaluate('t => t.scrollWidth <= t.parentElement.clientWidth'))
+            page.locator('#about .views a', has_text='Resources').click()   # the views named in About open
+            self.assertEqual(page.locator('#q').input_value(), 'ontology')
+            self.assertEqual(page.locator('#tbody tr').count(), 1)
+            page.locator('label:has(#v-about)').click()
+            self.assertEqual(page.locator('#venn .region').count(), 7)
+            # Rebuild with an extra resource and relation. Every table and the diagram must reflect the new data.
+            doc = fixture()
+            doc['hasPart'].append({'key': 's', 'name': 'Standard', 'decision': 'include', 'date': '2002',
+                                   'origin': 'Generic', 'fairsharingType': 'Standard: model/format', 'manuscript': 'named'})
+            ctd = next(r for r in doc['hasPart'] if r['key'] == 'ctd')
+            ctd.update(phase='Data generation', span=['Data generation'], subdomains=['nanotoxicology'],
+                       qualifiedRelation=[{'relation': '#s', 'hadRole': 'implements', 'evidence': 'curator',
+                                           'reviewedBy': 'AB'}])
+            self.build(doc)
+            page.goto('about:blank')
+            page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri() + '#subdomain-glossary')
+            self.assertTrue(page.locator('#subdomain-glossary').is_visible())
+            self.assertEqual(int(page.locator('#source-rows tr:last-child td').first.inner_text()), source_count + 1)
+            self.assertEqual(page.locator('#screening tfoot td').all_inner_texts(), ['6', '4', '1', '1'])
+            self.assertEqual(page.locator('#type-counts tfoot td').all_inner_texts(), ['1', '0', '2', '3'])
+            self.assertEqual(page.locator('#domain-counts tfoot td').all_inner_texts(), ['1', '0', '1', '2'])
+            self.assertEqual(page.locator('#link-counts tfoot td').all_inner_texts(), ['2', '0', '1', '1 (50.0%)'])
+            self.assertEqual(page.locator('#life-links tfoot td').all_inner_texts(), ['0', '0', '0', '0'])
+            self.assertFalse(page.locator('#venn .region').first.evaluate('t => t.classList.contains("empty")'))
+            self.assertEqual(page.locator('#venn .region').first.evaluate('t => t.firstChild.data'), '1')
+            self.assertIn(ctd['name'], page.locator('#venn .combo').first.get_attribute('aria-label'))
+            page.locator('#venn .combo').first.hover()
+            self.assertIn(ctd['name'], page.locator('#tip').inner_text())
+            self.assertEqual(page.locator('#venn .phase.on').count(), 1)
+            self.assertEqual(page.locator('#glossary [data-field="registry"]').count(), len(model.REGISTRIES))
+            self.assertTrue(page.locator('#glossary dt a').evaluate_all(   # each term has its entry in the dictionary
+                "as => as.every(a => document.getElementById('dict').contains(document.getElementById(a.hash.slice(1))))"))
+            for field, vocab in (('phase', model.PHASES), ('subdomains', model.SUBDOMAINS), ('origin', model.ORIGIN),
+                                 ('hadRole', model.BUILDS_ON)):
+                self.assertEqual({model.concept(field, v) for v in vocab},
+                                 set(page.locator(f'#glossary [data-field="{field}"] a').all_text_contents()))
+            browser.close()
+
     def test_the_page_counts_principles_as_the_figure_script_does(self):
         # run in a browser: the FER typology view of the page counts what figures/fig2_fers.py counts, the resources
         # the figure draws (model.in_figure) under each principle of theirs, by origin
@@ -132,9 +274,10 @@ class SiteTest(TempDir):
         doc['hasPart'][0]['mentionedIn'] = ['Whitepaper']           # a curation field
         counts, text = self.build(doc)
         self.assertEqual(counts, (3, 1))
+        words = ('manuscript', 'draft', 'undecided', 'screened', 'PARC', 'A FAIR tool', 'Whitepaper', 'example.org')
         for name, t in text.items():
-            for word in ('manuscript', 'draft', 'undecided', 'exclusion', 'screened', 'PARC', 'A FAIR tool',
-                         'Whitepaper', 'example.org'):
+            # the page links the inclusion and exclusion criteria by name; no file holds the exclusion reasons
+            for word in words + (('exclusionReason',) if name == 'index.html' else ('exclusion',)):
                 self.assertNotIn(word.lower(), t.lower(), name)
         html = text['index.html']
         data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))
@@ -142,6 +285,9 @@ class SiteTest(TempDir):
         self.assertEqual({x['key'] for x in data['nodes']}, included)
         self.assertEqual({x['src'] for x in data['links']}, {'exo'})
         self.assertEqual(set(data['meta']['sources']), {'fairsharing', 'fip'})
+        about = data['meta']['about']
+        self.assertEqual(about['screening']['total'], [5, 3, 1, 1])
+        self.assertNotIn('reviewedBy', html)
         self.assertEqual(data['meta']['lanes'], model.FIGURE_LANES)
         schema = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
         self.assertEqual(schema['@type'], 'Dataset')
@@ -149,7 +295,7 @@ class SiteTest(TempDir):
         self.assertIn('Contains information from <a href="https://fairsharing.org"><img', html)
         self.assertIn('alt="FAIRsharing"', html)
         self.assertIn(site.PUBLIC_REPO, html)                      # the source repository is private
-        self.assertNotIn(site.REPO, html)
+        self.assertNotIn(site.REPO, html.replace(site.CRITERIA, ''))   # the criteria are the one link to the source
         dataset = json.loads(text['fair-tox-ecosystem.jsonld'])
         self.assertEqual(dataset['@context'], model.CONTEXT)
         self.assertEqual({r['key'] for r in dataset['hasPart']}, included)
@@ -322,7 +468,7 @@ class SiteTest(TempDir):
         self.assertEqual(anchors, {str(c)[len(model.TERMS):] for c in terms.subjects(RDF.type, S.DefinedTerm)})
         self.assertEqual((meta['termAnchors']['phase']['Data generation'], meta['termAnchors']['hadRole']['implements']),
                          ('phase-data-generation', 'implements'))
-        for code in ("""<dt id="${esc(f.split(',')[0])}">""", """${(anchors[v] || {})[k] ? ` id="${esc(anchors[v][k])}"` : ''}""",
+        for code in ("""<dt id="${esc(f.split(',')[0])}">""", """<dt id="${esc(dictId(v, k))}">""", "(META.termAnchors?.[v] || {})[k] ||",
                      'if (Object.hasOwn(byKey, hash)) select(hash);'):
             self.assertIn(code, html, code)
 

@@ -173,14 +173,64 @@ tbody th { font-weight: 500; min-width: 180px; }
 td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
 td:nth-child(4) { white-space: nowrap; }
 
-.about { padding-top: 8px; }
-.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 6px 40px; }
-.about h3, .about .cols > div > p:first-child { margin-top: 10px; }   /* the columns start level, with or without a heading */
-.about p, .about dl { margin: 3px 0 0; color: var(--ink-2); max-width: 66ch; }
+.about { width: 100%; max-width: 1220px; padding: 8px 0; }
+.about .pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 16px 5%; align-items: start;
+  padding: 22px 0; border-top: 1px solid var(--grid); }
+.about .pair:first-of-type { padding-top: 0; border-top: 0; }
+#life-sciences { padding-top: 0; border-top: 0; }   /* part of the links above */
+@media (max-width: 900px) { .about .pair { grid-template-columns: minmax(0, 1fr); } }
+.about h3 { font-size: 16px; }
+.about p + h3 { margin-top: 20px; }
+.about p, .about dl { margin: 7px 0 0; color: var(--ink-2); max-width: 72ch; }
+.about .views { margin: 7px 0 0; padding-left: 18px; color: var(--ink-2); max-width: 72ch; }
+.about .views li + li { margin-top: 4px; }
+.about .views b { color: var(--ink); font-weight: 600; }
 .about dt { margin-top: 6px; color: var(--ink); font-weight: 500; }
 .about dd { margin: 0; }
-.dict { margin-top: 18px; overflow-wrap: anywhere; }
-.dict summary { cursor: pointer; width: fit-content; }
+.about .glossary { margin-top: 12px; overflow-wrap: anywhere; }
+.glossary dt { font-weight: 600; }
+.glossary dt:first-child { margin-top: 0; }
+#subdomain-glossary { display: block; }   /* the heading above, the entries in two columns across the width */
+#glossary { columns: 2 300px; column-gap: 5%; max-width: none; }
+#glossary > div { break-inside: avoid; padding-bottom: 12px; }
+.glossary dd a { display: block; width: fit-content; font-size: 12.5px; }
+.about h4 { margin: 18px 0 6px; font-size: inherit; }
+.about details { margin-top: 10px; overflow-wrap: anywhere; }
+.about summary { cursor: pointer; width: fit-content; font-weight: 500; }
+.about .note { color: var(--ink-2); font-size: 12.5px; }
+.about table { border-block: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
+.about caption { color: var(--ink); font-size: 14px; font-weight: 600; }
+.about th, .about td { min-width: 0; padding: 5px 6px; text-align: right; white-space: normal; border: 0; }
+.about th:first-child { text-align: left; padding-left: 0; }
+.about tr > :last-child { padding-right: 0; }
+.about thead th { vertical-align: bottom; border-bottom: 1px solid var(--grid); }
+.about tfoot th, .about tfoot td { border-top: 1px solid var(--grid); font-weight: 600; }
+.about .basis { text-align: left; color: var(--ink-2); }
+.about .short { display: none; }
+@media (max-width: 450px) {
+  .about .short { display: inline; }
+  #domain-counts .long { display: none; }
+  .about th, .about td { padding-inline: 4px; }
+}
+@media (max-width: 520px) {
+  #screening .long { display: none; }
+  #screening .short { display: inline; }
+  #screening, #link-counts, #life-links { font-size: 12px; }
+  #screening thead th { white-space: nowrap; }
+  #screening tbody th { overflow-wrap: anywhere; }
+}
+.about figure { margin: 12px 0 0; text-align: center; }
+#venn { display: block; margin: auto; width: 100%; max-width: 330px; font-size: 13px; }
+#venn .phase { fill-opacity: .13; stroke-width: 1.5; transition: fill-opacity .15s, stroke-width .15s; }
+#venn.focus .phase { fill-opacity: .04; }
+#venn.focus .phase.on { fill-opacity: .3; stroke-width: 2.5; }
+#venn text { text-anchor: middle; fill: var(--ink); font-variant-numeric: tabular-nums; }
+#venn .label { font-weight: 600; }
+#venn .region { dominant-baseline: central; font-weight: 600; font-size: 15px; pointer-events: none; }
+#venn .empty { fill: var(--ink-2); font-weight: 400; }
+#venn .combo { cursor: pointer; outline: none; }
+#venn .hit { fill: var(--bg); fill-opacity: 0; stroke: var(--ink); stroke-opacity: 0; }
+#venn .combo:hover .hit, #venn .combo:focus-visible .hit { fill-opacity: .85; stroke-opacity: .5; }
 .dict summary h3 { display: inline; }
 .dict > p { max-width: 90ch; }
 .dict dd > dl { margin: 2px 0 8px; padding-left: 12px; border-left: 1px solid var(--grid); }
@@ -268,29 +318,142 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 
   <section id="about" class="about" aria-labelledby="about-h">
     <h2 id="about-h" class="sr">About the data</h2>
-    <div class="cols">
-    <div>
-      <p>Standards, databases, policies and guidance, collections, and tools or services that make data or metadata findable, accessible, interoperable or reusable, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource. Projects, initiatives and communities are not listed themselves, only the resources they made, except communities with a registered FAIR Implementation Community nanopublication: these are in the Resources list but not in the timeline.</p>
-      <h3>Sources and types</h3>
-      <p>Curation by the ELIXIR Toxicology Community, the <a id="coll" href="https://fairsharing.org">FAIRsharing Toxicology collection</a> and the toxicology FAIR Implementation Profiles (FIPs), whose declarations name the resources their communities use; the Source filter shows the resources of one source. Types follow the FAIRsharing registries; software and services, which FAIRsharing does not register, are listed as tools. FAIRsharing metadata, the FIP declarations and the registered names of creators given as ORCID or ROR links are read when the page is built; this version, <span class="num" id="version"></span>, last updated <span class="num" id="updated"></span>, read FAIRsharing on <span class="num" id="fs-read"></span> and the FIPs (<span id="fip-src"></span>) on <span class="num" id="fip-read"></span>.</p>
-      <h3>FSR types and FIP declarations</h3>
-      <p>Resources are typed in the FIP ontology (<span id="onto"></span>), after the typology of FAIR Supporting Resources (FSRs) of <a href="https://ceur-ws.org/Vol-3882/foam-5.pdf">Magagna et al. 2024, CEUR-WS Vol-3882</a>: FAIR-Enabling Resource (FER) or other FAIR Supporting Resource, with each type that applies. A FIP declares which resources its community uses for each FAIR principle. The FIP declarations switch draws dotted lines from each FIP to the resources it declares; the details of a resource name the FIPs that declare it, link the nanopublication that declares the resource as an FSR, and link its FSR type and class to their terms in the FIP ontology and the principles those types enable to the FAIR principles. The FER typology view counts, for each FAIR principle, the resources in the timeline one of whose FSR types enables it, by origin; it follows the filters and the search.</p>
+    <div class="pair">
+      <div>
+        <p>Toxicology builds on infrastructure developed across disciplines and within the life sciences, adapting it to the requirements of chemical risk assessment.</p>
+        <p>This interactive overview accompanies the preprint <a id="about-preprint"></a>. It traces the evolution of the ecosystem, its interdependencies and its contributions to FAIR implementation. The underlying dataset is maintained by the ELIXIR Toxicology Community and updated through versioned releases.</p>
+        <h3>Scope</h3>
+        <p>This dataset maps the resources used to share and reuse toxicology data in assessments of chemical risks to human health. It covers experimental and computational studies, from data generation and integration to regulatory assessment.</p>
+        <p>Sub-domains describe the scientific context of a resource: <span id="scope-subdomains"></span>. Resources specific to <span id="scope-partial"></span> remain in the dataset but appear on the timeline only when that sub-domain is selected. Data life cycle phases describe the tasks a resource supports: <span id="scope-phases"></span>. A resource may span several sub-domains and phases.</p>
+        <p>The selection of sub-domains reflects the expertise of the contributing curators and is non-exhaustive. We invite contributions from the wider toxicology community to extend coverage.</p>
+        <p class="note">Counts refer to the unfiltered dataset, version <span id="version"></span>, last modified <span id="updated"></span>.</p>
+      </div>
+      <div>
+        <h3>Exploring the ecosystem</h3>
+        <p>The dashboard provides complementary perspectives on the FAIR implementation ecosystem for toxicology.</p>
+        <ul class="views">
+          <li><b><a href="#resources">Resources</a></b> — Lists all included resources and their associated metadata.</li>
+          <li><b><a href="#timeline">Timeline</a></b> — Shows the emergence of resources over time, grouped by origin and data life cycle phase.</li>
+          <li><b><a href="#relations">Relations</a></b> — Shows the relationships among toxicology resources and their connections to generic and life-science infrastructure.</li>
+          <li><b><a href="#fer-typology">FER typology</a></b> — Maps FAIR-Enabling Resources (FERs) to the FAIR principles they enable, distinguishing their origins.</li>
+        </ul>
+      </div>
     </div>
-    <div>
-      <h3>Lanes</h3>
-      <p>Generic and life-science resources have a lane each. The toxicology lanes arrange toxicology resources by the data life-cycle phase they act on, the earliest if several (the span lists them all), or, with Creator chosen under Filters, by who made them. Data generation and data integration together form the toxicology infrastructure; regulatory assessment stands apart.</p>
-      <dl id="lane-defs"></dl>
+
+    <div class="pair" id="selection">
+      <div>
+        <h3>Identification and selection</h3>
+        <p>Curators assess each project output separately. Eligible resources have a name, a DOI or web address and documented use in toxicology. They must be or have been publicly available and help make data or metadata findable, accessible, interoperable or reusable. The <a id="criteria" target="_blank" rel="noopener">inclusion and exclusion criteria</a> define these conditions in full.</p>
+        <p>Community publications document use in toxicology. The FAIRsharing community report describes the collection at publication. Collection membership reflects the retrieval date.</p>
+      </div>
+      <div>
+        <table id="screening">
+          <caption>Candidates by source and screening decision</caption>
+          <thead><tr><th scope="col">Source</th><th scope="col">Total</th>
+            <th scope="col"><span class="long">Included</span><abbr class="short" title="Included">In</abbr></th>
+            <th scope="col"><span class="long">Excluded</span><abbr class="short" title="Excluded">Out</abbr></th>
+            <th scope="col">Pending</th></tr></thead>
+          <tbody id="source-rows"></tbody>
+          <tfoot></tfoot>
+        </table>
+        <p class="note">Sources overlap. Each candidate counts once per source and once in the total. Each FAIR Implementation Profile (FIP) contributes its declaring community and the resources it declares. Domain experts contributed the initial inventory and subsequent additions. <span id="retrieval"></span></p>
+      </div>
     </div>
-    <div>
-      <h3>First published</h3>
-      <p>When a resource first became public: the online publication of the paper that first describes it, its first release, or the adoption of a guidance or policy. Each date links to its source. Resources without a known date are in the Resources list but not in the timeline.</p>
-      <h3>Relations</h3>
-      <p>The Relations view draws the resources in the timeline that have a relation to another of them, placed by those relations, and near the place of their origin when grouped, with <a href="https://js.cytoscape.org">Cytoscape.js</a>, which is published with this page under its own MIT licence; it follows the filters and the search.</p>
+
+    <div class="pair">
+      <div>
+        <h3>Resource annotation</h3>
+        <p>Origin indicates whether a resource was developed for toxicology, the broader life sciences or use across disciplines. Types follow the FAIRsharing registries, with a separate category for tools and services.</p>
+        <p>The FAIR Supporting Resource (FSR) typology distinguishes FAIR-Enabling Resources (FERs) from other FSRs. The FER typology view groups resources by the principles their types enable in the FIP ontology (<span id="onto"></span>).</p>
+        <details>
+          <summary>Classification and timeline conventions</summary>
+          <p>Resources can have several FSR types following <a href="https://ceur-ws.org/Vol-3882/foam-5.pdf">Magagna et al. 2024, CEUR-WS Vol-3882</a>. A single enabling type suffices for classification as an FER.</p>
+          <p>Dates indicate first public availability, based on a publication, release, policy adoption or the earliest available record. The timeline groups toxicology resources by data life cycle phase or, with Creator chosen under Filters, by creator type.</p>
+          <dl id="lane-defs"></dl>
+        </details>
+      </div>
+      <div class="tablewrap">
+        <table id="type-counts"><caption>Timeline resources by type and origin</caption></table>
+      </div>
     </div>
+
+    <div class="pair" id="infrastructure">
+      <div>
+        <h3>Links to shared infrastructure</h3>
+        <p>Toxicology resources build on infrastructure developed for the life sciences or for use across disciplines. We count direct links labelled <a href="#g-implements"><i>implements</i></a>, <a href="#g-extends"><i>extends</i></a> or <a href="#g-profiles"><i>profiles</i></a> between resources on the default timeline.</p>
+        <p>The analysis includes all publication years and links with or without recorded confirmation. Missing links may reflect incomplete documentation.</p>
+        <details>
+          <summary>Relations view and FIP declarations</summary>
+          <p>The Relations view also shows use and recommendation. Dotted lines indicate FIP declarations, which identify resources that a community reports using. These declarations are excluded from the count of links to shared infrastructure.</p>
+          <p><a href="https://js.cytoscape.org">Cytoscape.js</a> (MIT licence) positions resources according to their relations and, optionally, their origin. Distance has no quantitative interpretation.</p>
+        </details>
+      </div>
+      <div>
+        <div class="tablewrap">
+          <table id="link-counts"><caption>Toxicology resources by data life cycle phase and origin of the linked resource</caption></table>
+        </div>
+        <p class="note">A resource may link to both origins. The final column counts it once and gives the percentage of all toxicology resources in that row. The final row counts each resource once across phases.</p>
+      </div>
+    </div>
+
+    <div class="pair" id="life-sciences">
+      <div>
+        <h4>How toxicology builds on life-science infrastructure</h4>
+        <p>Each link connects a toxicology resource to a life-science target. A resource may extend several targets, and several resources may implement the same specification.</p>
+      </div>
+      <div>
+        <table id="life-links"><caption>Direct links from toxicology to life-science resources</caption></table>
+        <p class="note">Targets are distinct life-science resources. Totals count each resource once across relation types. Confirmed links have a curator’s initials on the relation itself.</p>
+      </div>
+    </div>
+
+    <div class="pair" id="life-cycle">
+      <div>
+        <h3>Data life cycle phases</h3>
+        <p>The timeline places each toxicology resource in the earliest phase it supports. The diagram shows all supported phases.</p>
+      </div>
+      <div>
+        <figure>
+          <svg id="venn" viewBox="0 0 320 286" role="group" aria-label="Toxicology resources by combination of data life cycle phases"></svg>
+        </figure>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div>
+        <h3>Sub-domains across the data life cycle</h3>
+        <p>Each resource contributes to every applicable sub-domain and phase. Resources without a sub-domain assignment remain in the phase totals.</p>
+      </div>
+      <div>
+        <div class="tablewrap">
+          <table id="domain-counts"><caption>Toxicology resources by sub-domain and data life cycle phase</caption></table>
+        </div>
+        <p class="note"><span class="short">G, data generation. I, data integration. R, regulatory assessment. </span>Rows and columns overlap. The last column counts each resource once per row. <a href="#subdomain-glossary">Sub-domain definitions</a></p>
+      </div>
+    </div>
+
+    <div class="pair">
+      <div>
+        <h3>Limitations</h3>
+        <p>Coverage depends on the sources consulted and the expertise of participating curators. First publication dates indicate availability. The dataset does not measure uptake or the FAIRness of individual datasets.</p>
+      </div>
+      <div>
+        <h3>Data availability and reuse</h3>
+        <p>Each release is archived on Zenodo. The JSON-LD file contains the resources, their relations and FIP declarations. Separate CSV files provide resource and relation tables.</p>
+        <p>FAIRsharing metadata, FIP declarations and creator names associated with ORCID and ROR identifiers are read when the page is built.</p>
+      </div>
+    </div>
+    <div class="pair" id="subdomain-glossary">
+      <div>
+        <h3>Glossary</h3>
+        <p class="note">Sub-domains, data life cycle phases, origins, relation labels and FAIRsharing registries, as the <a href="#dict">data dictionary</a> defines them. Each term links to its entry there; the links below a definition give the concept identifiers (IRIs) used in the dataset.</p>
+      </div>
+      <dl class="glossary" id="glossary"></dl>
     </div>
     <details class="dict">
       <summary><h3>Data dictionary</h3></summary>
-      <p>The fields of the dataset (fair-tox-ecosystem.jsonld), with the allowed values of the controlled ones. Each field names its term in schema.org, DCAT or the FIP ontology, and each controlled value is an outside concept or a term of the dataset (terms.ttl). resources.csv has the same fields, with aliases for alternateName and date and dateBasis for the date fields, and adds key (a stable identifier), label and abbr (as shown in the figure), year, lane and creatorLane (the lane by phase and by creator), registry (the FAIRsharing registry of the type), fairsharing (the FAIRsharing record), fromCollection and sources (defined below).</p>
+      <p>The dictionary maps fields in <code>fair-tox-ecosystem.jsonld</code> to schema.org, DCAT and the FIP ontology. Controlled values refer to external vocabularies or to terms defined in <code>terms.ttl</code>.</p>
+      <p>The <code>aliases</code> column in <code>resources.csv</code> corresponds to <code>alternateName</code>. The <code>date</code> and <code>dateBasis</code> columns give the first publication date and its basis. Additional columns identify each record, its display labels and lanes, its FAIRsharing record and its sources.</p>
       <dl id="dict"></dl>
     </details>
   </section>
@@ -1456,6 +1619,7 @@ $('thead').addEventListener('click', ev => {
   table();
 });
 function table() {
+  if ($('list').hidden) return;   // avoid sorting and rendering the resource list behind the other views
   const col = COLS[state.col], v = n => String(col.v(n) || '');
   const rows = NODES.filter(n => n.pass && matches(n))
     .sort((a, b) => (!v(a) - !v(b)) || state.dir * v(a).localeCompare(v(b), 'en', {numeric: true}) || byName(a, b));
@@ -1469,20 +1633,93 @@ function table() {
     ` sorted by ${col.by || col.t.replace(/^[A-Z](?=[a-z])/, s => s.toLowerCase())}${state.dir < 0 ? ', descending' : ''}.`, offText(rows), 'Sort by clicking a column heading.'].filter(Boolean).join(' ');
 }
 
+// About summarises a release once, independently of search, filters and the order of the timeline lanes.
+function about() {
+  const a = META.about, phases = Object.keys(META.vocab.phase);
+  $('about').querySelectorAll('caption').forEach((caption, i) => caption.prepend(`Table ${i + 1}. `));
+  // The glossary of the terms About uses, alphabetical, from the lists of the data dictionary: each term links to its
+  // entry there, and the scope links each term to the glossary.
+  const used = {subdomains: META.subdomains, phase: phases, origin: ORIGINS, hadRole: META.buildsOn,
+    registry: Object.keys(META.vocab.registry)};
+  const terms = Object.entries(used).flatMap(([field, vs]) => vs.map(v => [field, v]))
+    .sort(([, a], [, b]) => a.localeCompare(b, 'en', {sensitivity: 'base'}));
+  $('glossary').innerHTML = terms.map(([field, v]) => {
+    const iri = (META.concepts[field] || {})[v];   // FAIRsharing publishes no IRIs for its registries
+    return `<div><dt id="g-${esc(dictId(field, v))}"><a href="#${esc(dictId(field, v))}">${esc(field === 'origin' ? oName(v) : capital(v))}</a></dt>` +
+      `<dd data-field="${field}">${esc(META.vocab[field][v])}${iri ? ' ' + link(iri, iri) : ''}</dd></div>`;
+  }).join('');
+  const mention = (field, values) => new Intl.ListFormat('en').format(values.map(v =>
+    `<a href="#g-${esc(dictId(field, v))}">${esc(field === 'phase' ? v.toLowerCase() : v)}</a>`));
+  $('scope-subdomains').innerHTML = mention('subdomains', META.subdomains.filter(s => !META.outOfScope.includes(s)));
+  $('scope-partial').innerHTML = mention('subdomains', META.outOfScope);
+  $('scope-phases').innerHTML = mention('phase', phases);
+
+  $('criteria').href = META.criteria;
+  const screening = a.screening;
+  const cells = values => values.map(v => `<td>${esc(v)}</td>`).join('');
+  $('source-rows').innerHTML = screening.sources.map(([name, url, counts]) =>
+    `<tr><th scope="row">${link(url, name)}</th>${cells(counts)}</tr>`).join('');
+  $('screening').tFoot.innerHTML = `<tr><th scope="row">Distinct candidates</th>${cells(screening.total)}</tr>`;
+  const dates = [['FAIRsharing', META.sources.fairsharing], ...Object.keys(FIPS).filter(k => byKey[k]).sort()
+    .map(k => [short(byKey[k]), FIPS[k]])];
+  $('retrieval').textContent = dates.filter(([, s]) => s?.retrieved)
+    .map(([name, s]) => `${name} retrieved ${s.retrieved.slice(0, 10)}.`).join(' ');
+
+  const matrix = (id, headers, rows) => {
+    const body = Object.entries(rows).map(([name, values]) => `<tr><th scope="row">${esc(capital(name))}</th>${cells(values)}</tr>`);
+    const foot = `<tfoot>${body.pop()}</tfoot>`;
+    const column = h => phases.includes(h) ? `<span class="long">${esc(h)}</span><abbr class="short" title="${esc(h)}">${'GIR'[phases.indexOf(h)]}</abbr>` : esc(h);
+    $(id).insertAdjacentHTML('beforeend', '<thead><tr>' + headers.map(h => `<th scope="col">${column(h)}</th>`).join('') +
+      `</tr></thead><tbody>${body.join('')}</tbody>${foot}`);
+  };
+  matrix('type-counts', ['Type', ...ORIGINS.map(oName), 'Total'], a.types);
+  matrix('domain-counts', ['Sub-domain', ...phases, 'Distinct'], a.subdomains);
+  matrix('link-counts', ['Phase', 'Total', 'Life sciences', 'Generic', 'Either, n (%)'], Object.fromEntries(
+    Object.entries(a.links).map(([p, [n, life, generic, any]]) =>
+      [p, [n, life, generic, n ? `${any} (${(100 * any / n).toFixed(1)}%)` : '—']])));
+  matrix('life-links', ['Relation', 'Toxicology resources', 'Targets', 'Links', 'Confirmed links'], a.lifeLinks);
+
+  // One region per exact combination, including empty sets. The corresponding list is accessible without hover.
+  const svg = $('venn'), centres = [[112, 104], [208, 104], [160, 187]];
+  const labels = [[79, 19], [241, 19], [160, 279]];
+  const at = [[84, 91], [236, 91], [160, 216], [160, 86], [120, 155], [200, 155], [160, 132]];
+  const circles = phases.map((p, i) => {   // the hues of the timeline: toxicology, and regulatory assessment apart
+    const [cx, cy] = centres[i], [x, y] = labels[i], hue = i === 2 ? HUE.Regulatory : HUE.Toxicology;
+    el('text', {x, y, class: 'label', style: `fill: ${hue}`}, svg, p);
+    return el('circle', {cx, cy, r: 73, class: 'phase', fill: hue, stroke: hue}, svg);
+  });
+  // Pointing at a number, by mouse, touch or keyboard, highlights its phases and lists its resources in the page's tooltip.
+  a.spans.forEach(([ps, keys], i) => {
+    const [x, y] = at[i];
+    const name = ps.length === phases.length ? 'All phases' : ps.map((p, j) => j ? p.toLowerCase() : p).join(' and ') + ' only';
+    const names = keys.map(k => byKey[k].name).sort();
+    const g = el('g', {class: 'combo', tabindex: 0, role: 'img', 'aria-label': `${name}: ${keys.length}. ${names.join(', ')}`}, svg);
+    el('circle', {cx: x, cy: y, r: 19, class: 'hit'}, g);
+    el('text', {x, y, class: keys.length ? 'region' : 'region empty'}, g, String(keys.length));
+    const on = (cx, cy) => {
+      svg.classList.add('focus');
+      circles.forEach((c, j) => c.classList.toggle('on', ps.includes(phases[j])));
+      showTip([name, plural(keys.length, 'resource', 'resources')], [names.join(', ') || 'None'], cx, cy);
+    };
+    const off = () => { svg.classList.remove('focus'); hideTip(); };
+    g.addEventListener('pointerenter', ev => on(ev.clientX, ev.clientY));
+    g.addEventListener('pointerleave', off);
+    g.addEventListener('focus', () => { const r = g.getBoundingClientRect(); on(r.right, r.top); });
+    g.addEventListener('blur', off);
+  });
+}
+
 function header() {
   document.title = $('title').textContent = META.title;
   $('lic').innerHTML = link(META.license.url, META.license.name);
-  const fs = (META.sources || {}).fairsharing, fip = Object.values(FIPS)[0] || {};
+  const fip = Object.values(FIPS)[0] || {};
   const doi = META.doi ? (isUrl(META.doi) ? META.doi : 'https://doi.org/' + META.doi) : '';   // of all versions
   $('pill').textContent = `v${META.version}`;
   if (doi) $('pill').href = doi;
   $('meta').textContent = plural(NODES.length, 'resource', 'resources');
-  // the version and what it read are told in About, each FIP linking to the nanopublication that was read
+  // the dataset and ontology versions shown in About
   $('version').innerHTML = link(doi, META.version);
   $('updated').textContent = META.dateModified || '';
-  $('fs-read').textContent = String((fs || {}).retrieved || '').slice(0, 10);
-  $('fip-src').innerHTML = Object.keys(FIPS).filter(k => byKey[k]).map(k => link(byKey[k].url, short(byKey[k]))).join(', ');
-  $('fip-read').textContent = fip.retrieved || '';
   $('onto').innerHTML = fip.ontology ? link(META.ontologyIri, fip.ontology) : '';
   // the citation as Zenodo gives it: Authors (year). Title (Version) [Dataset]. Zenodo. DOI. The DOI is that of all
   // versions, to which the version above links too, until Zenodo, asked when the page opens, names the DOI and the year
@@ -1502,24 +1739,26 @@ function header() {
     }).catch(() => {});   // offline, or no answer: the DOI of all versions stays
   // the source code behind GitHub's mark (Octicons mark-github-16, MIT)
   const paper = META.preprint;   // the paper that describes the dataset
+  if (paper) Object.assign($('about-preprint'), {href: paper.url, textContent: paper.title, target: '_blank', rel: 'noopener'});
   $('paper').innerHTML = paper ? `Described in the preprint ${link(paper.url, paper.title)} (${esc(paper.server)}, ${esc(paper.year)}).` : '';
   $('repo').innerHTML = `<a class="mark" href="${esc(META.repo)}" target="_blank" rel="noopener" data-tooltip="Source code on GitHub" aria-label="Source code on GitHub">` +
     '<svg viewBox="0 0 16 16" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.766 11.328c-2.063-.25-3.516-1.734-3.516-3.656 0-.781.281-1.625.75-2.188-.203-.515-.172-1.609.063-2.062.625-.078 1.468.25 1.968.703.594-.187 1.219-.281 1.985-.281.765 0 1.39.094 1.953.265.484-.437 1.344-.765 1.969-.687.218.422.25 1.515.046 2.047.5.593.766 1.39.766 2.203 0 1.922-1.453 3.375-3.547 3.64.531.344.89 1.094.89 1.954v1.625c0 .468.391.734.86.547C13.781 14.359 16 11.53 16 8.03 16 3.61 12.406 0 7.984 0 3.563 0 0 3.61 0 8.031a7.88 7.88 0 0 0 5.172 7.422c.422.156.828-.125.828-.547v-1.25c-.219.094-.5.156-.75.156-1.031 0-1.64-.562-2.078-1.609-.172-.422-.36-.672-.719-.719-.187-.015-.25-.093-.25-.187 0-.188.313-.328.625-.328.453 0 .844.281 1.25.86.313.452.64.655 1.031.655s.641-.14 1-.5c.266-.265.47-.5.657-.656"/></svg></a>';
   tooltipDescription($('repo').querySelector('[data-tooltip]'));
   $('lane-defs').innerHTML = [...META.lanes, ...META.creatorLanes].map(l => `<dt>${esc(l)}</dt><dd>${esc(LANE_DEF[l])}</dd>`).join('');
-  if (isUrl(META.collection)) $('coll').href = META.collection;
 }
 
 // The data dictionary: each field with a one-line definition and its term, and the allowed values of the controlled
 // ones. Each field has an anchor, its name; each value that is a term of the dataset has an anchor, the term's name,
 // where its IRI lands (https://w3id.org/fair-tox/terms#phase-data-generation, #implements).
 const FIELDS = META.fields;   // site.FIELDS
+// The anchor of a value in the data dictionary: the name of its term of ours where it has one, else <list>-<value>
+const dictId = (v, k) => (META.termAnchors?.[v] || {})[k] || `${v}-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 function dictionary() {
-  const vocab = META.vocab || {}, terms = META.terms || {}, anchors = META.termAnchors || {};
+  const vocab = META.vocab || {}, terms = META.terms || {};
   const term = f => { const t = f.split(', ').map(x => terms[x]).filter(Boolean);
     return t.length ? ` ${t.length > 1 ? 'Terms' : 'Term'}: ${t.join(', ')}.` : ''; };
   $('dict').innerHTML = FIELDS.map(([f, def, v]) => `<dt id="${esc(f.split(',')[0])}">${esc(f)}</dt><dd>${esc(def + term(f))}` + (vocab[v] ?
-    `<dl>${Object.entries(vocab[v]).map(([k, d]) => `<dt${(anchors[v] || {})[k] ? ` id="${esc(anchors[v][k])}"` : ''}>${esc(k)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>` : '') + '</dd>').join('');
+    `<dl>${Object.entries(vocab[v]).map(([k, d]) => `<dt id="${esc(dictId(v, k))}">${esc(k)}</dt><dd>${esc(d)}</dd>`).join('')}</dl>` : '') + '</dd>').join('');
 }
 
 function addChip(parent, text, on, before = null) {
@@ -1623,6 +1862,8 @@ function render() {
   $('viz').hidden = $('notes').hidden = !timeline && !on && !web;
   $('list').hidden = view !== 'resources';
   $('about').hidden = view !== 'about';
+  if (view === 'about' && !$('source-rows').childElementCount) about();
+  $('meta').hidden = $('more').hidden = $('more-b').hidden = $('q').parentNode.hidden = view === 'about';
   $('b-export').parentNode.hidden = !timeline && !on;   // the exports are of the figure in view,
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
@@ -1636,6 +1877,14 @@ function render() {
   if (state.pick) on ? pick(state.pick, false) : closePanel();   // what was chosen keeps its panel, with its resources now
 }
 header(); dictionary(); render();
+// A link to a view (#network) opens it, as that address does when the page loads; a link into the data dictionary
+// opens the dictionary first
+addEventListener('click', ev => {
+  const a = ev.target.closest?.('a[href^="#"]'), id = a ? a.hash.slice(1) : '';
+  const view = id && document.querySelector(`#view [value="${CSS.escape(id)}"]`), t = id && document.getElementById(id);
+  if (view) { view.checked = true; render(); }
+  else if (t && $('dict').contains(t)) $('dict').closest('details').open = true;
+});
 // The fragment opens its resource (https://w3id.org/fair-tox/dataset#ctd) or its term in the data dictionary
 // (https://w3id.org/fair-tox/terms#phase-data-generation), or shows a view (#fer-typology); any other fragment
 // does nothing.
@@ -1643,6 +1892,7 @@ const hash = location.hash.slice(1), term = $(hash), view = hash === 'list' ? $(
 if (Object.hasOwn(byKey, hash)) select(hash);
 else if (term && $('dict').contains(term)) { $('v-about').checked = term.closest('details').open = true; render(); term.scrollIntoView(); }
 else if (view) { view.checked = true; render(); }
+else if (term && $('about').contains(term)) { $('v-about').checked = true; render(); term.scrollIntoView(); }
 addEventListener('pageshow', ev => {
   if (!ev.persisted) { render(); revealVisibleRelations(); }   // restore controls, then animate the initial timeline once
 });
