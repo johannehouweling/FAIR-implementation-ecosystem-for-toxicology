@@ -247,7 +247,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <button type="button" id="panel-side" class="side" aria-label="Move details to the left" title="Move details to the left"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations. Select lane names to highlight one or more lanes, or a line between lanes to highlight the relations crossing it.</p>
-  <p class="notes" id="how-net" hidden>Related resources lie close together<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
+  <p class="notes" id="how-net" hidden>Each resource is placed by its relations, which pull it towards the resources it relates to<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
   <section id="list" class="list" tabindex="-1" aria-labelledby="list-h">
@@ -1358,7 +1358,7 @@ function network(restoring = false) {
   // choosing the view or a filter shows the whole network again, or the selected resource; a switch of the
   // declarations or of the grouping glides to its layout
   const group = $('t-group').value;
-  $('net-groups').textContent = group ? ', grouped by origin from left to right' : '';
+  $('net-groups').textContent = group ? ', and by its origin, which pulls it towards that origin\'s place, left to right in the order of the colour key' : '';
   if (declOn !== declShown || group !== groupShown) glide(group, declOn, !restoring); else fit();
   window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
