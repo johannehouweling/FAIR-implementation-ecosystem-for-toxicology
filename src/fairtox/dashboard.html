@@ -46,7 +46,6 @@ h3 { font-size: 13.5px; font-weight: 600; margin: 0; }
 header { display: grid; gap: 6px; }
 header p { margin: 0; max-width: 80ch; }
 .lede { color: var(--ink-2); font-size: 15px; }
-.meta { color: var(--ink-2); font-size: 12.5px; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }   /* the title, and the search for every view */
 /* a box in a 1 px rule of the ink with 3 px corners; a box that opens a list ends in a chevron, which turns up while
@@ -120,11 +119,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .tabs { gap: 4px 22px; font-size: 15px; }
 .viewbar { display: grid; gap: 8px; min-width: 0; }
 /* what the view in sight draws, aligned to the right of its options */
-.count { margin: 0 0 0 auto; font-size: 13px; color: var(--ink-2); }
-.count b { color: var(--ink); font-size: 15px; font-weight: 650; font-variant-numeric: tabular-nums; }
-.count .active-count { display: inline-block; margin-left: 4px; padding: 0 6px; border: 1px solid var(--grid); border-radius: 999px;
-  color: var(--ink-2); font-size: 11.5px; line-height: 19px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.count .active-count strong { color: var(--ink); font-weight: 600; }
+.count { margin: 0 0 0 auto; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
 .local { display: flex; flex-wrap: nowrap; align-items: center; gap: 14px; min-width: 0; min-height: 32px; overflow-x: auto; font-size: 13px; }
 .local > * { flex: none; }
 .tabs label { padding: 2px 0 5px; color: var(--ink-2); cursor: pointer; }
@@ -279,7 +274,6 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <div role="search" aria-label="Search the resources"><input id="q" type="search" placeholder="Search" data-tooltip="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false"></div>
     </div>
     <p class="lede">Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable (FAIR), curated by the <a href="https://elixir-europe.org/communities/toxicology">ELIXIR Toxicology Community</a>.</p>
-    <p class="meta" id="meta"></p>
   </header>
 
 
@@ -512,7 +506,6 @@ const link = (href, text) => isUrl(href) ? `<a href="${esc(href)}" target="_blan
 const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 // items side by side with a thin line between them, from HTML that is already escaped
 const parts = xs => xs.filter(Boolean).map(x => `<span class="part">${x}</span>`).join('');
-const metric = (k, one, many) => `<b>${k}</b> ${k === 1 ? one : many}`;   // a count with its number set off
 const words = s => String(s).replace(/_/g, ' ');
 const capital = s => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -1740,7 +1733,6 @@ function header() {
   const doi = META.doi ? (isUrl(META.doi) ? META.doi : 'https://doi.org/' + META.doi) : '';   // of all versions
   $('pill').textContent = `v${META.version}`;
   if (doi) $('pill').href = doi;
-  $('meta').textContent = plural(NODES.length, 'resource', 'resources');
   // the dataset and ontology versions shown in About
   $('version').innerHTML = link(doi, META.version);
   $('updated').textContent = META.dateModified || '';
@@ -1869,14 +1861,14 @@ $('b-print').addEventListener('click', () => {
 function updateCounts() {
   const view = document.querySelector('#view :checked').value;
   const e = view === 'timeline' ? fig : view === 'relations' ? net : view === 'fer-typology' ? alluv : view === 'resources' ? $('list') : null;
-  if (!e) { $('count').innerHTML = ''; return; }
+  if (!e) { $('count').textContent = ''; return; }
   const interactive = view === 'timeline' || view === 'relations';
-  const metricWithActive = (total, active, one, many) => metric(total, one, many) +
-    (interactive && active !== undefined && +active !== total ? ` <span class="active-count"><strong>${+active}</strong> active</span>` : '');
-  $('count').innerHTML = parts([
-    metricWithActive(+e.dataset.nodes || 0, e.dataset.activeNodes, 'resource', 'resources'),
-    interactive && metricWithActive(+e.dataset.links || 0, e.dataset.activeLinks, 'relation', 'relations'),
-    +e.dataset.decls > 0 && metric(+e.dataset.decls, 'FIP declaration', 'FIP declarations')]);
+  const count = (total, active, one, many) => plural(total, one, many) +
+    (interactive && active !== undefined && +active !== total ? ` (${+active} active)` : '');
+  $('count').textContent = [count(+e.dataset.nodes || 0, e.dataset.activeNodes, 'resource', 'resources'),
+    interactive && count(+e.dataset.links || 0, e.dataset.activeLinks, 'relation', 'relations'),
+    +e.dataset.decls > 0 && plural(+e.dataset.decls, 'FIP declaration', 'FIP declarations')]
+    .filter(Boolean).join(', ');
 }
 function render() {
   hideTip();
@@ -1898,7 +1890,7 @@ function render() {
   $('list').hidden = view !== 'resources';
   $('about').hidden = view !== 'about';
   if (view === 'about' && !$('source-rows').childElementCount) about();
-  $('meta').hidden = $('more').hidden = $('more-b').hidden = $('q').parentNode.hidden = view === 'about';
+  $('more').hidden = $('more-b').hidden = $('q').parentNode.hidden = view === 'about';
   $('b-export').parentNode.hidden = !timeline && !on;   // the exports are of the figure in view,
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
