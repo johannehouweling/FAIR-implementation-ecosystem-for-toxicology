@@ -12,6 +12,7 @@
    4.5:1 on white), colour carried by the markers. */
 :root {
   color-scheme: light;
+  --panel-inset: 12px;
   --bg: #ffffff; --ink: #0b0b0b; --ink-2: #52514e; --grid: #e1e0d9; --rule: #898781; --edge: #898781;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -67,21 +68,17 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .group { padding-left: 62px; }
 .group > legend { flex: none; width: 56px; margin: 0 0 0 -62px; }
 
-.viz { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-items: start; }
-@media (min-width: 1340px) {
-  .viz.open { grid-template-columns: minmax(0, 1fr) 320px; }
-  .panel { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; }
-}
+.viz { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .figure { background: var(--bg); border: 1px solid var(--grid); border-radius: 8px; overflow-x: auto; }
 /* Only the fixed-width SVG views need scrolling; keep the network canvas inside its viewport. */
 .figure:has(#net:not([hidden])) { overflow: hidden; }
-/* at least 1080 px wide, so that it fits a laptop screen, also beside the details, with labels of 8 px or more; where
-   even that does not fit, at the 1440 units it is drawn in, so that labels keep their 11 px, scrolling in its own box */
+/* At least 1080 px wide, with labels of 8 px or more; on narrower screens it scrolls at the 1440 units it is drawn in. */
 #fig { display: block; width: 100%; min-width: 1080px; height: auto; }
 @media (max-width: 1113px) { #fig { min-width: 1440px; } }
 #fig .node { cursor: pointer; }
 #fig .node > :not(text), #fig .edge { transition: opacity 600ms ease; }
 #fig .node text { transition: fill 600ms ease; }
+#fig.drawing .node > :not(text), #fig.drawing .node text, #fig.drawing .edge { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   #fig .node > :not(text), #fig .node text, #fig .edge { transition: none; }
 }
@@ -109,11 +106,29 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #net { width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; }
 
-.panel { box-sizing: border-box; padding: 14px 16px 16px; background: var(--bg); border: 1px solid var(--grid); border-radius: 8px; font-size: 13.5px; overflow-wrap: anywhere; }
+/* Details overlay the figure rather than changing its width; the figure remains interactive beside the drawer. */
+.panel { position: fixed; z-index: 6; inset: var(--panel-inset) var(--panel-inset) var(--panel-inset) auto;
+  box-sizing: border-box; width: min(400px, calc(100vw - 2 * var(--panel-inset)));
+  overflow-y: auto; overscroll-behavior: contain; padding: 20px 20px 24px; background: var(--bg); border: 1px solid var(--grid);
+  border-radius: 8px; font-size: 13.5px; overflow-wrap: anywhere;
+  transition: transform 250ms ease; }
+.panel.left { left: var(--panel-inset); right: auto; }
+@starting-style { .panel:not([hidden]) { transform: translateX(calc(100% + var(--panel-inset))); } .panel.left:not([hidden]) { transform: translateX(calc(-100% - var(--panel-inset))); } }
+@media (prefers-reduced-motion: reduce) { .panel { transition: none; } }
 .panel p { margin: 4px 0 0; }
 .p-head { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
 .p-head h2 { font-size: 17px; line-height: 1.3; }
 .p-head h2:focus { outline: none; }
+.side { position: fixed; z-index: 7; top: 50%; right: max(0px, calc(var(--panel-inset) + min(400px, 100vw - 2 * var(--panel-inset)) - 22px));
+  display: grid; place-items: center; transform: translateY(-50%); width: 44px; height: 52px; padding: 0;
+  background: transparent; color: var(--ink-2); border: 0; cursor: pointer; }
+.side::before { content: ''; position: absolute; inset: 4px 13px; background: var(--bg); border: 1px solid var(--grid); border-radius: 999px; }
+.side svg { position: relative; width: 12px; height: 12px; }
+.panel.left + .side { left: max(0px, calc(var(--panel-inset) + min(400px, 100vw - 2 * var(--panel-inset)) - 22px)); right: auto; }
+.panel.left + .side svg { transform: rotate(180deg); }
+.panel[hidden] + .side { display: none; }
+.side:hover { color: var(--ink); }
+.side:hover::before, .side:focus-visible::before { border-color: var(--rule); }
 .close { flex: none; width: 30px; height: 30px; margin: -4px -6px 0 0; padding: 0; font: 20px/1 var(--sans); color: var(--ink-2); background: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; }
 .close:hover { border-color: var(--rule); }
 .panel dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 12px 0 0; }
@@ -217,6 +232,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <a class="skip fig-skip" href="#list">Skip the figure</a>
     <div class="figure"><svg id="fig" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Timeline of the FAIR implementation ecosystem for toxicology"></svg><svg id="alluvial" xmlns="http://www.w3.org/2000/svg" role="group" hidden></svg><div id="net" role="img" aria-describedby="how-net" hidden></div></div>
     <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
+    <button type="button" id="panel-side" class="side" aria-label="Move details to the left" title="Move details to the left"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations.</p>
   <p class="notes" id="how-net" hidden>Related resources lie close together<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
@@ -651,6 +667,7 @@ function figure(G, svg) {
 }
 
 function draw() {  // the screen figure
+  fig.classList.add('drawing');   // a redraw restores the current highlight without replaying its transition
   const {shown, lanes, nLinks} = figure(SCREEN, fig);
   fig.dataset.nodes = shown.length;
   fig.dataset.links = nLinks;
@@ -660,6 +677,8 @@ function draw() {  // the screen figure
     'The Resources view lists the same resources.');
   notes();
   paint();
+  fig.getBoundingClientRect();   // apply the current styles before enabling transitions for later selections
+  fig.classList.remove('drawing');
 }
 
 // The timeline as filtered, laid out for print: 183 mm wide, 1 unit = 1 pt, white, editable text in Arial.
@@ -681,7 +700,7 @@ function notes() {   // under the figure in view, the timeline or the network
 }
 
 // Search dims the resources that do not match; a selection dims all but the selected resource and its neighbours.
-function paint() {
+function paint(animateNetwork = networkOn()) {
   const sel = state.sel, near = new Set(sel ? [sel] : []);
   if (sel) for (const l of $('t-fip').checked ? [...LINKS, ...DECLS] : LINKS) { if (l.src === sel) near.add(l.dst); if (l.dst === sel) near.add(l.src); }
   const lit = k => matches(byKey[k]) && (!sel || near.has(k));
@@ -696,6 +715,10 @@ function paint() {
   // the network: neighbours by the lines it shows, the declarations among them when they are on; a selected resource that it does not draw
   // dims nothing. What stays lit during a search or a selection is named where there is room, and the lines of the
   // selected resource turn dark, with an arrowhead where one builds on the other.
+  if (cy && !animateNetwork) {
+    cy.elements().stop(true, true);
+    cy.style().selector('node, edge').style('transition-duration', 0).update();
+  }
   if (cy) cy.batch(() => {
     const me = cy.getElementById(sel || '').not('.off'), hood = ring(me), tell = me.nonempty() || state.q.length > 0;
     const ok = n => matches(byKey[n.id()]) && (me.empty() || hood.has(n));
@@ -705,8 +728,9 @@ function paint() {
       e.toggleClass('dim', !on).toggleClass('lit', on && me.nonempty());
     });
     naming();
-    if ((me.id() || '') !== at && networkOn()) fit(true);   // glide to the resource, or back to the whole network
+    if ((me.id() || '') !== at && networkOn()) fit(animateNetwork);   // glide to the resource, or back to the whole network
   });
+  if (cy && !animateNetwork) cy.style().selector('node, edge').style('transition-duration', fadeTime()).update();
 }
 
 function showTip(title, text, x, y) {
@@ -732,6 +756,11 @@ fig.addEventListener('keydown', ev => {
 });
 document.addEventListener('keydown', ev => { if (ev.key === 'Escape') { hideTip(); if ((state.sel || state.pick) && !$('viz').hidden) closePanel(); } });
 
+function panelHead(title) {
+  return `<div class="p-head"><h2 id="p-name" tabindex="-1">${title}</h2>` +
+    '<button type="button" class="close" data-close aria-label="Close the details">×</button></div>';
+}
+
 function details(n) {
   // each item reads as a sentence about this resource: "extends OBI", "eNanoMapper database implements it"
   const item = (k, before, after) => `<li><button type="button" data-key="${esc(k)}">${before ? `<span class="m">${esc(before)}</span> ` : ''}` +
@@ -753,7 +782,7 @@ function details(n) {
   const creator = (creators.length === n.creatorIds.length ? creators.map((c, i) => link(n.creatorIds[i], c)) : creators.map(esc)).join(', ');
   const fip = FIPS[n.key], own = DECLS.filter(d => d.src === n.key).reduce((k, d) => k + d.q.length, 0);
   return [
-    `<div class="p-head"><h2 id="p-name" tabindex="-1">${esc(n.name)}${dagger(n)}</h2><button type="button" class="close" data-close aria-label="Close the details">×</button></div>`,
+    panelHead(esc(n.name) + dagger(n)),
     n.abbr && `<p class="m">${esc(n.abbr)}</p>`,
     n.description && `<p>${esc(n.description)}</p>`,
     '<dl>' + row('Type', esc(n.fairsharingType)) + row('FSR type', n.fsrType.map(t => termLink(META.typeIri, t)).join(', ')) +
@@ -771,17 +800,23 @@ function details(n) {
     list('Related to', LINKS.filter(l => !l.lineage && (l.src === n.key || l.dst === n.key)).map(l => item(l.src === n.key ? l.dst : l.src))),
   ].filter(Boolean).join('');
 }
+// The side is chosen by the viewer and kept while exploring other resources.
+$('panel-side').addEventListener('click', () => {
+  const left = $('panel').classList.toggle('left'), side = left ? 'right' : 'left', button = $('panel-side');
+  button.title = `Move details to the ${side}`;
+  button.setAttribute('aria-label', button.title);
+});
 function select(key) {
   if (!byKey[key]) return;
   state.sel = key;
   state.pick = null;
   $('panel').innerHTML = details(byKey[key]);
   $('panel').hidden = false;
-  $('viz').classList.add('open');
+  $('panel').scrollTop = 0;
   hideTip();
   paint();
   light(null);
-  $('p-name').focus();
+  $('p-name').focus({preventScroll: true});
 }
 function closePanel() {
   // back to what was chosen: in the FER typology view the principle (a band's too) or the origin, also from a
@@ -792,9 +827,8 @@ function closePanel() {
     : fig.querySelector(`.node[data-key="${CSS.escape(state.sel)}"]`);
   state.sel = state.pick = null;
   $('panel').hidden = true;
-  $('viz').classList.remove('open');
   paint();
-  // scrolls back to what was chosen when the panel was below the figure; not from the search box, which Escape has still to empty
+  // Return focus to what was chosen, but leave it in the search box when Escape is used there.
   if (g && document.activeElement !== $('q')) g.focus();
   light(null);   // after the focus, which lights what it lands on
 }
@@ -914,11 +948,11 @@ function pick(s, focus = true) {
     lists.map(([o, ns]) => (s.o ? '' : `<h3>${parts([esc(oName(o)), ns.length])}</h3>`) +
       `<ul class="rel">${ns.map(n => `<li><button type="button" data-key="${esc(n.key)}"><u>${esc(n.name)}</u></button></li>`).join('')}</ul>`).join('');
   $('panel').hidden = false;
-  $('viz').classList.add('open');
+  if (focus) $('panel').scrollTop = 0;
   hideTip();
   paint();
   light(s);
-  if (focus) $('p-name').focus();
+  if (focus) $('p-name').focus({preventScroll: true});
 }
 
 // The Network view: the resources of the timeline that have a relation to another of them, and those relations, drawn
@@ -979,7 +1013,7 @@ function fit(animate = false) {
 // the declarations or the grouping were switched: the dots move to their places in that layout and the view
 // with them, in step; switched on, the declarations and the resources only they bring fade in once the dots are
 // there; with the system setting for less motion at once
-function glide(group, decl) {
+function glide(group, decl, animate = true) {
   const lit = decl && !declShown, to = where(group, decl).at;
   declShown = decl;
   groupShown = group;
@@ -988,7 +1022,7 @@ function glide(group, decl) {
   const from = cy.nodes().map(n => ({...n.position()})), z = cy.zoom(), p = {...cy.pan()};
   cy.nodes().forEach(n => n.scratch('_home', {...to[n.id()]}));
   fit();   // the dots in their places, and the view of them
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!animate || lessMotion.matches) return;
   const view = {zoom: cy.zoom(), pan: {...cy.pan()}}, step = {duration: N.GLIDE, easing: 'ease-in-out-cubic'};
   const lines = lit ? cy.edges('.decl').not('.off') : cy.collection(), brought = $('t-lone').checked ? cy.collection() : lines.connectedNodes('[?lone]'), later = lines.union(brought);
   cy.nodes().forEach((n, i) => brought.has(n) || n.position(from[i]));
@@ -998,7 +1032,7 @@ function glide(group, decl) {
   cy.animate(view, step);
   setTimeout(() => later.animate({style: {opacity: 1}}, {duration: N.GLIDE / 2, complete: () => later.removeStyle('opacity')}), N.GLIDE);
 }
-function network() {
+function network(restoring = false) {
   mark();
   if (!window.cytoscape) {   // the library runs after this script: the page draws again when the document is ready
     if (document.readyState !== 'loading') $('notes').textContent = 'The network is drawn by Cytoscape.js (cytoscape.min.js, published next to this page), which did not load.';
@@ -1163,12 +1197,12 @@ function network() {
   net.setAttribute('aria-label', `Network of ${plural(dots, 'resource', 'resources')} of the timeline, linked by ${plural(lines.length, 'relation', 'relations')}` +
     (declared.length ? ` and ${plural(declared.length, 'FIP declaration', 'FIP declarations')}.` : '.'));
   notes();
-  paint();
+  paint(!restoring);
   // choosing the view or a filter shows the whole network again, or the selected resource; a switch of the
   // declarations or of the grouping glides to its layout
   const group = $('t-group').value;
   $('net-groups').textContent = group ? ', grouped by origin from left to right' : '';
-  if (declOn !== declShown || group !== groupShown) glide(group, declOn); else fit();
+  if (declOn !== declShown || group !== groupShown) glide(group, declOn, !restoring); else fit();
   window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
 for (const e of document.querySelectorAll('#how-net .dot')) e.style.background = HUE[e.dataset.o];
@@ -1330,6 +1364,7 @@ function render() {
   $('more-n').textContent = set ? ` (${set} active)` : '';
   // one view at a time: a figure with its note, the list, or the text about the data, which nothing filters
   const view = document.querySelector('#view :checked').value, timeline = view === 'timeline', on = typologyOn(), web = networkOn();
+  const restoreNetwork = web && net.hidden;
   fig.toggleAttribute('hidden', !timeline);
   alluv.toggleAttribute('hidden', !on);
   net.hidden = $('how-net').hidden = !web;
@@ -1343,7 +1378,7 @@ function render() {
   for (const e of [$('how'), $('t-links').parentNode]) e.hidden = !timeline;
   $('t-fip').parentNode.hidden = !timeline && !web;   // the declarations, in the timeline and in the network
   $('t-lone').parentNode.hidden = $('t-group').hidden = !web;
-  if (timeline) draw(); else if (on) alluvial(); else if (web) network(); else mark();
+  if (timeline) draw(); else if (on) alluvial(); else if (web) network(restoreNetwork); else mark();
   table();
   const k = (e, links) => parts([metric(+e.dataset.nodes, 'resource', 'resources'), links && metric(+e.dataset.links, 'relation', 'relations'),
     +e.dataset.decls > 0 && metric(+e.dataset.decls, 'FIP declaration', 'FIP declarations')]);
