@@ -276,7 +276,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <h1><span id="title">FAIR implementation ecosystem for toxicology</span> <a class="pill num" id="pill" data-tooltip="Version of the dataset" target="_blank" rel="noopener"></a></h1>
       <div role="search" aria-label="Search the resources"><input id="q" type="search" placeholder="Search" data-tooltip="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false"></div>
     </div>
-    <p class="lede">Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable (FAIR), curated by the <a href="https://elixir-europe.org/communities/toxicology">ELIXIR Toxicology Community</a>.</p>
+    <p class="lede">Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable (FAIR). Curated by the <a href="https://elixir-europe.org/communities/toxicology">ELIXIR Toxicology Community</a> using the <a id="collection">FAIRsharing Toxicology collection</a>.</p>
   </header>
 
 
@@ -1723,6 +1723,7 @@ function about() {
 function header() {
   document.title = $('title').textContent = META.title;
   $('lic').innerHTML = link(META.license.url, META.license.name);
+  $('collection').href = META.collection;
   const fip = Object.values(FIPS)[0] || {};
   const doi = META.doi ? (isUrl(META.doi) ? META.doi : 'https://doi.org/' + META.doi) : '';   // of all versions
   $('pill').textContent = `v${META.version}`;
