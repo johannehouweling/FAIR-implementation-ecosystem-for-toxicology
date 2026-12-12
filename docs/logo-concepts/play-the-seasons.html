@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play the seasons · FAIR implementation ecosystem for toxicology</title>
+  <style>
+    body { margin: 0; background: #f7f7f0; color: #172642; font: 1rem/1.5 system-ui, sans-serif; }
+    main { max-width: 34rem; margin: auto; padding: 2rem 1rem; text-align: center; }
+    h1 { margin: .25em 0; font: normal 2.4rem Georgia, serif; }
+    img, object { display: block; width: min(100%, 320px); height: auto; aspect-ratio: 1; margin: 1rem auto; }
+    button { padding: .6em 1.4em; border: 1px solid; border-radius: 2em; background: #172642; color: white; font: inherit; cursor: pointer; }
+    [hidden] { display: none; }
+    #motion-note { display: none; }
+    @media (prefers-reduced-motion: reduce) { #motion-note { display: block; } #play { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>The Resource Tree</h1>
+    <p>FAIR implementation ecosystem for toxicology<br>ELIXIR Toxicology Community</p>
+    <div id="art"><img src="tree-resource-organic-canopy.svg" width="320" height="320" alt="Resource Tree in its summer greens, with a hanging orange community diamond."></div>
+    <button id="play" type="button" hidden>Play the seasons</button>
+    <p id="motion-note">Reduced motion is on. The summer canopy stays still.</p>
+    <p>In winter, follow the child's twig: first the six letters of ELIXIR, then the orange helix. The snow melts away before the first spring buds open.</p>
+  </main>
+  <script>
+    const play = document.getElementById('play');
+    const art = document.getElementById('art');
+    const still = art.firstElementChild;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      if (reduced.matches) return;
+      // A fresh SVG document restarts its own timeline, including on a local file URL.
+      const year = document.createElement('object');
+      year.type = 'image/svg+xml';
+      year.data = 'tree-resource-seasons.svg';
+      year.setAttribute('aria-label', 'Resource Tree through the seasons');
+      year.append(still.cloneNode());
+      art.replaceChildren(year);
+      play.textContent = 'Replay the seasons';
+    });
+    reduced.addEventListener('change', () => {
+      art.replaceChildren(still);
+      play.textContent = 'Play the seasons';
+    });
+  </script>
+</body>
+</html>
