@@ -133,6 +133,9 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
    within limits, and lower than the screen, so that on a phone the page above and below it stays within reach of a finger */
 #net { width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; }
+#how p { margin: 0; }
+#how p + p { margin-top: 6px; }
+.key svg { vertical-align: middle; }
 
 /* Details overlay the figure rather than changing its width; the figure remains interactive beside the drawer. */
 .panel { position: fixed; z-index: 6; inset: var(--panel-inset) var(--panel-inset) var(--panel-inset) auto;
@@ -311,7 +314,12 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
     <button type="button" id="panel-side" class="side" aria-label="Move details to the left" data-tooltip="Move details to the left"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
-  <p class="notes" id="how">Resources by year first published. Generic and life-science resources occupy one lane each; toxicology resources are assigned to the earliest data life-cycle phase they act on or, when arranged by creator, to the type of creator. Within the toxicology infrastructure, arrows point to the resource that builds on or uses the other; light lines denote all other relations. Select lane names to highlight one or more lanes, or a line between lanes to highlight the relations crossing it.</p>
+  <div class="notes" id="how">
+    <p>Timeline of the FAIR implementation ecosystem for toxicology. Toxicology is represented as a boundary domain between the <a href="#g-origin-life-sciences">life sciences</a> and regulatory decision-making, relying on shared infrastructure for the generation and integration of evidence for chemical risk assessment.</p>
+    <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. Within toxicology, an arrow <span class="key" id="k-arrow"></span> from A to B indicates that B builds on or uses A. Lighter lines <span class="key" id="k-light"></span> denote all other relationships, including those with generic and life-science resources.</p>
+    <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding sub-domain. FAIR Implementation Communities are included in the resource inventory but omitted from the figure.</p>
+    <p>Interactive controls. Select a resource to inspect its metadata, a group name to highlight its resources, or a dividing line to highlight relationships crossing it. Select again to remove a highlight or press Escape to clear all selections.</p>
+  </div>
   <p class="notes" id="how-net" hidden>Each resource is placed by its relations, which pull it towards the resources it relates to<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
@@ -1614,6 +1622,10 @@ function network(restoring = false) {
   window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
 for (const e of document.querySelectorAll('#how-net .dot')) e.style.background = HUE[e.dataset.o];
+// the two kinds of line in the text under the timeline, in the colours of its key
+$('k-arrow').innerHTML = `<svg width="28" height="8" viewBox="0 0 28 8" aria-hidden="true"><path d="M0 4H24.5" stroke="${ARROW}" stroke-width="1.2"/><path d="M28 4l-7-3.5v7Z" fill="${ARROW}"/></svg>`;
+$('k-light').innerHTML = `<svg width="28" height="8" viewBox="0 0 28 8" aria-hidden="true">${Object.values(HUE).map((c, i) =>
+  `<path d="M${i * 7} 4h7" stroke="${tint(c)}" stroke-width="1.5"/>`).join('')}</svg>`;   // thicker than in the key, to be seen in text
 
 // The list: the resources that pass the filters and match the search, sortable by any column.
 const COLS = [
@@ -1911,16 +1923,19 @@ addEventListener('click', ev => {
   const a = ev.target.closest?.('a[href^="#"]'), id = a ? a.hash.slice(1) : '';
   const view = id && document.querySelector(`#view [value="${CSS.escape(id)}"]`), t = id && document.getElementById(id);
   if (view) { view.checked = true; render(); }
-  else if (t && $('dict').contains(t)) $('dict').closest('details').open = true;
+  // a term in About opens About first, when the link is in another view; the glossary (g-…) is made when About opens
+  else if (id && $('about').hidden && (t ? $('about').contains(t) : id.startsWith('g-'))) { $('v-about').checked = true; render(); }
+  if (t && $('dict').contains(t)) $('dict').closest('details').open = true;
 });
 // The fragment opens its resource (https://w3id.org/fair-tox/dataset#ctd) or its term in the data dictionary
-// (https://w3id.org/fair-tox/terms#phase-data-generation), or shows a view (#fer-typology); any other fragment
+// (https://w3id.org/fair-tox/terms#phase-data-generation) or glossary (#g-phase-data-generation), or shows a view (#fer-typology); any other fragment
 // does nothing.
 const hash = location.hash.slice(1), term = $(hash), view = hash === 'list' ? $('v-list') : document.querySelector(`#view [value="${CSS.escape(hash)}"]`);   // #list: where the skip links lead
 if (Object.hasOwn(byKey, hash)) select(hash);
 else if (term && $('dict').contains(term)) { $('v-about').checked = term.closest('details').open = true; render(); term.scrollIntoView(); }
 else if (view) { view.checked = true; render(); }
 else if (term && $('about').contains(term)) { $('v-about').checked = true; render(); term.scrollIntoView(); }
+else if (hash.startsWith('g-')) { $('v-about').checked = true; render(); $(hash)?.scrollIntoView(); }   // a glossary term
 addEventListener('pageshow', ev => {
   if (!ev.persisted) { render(); revealVisibleRelations(); }   // restore controls, then animate the initial timeline once
 });
