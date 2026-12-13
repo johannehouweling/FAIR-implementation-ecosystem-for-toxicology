@@ -84,6 +84,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
    row of the fold has its label in a column of its own */
 .more { display: grid; gap: 8px; font-size: 13px; }
 .more:not(.open) { display: none; }
+.filter-hint { margin: 0; padding-left: 62px; color: var(--ink-2); font-size: 12px; }
 .group { padding-left: 62px; }
 .group > legend { flex: none; width: 56px; margin: 0 0 0 -62px; }
 
@@ -341,6 +342,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <fieldset id="f-class" class="group"><legend>Class</legend></fieldset>
     <!-- the lane chips change with the layout, so they come after the controls that do not -->
     <fieldset id="f-lanes" class="group"><legend>Origin</legend><fieldset id="f-tox" class="tox"><legend>Toxicology</legend><fieldset id="f-mode" class="mode"><legend class="sr">Toxicology lanes by</legend><label class="chip" data-tooltip="Toxicology resources in the lane of the data life-cycle phase they act on, the earliest if several"><input type="radio" name="mode" checked> Phase</label><label class="chip" data-tooltip="Toxicology resources in the lane of the creator type that made them, or of two or more together"><input type="radio" name="mode" id="by-creator"> Creator</label></fieldset></fieldset></fieldset>
+    <p class="filter-hint">Press Escape to reset filters, search and highlights.</p>
   </div>
 
   <div class="viz" id="viz">
@@ -593,9 +595,9 @@ const units = y => y < YB ? (y - Y0) * K : (Y0 < YB ? COL + BREAK : 0) + (y - YB
 // title and bracket 7 pt; ticks 6 pt; strokes about 0.5 pt; markers about 4 pt. M is the bracket, LEFT the start
 // of the axis; the axis ends TAIL before the right edge, a margin for the labels of the latest years; u scales the
 // small offsets. Print is set in Arial alone, so that it is laid out and drawn alike wherever it is made.
-const SCREEN = {W: 1440, M: 30, LEFT: 66, RIGHT: 12, TAIL: 150, FS: 11, BIG: 12.5, SMALL: 10.5, R: 6, TRACK: 18, HEAD: 24,
+const SCREEN = {W: 1440, M: 30, LEFT: 66, RIGHT: 12, TAIL: 150, FS: 11, BIG: 12.5, ORIGIN: 14, SMALL: 10.5, R: 6, TRACK: 18, HEAD: 24,
   GAP: 10, PAD: 4, SEP: 14, TOP: 30, SW: 1, RING_W: 1.5, u: 1};
-const PRINT = {W: 183 / 25.4 * 72, M: 11, LEFT: 20, RIGHT: 2, TAIL: 65, FS: 5, BIG: 7, SMALL: 6, R: 2, TRACK: 6.5, HEAD: 10,
+const PRINT = {W: 183 / 25.4 * 72, M: 11, LEFT: 20, RIGHT: 2, TAIL: 65, FS: 5, BIG: 7, ORIGIN: 7, SMALL: 6, R: 2, TRACK: 6.5, HEAD: 10,
   GAP: 4, PAD: 1, SEP: 5, TOP: 11, SW: .5, RING_W: .5, u: .4, print: true, FACES: ['Arial']};
 // Colour gives the infrastructure a lane belongs to and shape the type of a resource, on screen as in print. The lanes
 // of one infrastructure share a bar in its colour at the left, with its name along it.
@@ -617,6 +619,9 @@ const textWidth = (s, size, style = '', faces = ['"Helvetica Neue"', 'Helvetica'
   ctx.font = `${style}100px ${f}, sans-serif`;
   return ctx.measureText(s).width;
 })) * size / 100;
+// Measure the infrastructure labels at the same weight as they are drawn.
+const originWidth = (s, G) => textWidth(s, G.ORIGIN, G.print ? 'bold ' : '500 ', G.FACES);
+const originStyle = G => ({'font-weight': G.print ? 'bold' : 500});
 
 function el(tag, attrs, parent, text) {
   const e = document.createElementNS(NS, tag);
@@ -726,7 +731,7 @@ function layout(shown, links, G) {
     }
     // A toxicology lane has its title, the phase or the creator. A generic lane is named along its bar, and by its title
     // only when it is too low for that name. In print only the creator lanes have a title, for want of room above the others.
-    const fits = textWidth(origin(lane), G.BIG, '600 ') + 2 <= G.HEAD * .4 + ends.length * G.TRACK + G.PAD;
+    const fits = originWidth(origin(lane), G) + 2 <= G.HEAD * .4 + ends.length * G.TRACK + G.PAD;
     const title = (G.print ? META.creatorLanes.includes(lane) : TOX.has(lane) || !fits) ? lane : '';
     lanes.push({lane, nodes: ns, tracks: ends.length, title, head: title ? G.HEAD : G.HEAD * .4});
   }
@@ -902,8 +907,8 @@ function figure(G, svg) {
     tabindex: 0, role: 'checkbox', 'aria-checked': 'false', 'aria-label': `Highlight ${name} resources`}, parent);
   for (const b of lanes) if (b.title) {
     const g = laneChoice(TOX.has(b.lane) ? 'lane' : 'origin', TOX.has(b.lane) ? b.lane : origin(b.lane), svg);
-    clear(G.M + 12 * u, b.y0 + G.HEAD * .62, G.BIG, b.title,
-      G.print ? {'font-weight': bold} : {'font-style': 'italic'}, g, bold + ' ');
+    clear(G.M + 12 * u, b.y0 + G.HEAD * .62, TOX.has(b.lane) ? G.BIG : G.ORIGIN, b.title,
+      G.print ? {'font-weight': bold} : TOX.has(b.lane) ? {'font-style': 'italic'} : originStyle(G), g, bold + ' ');
   }
   if (!G.print) svg.appendChild(boundaries);   // above relation strokes, so the whole divider remains clickable
   // a bar in the colour of each infrastructure, along its lanes, on screen as wide as the bars of the FER typology,
@@ -914,13 +919,13 @@ function figure(G, svg) {
     if (r && r.name === name) { r.y1 = b.y1; r.said &&= said; } else runs.push({name, y0: b.y0, y1: b.y1, said});
   }
   for (const {name, y0, y1, said} of runs) {
-    const x = G.M - 8 * u, mid = (y0 + y1) / 2, len = textWidth(name, G.BIG, bold + ' ', G.FACES) + 2;
+    const x = G.M - 8 * u, mid = (y0 + y1) / 2, len = originWidth(name, G) + 2;
     const g = laneChoice('origin', name, svg);
     el('path', {d: `M${G.M} ${y0}V${y1}`, stroke: HUE[name], 'stroke-width': G.print ? sw * 3 : A.NW,
       ...(G.print ? {} : {class: 'lane-bar', 'data-name': name})}, g);
     if (said || len > y1 - y0) continue;
-    el('rect', {x: x - G.BIG * .8, y: mid - len / 2, width: G.BIG * 1.06, height: len, fill: C.bg}, g);   // as behind labels
-    text(x, mid, G.BIG, name, {transform: `rotate(-90 ${x} ${mid})`, 'text-anchor': 'middle', 'font-weight': bold}, g);
+    el('rect', {x: x - G.ORIGIN * .8, y: mid - len / 2, width: G.ORIGIN * 1.06, height: len, fill: C.bg}, g);   // as behind labels
+    text(x, mid, G.ORIGIN, name, {transform: `rotate(-90 ${x} ${mid})`, 'text-anchor': 'middle', ...originStyle(G)}, g);
   }
 
   const finish = H => {
@@ -1200,11 +1205,16 @@ fig.addEventListener('keydown', ev => {
 });
 $('t-links').addEventListener('change', () => { if (!$('t-links').checked) state.boundary = null; });
 document.addEventListener('keydown', ev => {
-  if (ev.key !== 'Escape') return;
+  if (ev.key !== 'Escape' || ev.isComposing || ev.repeat || ev.altKey || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  ev.preventDefault();
   hideTip();
-  if (state.boundary && !fig.hidden) { state.boundary = null; paint(); notes(); }
-  else if (state.selectedLanes.size && (!fig.hidden || networkOn())) { state.selectedLanes.clear(); paint(); notes(); }
-  else if ((state.sel || state.pick) && !$('viz').hidden) closePanel();
+  const openMenu = document.activeElement.closest?.('.menu[open]');
+  const figureChoice = document.activeElement.closest?.('#fig .lane-choice, #fig .boundary');
+  for (const menu of document.querySelectorAll('.menu[open]')) menu.open = false;
+  if (openMenu) openMenu.querySelector('summary').focus();
+  if ((state.sel || state.pick) && !$('viz').hidden) closePanel();
+  resetFilters();
+  if (figureChoice) document.querySelector('#view :checked').focus({preventScroll: true});
 });
 
 function panelHead(title) {
@@ -1878,12 +1888,17 @@ for (const owner of document.querySelectorAll('[data-tooltip]')) tooltipDescript
 const MENUS = [['f-type', state.type, ['Standard', 'Database', 'Policy', 'Collection', 'Tool'], 'types'],
   ['f-sub', state.sub, META.subdomains, 'sub-domains'], ['f-src', state.src, META.sourceList, 'sources']];
 for (const [id, set, values] of MENUS) for (const v of values) addChip($(id).lastChild, capital(v), on => on ? set.add(v) : set.delete(v), null, false);
-// a list closes on a click outside it, and on Escape, which then does nothing else
+// a list closes on a click outside it; Escape closes it and resets filters
 addEventListener('click', ev => { for (const d of document.querySelectorAll('.menu[open]')) if (!d.contains(ev.target)) d.open = false; });
-for (const d of document.querySelectorAll('.menu')) d.addEventListener('keydown', ev => {
-  if (ev.key !== 'Escape' || !d.open) return;
-  ev.stopPropagation(); hideTip(); d.open = false; d.firstChild.focus();
-});
+function resetFilters() {
+  state.type.clear(); state.sub.clear(); state.src.clear();
+  state.cls.clear(); META.classes.forEach(c => state.cls.add(c));
+  state.lanes.clear(); [...META.lanes, ...META.creatorLanes].forEach(lane => state.lanes.add(lane));
+  state.selectedLanes.clear(); state.boundary = null;
+  state.q = []; $('q').value = '';
+  $('more').querySelectorAll('input[type=checkbox]').forEach(input => { input.checked = input.defaultChecked; });
+  render();
+}
 // the FIP declarations are off when the timeline opens and on when the Relations view does; each view keeps its own
 // setting from then on
 const fipIn = {timeline: false, relations: true};
