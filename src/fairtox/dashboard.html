@@ -1826,11 +1826,6 @@ for (const d of document.querySelectorAll('.menu')) d.addEventListener('keydown'
 const fipIn = {timeline: false, relations: true};
 let fipView = null;
 $('t-fip').addEventListener('change', () => { fipIn[fipView] = $('t-fip').checked; });
-for (const s of META.subdomains) $('f-sub').append(new Option(capital(s), s));
-for (const s of META.sourceList) $('f-src').append(new Option(s));
-$('f-type').addEventListener('change', ev => { state.type = ev.target.value; render(); });
-$('f-sub').addEventListener('change', ev => { state.sub = ev.target.value; render(); });
-$('f-src').addEventListener('change', ev => { state.src = ev.target.value; render(); });
 const seasonTree = $('season-tree');
 function resetSeasonTree() {
   seasonTree.querySelector('iframe')?.remove();
