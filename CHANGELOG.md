@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.5.3](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.2...v1.5.3) (2026-12-13)
+
+
+### Dashboard and code
+
+* **site:** fix meta leftover from merge cofnlict ([cd2e005](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/cd2e005416ae15ee8d1bab0531d1a1424dc6a70a))
+* **site:** keep the resource tree in color until playback ends ([c38b53a](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/c38b53a439ffdfceb5595170fcd3ef6ec5afa920))
+* **site:** refine seasonal tree playback display ([d307316](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/d307316353b9e26cad3eac6bc81ebaeb2b88384d))
+* **site:** remove merge markers ([ac38af6](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/ac38af6e00590478e99e053f271762cf50a43ca3))
+* **site:** soften tree hover color transition ([f3faca6](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/f3faca610fd1c1d12ec723f59a9cdbf5102b535d))
+
+
+### Documentation
+
+* **site:** animate the logo ([2f2e1c2](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/2f2e1c257f0baac8299b08495987fc03fef1694b))
+* **site:** play the seasonal resource tree on the About page ([3553536](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/355353648ff2e80411d50021e22a5d7ebafab90b))
+
 ## [1.5.2](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.1...v1.5.2) (2026-12-12)
 
 
