@@ -1943,7 +1943,7 @@ function render() {
   $('list').hidden = view !== 'resources';
   $('about').hidden = view !== 'about';
   if (view === 'about' && !$('source-rows').childElementCount) about();
-  $('meta').hidden = $('more').hidden = $('more-b').hidden = $('q').parentNode.hidden = view === 'about';
+  $('more').hidden = $('more-b').hidden = $('q').parentNode.hidden = view === 'about';
   if ($('about').hidden && seasonTree.querySelector('iframe')) resetSeasonTree();
   $('b-export').parentNode.hidden = !timeline && !on;   // the exports are of the figure in view,
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
