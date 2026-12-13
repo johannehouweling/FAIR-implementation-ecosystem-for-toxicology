@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.5.6](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.5...v1.5.6) (2026-12-13)
+
+
+### Dashboard and code
+
+* **site:** fix y-axis label size for timeline and some textual tweaks ([06bbfc6](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/06bbfc6521e32095fb55e764c27a44ad4ccbcc78))
+* **site:** various tweaks, shifting some info to top right corner, clicking on resource two deselects it ([65f4fcb](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/65f4fcb05bc39be36e61897f5bde13c8e5f0ad12))
+
 ## [1.5.5](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.4...v1.5.5) (2026-12-13)
 
 
