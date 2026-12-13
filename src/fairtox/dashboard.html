@@ -53,6 +53,9 @@ header p { margin: 0; max-width: 80ch; }
 .lede { color: var(--ink-2); font-size: 15px; }
 
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }   /* the title, and the search for every view */
+.search { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.search-hint { color: var(--ink-2); font-size: 12px; white-space: nowrap; }
+.search-hint kbd { padding: 4px 5px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink); font: 500 11px var(--sans); }
 /* a box in a 1 px rule of the ink with 3 px corners; a box that opens a list ends in a chevron, which turns up while
    the list is open, and a filter that is set shows its value in bold */
 input[type=search], select, .drop { box-sizing: border-box; height: 32px; max-width: 100%; padding: 4px 9px; color: var(--ink); background: var(--bg); border: 1px solid var(--ink); border-radius: 3px; }
@@ -84,7 +87,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
    row of the fold has its label in a column of its own */
 .more { display: grid; gap: 8px; font-size: 13px; }
 .more:not(.open) { display: none; }
-.filter-hint { margin: 0; padding-left: 62px; color: var(--ink-2); font-size: 12px; }
 .group { padding-left: 62px; }
 .group > legend { flex: none; width: 56px; margin: 0 0 0 -62px; }
 
@@ -135,7 +137,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #alluvial { display: block; width: 100%; min-width: 640px; max-width: 960px; height: auto; margin: 0 auto; }
 #alluvial .band, #alluvial .pick { cursor: pointer; }
 #alluvial.highlighting .band:not(.on) { opacity: .16; }
-#alluvial .band:focus-visible { outline: none; stroke: var(--ink); stroke-width: 2px; }
+#alluvial .band:focus { outline: none; }
+#alluvial .band:focus-visible { stroke: var(--ink); stroke-width: 2px; }
 /* the network is drawn by Cytoscape.js, which needs a box with a height: half its width, as the network is laid out,
    within limits, and lower than the screen, so that on a phone the page above and below it stays within reach of a finger */
 #net { width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
@@ -311,7 +314,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   <header>
     <div class="top">
       <h1><span id="title">FAIR implementation ecosystem for toxicology</span> <a class="pill num" id="pill" data-tooltip="Version of the dataset" target="_blank" rel="noopener"></a></h1>
-      <div role="search" aria-label="Search the resources"><input id="q" type="search" placeholder="Search" data-tooltip="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false"></div>
+      <div class="search" role="search" aria-label="Search the resources"><span class="search-hint"><kbd>Esc</kbd> clear selection, search &amp; filters</span><input id="q" type="search" placeholder="Search" data-tooltip="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false"></div>
     </div>
     <p class="lede">Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable (FAIR). Curated by the <a href="https://elixir-europe.org/communities/toxicology">ELIXIR Toxicology Community</a> using the <a id="collection">FAIRsharing Toxicology collection</a>.</p>
   </header>
@@ -343,7 +346,6 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <fieldset id="f-class" class="group"><legend>Class</legend></fieldset>
     <!-- the lane chips change with the layout, so they come after the controls that do not -->
     <fieldset id="f-lanes" class="group"><legend>Origin</legend><fieldset id="f-tox" class="tox"><legend>Toxicology</legend><fieldset id="f-mode" class="mode"><legend class="sr">Toxicology lanes by</legend><label class="chip" data-tooltip="Toxicology resources in the lane of the data life-cycle phase they act on, the earliest if several"><input type="radio" name="mode" checked> Phase</label><label class="chip" data-tooltip="Toxicology resources in the lane of the creator type that made them, or of two or more together"><input type="radio" name="mode" id="by-creator"> Creator</label></fieldset></fieldset></fieldset>
-    <p class="filter-hint">Press Escape to reset filters, search and highlights.</p>
   </div>
 
   <div class="viz" id="viz">
