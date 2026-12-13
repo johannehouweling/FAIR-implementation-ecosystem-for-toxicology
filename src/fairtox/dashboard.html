@@ -185,12 +185,20 @@ tbody th { font-weight: 500; min-width: 180px; }
 td:nth-child(2) { white-space: nowrap; font-variant-numeric: tabular-nums; }
 td:nth-child(4) { white-space: nowrap; }
 
-.about { width: 100%; max-width: 1220px; padding: 8px 0; }
+.about { width: 100%; padding: 8px 0; }
 .about .pair { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: 16px 5%; align-items: start;
   padding: 22px 0; border-top: 1px solid var(--grid); }
 .about .pair:first-of-type { padding-top: 0; border-top: 0; }
+.about .counts-heading { padding-top: 22px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 13px; font-weight: 500; }
+.about #selection { padding-top: 14px; border-top: 0; }
 #life-sciences { padding-top: 0; border-top: 0; }   /* part of the links above */
-@media (max-width: 900px) { .about .pair { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) { .about .pair { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1100px) { .about .intro { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .about .table-section, .about #life-cycle { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .about .table-section > :nth-child(2) { grid-column: span 2; min-width: 0; }
+  .about .table-section table { width: auto; max-width: 100%; }
+}
 .about h3 { font-size: 16px; }
 .about p + h3 { margin-top: 20px; }
 .about p, .about dl { margin: 7px 0 0; color: var(--ink-2); max-width: 72ch; }
@@ -202,8 +210,10 @@ td:nth-child(4) { white-space: nowrap; }
 .about .glossary { margin-top: 12px; overflow-wrap: anywhere; }
 .glossary dt { font-weight: 600; }
 .glossary dt:first-child { margin-top: 0; }
-#subdomain-glossary { display: block; }   /* the heading above, the entries in two columns across the width */
-#glossary { columns: 2 300px; column-gap: 5%; max-width: none; }
+#subdomain-glossary { display: block; }   /* the heading above, the entries in columns across the width */
+#glossary { column-count: 1; column-gap: 5%; max-width: none; }
+@media (min-width: 701px) { #glossary { column-count: 2; } }
+@media (min-width: 1100px) { #glossary { column-count: 3; } }
 #glossary > div { break-inside: avoid; padding-bottom: 12px; }
 .glossary dd a { display: block; width: fit-content; font-size: 12.5px; }
 .about h4 { margin: 18px 0 6px; font-size: inherit; }
@@ -253,8 +263,6 @@ td:nth-child(4) { white-space: nowrap; }
   .season-tree :is(img, iframe) { transition: filter 300ms ease-out; }
   .season-tree.finished :is(img, iframe) { transition-duration: 800ms; }
 }
-.season-caption { display: block; text-align: center; font-size: 12.5px; color: var(--ink-2); }
-.season-tree:has(iframe) .season-caption { opacity: 0; } /* keep the button's name and layout after play */
 .season-tree button:disabled { cursor: default; }
 .dict { margin-top: 18px; overflow-wrap: anywhere; }
 .dict summary { cursor: pointer; width: fit-content; }
@@ -263,7 +271,9 @@ td:nth-child(4) { white-space: nowrap; }
 .dict dd > dl { margin: 2px 0 8px; padding-left: 12px; border-left: 1px solid var(--grid); }
 .dict dd > dl dt { margin-top: 3px; }
 
-footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px 40px; padding-top: 18px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 13px; }
+footer { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 5%; padding-top: 18px; border-top: 1px solid var(--grid); color: var(--ink-2); font-size: 13px; }
+@media (min-width: 701px) { footer { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { footer { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 footer h2 { margin-bottom: 6px; font-size: 13.5px; color: var(--ink); }
 footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
@@ -349,15 +359,16 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 
   <section id="about" class="about" aria-labelledby="about-h">
     <h2 id="about-h" class="sr">About the data</h2>
-    <div class="pair">
+    <div class="pair intro">
       <div>
         <p>Toxicology builds on infrastructure developed across disciplines and within the life sciences, adapting it to the requirements of chemical risk assessment.</p>
         <p>This interactive overview accompanies the preprint <a id="about-preprint"></a>. The underlying dataset is maintained by the ELIXIR Toxicology Community and updated through versioned releases.</p>
+      </div>
+      <div>
         <h3>Scope</h3>
         <p>This dataset maps the resources used to share and reuse toxicology data in assessments of chemical risks to human health. It covers experimental and computational studies, from data generation and integration to regulatory assessment.</p>
         <p>Sub-domains describe the scientific context of a resource: <span id="scope-subdomains"></span>. Resources specific to <span id="scope-partial"></span> remain in the dataset but appear on the timeline only when that sub-domain is selected. Data life cycle phases describe the tasks a resource supports: <span id="scope-phases"></span>. A resource may span several sub-domains and phases.</p>
         <p>The selection of sub-domains reflects the expertise of the contributing curators and is non-exhaustive. We invite contributions from the wider toxicology community to extend coverage.</p>
-        <p class="note">Counts refer to the unfiltered dataset, version <span id="version"></span>, last modified <span id="updated"></span>.</p>
       </div>
       <div>
         <h3>Exploring the ecosystem</h3>
@@ -368,23 +379,18 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
           <li><b><a href="#relations">Relations</a></b> — Shows the relationships among toxicology resources and their connections to generic and life-science infrastructure.</li>
           <li><b><a href="#fer-typology">FER typology</a></b> — Maps FAIR-Enabling Resources (FERs) to the FAIR principles they enable, distinguishing their origins.</li>
         </ul>
-        <div class="season-tree" id="season-tree">
-          <button id="play-seasons" type="button">
-            <img src="icon.svg" width="280" height="280" alt="FAIR implementation ecosystem for toxicology resource tree">
-            <span class="season-caption" id="season-caption">Play the seasons</span>
-          </button>
-        </div>
       </div>
     </div>
 
-    <div class="pair" id="selection">
+    <h3 class="counts-heading">Counts refer to the unfiltered dataset, version <span id="version"></span>, last modified <span id="updated"></span>.</h3>
+    <div class="pair table-section" id="selection">
       <div>
         <h3>Identification and selection</h3>
         <p>Curators assess each project output separately. Eligible resources have a name, a DOI or web address and documented use in toxicology. They must be or have been publicly available and help make data or metadata findable, accessible, interoperable or reusable. The <a id="criteria" target="_blank" rel="noopener">inclusion and exclusion criteria</a> define these conditions in full.</p>
         <p>Community publications document use in toxicology. The FAIRsharing community report describes the collection at publication. Collection membership reflects the retrieval date.</p>
       </div>
       <div>
-        <table id="screening">
+        <div class="tablewrap"><table id="screening">
           <caption>Candidates by source and screening decision</caption>
           <thead><tr><th scope="col">Source</th><th scope="col">Total</th>
             <th scope="col"><span class="long">Included</span><abbr class="short" title="Included">In</abbr></th>
@@ -392,12 +398,12 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
             <th scope="col">Pending</th></tr></thead>
           <tbody id="source-rows"></tbody>
           <tfoot></tfoot>
-        </table>
+        </table></div>
         <p class="note">Sources overlap. Each candidate counts once per source and once in the total. Each FAIR Implementation Profile (FIP) contributes its declaring community and the resources it declares. Domain experts contributed the initial inventory and subsequent additions. <span id="retrieval"></span></p>
       </div>
     </div>
 
-    <div class="pair">
+    <div class="pair table-section">
       <div>
         <h3>Resource annotation</h3>
         <p>Origin indicates whether a resource was developed for toxicology, the broader life sciences or use across disciplines. Types follow the FAIRsharing registries, with a separate category for tools and services.</p>
@@ -414,7 +420,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       </div>
     </div>
 
-    <div class="pair" id="infrastructure">
+    <div class="pair table-section" id="infrastructure">
       <div>
         <h3>Links to shared infrastructure</h3>
         <p>Toxicology resources build on infrastructure developed for the life sciences or for use across disciplines. We count direct links labelled <a href="#g-implements"><i>implements</i></a>, <a href="#g-extends"><i>extends</i></a> or <a href="#g-profiles"><i>profiles</i></a> between resources on the default timeline.</p>
@@ -433,13 +439,13 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       </div>
     </div>
 
-    <div class="pair" id="life-sciences">
+    <div class="pair table-section" id="life-sciences">
       <div>
         <h4>How toxicology builds on life-science infrastructure</h4>
         <p>Each link connects a toxicology resource to a life-science target. A resource may extend several targets, and several resources may implement the same specification.</p>
       </div>
       <div>
-        <table id="life-links"><caption>Direct links from toxicology to life-science resources</caption></table>
+        <div class="tablewrap"><table id="life-links"><caption>Direct links from toxicology to life-science resources</caption></table></div>
         <p class="note">Targets are distinct life-science resources. Totals count each resource once across relation types. Confirmed links have a curator’s initials on the relation itself.</p>
       </div>
     </div>
@@ -456,7 +462,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       </div>
     </div>
 
-    <div class="pair">
+    <div class="pair table-section">
       <div>
         <h3>Sub-domains across the data life cycle</h3>
         <p>Each resource contributes to every applicable sub-domain and phase. Resources without a sub-domain assignment remain in the phase totals.</p>
@@ -482,6 +488,11 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <p>The <code>aliases</code> column in <code>resources.csv</code> corresponds to <code>alternateName</code>. The <code>date</code> and <code>dateBasis</code> columns give the first publication date and its basis. Additional columns identify each record, its display labels and lanes, its FAIRsharing record and its sources.</p>
       <dl id="dict"></dl>
     </details>
+    <div class="season-tree" id="season-tree">
+      <button id="play-seasons" type="button" aria-label="Play the seasons of the resource tree">
+        <img src="icon.svg" width="280" height="280" alt="FAIR implementation ecosystem for toxicology resource tree">
+      </button>
+    </div>
   </section>
 
   <footer>
@@ -1831,7 +1842,7 @@ function resetSeasonTree() {
   seasonTree.querySelector('iframe')?.remove();
   seasonTree.classList.remove('playing', 'finished');
   $('play-seasons').disabled = lessMotion.matches;
-  $('season-caption').textContent = lessMotion.matches ? 'Resource tree · reduced motion' : 'Play the seasons';
+  $('play-seasons').setAttribute('aria-label', lessMotion.matches ? 'Resource tree · reduced motion' : 'Play the seasons of the resource tree');
 }
 // An embedded SVG signals when its last (possibly staggered) animation ends.
 // Match the current frame, so a replay or navigation discards stale completions.
