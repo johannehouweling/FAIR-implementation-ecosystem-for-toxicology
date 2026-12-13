@@ -131,8 +131,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .tabs label { padding: 2px 0 5px; color: var(--ink-2); cursor: pointer; }
 .tabs label:has(:checked) { padding-bottom: 3px; color: var(--ink); border-bottom: 2px solid; }
 .tabs label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
-/* drawn 800 units wide, about a pixel each; narrower boxes scroll, as for the timeline */
-#alluvial { display: block; width: 100%; min-width: 640px; max-width: 800px; height: auto; margin: 0 auto; }
+/* Drawn 800 units wide, scaled up on screen where space allows; narrower boxes scroll, as for the timeline. */
+#alluvial { display: block; width: 100%; min-width: 640px; max-width: 960px; height: auto; margin: 0 auto; }
 #alluvial .band, #alluvial .pick { cursor: pointer; }
 #alluvial.highlighting .band:not(.on) { opacity: .16; }
 #alluvial .band:focus-visible { outline: none; stroke: var(--ink); stroke-width: 2px; }
