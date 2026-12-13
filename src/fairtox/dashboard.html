@@ -548,6 +548,11 @@ const short = n => n.label || n.name;
 const SHAPE = {Standard: 'standard', Database: 'database', Collection: 'database', Policy: 'policy', Tool: 'tool'};
 const kind = n => SHAPE[n.registry] || 'tool';
 const NETWORK_SHAPE = {standard: 'ellipse', database: 'round-rectangle', policy: 'diamond', tool: 'triangle'};
+// Equalize filled areas against the circle; SVG and Cytoscape use different shape geometries.
+const SVG_WEIGHT = {standard: 1, database: Math.sqrt(Math.PI / (3.24 - (4 - Math.PI) * .04)),
+  policy: Math.sqrt(Math.PI / 3.125), tool: Math.sqrt(Math.PI / 2.415)};
+const NETWORK_WEIGHT = {standard: 1, database: Math.sqrt((Math.PI / 4) / (1 - (4 - Math.PI) / 81)),
+  policy: Math.sqrt(Math.PI / 2), tool: Math.sqrt(Math.PI / 2)};
 const TYPES = [['standard', 'Standard'], ['database', 'Database or collection'], ['policy', 'Policy'], ['tool', 'Tool']];
 const builds = n => n.buildsOnFair === true;
 // labels in print are plain, without the dagger, which the list and the details still show
@@ -596,7 +601,8 @@ const ARROW = '#4a3aa7';
 const tint = c => '#' + [1, 3, 5].map(i => Math.round(255 - .55 * (255 - parseInt(c.slice(i, i + 2), 16)))
   .toString(16).padStart(2, '0')).join('');   // 55 % of the colour on white
 const XU = (G, v) => G.LEFT + v / units(Y1) * (G.W - G.LEFT - G.RIGHT - G.TAIL), X = (G, y) => XU(G, units(y));
-let rad = (n, G) => G.R;
+// Reserve the marker's outermost extent for labels and relation endpoints.
+const rad = (n, G) => G.R * SVG_WEIGHT[kind(n)] * ({standard: 1, database: .9, policy: 1.25, tool: 1.2}[kind(n)]);
 const css = name => getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
 const C = Object.fromEntries(['bg', 'ink', 'ink-2', 'grid', 'edge', 'sans'].map(k => [k.replace('-', ''), css(k)]));
 const PRINT_FONT = 'Arial, Helvetica, sans-serif';
@@ -618,6 +624,7 @@ function el(tag, attrs, parent, text) {
   return e;
 }
 function shape(type, x, y, r, parent) {  // circle = standard, square = database or collection, diamond = policy, triangle = tool
+  r *= SVG_WEIGHT[type];
   if (type === 'standard') return el('circle', {cx: x, cy: y, r}, parent);
   if (type === 'database') return el('rect', {x: x - r * .9, y: y - r * .9, width: r * 1.8, height: r * 1.8, rx: r * .2}, parent);
   if (type === 'policy') return el('path', {d: `M${x} ${y - r * 1.25}L${x + r * 1.25} ${y}L${x} ${y + r * 1.25}L${x - r * 1.25} ${y}Z`}, parent);
@@ -931,8 +938,9 @@ function figure(G, svg) {
     lx += w + 6 * u + tw + step;
   };
   // a type in the key is chosen as a lane name is: it highlights the resources of that type
-  for (const [k, name] of TYPES) item(2 * G.R, (x, y, p) => {
-    const s = shape(k, x + G.R, y, G.R, p);
+  const symbolWidth = 2 * G.R * SVG_WEIGHT.tool * 1.2;
+  for (const [k, name] of TYPES) item(symbolWidth, (x, y, p) => {
+    const s = shape(k, x + symbolWidth / 2, y, G.R, p);
     s.setAttribute('fill', C.ink2); s.setAttribute('stroke', C.bg); s.setAttribute('stroke-width', G.RING_W);
   }, name, laneChoice('type', k, svg));
   lx += step;
@@ -1408,7 +1416,7 @@ function pick(s, focus = true) {
 // spring, in SWING milliseconds. So a drag leaves the picture as it was.
 const net = $('net'), networkOn = () => $('v-network').checked;
 const N = {W: 1200, H: 600, PAD: 24, NAMED: 6, HUBS: .6, NEAR: 1.4, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500};
-const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') / Math.sqrt(e.cy().zoom());
+const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') * e.data('weight') / Math.sqrt(e.cy().zoom());
 let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, groupShown = '', where = null;
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const fadeTime = () => lessMotion.matches ? 0 : 600;
@@ -1488,14 +1496,14 @@ function network(restoring = false) {
     cy = cytoscape({
       container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
       elements: [...keys.map((k, i) => ({position: start(i),
-          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: across(k), hue: HUE[origin(byKey[k].lane)], shape: NETWORK_SHAPE[kind(byKey[k])], lone: !many[k], fip: fips.has(k)}})),
+          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: across(k), hue: HUE[origin(byKey[k].lane)], shape: NETWORK_SHAPE[kind(byKey[k])], weight: NETWORK_WEIGHT[kind(byKey[k])], lone: !many[k], fip: fips.has(k)}})),
         ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage}})),
         ...decls.map(d => ({data: {source: d.src, target: d.dst}, classes: 'decl'}))],
       layout: {name: 'preset'},
       style: [
         {selector: 'node, edge', style: {'transition-property': 'opacity, text-opacity, line-opacity, border-color',
           'transition-duration': fadeTime(), 'transition-timing-function': 'ease'}},
-        {selector: 'node', style: {width: dot, height: dot, shape: 'data(shape)', 'background-color': 'data(hue)', 'border-width': px(1.5), 'border-color': C.bg,
+        {selector: 'node', style: {width: dot, height: dot, shape: 'data(shape)', 'corner-radius': e => dot(e) / 9, 'background-color': 'data(hue)', 'border-width': px(1.5), 'border-color': C.bg,
           'font-family': C.sans, 'font-size': px(SCREEN.FS), color: C.ink, 'text-valign': 'top', 'text-margin-y': px(-2), 'text-outline-color': C.bg, 'text-outline-width': px(2), 'overlay-opacity': 0,
           'z-index': 'data(many)', 'text-wrap': 'wrap', 'text-max-width': px(104)}},
         {selector: 'node.named', style: {label: 'data(name)'}},
