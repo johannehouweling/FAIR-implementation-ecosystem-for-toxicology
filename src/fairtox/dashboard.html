@@ -350,7 +350,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding sub-domain. FAIR Implementation Communities are included in the resource inventory but omitted from the figure.</p>
     <p>Interactive controls. Select a resource to inspect its metadata, a group name to highlight its resources, or a dividing line to highlight relationships crossing it. Select again to remove a highlight or press Escape to clear all selections.</p>
   </div>
-  <p class="notes" id="how-net" hidden>Each resource is placed by its relations, which pull it towards the resources it relates to<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the dots move to a layout that includes them.</p>
+  <p class="notes" id="how-net" hidden>Each resource is placed by its relations, which pull it towards the resources it relates to<span id="net-groups"></span>; distance has no other meaning. Colour: <span class="dot" data-o="Generic"></span>generic, <span class="dot" data-o="Life sciences"></span>life sciences, <span class="dot" data-o="Toxicology"></span>toxicology and <span class="dot" data-o="Regulatory"></span>regulatory infrastructure; shape: circle for a standard, square for a database or collection, diamond for a policy, triangle for a tool; size: number of relations. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the nodes move to a layout that includes them.</p>
   <p class="notes" id="notes" aria-live="polite"></p>
 
   <section id="list" class="list" tabindex="-1" aria-labelledby="list-h">
@@ -547,6 +547,7 @@ const byKey = Object.fromEntries(NODES.map(n => [n.key, n]));
 const short = n => n.label || n.name;
 const SHAPE = {Standard: 'standard', Database: 'database', Collection: 'database', Policy: 'policy', Tool: 'tool'};
 const kind = n => SHAPE[n.registry] || 'tool';
+const NETWORK_SHAPE = {standard: 'ellipse', database: 'round-rectangle', policy: 'diamond', tool: 'triangle'};
 const TYPES = [['standard', 'Standard'], ['database', 'Database or collection'], ['policy', 'Policy'], ['tool', 'Tool']];
 const builds = n => n.buildsOnFair === true;
 // labels in print are plain, without the dagger, which the list and the details still show
@@ -1390,8 +1391,8 @@ function pick(s, focus = true) {
 }
 
 // The Network view: the resources of the timeline that have a relation to another of them, and those relations, drawn
-// by Cytoscape.js (cytoscape.min.js, published next to this page). A dot is a resource, in the colour of its lane as
-// in the timeline and with an area in proportion to its number of relations; a line is a relation, running from
+// by Cytoscape.js (cytoscape.min.js, published next to this page). A node is a resource, in the colour of its lane as
+// in the timeline, with its type's shape and a size based on its number of relations; a line is a relation, running from
 // the colour of one resource to that of the other. The layout is the library's own (cose, with weaker springs between
 // two much-related resources, so that these lie apart with the little-related ones around them), worked out for all
 // resources that the timeline can show, from a fixed start, on a copy off screen: the largest network in its own
@@ -1487,18 +1488,18 @@ function network(restoring = false) {
     cy = cytoscape({
       container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
       elements: [...keys.map((k, i) => ({position: start(i),
-          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: across(k), hue: HUE[origin(byKey[k].lane)], lone: !many[k], fip: fips.has(k)}})),
+          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: across(k), hue: HUE[origin(byKey[k].lane)], shape: NETWORK_SHAPE[kind(byKey[k])], lone: !many[k], fip: fips.has(k)}})),
         ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage}})),
         ...decls.map(d => ({data: {source: d.src, target: d.dst}, classes: 'decl'}))],
       layout: {name: 'preset'},
       style: [
         {selector: 'node, edge', style: {'transition-property': 'opacity, text-opacity, line-opacity, border-color',
           'transition-duration': fadeTime(), 'transition-timing-function': 'ease'}},
-        {selector: 'node', style: {width: dot, height: dot, 'background-color': 'data(hue)', 'border-width': px(1.5), 'border-color': C.bg,
+        {selector: 'node', style: {width: dot, height: dot, shape: 'data(shape)', 'background-color': 'data(hue)', 'border-width': px(1.5), 'border-color': C.bg,
           'font-family': C.sans, 'font-size': px(SCREEN.FS), color: C.ink, 'text-valign': 'top', 'text-margin-y': px(-2), 'text-outline-color': C.bg, 'text-outline-width': px(2), 'overlay-opacity': 0,
           'z-index': 'data(many)', 'text-wrap': 'wrap', 'text-max-width': px(104)}},
         {selector: 'node.named', style: {label: 'data(name)'}},
-        // with the declarations shown, a FAIR Implementation Profile is a ring, always named, and what it declares is a
+        // with the declarations shown, a FAIR Implementation Profile is outlined, always named, and what it declares is a
         // dotted line
         {selector: 'node.fip', style: {'background-color': C.bg, 'border-color': 'data(hue)', 'border-width': px(3.5), label: 'data(name)', 'font-weight': 600, 'z-index': 1000}},   // above every dot, which stacks by its relations
         // a line runs from the colour of one resource to the colour of the other
