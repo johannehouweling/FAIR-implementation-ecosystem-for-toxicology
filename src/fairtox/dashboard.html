@@ -25,6 +25,11 @@ html { scrollbar-gutter: stable; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--sans); -webkit-text-size-adjust: 100%; }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--ink-2); text-underline-offset: 2px; }
 a:hover { text-decoration-color: var(--ink); }
+/* Mark external text links, not downloads or links already represented by an image or icon. */
+.page a:is([href^="https://" i], [href^="http://" i], [href^="//"]):not([download], :has(img, svg))::after {
+  content: ''; display: inline-block; width: .75em; height: .75em; margin-left: .25em; vertical-align: .05em;
+  background: var(--ink-2); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M9 2h5v5M14 2 7 9M12 9v4H3V4h4' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 ::placeholder { color: var(--ink-2); opacity: 1; }
 button, input, select { font: inherit; }
@@ -1682,9 +1687,7 @@ function about() {
   $('about').querySelectorAll('caption').forEach((caption, i) => caption.prepend(`Table ${i + 1}. `));
   // The glossary of the terms About uses, alphabetical, from the lists of the data dictionary: each term links to its
   // entry there, and the scope links each term to the glossary.
-  const used = {subdomains: META.subdomains, phase: phases, origin: ORIGINS, hadRole: META.buildsOn,
-    registry: Object.keys(META.vocab.registry)};
-  const terms = Object.entries(used).flatMap(([field, vs]) => vs.map(v => [field, v]))
+  const terms = glossaryTerms()
     .sort(([, a], [, b]) => a.localeCompare(b, 'en', {sensitivity: 'base'}));
   $('glossary').innerHTML = terms.map(([field, v]) => {
     const iri = (META.concepts[field] || {})[v];   // FAIRsharing publishes no IRIs for its registries
@@ -1696,6 +1699,7 @@ function about() {
   $('scope-subdomains').innerHTML = mention('subdomains', META.subdomains.filter(s => !META.outOfScope.includes(s)));
   $('scope-partial').innerHTML = mention('subdomains', META.outOfScope);
   $('scope-phases').innerHTML = mention('phase', phases);
+  describeGlossaryLinks();
 
   $('criteria').href = META.criteria;
   const screening = a.screening;
@@ -1796,6 +1800,21 @@ function header() {
 const FIELDS = META.fields;   // site.FIELDS
 // The anchor of a value in the data dictionary: the name of its term of ours where it has one, else <list>-<value>
 const dictId = (v, k) => (META.termAnchors?.[v] || {})[k] || `${v}-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
+// Use the same vocabulary for glossary entries and for explanations at their links, including before About is opened.
+function glossaryTerms() {
+  const used = {subdomains: META.subdomains, phase: Object.keys(META.vocab.phase), origin: ORIGINS, hadRole: META.buildsOn,
+    registry: Object.keys(META.vocab.registry)};
+  return Object.entries(used).flatMap(([field, values]) => values.map(value => [field, value]));
+}
+function describeGlossaryLinks() {
+  const definitions = new Map(glossaryTerms().map(([field, value]) => [`#g-${dictId(field, value)}`, META.vocab[field][value]]));
+  for (const a of document.querySelectorAll('a[href^="#g-"]')) {
+    const definition = definitions.get(a.getAttribute('href'));
+    if (!definition) continue;
+    a.dataset.tooltip = definition;
+    tooltipDescription(a);
+  }
+}
 function dictionary() {
   const vocab = META.vocab || {}, terms = META.terms || {};
   const term = f => { const t = f.split(', ').map(x => terms[x]).filter(Boolean);
@@ -1963,7 +1982,7 @@ function render() {
   if (state.sel && !byKey[state.sel].pass) closePanel();   // a filter hid the selected resource: undim the figure
   if (state.pick) on ? pick(state.pick, false) : closePanel();   // what was chosen keeps its panel, with its resources now
 }
-header(); dictionary(); render();
+header(); dictionary(); describeGlossaryLinks(); render();
 // A link to a view (#network) opens it, as that address does when the page loads; a link into the data dictionary
 // opens the dictionary first
 addEventListener('click', ev => {
