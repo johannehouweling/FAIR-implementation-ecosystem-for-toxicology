@@ -155,8 +155,8 @@ class FipTest(TempDir):
         self.assertEqual(data['declarations'], [{'src': 'oecd_gd', 'dst': 'exo',
                                                  'q': [['F1-D', np_iri('decD') + '/declaration']]}])
         self.assertEqual(set(data['meta']['classDef']), set(data['meta']['classes']))
-        # a FIP is a source of what it declares and of itself
-        self.assertEqual(nodes['oecd_gd']['sources'][-1], nodes['oecd_gd']['label'])
+        # a FIP is a source of what it declares, as About counts it, and not of itself
+        self.assertNotIn(nodes['oecd_gd']['label'], nodes['oecd_gd']['sources'])
         self.assertIn(nodes['oecd_gd']['label'], nodes['exo']['sources'])
         self.assertEqual((data['meta']['classes'], data['meta']['communities']),
                          (['FAIR-Enabling Resource', 'FAIR Supporting Resource'],

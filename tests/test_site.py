@@ -351,9 +351,19 @@ class SiteTest(TempDir):
         nodes = {n['key']: n for n in data['nodes']}
         self.assertEqual({k for k, n in nodes.items() if n['fromCollection']}, {'newtox'})
         self.assertEqual(nodes['newtox']['sources'], [site.COLLECTION])   # its only source; exo is also curated
-        self.assertEqual(nodes['exo']['sources'][:2], [data['meta']['creator'], site.COLLECTION])
-        self.assertEqual(data['meta']['sourceList'][:2], [data['meta']['creator'], site.COLLECTION])
+        self.assertEqual(nodes['exo']['sources'], [site.COLLECTION, nodes['oecd_gd']['label'], 'Domain experts'])
         self.assertIn("(!state.src.size || n.sources.some(s => state.src.has(s)))", html)
+
+    def test_source_filter_offers_the_sources_about_counts(self):
+        doc = model.normalise(fixture())
+        next(r for r in doc['hasPart'] if r['key'] == 'ctd')['mentionedIn'] = ['Whitepaper', 'INTOXICOM 4']   # 4: no DOI
+        html = self.build(doc=doc)[1]['index.html']
+        data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))
+        about = {name: counts[1] for name, _, counts in data['meta']['about']['screening']['sources']}   # included
+        self.assertEqual(data['meta']['sourceList'], [s for s, n in about.items() if n])
+        self.assertIn('ELIXIR Toxicology Community white paper', data['meta']['sourceList'])
+        self.assertLessEqual({s for n in data['nodes'] for s in n['sources']}, set(about))
+        self.assertEqual({s: sum(s in n['sources'] for n in data['nodes']) for s in about}, about)
 
     def test_resources_outside_the_manuscript_scope_are_listed_but_not_drawn(self):
         html = self.build()[1]['index.html']
