@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.5.4](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.3...v1.5.4) (2026-12-13)
+
+
+### Dashboard and code
+
+* **site:** add legend to the relations that also work as filters ([7b6689d](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/7b6689ddcc91a727747d90270978d36cd337f996))
+* **site:** add outline icons for external links to distinguish from internal links like glossary ([e426492](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/e426492ce982474402bb8e2dbe4c540294875404))
+* **site:** adjust entity icons to have equal 'weight' (area) for equal level (so a triangle doesn't look smaller than a square) ([228b4b4](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/228b4b40204ab468b731dd6f12380626a078439a))
+* **site:** offer the sources About counts in the Source filter ([3cef16d](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/3cef16d87d79762497d165d5eada036c6ea7d78d))
+* **site:** rearrange about site layout to three cols in wide screen but primarily 2/3 filled ([eeb6804](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/eeb68040b32fdd1bae4d2a080d3b67be5399eee0))
+* **site:** remove the leftover single-choice filter code ([d81a8f7](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/d81a8f7d05d12fbc1a5bc1f5c39bbe52f0f7dc4f))
+* **site:** show the relations entites also type coded by symbol shape ([433c12d](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/433c12db31db6b1d115113f12832935c7df5516c))
+
 ## [1.5.3](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.2...v1.5.3) (2026-12-13)
 
 
