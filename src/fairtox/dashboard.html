@@ -134,7 +134,8 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 /* drawn 800 units wide, about a pixel each; narrower boxes scroll, as for the timeline */
 #alluvial { display: block; width: 100%; min-width: 640px; max-width: 800px; height: auto; margin: 0 auto; }
 #alluvial .band, #alluvial .pick { cursor: pointer; }
-#alluvial:has(.on) .band:not(.on) { opacity: .16; }
+#alluvial.highlighting .band:not(.on) { opacity: .16; }
+#alluvial .band:focus-visible { outline: none; stroke: var(--ink); stroke-width: 2px; }
 /* the network is drawn by Cytoscape.js, which needs a box with a height: half its width, as the network is laid out,
    within limits, and lower than the screen, so that on a phone the page above and below it stays within reach of a finger */
 #net { width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
@@ -993,10 +994,11 @@ function printFigure() {
 window.publicationSVG = () => printFigure().svg;
 
 function notes() {   // under the figure in view, the timeline or the network
+  if (typologyOn()) { typologyNotes(); return; }
   const hits = NODES.filter(n => n.pass && matches(n)).length, match = state.q.length ? `${plural(hits, 'resource matches', 'resources match')} the search.` : '';
   const seen = plural(NODES.filter(n => n.shown).length, 'resource', 'resources'), k = +net.dataset.nodes, more = 'Select a resource for its details.';
   const boundary = state.boundary && !fig.hidden ? `${plural(+fig.dataset.crossingLines, 'relation crosses', 'relations cross')} this boundary, involving ${plural(+fig.dataset.crossingNodes, 'resource', 'resources')}. Select the boundary again or press Escape to clear.` : '';
-  const lanes = state.selectedLanes.size && (!fig.hidden || networkOn()) ? `${plural(networkOn() ? +net.dataset.activeNodes : +fig.dataset.selectedLaneNodes, 'resource highlighted', 'resources highlighted')}. Select a label again to remove it or press Escape to clear.` : '';
+  const lanes = (state.selectedLanes.size || state.pick) && (!fig.hidden || networkOn()) ? `${plural(networkOn() ? +net.dataset.activeNodes : +fig.dataset.selectedLaneNodes, 'resource highlighted', 'resources highlighted')}. ${state.pick ? 'Close the details' : 'Select a label again'} or press Escape to clear.` : '';
   $('notes').textContent = (!networkOn() ? [match, boundary, lanes, offText(NODES.filter(n => n.pass)), more]
     : k ? [match, lanes]   // what the network draws is counted in its corner
     : [`None of the ${seen} in the timeline has a relation to another of them.`]).filter(Boolean).join(' ');
@@ -1018,7 +1020,8 @@ function paint(animateNetwork = networkOn()) {
   });
   fig.dataset.crossingNodes = crossing.size;
   fig.dataset.crossingLines = crossingLines;
-  const lit = k => matches(byKey[k]) && (boundary ? crossing.has(k) : state.selectedLanes.size ? selectedBy(byKey[k], state.selectedLanes) : !sel || near.has(k));
+  const lit = k => matches(byKey[k]) && (boundary ? crossing.has(k) : state.selectedLanes.size ? selectedBy(byKey[k], state.selectedLanes)
+    : state.pick ? inPick(byKey[k], state.pick) : !sel || near.has(k));
   fig.dataset.selectedLaneNodes = [...fig.querySelectorAll('.node')].filter(g => lit(g.dataset.key)).length;
   // a choice dims the other choices of its kind: the lanes and origins, or the types in the key
   const types = [...state.selectedLanes].filter(c => c.startsWith('type:')), places = [...state.selectedLanes].filter(c => !types.includes(c));
@@ -1072,8 +1075,9 @@ function paint(animateNetwork = networkOn()) {
     cy.style().selector('node, edge').style('transition-duration', 0).update();
   }
   if (cy) cy.batch(() => {
-    const me = cy.getElementById(sel || '').not('.off'), hood = ring(me), tell = me.nonempty() || state.q.length > 0;
-    const ok = n => matches(byKey[n.id()]) && (!state.selectedLanes.size || selectedBy(byKey[n.id()], state.selectedLanes)) && (me.empty() || hood.has(n));
+    const me = cy.getElementById(sel || '').not('.off'), hood = ring(me), tell = me.nonempty() || !!state.pick || state.q.length > 0;
+    const ok = n => matches(byKey[n.id()]) && (!state.selectedLanes.size || selectedBy(byKey[n.id()], state.selectedLanes)) &&
+      (!state.pick || inPick(byKey[n.id()], state.pick)) && (me.empty() || hood.has(n));
     cy.nodes().forEach(n => n.toggleClass('dim', !ok(n)).toggleClass('lit', tell && ok(n)).toggleClass('sel', me.has(n)));
     cy.edges().forEach(e => {
       const on = me.empty() ? ok(e.source()) && ok(e.target()) : hood.has(e);
@@ -1088,6 +1092,7 @@ function paint(animateNetwork = networkOn()) {
     // a filter hides a line by hiding its ends, without marking the line itself
     net.dataset.activeLinks = cy.edges().not('.off').not('.decl').not('.dim').filter(e => !e.source().hasClass('off') && !e.target().hasClass('off')).length;
   }
+  light();
   updateCounts();
 }
 
@@ -1280,23 +1285,23 @@ function select(key) {
   $('panel').scrollTop = 0;
   hideTip();
   paint();
-  light(null);
   notes();
   $('p-name').focus({preventScroll: true});
 }
 function closePanel() {
   // back to what was chosen: in the FER typology view the principle (a band's too) or the origin, also from a
   // resource of its list when the panel is closed from inside it, not when a filter closes it; else the resource
-  const s = state.pick || typologyOn() && $('panel').contains(document.activeElement) && state.last;
-  const g = s ? alluv.querySelector(s.p ? `.pick[data-p="${s.p}"]` : `.pick[data-o="${s.o}"]`)
+  const s = typologyOn() && (state.pick || $('panel').contains(document.activeElement) && state.last);
+  const g = s ? alluv.querySelector(s.p && s.o ? `.band[data-p="${s.p}"][data-o="${s.o}"]` : s.p ? `.pick[data-p="${s.p}"]` : `.pick[data-o="${s.o}"]`)
     : fig.hasAttribute('hidden') ? $('panel').contains(document.activeElement) && document.querySelector('#view :checked')   // a resource closed outside the timeline: the tab of the view
     : fig.querySelector(`.node[data-key="${CSS.escape(state.sel)}"]`);
   state.sel = state.pick = null;
   $('panel').hidden = true;
   paint();
+  notes();
   // Return focus to what was chosen, but leave it in the search box when Escape is used there.
   if (g && document.activeElement !== $('q')) g.focus();
-  light(null);   // after the focus, which lights what it lands on
+  light();   // after the focus, restore the persistent selection
 }
 $('panel').addEventListener('click', ev => {
   const b = ev.target.closest('button');
@@ -1312,8 +1317,9 @@ const alluv = $('alluvial'), typologyOn = () => $('v-typology').checked;
 const ORIGINS = Object.keys(META.vocab.origin), oName = o => capital(o.toLowerCase());   // "Life sciences", as in HUE
 const ENABLED_BY = Object.assign({}, ...Object.values(META.principles));   // F1 -> the FER types that enable it alone
 // the resources in the timeline that match the search and enable principle p (any, without p), of origin o (any, without o)
-const enablers = (p, o) => NODES.filter(n => n.shown && matches(n) && (!o || n.origin === o) &&
-  (p ? n.principles.includes(p) : n.principles.some(q => q in ENABLED_BY)));
+const inPick = (n, s) => (!s.o || n.origin === s.o) &&
+  (s.p ? n.principles.includes(s.p) : n.principles.some(q => q in ENABLED_BY));
+const enablers = (p, o) => NODES.filter(n => n.shown && matches(n) && inPick(n, {p, o}));
 const heading = s => s.p && s.o ? [s.p, oName(s.o)] : s.p ? [s.p, ENABLED_BY[s.p].join(', ')] : [oName(s.o)];
 const A = {W: 800, U: 2.2, SLOT: 16, GAP: 5, GROUP: 14, TOP: 40, XB: 20, XC: 30, XL: 322, XR: 630, NW: 7};
 function alluvial() {
@@ -1351,6 +1357,7 @@ function alluvial() {
     r.by.forEach((v, i) => { if (v) { bands.push({p: r.p, i, v, a, b: to[i]}); a += v * U; to[i] += v * U; } });
   }
   for (const {p, i, v, a, b} of bands.sort((s, t) => t.v - s.v || s.i - t.i)) el('path', {class: 'band', 'data-p': p, 'data-o': ORIGINS[i],
+    tabindex: 0, role: 'button', 'aria-label': `${p}, ${oName(ORIGINS[i])}: ${plural(v, 'resource', 'resources')}`,
     d: `M${x0} ${a}C${xm} ${a} ${xm} ${b} ${A.XR} ${b}V${b + v * U}C${xm} ${b + v * U} ${xm} ${a + v * U} ${x0} ${a + v * U}Z`,
     fill: tint(HUE[oName(ORIGINS[i])]), stroke: C.bg, 'stroke-width': 1, 'paint-order': 'stroke'}, gBands);
   // each principle and each origin is a button to its resources; its whole slot answers the pointer
@@ -1381,24 +1388,37 @@ function alluvial() {
   alluv.setAttribute('aria-label', `FAIR principles that ${plural(all, 'resource', 'resources')} of the timeline${state.q.length ? ' matching the search' : ''} ` +
     `${all === 1 ? 'enables' : 'enable'}, by origin. Resources per principle: ` +
     `${rows.map(r => `${r.p} ${r.total}`).join(', ')}. Select a principle or an origin for its resources; the Resources view lists all resources.`);
+  typologyNotes(all, seen);
+  light();
+}
+function typologyNotes(all = enablers().length, seen = NODES.filter(n => n.shown && matches(n)).length) {
   $('notes').textContent = `${all} of the ${plural(seen, 'resource', 'resources')} in the timeline${state.q.length ? ' matching the search' : ''} ` +
     `${all === 1 ? 'enables' : 'enable'} a FAIR principle. A resource counts under each principle that one of its FSR types enables in the FIP ontology: ` +
-    'the bands count a resource once for each of its principles, the numbers on the right once. Select a band, a principle or an origin for its resources.';
+    'the bands count a resource once for each of its principles, the numbers on the right once. Select a band, a principle or an origin for its resources.' +
+    (state.sel && !enablers().some(n => n.key === state.sel) ? ' The selected resource has no visible band in this view.' : '');
 }
 // Pointing at a band, a principle or an origin lights its bands and fades the others; so does what is chosen.
 function light(s) {
-  alluv.querySelectorAll('.band').forEach(b => b.classList.toggle('on', !!s && (!s.p || b.dataset.p === s.p) && (!s.o || b.dataset.o === s.o)));
+  const choice = s || state.pick, selected = state.sel && byKey[state.sel];
+  const active = !!choice || !!selected;
+  const matchesBand = b => choice ? (!choice.p || b.dataset.p === choice.p) && (!choice.o || b.dataset.o === choice.o)
+    : selected && selected.shown && matches(selected) && selected.origin === b.dataset.o && selected.principles.includes(b.dataset.p);
+  alluv.classList.toggle('highlighting', active);
+  alluv.querySelectorAll('.band').forEach(b => b.classList.toggle('on', !!matchesBand(b)));
+  const persistent = state.pick;
+  alluv.dataset.activeNodes = !persistent && !selected ? enablers().length : persistent ? enablers(persistent.p, persistent.o).length
+    : enablers().some(n => n.key === state.sel) ? 1 : 0;
 }
 const chosen = ev => { const g = ev.target.closest && ev.target.closest('.band, .pick'); return g ? {p: g.dataset.p, o: g.dataset.o} : null; };
 alluv.addEventListener('pointermove', ev => {
   const s = chosen(ev);
-  light(s || state.pick);
+  light(s);
   if (s) showTip(heading(s), [plural(enablers(s.p, s.o).length, 'resource', 'resources')], ev.clientX, ev.clientY); else hideTip();
 });
-alluv.addEventListener('pointerleave', () => { hideTip(); light(state.pick); });
+alluv.addEventListener('pointerleave', () => { hideTip(); light(); });
 // on the box, not the figure: a figure that listens for the focus becomes a stop of its own for the Tab key
-alluv.parentNode.addEventListener('focusin', ev => light(chosen(ev) || state.pick));
-alluv.parentNode.addEventListener('focusout', () => light(state.pick));
+alluv.parentNode.addEventListener('focusin', ev => light(chosen(ev)));
+alluv.parentNode.addEventListener('focusout', () => light());
 alluv.addEventListener('click', ev => { const s = chosen(ev); if (s) pick(s); });
 alluv.addEventListener('keydown', ev => {
   const s = chosen(ev);
@@ -1406,6 +1426,7 @@ alluv.addEventListener('keydown', ev => {
 });
 // What is chosen opens its resources in the details panel, by origin, each a button to its own details.
 function pick(s, focus = true) {
+  if (focus && state.pick && state.pick.p === s.p && state.pick.o === s.o) { closePanel(); return; }
   const lists = ORIGINS.filter(o => !s.o || o === s.o).map(o => [o, enablers(s.p, o).sort(byName)]).filter(([, ns]) => ns.length);
   state.pick = state.last = s;
   state.boundary = null;
@@ -1419,7 +1440,7 @@ function pick(s, focus = true) {
   if (focus) $('panel').scrollTop = 0;
   hideTip();
   paint();
-  light(s);
+  light();
   if (focus) $('p-name').focus({preventScroll: true});
 }
 
@@ -1949,7 +1970,8 @@ for (const a of document.querySelectorAll('.skip')) a.addEventListener('click', 
 $('q').addEventListener('input', ev => {   // the timeline and the network dim what does not match; the FER typology counts what does
   state.q = ev.target.value.toLowerCase().split(/\s+/).filter(Boolean);
   if (typologyOn()) return render();
-  paint(); table(); notes();
+  if (state.pick) pick(state.pick, false); else paint();
+  table(); notes();
 });
 
 function save(text, name) {
@@ -1962,6 +1984,9 @@ function save(text, name) {
 function svgText() {  // the screen figure in view as drawn, without the search and selection dimming
   const cur = typologyOn() ? alluv : fig, svg = cur.cloneNode(true), box = cur.viewBox.baseVal;
   svg.setAttribute('width', box.width); svg.setAttribute('height', box.height);
+  svg.classList.remove('highlighting');
+  svg.querySelectorAll('.band.on').forEach(e => e.classList.remove('on'));
+  svg.querySelectorAll('.band, .pick').forEach(e => { e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); });
   svg.querySelectorAll('[style]').forEach(e => e.removeAttribute('style'));
   svg.querySelectorAll('.boundary-hit, .hit').forEach(e => e.remove());
   svg.querySelectorAll('.boundary').forEach(e => { e.removeAttribute('class'); e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-pressed'); });
@@ -1988,9 +2013,9 @@ function updateCounts() {
   const view = document.querySelector('#view :checked').value;
   const e = view === 'timeline' ? fig : view === 'relations' ? net : view === 'fer-typology' ? alluv : view === 'resources' ? $('list') : null;
   if (!e) { $('count').textContent = ''; return; }
-  const interactive = view === 'timeline' || view === 'relations';
+  const interactive = view === 'timeline' || view === 'relations', selectable = interactive || view === 'fer-typology';
   const count = (total, active, one, many) => plural(total, one, many) +
-    (interactive && active !== undefined && +active !== total ? ` (${+active} active)` : '');
+    (selectable && active !== undefined && +active !== total ? ` (${+active} active)` : '');
   $('count').textContent = [count(+e.dataset.nodes || 0, e.dataset.activeNodes, 'resource', 'resources'),
     interactive && count(+e.dataset.links || 0, e.dataset.activeLinks, 'relation', 'relations'),
     +e.dataset.decls > 0 && plural(+e.dataset.decls, 'FIP declaration', 'FIP declarations')]
@@ -2028,7 +2053,7 @@ function render() {
   table();
   updateCounts();
   if (state.sel && !byKey[state.sel].pass) closePanel();   // a filter hid the selected resource: undim the figure
-  if (state.pick) on ? pick(state.pick, false) : closePanel();   // what was chosen keeps its panel, with its resources now
+  if (state.pick) pick(state.pick, false);   // keep the selection and refresh its resources across views and filters
 }
 header(); dictionary(); describeGlossaryLinks(); render();
 // A link to a view (#network) opens it, as that address does when the page loads; a link into the data dictionary
