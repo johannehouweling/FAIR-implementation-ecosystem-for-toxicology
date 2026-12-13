@@ -316,7 +316,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <h1><span id="title">FAIR implementation ecosystem for toxicology</span> <a class="pill num" id="pill" data-tooltip="Version of the dataset" target="_blank" rel="noopener"></a></h1>
       <div class="search" role="search" aria-label="Search the resources"><span class="search-hint"><kbd>Esc</kbd> clear selection, search &amp; filters</span><input id="q" type="search" placeholder="Search" data-tooltip="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false"></div>
     </div>
-    <p class="lede">Standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable (FAIR). Curated by the <a href="https://elixir-europe.org/communities/toxicology">ELIXIR Toxicology Community</a> using the <a id="collection">FAIRsharing Toxicology collection</a>.</p>
+    <p class="lede">A collection of standards, databases, policies and tools that make toxicology data findable, accessible, interoperable and reusable (FAIR), curated by the <a href="https://elixir-europe.org/communities/toxicology">ELIXIR Toxicology Community</a> using the <a id="collection">FAIRsharing Toxicology collection</a>.</p>
   </header>
 
 
@@ -849,15 +849,17 @@ function figure(G, svg) {
     yrs.map(yr => `M${X(G, yr)} ${yA}v${tick}`).join('') +
     (col ? [xb - gap, xb + gap].map(x => `M${x - 1.5 * u} ${yA + 4 * u}l${3 * u} ${-8 * u}`).join('') : ''),
     fill: 'none', stroke: C.ink2, 'stroke-width': sw}, svg);
-  const yT = yA + tick + G.SMALL * 1.1, yTitle = yT + G.BIG * 1.45;
-  for (const yr of yrs) text(X(G, yr), yT, G.SMALL, yr, {'text-anchor': 'middle', fill: C.ink2});
-  if (col) text((x0 + xc) / 2, yT, G.SMALL, 'Before 2000', {'text-anchor': 'middle', fill: C.ink2});
-  text((xs + x1) / 2, yTitle, G.BIG, 'Year first published', {'text-anchor': 'middle'});
+  const tickSize = G.print ? G.SMALL : G.ORIGIN, titleSize = G.print ? G.BIG : G.ORIGIN;
+  const axisStyle = G.print ? {} : originStyle(G);
+  const yT = yA + tick + tickSize * 1.1, yTitle = yT + titleSize * 1.45;
+  for (const yr of yrs) text(X(G, yr), yT, tickSize, yr, {'text-anchor': 'middle', fill: C.ink2, ...axisStyle});
+  if (col) text((x0 + xc) / 2, yT, tickSize, 'Before 2000', {'text-anchor': 'middle', fill: C.ink2, ...axisStyle});
+  text((xs + x1) / 2, yTitle, titleSize, 'Year first published', {'text-anchor': 'middle', ...axisStyle});
   const fair = META.fairPublished;
   if (Y0 < fair && fair < Y1) {
     const x = X(G, fair);
     el('path', {d: `M${x} ${G.TOP - G.FS * 1.5}V${yA}`, stroke: C.ink2, 'stroke-width': sw * 1.2, 'stroke-dasharray': `${4 * u} ${3 * u}`}, svg);
-    text(x + 4 * u, G.TOP - G.FS * .6, G.FS, `FAIR principles, ${fair}`, {'font-weight': bold});
+    text(x + 4 * u, G.TOP - G.FS * .6, G.print ? G.FS : G.ORIGIN, `FAIR principles, ${fair}`, {'font-weight': bold});
   }
 
   // Links run from the earlier resource (src) to the one that builds on or uses it (dst); related_to links, which have no
