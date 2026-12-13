@@ -98,7 +98,7 @@ def nodes_links(doc, names=None):
     from a FIP (src) to a resource it declares (dst), with each question and its declaration nanopublication (q).
     `names` gives the registered name of each creator given as an ORCID or ROR link (pids.names)."""
     nodes, key_of, names = [], {r['@id']: r['key'] for r in doc['hasPart']}, names or {}
-    fsr = type_labels()
+    fsr, found = type_labels(), found_in(doc)
     for r in doc['hasPart']:
         fs = r.get('fairsharing') or {}
         date, basis = model.first_date(r)
@@ -117,18 +117,12 @@ def nodes_links(doc, names=None):
             'origin': r.get('origin', ''), 'creatorType': r.get('creatorType', []),
             'buildsOnFair': bool(r.get('buildsOnFair')), 'subdomains': r.get('subdomains', []),
             'fromCollection': bool(fs.get('inCollection')) and r.get('manuscript', 'absent') == 'absent',
-            # where it was found, by the sources the criteria screen; the FIPs come below, once every key has a label
-            'sources': ([model.CREATOR['name']] if r.get('manuscript', 'absent') != 'absent' else [])
-                       + ([COLLECTION] if fs.get('inCollection') else []),
+            'sources': [name for name, _, keys in found if r['key'] in keys],   # where it was found, as About counts it
             'fairsharing': fairsharing_url(r), 'fsrNanopublication': r.get('fsrNanopublication', []),
             'url': r.get('url', ''), 'creator': '; '.join(names.get(c, c) for c in creators), 'creatorIds': ids,
             'maintained': r.get('maintained', ''), 'description': r.get('description', ''),
             'dateSource': r.get('dateSource', ''), 'dateBasis': basis,
         })
-    fips, label_of = {k for n in nodes for k in n['declaredIn']}, {n['key']: n['label'] for n in nodes}
-    for n in nodes:   # a FIP is a source of what it declares and of itself; a row no source names was added by the curators
-        n['sources'] += [label_of[k] for k in n['declaredIn']] + ([n['label']] if n['key'] in fips else [])
-        n['sources'] = n['sources'] or [model.CREATOR['name']]
     links = [{'src': x['target'], 'dst': x['subject'], 'label': x['hadRole'], 'lineage': model.RELATIONS[x['hadRole']][1]}
              for x in model.relation_rows(doc)]
     declared = {}
@@ -176,16 +170,12 @@ def public(doc):
     return out
 
 
-def screening_counts(doc):
-    """Count distinct candidates per source before removing the curation fields."""
+def found_in(doc):
+    """Where the candidates were found, by the sources the criteria screen, in About's order: (name, link, keys). About
+    counts them and the Source filter offers them; read before the curation fields are removed."""
     rows = doc['hasPart']
-    decisions = {r['key']: r['decision'] for r in rows}
-
-    def tally(keys):
-        return [len(keys), *(sum(decisions[k] == d for k in keys) for d in ('include', 'exclude', 'undecided'))]
-
     collection = {r['key'] for r in rows if (r.get('fairsharing') or {}).get('inCollection')}
-    sources = [(COLLECTION, model.COLLECTION_DOI, tally(collection))]
+    sources = [(COLLECTION, model.COLLECTION_DOI, collection)]
     external = collection.copy()
     # For screening, each profile contributes its declaring community and its declared resources.
     by_key = {r['key']: r for r in rows}
@@ -196,14 +186,14 @@ def screening_counts(doc):
                    or r['@id'] == profile.get('declared-by')}
         external.update(members)
         if profile['decision'] == 'include':
-            sources.append((label(profile), profiles[key]['nanopub'], tally(members)))
+            sources.append((label(profile), profiles[key]['nanopub'], members))
 
     # Mentions in each published community document, one row per document.
     papers = {k: 'https://doi.org/' + doi[1] for k, citation in model.ETC_DOCUMENTS.items()
               if (doi := re.search(r'\bdoi (10\.\d+/\S+)\.$', citation))}
 
     def mentions(document):
-        return tally({r['key'] for r in rows if document in r.get('mentionedIn', [])})
+        return {r['key'] for r in rows if document in r.get('mentionedIn', [])}
 
     expert = {r['key'] for r in rows if r.get('manuscript', 'absent') != 'absent' or r['key'] not in external}
     sources.append(('ELIXIR Toxicology Community white paper', papers['Whitepaper'], mentions('Whitepaper')))
@@ -211,9 +201,19 @@ def screening_counts(doc):
                    for k, url in papers.items() if k.startswith('INTOXICOM '))
     sources.extend([
         ('FAIRsharing community report', papers['FAIRSharing'], mentions('FAIRSharing')),
-        ('Domain experts', '', tally(expert)),
+        ('Domain experts', '', expert),
     ])
-    return {'sources': sources, 'total': tally(decisions)}
+    return sources
+
+
+def screening_counts(doc):
+    """Count distinct candidates per source before removing the curation fields."""
+    decisions = {r['key']: r['decision'] for r in doc['hasPart']}
+
+    def tally(keys):
+        return [len(keys), *(sum(decisions[k] == d for k in keys) for d in ('include', 'exclude', 'undecided'))]
+
+    return {'sources': [(name, url, tally(keys)) for name, url, keys in found_in(doc)], 'total': tally(decisions)}
 
 
 def about_counts(doc):
@@ -275,9 +275,6 @@ def page_meta(doc):
         'principles': {g: {p: model.principle_names()[p] for p in ps} for g, ps in model.PRINCIPLES.items()},
         'ontologyIri': model.fip_ontology_version_iri(),   # the version read, linked in the About text
         'fairPublished': model.FAIR_PUBLISHED, 'license': doc['license'],   # the figure's marker; the licences
-        # the Source filter's options: the curators, the collection, then the FIPs in the dataset
-        'sourceList': [model.CREATOR['name'], COLLECTION,
-                       *sorted(label(r) for r in doc['hasPart'] if r['key'] in doc.get('sources', {}).get('fip', {}))],
         'communities': sorted(v[0] for v in model.fsr_types().values() if v[1] == model.FIC),   # never drawn
         'creatorLanes': list(model.CREATOR_LANE_DEF), 'creatorLaneDef': model.CREATOR_LANE_DEF,
         'subdomains': list(model.SUBDOMAINS),
@@ -386,9 +383,10 @@ FIELDS = [
     ('fsr', 'The IRIs under which the FIPs declare the resource, when they differ from its identifier.', None),
     ('fromCollection', 'In resources.csv only. Derived: true for a member of the FAIRsharing Toxicology collection '
                        'that entered this dataset only through the collection.', None),
-    ('sources', 'In resources.csv only. Derived: where the resource was found, by the sources the criteria screen: the '
-                'curation of the ELIXIR Toxicology Community, the FAIRsharing Toxicology collection, and each '
-                'toxicology FIP that declares it (a FIP is a source of itself). The Source filter uses it.', None),
+    ('sources', 'In resources.csv only. Derived: where the resource was found, the sources About counts: the FAIRsharing '
+                'Toxicology collection, each toxicology FIP (the resources it declares and the community that declares '
+                'it), each published ELIXIR Toxicology Community document that mentions it, and domain experts. The '
+                'Source filter uses it.', None),
     ('qualifiedRelation, hadRole', 'Relations to other resources, read subject first ("CTD implements ExO"): '
                                    'qualifiedRelation in the JSON-LD, subject, hadRole and target in relations.csv.',
      'hadRole'),
@@ -465,11 +463,9 @@ def build(doc, outdir, offline=False):
     doc = public(doc)
     keep = {r['key'] for r in doc['hasPart']}
     nodes = [n for n in nodes if n['key'] in keep]
-    sources = {model.CREATOR['name'], COLLECTION, *(n['label'] for n in nodes)}
     for n in nodes:   # as in public(): FIPs and communities that are not included are left out
         n['declaredIn'] = [k for k in n['declaredIn'] if k in keep]
         n['declaredBy'] = n['declaredBy'] if n['declaredBy'] in keep else ''
-        n['sources'] = [s for s in n['sources'] if s in sources] or [model.CREATOR['name']]
     links = [x for x in links if x['src'] in keep and x['dst'] in keep]
     declarations = [x for x in declarations if x['src'] in keep and x['dst'] in keep]
     page = files('fairtox').joinpath('dashboard.html').read_text(encoding='utf-8')
@@ -477,8 +473,9 @@ def build(doc, outdir, offline=False):
     jsonld = json.loads(terms.serialize(format='json-ld', context={p: str(ns) for p, ns in terms.namespaces()}))
     jsonld['@graph'].sort(key=lambda node: node['@id'])     # one order, so an unchanged build publishes nothing new
     page = page.replace('__SCHEMA__', _script_json(schema_org(doc)))
+    listed = [name for name, _, n in about['screening']['sources'] if n[1]]   # the Source filter: About's, if included
     page = page.replace('__DATA__', _script_json({'nodes': nodes, 'links': links, 'declarations': declarations,
-                                                  'meta': {**page_meta(doc), 'about': about}}))
+                                                  'meta': {**page_meta(doc), 'about': about, 'sourceList': listed}}))
     out = {'index.html': page, 'resources.csv': _csv(NODE_FIELDS, nodes),
            'relations.csv': _csv(RELATION_FIELDS, model.relation_rows(doc)), 'terms.ttl': terms.serialize(format='turtle'),
            'terms.jsonld': model.dumps(jsonld), 'context.jsonld': model.dumps({'@context': model.CONTEXT}),
