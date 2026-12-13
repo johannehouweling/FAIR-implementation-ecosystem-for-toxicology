@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.5](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.4...v1.5.5) (2026-12-13)
+
+
+### Dashboard and code
+
+* **site:** selecting a non-connected entity in the timeline now shows correctly in the relations even when 'isolated' is not toggled by the user ([9557032](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/955703233fc7ecc87c3eef1881ce4d7dc14c5531))
+
 ## [1.5.4](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.3...v1.5.4) (2026-12-13)
 
 
