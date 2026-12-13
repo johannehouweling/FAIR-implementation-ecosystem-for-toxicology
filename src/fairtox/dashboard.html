@@ -326,7 +326,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     </div>
     <div class="header-tools">
       <div class="search" role="search" aria-label="Search the resources"><input id="q" type="search" placeholder="Search" data-tooltip="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false"></div>
-      <div class="guidance-slot" id="guidance-slot"><p id="timeline-controls">Select a resource for details. <span id="timeline-guidance">Select a domain to highlight it or a divider for crossing relations. </span><span id="typology-guidance" hidden>Select a band, principle or origin to list its resources. </span><span id="clear-guidance">Select again to clear.</span></p></div>
+      <div class="guidance-slot" id="guidance-slot"><p id="timeline-controls"><span id="resource-guidance">Select a resource for details. </span><span id="relations-guidance" hidden>Select a resource for details and to focus on its relations. </span><span id="timeline-guidance">Select a domain to highlight it or a divider for crossing relations. </span><span id="typology-guidance" hidden>Select a band, principle or origin to list its resources. </span><span id="clear-guidance">Select again to clear.</span></p></div>
       <p class="search-hint" id="search-hint"><kbd>Esc</kbd> clear selection, search &amp; filters</p>
       <p class="dataset-dates" id="dataset-dates"></p>
     </div>
@@ -374,7 +374,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. As we focus on toxicology, an arrow <span class="key" id="k-arrow"></span> from toxicology resource A to B means that B builds on or uses A. Lighter lines <span class="key" id="k-light"></span> denote all other relationships, including those with generic and life-science resources.</p>
     <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding sub-domain. Select every sub-domain and Other to include resources without a sub-domain assignment as well. FAIR Implementation Communities are included in the resource inventory but omitted from the figure altogether. <span id="timeline-exclusions" aria-live="polite"></span></p>
   </div>
-  <p class="notes" id="how-net" hidden>Each resource is placed by its relations, which pull it towards the resources it relates to<span id="net-groups"></span>; distance has no other meaning. Colour: <button type="button" class="net-origin" data-origin="Generic" aria-pressed="false"><span class="dot" data-o="Generic" aria-hidden="true"></span>generic</button>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> and <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button> infrastructure; shape: <button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button>, <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>; size: number of relations. Select a colour or shape to highlight its resources, or select it again to clear. Select a resource to see its relations: an arrow points to the resource that builds on or uses the other. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the nodes move to a layout that includes them.</p>
+  <p class="notes" id="how-net" hidden>Unlike the Timeline, this network view focuses on relationships, which pull related resources together<span id="net-groups"></span>; distance has no independent meaning.<br>Colour: <button type="button" class="net-origin" data-origin="Generic" aria-pressed="false"><span class="dot" data-o="Generic" aria-hidden="true"></span>generic</button>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> and <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button> infrastructure; shape: <button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button>, <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>; size: number of relations. Select a colour or shape in the legend to highlight its resources, or select it again to clear. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the nodes move to a layout that includes them.</p>
 
   <section id="list" class="list" tabindex="-1" aria-labelledby="list-h">
     <h2 id="list-h" class="sr">Resources</h2>
@@ -1447,7 +1447,7 @@ function alluvial() {
 function typologyNotes(all = enablers().length, seen = NODES.filter(n => n.shown && matches(n)).length) {
   $('typology-notes').textContent = `${all} of the ${plural(seen, 'resource', 'resources')} in the timeline${state.q.length ? ' matching the search' : ''} ` +
     `${all === 1 ? 'enables' : 'enable'} a FAIR principle. A resource counts under each principle that one of its FSR types enables in the FIP ontology: ` +
-    'the bands count a resource once for each of its principles, the numbers on the right once. Select a band, a principle or an origin for its resources.' +
+    'the counts on the left include a resource once for each principle it enables, while the numbers on the right count each resource once by origin.' +
     (state.sel && !enablers().some(n => n.key === state.sel) ? ' The selected resource has no visible band in this view.' : '');
 }
 // Pointing at a band, a principle or an origin lights its bands and fades the others; so does what is chosen.
@@ -1614,7 +1614,7 @@ function network(restoring = false) {
         {selector: 'node.fip', style: {'background-color': C.bg, 'border-color': 'data(hue)', 'border-width': px(3.5), label: 'data(name)', 'font-weight': 600, 'z-index': 1000}},   // above every dot, which stacks by its relations
         // a line runs from the colour of one resource to the colour of the other
         {selector: 'edge', style: {'curve-style': 'straight', width: px(1.2), 'line-fill': 'linear-gradient', 'line-opacity': .55,
-          'line-gradient-stop-colors': e => [e.source().data('hue'), e.target().data('hue')], 'target-arrow-color': C.ink, 'arrow-scale': px(.3)}},
+          'line-gradient-stop-colors': e => [e.source().data('hue'), e.target().data('hue')], 'target-arrow-color': C.ink, 'arrow-scale': px(.7)}},
         {selector: 'edge.decl', style: {'line-style': 'dotted', 'line-opacity': .8, width: px(1.4)}},
         {selector: 'edge.lit', style: {'line-fill': 'solid', 'line-color': C.ink, 'line-opacity': 1}},
         {selector: 'edge.lit[?lineage]', style: {'target-arrow-shape': 'triangle'}},
@@ -1750,7 +1750,7 @@ function network(restoring = false) {
   // choosing the view or a filter shows the whole network again, or the selected resource; a switch of the
   // declarations or of the grouping glides to its layout
   const group = $('t-group').value;
-  $('net-groups').textContent = group ? ', and by its origin, which pulls it towards that origin\'s place, left to right in the order of the colour key' : '';
+  $('net-groups').textContent = group ? ', while grouping by origin also pulls resources towards their origin\'s place, left to right in the order of the colour key' : '';
   if (declOn !== declShown || group !== groupShown) glide(group, declOn, !restoring); else fit();
   window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
@@ -1883,12 +1883,11 @@ function about() {
 function header() {
   document.title = $('title').textContent = META.title;
   // Keep every view's guidance in the same grid cell so wrapping cannot move the tabs.
-  const guidance = $('timeline-controls');
-  for (const extra of ['', $('timeline-guidance').textContent, $('typology-guidance').textContent]) {
+  for (const [resource, extra] of [['resource-guidance', 'timeline-guidance'], ['resource-guidance', 'typology-guidance'], ['relations-guidance', null]]) {
     const reserve = document.createElement('p');
     reserve.className = 'guidance-reserve';
     reserve.setAttribute('aria-hidden', 'true');
-    reserve.textContent = guidance.firstChild.textContent + extra + $('clear-guidance').textContent;
+    reserve.textContent = $(resource).textContent + (extra ? $(extra).textContent : '') + $('clear-guidance').textContent;
     $('guidance-slot').append(reserve);
   }
   // The latest recorded year a resource first became public, independent of view filters.
@@ -2132,6 +2131,8 @@ function render() {
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
   for (const e of [$('how'), $('t-links').parentNode]) e.hidden = !timeline;
   $('timeline-controls').hidden = !timeline && !web && !on;
+  $('resource-guidance').hidden = web;
+  $('relations-guidance').hidden = !web;
   $('timeline-guidance').hidden = !timeline;
   $('typology-guidance').hidden = !on;
   $('t-fip').parentNode.hidden = !timeline && !web;   // the declarations, in the timeline and in the network
