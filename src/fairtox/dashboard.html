@@ -335,7 +335,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <select id="t-group" aria-label="Group the network by" data-tooltip="Draws the resources of each origin near a place of their own, in a row from left to right; their relations still pull them together"><option value="">Ungrouped</option><option value="origin">By origin</option></select>
     <label class="chip"><input type="checkbox" id="t-links" checked> Show relations</label>
     <label class="chip"><input type="checkbox" id="t-fip"> FIP declarations</label>
-    <label class="chip" data-tooltip="Also the resources of the timeline that have no relation to another one, in rows below the network"><input type="checkbox" id="t-lone"> Isolated</label>
+    <label class="chip" data-tooltip="Also show resources with no visible relations. Enabled temporarily when a selected resource needs it; change this setting to keep your choice."><input type="checkbox" id="t-lone"> Isolated</label>
     <button type="button" id="more-b" class="drop" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
     <p id="count" class="count" aria-live="polite"></p>
   </div>
@@ -645,6 +645,14 @@ function shape(type, x, y, r, parent) {  // circle = standard, square = database
 }
 
 const state = {lanes: new Set([...META.lanes, ...META.creatorLanes]), selectedLanes: new Set(), cls: new Set(META.classes), type: new Set(), sub: new Set(), src: new Set(), q: [], sel: null, pick: null, boundary: null, col: 3, dir: 1};
+// An automatic Isolated switch belongs to the current selection, not to the user's setting.
+let autoIsolated = false, isolatedOptOut = null;
+function releaseAutoIsolated() {
+  if (!autoIsolated) return false;
+  $('t-lone').checked = false;
+  autoIsolated = false;
+  return true;
+}
 // resources without an FSR type pass the Class filter
 const passes = n => (!laneOf(n) || state.lanes.has(laneOf(n))) && (!state.type.size || state.type.has(n.registry)) &&
   (!state.sub.size || n.subdomains.some(s => state.sub.has(s))) && (!state.src.size || n.sources.some(s => state.src.has(s))) &&
@@ -1278,6 +1286,7 @@ $('panel-side').addEventListener('click', () => {
 });
 function select(key) {
   if (!byKey[key]) return;
+  if (state.sel !== key) { releaseAutoIsolated(); isolatedOptOut = null; }
   state.boundary = null;
   state.selectedLanes.clear();
   state.sel = key;
@@ -1286,7 +1295,7 @@ function select(key) {
   $('panel').hidden = false;
   $('panel').scrollTop = 0;
   hideTip();
-  paint();
+  if (networkOn()) network(); else paint();
   notes();
   $('p-name').focus({preventScroll: true});
 }
@@ -1298,8 +1307,10 @@ function closePanel() {
     : fig.hasAttribute('hidden') ? $('panel').contains(document.activeElement) && document.querySelector('#view :checked')   // a resource closed outside the timeline: the tab of the view
     : fig.querySelector(`.node[data-key="${CSS.escape(state.sel)}"]`);
   state.sel = state.pick = null;
+  const restoreIsolated = releaseAutoIsolated();
+  isolatedOptOut = null;
   $('panel').hidden = true;
-  paint();
+  if (restoreIsolated && networkOn()) network(); else paint();
   notes();
   // Return focus to what was chosen, but leave it in the search box when Escape is used there.
   if (g && document.activeElement !== $('q')) g.focus();
@@ -1434,6 +1445,8 @@ function pick(s, focus = true) {
   state.boundary = null;
   state.selectedLanes.clear();
   state.sel = null;
+  releaseAutoIsolated();
+  isolatedOptOut = null;
   $('panel').innerHTML = `<div class="p-head"><h2 id="p-name" tabindex="-1">${parts(heading(s).map(esc))}</h2><button type="button" class="close" data-close aria-label="Close the details">×</button></div>` +
     `<p class="m">${plural(lists.reduce((k, [, ns]) => k + ns.length, 0), 'resource', 'resources')} whose FSR types enable ${s.p ? link(META.principleIri[s.p], s.p) : 'a FAIR principle'}</p>` +
     lists.map(([o, ns]) => (s.o ? '' : `<h3>${parts([esc(oName(o)), ns.length])}</h3>`) +
@@ -1475,9 +1488,10 @@ lessMotion.addEventListener('change', () => {
     if (lessMotion.matches && focusing) fit();
   }
 });
-// the dots that a dot's shown lines reach, and a dot with its shown lines and the dots they reach
-const ties = n => n.connectedEdges().not('.off').connectedNodes().not('.off');
-const ring = n => { const t = n.connectedEdges().not('.off'); return n.union(t).union(t.connectedNodes()); };
+// Only lines with two visible endpoints belong to a dot's neighbourhood.
+const visibleTies = n => n.connectedEdges().not('.off').filter(e => !e.source().hasClass('off') && !e.target().hasClass('off'));
+const ties = n => visibleTies(n).connectedNodes();
+const ring = n => { const t = visibleTies(n); return n.union(t).union(t.connectedNodes()); };
 const naming = () => cy.nodes().forEach(n => n.toggleClass('named', cy.zoom() >= (n.data('many') >= N.NAMED || n.hasClass('lit') ? N.HUBS : N.NEAR)));
 const home = () => cy.nodes().stop().positions(n => n.scratch('_home'));
 function fit(animate = false) {
@@ -1672,12 +1686,16 @@ function network(restoring = false) {
       moved || cy.$(':grabbed').nonempty() || fit(focusing);
     });
   }
-  // what the filters hide: a resource that is not shown, or that has no relation left to one that is, nor, with the
-  // FIP declarations switch on, a declaration
-  const lines = between(n => n.shown), on = new Set(lines.flatMap(l => [l.src, l.dst])), alone = $('t-lone').checked;
+  // Show filtered resources with visible relations or declarations, plus isolated resources when requested.
+  const lines = between(n => n.shown), on = new Set(lines.flatMap(l => [l.src, l.dst]));
   const declOn = $('t-fip').checked, declared = declOn ? decls.filter(d => byKey[d.src].shown && byKey[d.dst].shown) : [];
   for (const d of declared) on.add(d.src).add(d.dst);
-  cy.nodes().forEach(n => n.toggleClass('off', !(on.has(n.id()) || alone && n.data('lone') && byKey[n.id()].shown)));
+  // A selected resource may become isolated because its neighbours are filtered out or declarations are off.
+  const selected = byKey[state.sel], needsIsolated = selected && selected.shown && matches(selected) && !on.has(selected.key);
+  if (!needsIsolated) releaseAutoIsolated();
+  else if (!$('t-lone').checked && isolatedOptOut !== selected.key) { $('t-lone').checked = true; autoIsolated = true; }
+  const alone = $('t-lone').checked;
+  cy.nodes().forEach(n => n.toggleClass('off', !(byKey[n.id()].shown && (on.has(n.id()) || alone))));
   cy.edges('.decl').toggleClass('off', !declOn);
   cy.nodes('[?fip]').toggleClass('fip', declOn);
   cy.resize();   // the box was hidden, or is new: the library measures it again
@@ -1960,7 +1978,13 @@ lessMotion.addEventListener('change', resetSeasonTree);
 resetSeasonTree();
 
 $('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
-['t-fip', 't-lone', 't-group'].forEach(id => $(id).addEventListener('change', render));
+['t-fip', 't-group'].forEach(id => $(id).addEventListener('change', render));
+$('t-lone').addEventListener('change', () => {
+  // A manual change replaces the temporary setting and is retained when the selection ends.
+  autoIsolated = false;
+  isolatedOptOut = $('t-lone').checked ? null : state.sel;
+  render();
+});
 $('t-links').addEventListener('change', () => {
   render();
   revealVisibleRelations();
@@ -1972,7 +1996,7 @@ for (const a of document.querySelectorAll('.skip')) a.addEventListener('click', 
 $('q').addEventListener('input', ev => {   // the timeline and the network dim what does not match; the FER typology counts what does
   state.q = ev.target.value.toLowerCase().split(/\s+/).filter(Boolean);
   if (typologyOn()) return render();
-  if (state.pick) pick(state.pick, false); else paint();
+  if (state.pick) pick(state.pick, false); else if (networkOn() && state.sel) network(); else paint();
   table(); notes();
 });
 
