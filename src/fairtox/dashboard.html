@@ -219,7 +219,8 @@ td:nth-child(4) { white-space: nowrap; }
 @media (min-width: 1100px) { .about .intro { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1100px) {
   .about .table-section, .about #life-cycle { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .about .table-section > :nth-child(2) { grid-column: span 2; min-width: 0; }
+  .about .table-section:not(.with-details) > :nth-child(2) { grid-column: span 2; min-width: 0; }
+  .about .table-section.with-details > :nth-child(2) { min-width: 0; }
   .about .table-section table { width: auto; max-width: 100%; }
 }
 .about h3 { font-size: 16px; }
@@ -241,6 +242,7 @@ td:nth-child(4) { white-space: nowrap; }
 .glossary dd a { display: block; width: fit-content; font-size: 12.5px; }
 .about h4 { margin: 18px 0 6px; font-size: inherit; }
 .about details { margin-top: 10px; overflow-wrap: anywhere; }
+.about .with-details > details { margin-top: 0; min-width: 0; }
 .about summary { cursor: pointer; width: fit-content; font-weight: 500; }
 .about .note { color: var(--ink-2); font-size: 12.5px; }
 .about table { border-block: 1px solid var(--rule); font-variant-numeric: tabular-nums; }
@@ -431,33 +433,28 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       </div>
     </div>
 
-    <div class="pair table-section">
+    <div class="pair table-section with-details">
       <div>
         <h3>Resource annotation</h3>
         <p>Origin indicates whether a resource was developed for toxicology, the broader life sciences or use across disciplines. Types follow the FAIRsharing registries, with a separate category for tools and services.</p>
         <p>The FAIR Supporting Resource (FSR) typology distinguishes FAIR-Enabling Resources (FERs) from other FSRs. The FER typology view groups resources by the principles their types enable in the FIP ontology (<span id="onto"></span>).</p>
-        <details>
-          <summary>Classification and timeline conventions</summary>
-          <p>Resources can have several FSR types following <a href="https://ceur-ws.org/Vol-3882/foam-5.pdf">Magagna et al. 2024, CEUR-WS Vol-3882</a>. A single enabling type suffices for classification as an FER.</p>
-          <p>Dates indicate first public availability, based on a publication, release, policy adoption or the earliest available record. The timeline groups toxicology resources by data life cycle phase or, with Creator chosen under Filters, by creator type.</p>
-          <dl id="lane-defs"></dl>
-        </details>
       </div>
       <div class="tablewrap">
         <table id="type-counts"><caption>Timeline resources by type and origin</caption></table>
       </div>
+      <details>
+        <summary>Classification and timeline conventions</summary>
+        <p>Resources can have several FSR types following <a href="https://ceur-ws.org/Vol-3882/foam-5.pdf">Magagna et al. 2024, CEUR-WS Vol-3882</a>. A single enabling type suffices for classification as an FER.</p>
+        <p>Dates indicate first public availability, based on a publication, release, policy adoption or the earliest available record. The timeline groups toxicology resources by data life cycle phase or, with Creator chosen under Filters, by creator type.</p>
+        <dl id="lane-defs"></dl>
+      </details>
     </div>
 
-    <div class="pair table-section" id="infrastructure">
+    <div class="pair table-section with-details" id="infrastructure">
       <div>
         <h3>Links to shared infrastructure</h3>
         <p>Toxicology resources build on infrastructure developed for the life sciences or for use across disciplines. We count direct links labelled <a href="#g-implements"><i>implements</i></a>, <a href="#g-extends"><i>extends</i></a> or <a href="#g-profiles"><i>profiles</i></a> between resources on the default timeline.</p>
         <p>The analysis includes all publication years and links with or without recorded confirmation. Missing links may reflect incomplete documentation.</p>
-        <details>
-          <summary>Relations view and FIP declarations</summary>
-          <p>The Relations view also shows use and recommendation. Dotted lines indicate FIP declarations, which identify resources that a community reports using. These declarations are excluded from the count of links to shared infrastructure.</p>
-          <p><a href="https://js.cytoscape.org">Cytoscape.js</a> (MIT licence) positions resources according to their relations and, optionally, their origin. Distance has no quantitative interpretation.</p>
-        </details>
       </div>
       <div>
         <div class="tablewrap">
@@ -465,6 +462,11 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
         </div>
         <p class="note">A resource may link to both origins. The final column counts it once and gives the percentage of all toxicology resources in that row. The final row counts each resource once across phases.</p>
       </div>
+      <details>
+        <summary>Relations view and FIP declarations</summary>
+        <p>The Relations view also shows use and recommendation. Dotted lines indicate FIP declarations, which identify resources that a community reports using. These declarations are excluded from the count of links to shared infrastructure.</p>
+        <p><a href="https://js.cytoscape.org">Cytoscape.js</a> (MIT licence) positions resources according to their relations and, optionally, their origin. Distance has no quantitative interpretation.</p>
+      </details>
     </div>
 
     <div class="pair table-section" id="life-sciences">
