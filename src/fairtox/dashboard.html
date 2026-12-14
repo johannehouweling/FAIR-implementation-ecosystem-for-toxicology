@@ -251,6 +251,8 @@ td:nth-child(4) { white-space: nowrap; }
 .about th:first-child { text-align: left; padding-left: 0; }
 .about tr > :last-child { padding-right: 0; }
 .about thead th { vertical-align: bottom; border-bottom: 1px solid var(--grid); }
+#link-counts thead tr:nth-child(2) th:first-child { text-align: right; padding-left: 6px; }
+#link-counts thead th[scope=colgroup] { text-align: center; }
 .about tfoot th, .about tfoot td { border-top: 1px solid var(--grid); font-weight: 600; }
 .about .basis { text-align: left; color: var(--ink-2); }
 .about .short { display: none; }
@@ -408,10 +410,10 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
         <h3>Exploring the ecosystem</h3>
         <p>The dashboard provides complementary perspectives on the FAIR implementation ecosystem for toxicology.</p>
         <ul class="views">
-          <li><b><a href="#resources">Resources</a></b> — Lists all included resources and their associated metadata.</li>
           <li><b><a href="#timeline">Timeline</a></b> — Shows the emergence of resources over time, grouped by origin and data life cycle phase.</li>
           <li><b><a href="#relations">Relations</a></b> — Shows the relationships among toxicology resources and their connections to generic and life-science infrastructure.</li>
           <li><b><a href="#fer-typology">FER typology</a></b> — Maps FAIR-Enabling Resources (FERs) to the FAIR principles they enable, distinguishing their origins.</li>
+          <li><b><a href="#resources">Resources</a></b> — Lists all included resources and their associated metadata.</li>
         </ul>
       </div>
     </div>
@@ -421,7 +423,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <div>
         <h3>Identification and selection</h3>
         <p>Curators assess each project output separately. Eligible resources have a name, a DOI or web address and documented use in toxicology. They must be or have been publicly available and help make data or metadata findable, accessible, interoperable or reusable. The <a id="criteria" target="_blank" rel="noopener">inclusion and exclusion criteria</a> define these conditions in full.</p>
-        <p>Community publications document use in toxicology. The FAIRsharing community report describes the collection at publication. Collection membership reflects the retrieval date.</p>
+        <p>Community publications provide evidence of use in toxicology. The FAIRsharing community report describes the collection at the time of publication, while collection membership reflects the date it was retrieved.</p>
       </div>
       <div>
         <div class="tablewrap"><table id="screening">
@@ -462,7 +464,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       </div>
       <div>
         <div class="tablewrap">
-          <table id="link-counts"><caption>Toxicology resources by data life cycle phase and origin of the linked resource</caption></table>
+          <table id="link-counts"><caption>Toxicology resources by data life cycle phase and origin of the linked resource</caption><colgroup span="1"></colgroup><colgroup span="1"></colgroup><colgroup span="3"></colgroup></table>
         </div>
         <p class="note">A resource may link to both origins. The final column counts it once and gives the percentage of all toxicology resources in that row. The final row counts each resource once across phases.</p>
       </div>
@@ -1840,18 +1842,20 @@ function about() {
   $('retrieval').textContent = dates.filter(([, s]) => s?.retrieved)
     .map(([name, s]) => `${name} retrieved ${s.retrieved.slice(0, 10)}.`).join(' ');
 
-  const matrix = (id, headers, rows) => {
+  const matrix = (id, headers, rows, grouped = false) => {
     const body = Object.entries(rows).map(([name, values]) => `<tr><th scope="row">${esc(capital(name))}</th>${cells(values)}</tr>`);
     const foot = `<tfoot>${body.pop()}</tfoot>`;
     const column = h => phases.includes(h) ? `<span class="long">${esc(h)}</span><abbr class="short" title="${esc(h)}">${'GIR'[phases.indexOf(h)]}</abbr>` : esc(h);
-    $(id).insertAdjacentHTML('beforeend', '<thead><tr>' + headers.map(h => `<th scope="col">${column(h)}</th>`).join('') +
-      `</tr></thead><tbody>${body.join('')}</tbody>${foot}`);
+    const head = grouped ? `<tr><th scope="col" rowspan="2">${column(headers[0])}</th><th scope="col" rowspan="2">${column(headers[1])}</th><th scope="colgroup" colspan="3">Builds on</th></tr><tr>` +
+      headers.slice(2).map(h => `<th scope="col">${column(h)}</th>`).join('') + '</tr>'
+      : '<tr>' + headers.map(h => `<th scope="col">${column(h)}</th>`).join('') + '</tr>';
+    $(id).insertAdjacentHTML('beforeend', `<thead>${head}</thead><tbody>${body.join('')}</tbody>${foot}`);
   };
   matrix('type-counts', ['Type', ...ORIGINS.map(oName), 'Total'], a.types);
   matrix('domain-counts', ['Sub-domain', ...phases, 'Distinct'], a.subdomains);
-  matrix('link-counts', ['Phase', 'Total', 'Life sciences', 'Generic', 'Either, n (%)'], Object.fromEntries(
+  matrix('link-counts', ['Phase', 'Total', 'Generic', 'Life sciences', 'Either, n (%)'], Object.fromEntries(
     Object.entries(a.links).map(([p, [n, life, generic, any]]) =>
-      [p, [n, life, generic, n ? `${any} (${(100 * any / n).toFixed(1)}%)` : '—']])));
+      [p, [n, generic, life, n ? `${any} (${(100 * any / n).toFixed(1)}%)` : '—']])), true);
   matrix('life-links', ['Relation', 'Toxicology resources', 'Targets', 'Links', 'Confirmed links'], a.lifeLinks);
 
   // One region per exact combination, including empty sets. The corresponding list is accessible without hover.
