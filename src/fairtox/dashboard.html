@@ -456,6 +456,31 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       </details>
     </div>
 
+    <div class="pair" id="life-cycle">
+      <div>
+        <h3>Data life cycle phases</h3>
+        <p>The timeline places each toxicology resource in the earliest phase it supports. The diagram shows all supported phases.</p>
+      </div>
+      <div>
+        <figure>
+          <svg id="venn" viewBox="0 0 320 286" role="group" aria-label="Toxicology resources by combination of data life cycle phases"></svg>
+        </figure>
+      </div>
+    </div>
+
+    <div class="pair table-section">
+      <div>
+        <h3>Sub-domains across the data life cycle</h3>
+        <p>Each resource contributes to every applicable sub-domain and phase. Resources without a sub-domain assignment remain in the phase totals.</p>
+      </div>
+      <div>
+        <div class="tablewrap">
+          <table id="domain-counts"><caption>Toxicology resources by sub-domain and data life cycle phase</caption></table>
+        </div>
+        <p class="note"><span class="short">G, data generation. I, data integration. R, regulatory assessment. </span>Rows and columns overlap. The last column counts each resource once per row. <a href="#subdomain-glossary">Sub-domain definitions</a></p>
+      </div>
+    </div>
+
     <div class="pair table-section with-details" id="infrastructure">
       <div>
         <h3>Links to shared infrastructure</h3>
@@ -483,31 +508,6 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <div>
         <div class="tablewrap"><table id="life-links"><caption>Direct links from toxicology to life-science resources</caption></table></div>
         <p class="note">Targets are distinct life-science resources. Totals count each resource once across relation types. Confirmed links have a curator’s initials on the relation itself.</p>
-      </div>
-    </div>
-
-    <div class="pair" id="life-cycle">
-      <div>
-        <h3>Data life cycle phases</h3>
-        <p>The timeline places each toxicology resource in the earliest phase it supports. The diagram shows all supported phases.</p>
-      </div>
-      <div>
-        <figure>
-          <svg id="venn" viewBox="0 0 320 286" role="group" aria-label="Toxicology resources by combination of data life cycle phases"></svg>
-        </figure>
-      </div>
-    </div>
-
-    <div class="pair table-section">
-      <div>
-        <h3>Sub-domains across the data life cycle</h3>
-        <p>Each resource contributes to every applicable sub-domain and phase. Resources without a sub-domain assignment remain in the phase totals.</p>
-      </div>
-      <div>
-        <div class="tablewrap">
-          <table id="domain-counts"><caption>Toxicology resources by sub-domain and data life cycle phase</caption></table>
-        </div>
-        <p class="note"><span class="short">G, data generation. I, data integration. R, regulatory assessment. </span>Rows and columns overlap. The last column counts each resource once per row. <a href="#subdomain-glossary">Sub-domain definitions</a></p>
       </div>
     </div>
 
