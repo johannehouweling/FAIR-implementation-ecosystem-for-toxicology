@@ -5534,3 +5534,162 @@ aa89eccf-4517-4f92-a58f-0d4a919312b0,2026-12-07,curation sheet 2026-12-07,oorf,r
 7368f51a-19f5-4aa3-83d9-6f89ab5492f7,2026-12-07,curation sheet 2026-12-07,compoundcloud,relation related_to wikidata reviewedBy,,JH,JH,curation-sheet.xlsx
 8a3f786c-81c1-4a40-94c3-cd5726a91ab3,2026-12-07,curation sheet 2026-12-07,simpletox,relation related_to arraytrack reviewedBy,,JH,JH,curation-sheet.xlsx
 3b0eb933-109a-496f-a215-08de84ef19c0,2026-12-07,fairsharing import 2026-12-07,isa-tox-ro-crate,fairsharingMatch,,no record,fairtox fairsharing,https://api.fairsharing.org/search/fairsharing_records
+67ee7b33-2ddd-4734-8d8b-af46efd001da,2026-12-14,curation sheet 2026-12-14,aopwiki,relation,implements aop_wiki_id,(removed),EW,curation-sheet.xlsx
+a8885ab5-12e6-4550-82e4-04e0dd14ea0b,2026-12-14,curation sheet 2026-12-14,biochementity,relation,implements nanopub,(removed),GB,curation-sheet.xlsx
+18c87af4-cd00-445e-bac9-49ee89681b5f,2026-12-14,curation sheet 2026-12-14,european_registry_of_materials,relation,implements rdf,(removed),EW,curation-sheet.xlsx
+2de11e36-26ba-4424-a0b5-195644eaff61,2026-12-14,curation sheet 2026-12-14,european_registry_of_materials,relation,related_to identifiersorg,(removed),EW,curation-sheet.xlsx
+c11daeca-462e-4662-86db-d6fa0f6287ba,2026-12-14,curation sheet 2026-12-14,fairaop,relation,related_to fip_wizard,(removed),MM,curation-sheet.xlsx
+3e7cbd7e-0362-4aa2-a29e-fa1893a808e9,2026-12-14,curation sheet 2026-12-14,parcfip,relation,related_to fip_wizard,(removed),MM,curation-sheet.xlsx
+f4c4ba48-4b82-4ba4-be21-6c0c6f72a41c,2026-12-14,curation sheet 2026-12-14,tta,relation,implements toxtemp,(removed),EW,curation-sheet.xlsx
+8f2326a4-1791-41f7-a709-2e27c4b91e4b,2026-12-14,curation sheet 2026-12-14,aopwiki,relation,(new),uses aop_wiki_id,EW,curation-sheet.xlsx
+17e33cfa-e374-414a-8821-1d2344796486,2026-12-14,curation sheet 2026-12-14,biochementity,relation,(new),uses nanopub,GB,curation-sheet.xlsx
+738211fe-c6c3-4778-aaec-1a395f080c6a,2026-12-14,curation sheet 2026-12-14,cebs,relation,(new),implements doi,JH,curation-sheet.xlsx
+97a50916-c0a6-4439-abf8-5263ee3b0092,2026-12-14,curation sheet 2026-12-14,cebs,relation,(new),implements isatab,JH,curation-sheet.xlsx
+4a8598d6-4597-4e57-8b2d-1ca994384b71,2026-12-14,curation sheet 2026-12-14,cebs,relation,(new),implements miame,JH,curation-sheet.xlsx
+5f848ea0-f5a4-4253-a020-a7466abebed6,2026-12-14,curation sheet 2026-12-14,epa_chemview,relation,(new),related_to cebs,JH,curation-sheet.xlsx
+4d7d2bec-57bc-4697-88cf-437a5b66702e,2026-12-14,curation sheet 2026-12-14,european_registry_of_materials,relation,(new),uses identifiersorg,EW,curation-sheet.xlsx
+61dd05cf-ae2f-4dac-b6be-98a7abc72272,2026-12-14,curation sheet 2026-12-14,european_registry_of_materials,relation,(new),uses rdf,EW,curation-sheet.xlsx
+45c39a2c-a3ac-44d0-8b57-2ef62e344778,2026-12-14,curation sheet 2026-12-14,fairaop,relation,(new),uses fip_wizard,MM,curation-sheet.xlsx
+3ff60099-a13e-4276-a5de-51dd5bc8860f,2026-12-14,curation sheet 2026-12-14,oorf,relation,(new),related_to cas_rn,JH,curation-sheet.xlsx
+50f340eb-6edf-40c8-b6ef-b267b8cf5bde,2026-12-14,curation sheet 2026-12-14,oorf,relation,(new),related_to inchi,JH,curation-sheet.xlsx
+f8e8bf94-f02f-49b0-93cc-e068721f63d0,2026-12-14,curation sheet 2026-12-14,oorf,relation,(new),related_to metabolights,JH,curation-sheet.xlsx
+460c70d9-612e-4ac4-9813-c34770abf2fa,2026-12-14,curation sheet 2026-12-14,oorf,relation,(new),related_to pubchem,JH,curation-sheet.xlsx
+c701848d-2d9c-4400-8a68-120c929745d1,2026-12-14,curation sheet 2026-12-14,oorf,relation,(new),related_to smiles,JH,curation-sheet.xlsx
+0d690541-8c28-41cd-a5b5-f41def9a341a,2026-12-14,curation sheet 2026-12-14,parcfip,relation,(new),uses fip_wizard,MM,curation-sheet.xlsx
+d18117da-4747-46ca-8f65-76a45e434921,2026-12-14,curation sheet 2026-12-14,tta,relation,(new),uses toxtemp,EW,curation-sheet.xlsx
+5d42a7d4-e7f0-4ddd-a1f9-0f5fe7bfec5d,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),implements bioschemas_computationaltool,JH,curation-sheet.xlsx
+86add2c9-3ca1-45d2-b4ec-11b91593c8eb,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),implements bioschemas_dataset_profile,JH,curation-sheet.xlsx
+449dbe77-309d-498a-940f-3cf8ebceea7a,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),implements compoundcloud,JH,curation-sheet.xlsx
+156c394a-b0db-4b8b-b188-e686022448e2,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),implements ro-crate,JH,curation-sheet.xlsx
+2bef8bc3-6d07-4145-a1ad-1e9277e20eaf,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),related_to aopwikirdf,JH,curation-sheet.xlsx
+2cc12952-d892-4003-9cd1-c341616ab74a,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),related_to rodaf,JH,curation-sheet.xlsx
+be50c355-551b-4666-803b-e6d7096c880b,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),related_to toxmcp,JH,curation-sheet.xlsx
+a58bcd91-1a98-463c-bcf1-1a82cf479e21,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),related_to tta,JH,curation-sheet.xlsx
+400ae200-e3df-422c-bad1-a4020413b9c7,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),uses biostudies,JH,curation-sheet.xlsx
+de93f568-8650-48ca-b266-03e56b1d61a9,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),uses tess,JH,curation-sheet.xlsx
+2e170893-7221-476d-b108-cc6b23e5c485,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),uses wikidata,JH,curation-sheet.xlsx
+ba952a60-a12e-49bd-b06d-9b14c4cd0a04,2026-12-14,curation sheet 2026-12-14,vhp4safety_platform,relation,(new),uses zenodo,JH,curation-sheet.xlsx
+09a15f8c-4092-47a3-a766-6c57b76ef59d,2026-12-14,curation sheet 2026-12-14,aopdb,relation extends aopwiki reviewedBy,,JH,JH,curation-sheet.xlsx
+7b510d0f-abc2-4ebc-a381-d7749cae98d4,2026-12-14,curation sheet 2026-12-14,aopdbrdf,relation extends aopdb reviewedBy,,JH,JH,curation-sheet.xlsx
+092ee945-8ec8-4841-b2c3-ddb0131e63c7,2026-12-14,curation sheet 2026-12-14,aopdbrdf,relation implements aopo reviewedBy,,JH,JH,curation-sheet.xlsx
+1b0546e8-562a-4d71-b865-d6214eeab6b8,2026-12-14,curation sheet 2026-12-14,aopnet,relation related_to aopwiki reviewedBy,,JH,JH,curation-sheet.xlsx
+7a010e28-c7e7-411e-ac0b-5c4395eb1de1,2026-12-14,curation sheet 2026-12-14,aopo,relation related_to aopwiki reviewedBy,,JH,JH,curation-sheet.xlsx
+e9654d47-f03d-4a51-91c5-9e3b49eadfc6,2026-12-14,curation sheet 2026-12-14,aopwiki,relation related_to wikipathways reviewedBy,,JH,JH,curation-sheet.xlsx
+fe2126c3-b6d0-49cd-8f89-ecd471a3e689,2026-12-14,curation sheet 2026-12-14,aopwikirdf,relation extends aopwiki reviewedBy,,JH,JH,curation-sheet.xlsx
+d05824e0-1f9b-4841-abc0-e852157be978,2026-12-14,curation sheet 2026-12-14,aopwikirdf,relation implements chebi reviewedBy,,JH,JH,curation-sheet.xlsx
+2a97119e-cecb-4c63-90ea-578a1c8f183e,2026-12-14,curation sheet 2026-12-14,aopwikirdf,relation related_to aopdbrdf reviewedBy,,JH,JH,curation-sheet.xlsx
+70ec7482-ca4a-470e-81ce-66e42b9e3045,2026-12-14,curation sheet 2026-12-14,arrayexpress,relation implements mageml reviewedBy,,JH,JH,curation-sheet.xlsx
+f581296f-16fc-4ec1-98b5-6a1510d371ca,2026-12-14,curation sheet 2026-12-14,arrayexpress,relation implements miame reviewedBy,,JH,JH,curation-sheet.xlsx
+276c67ba-acbf-471b-8eac-e29426c5d7db,2026-12-14,curation sheet 2026-12-14,arraytrack,relation implements miame reviewedBy,,JH,JH,curation-sheet.xlsx
+f2563f7f-56c8-4263-96c2-f14a7e2a49ee,2026-12-14,curation sheet 2026-12-14,biomodels,relation implements sbml reviewedBy,,JH,JH,curation-sheet.xlsx
+028de604-2707-45d2-b75a-5c8918157c2f,2026-12-14,curation sheet 2026-12-14,bioschemas,relation extends schemadotorg reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+c451b4f9-ba17-4b5a-a470-2cecc5fc613c,2026-12-14,curation sheet 2026-12-14,bioschemas_chemicalsubstance,relation implements bioschemas reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+c9357e3b-46ff-409f-ad92-1571542f320b,2026-12-14,curation sheet 2026-12-14,bioschemas_computationaltool,relation implements bioschemas reviewedBy,,JH,JH,curation-sheet.xlsx
+899cd018-9eae-425e-adae-eb85e828fdfb,2026-12-14,curation sheet 2026-12-14,bioschemas_computationalworkflow,relation implements bioschemas reviewedBy,,JH,JH,curation-sheet.xlsx
+8723a86f-23f6-45b3-a24b-c245441ac3db,2026-12-14,curation sheet 2026-12-14,bioschemas_dataset_profile,relation implements bioschemas reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+9ddc8a16-4f1a-4712-8fc9-8c28bd9dd757,2026-12-14,curation sheet 2026-12-14,bioschemas_deploys,relation related_to bioschemas reviewedBy,,JH,JH,curation-sheet.xlsx
+a4cee16c-9acd-4ba2-a219-092b49298ca0,2026-12-14,curation sheet 2026-12-14,bioschemas_molecularentity,relation implements bioschemas reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+a21d173f-8017-41a5-96ee-3ae2e696544e,2026-12-14,curation sheet 2026-12-14,bioschemas_sample_profile,relation implements bioschemas reviewedBy,,JH,JH,curation-sheet.xlsx
+ecceea3b-aac7-4de1-bc00-bb32ee886f88,2026-12-14,curation sheet 2026-12-14,bioschemas_trainingmaterial,relation implements bioschemas reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+91716c0e-3c4a-4ac4-af7e-9205f69a226f,2026-12-14,curation sheet 2026-12-14,cebs,relation related_to drugmatrix reviewedBy,,JH,JH,curation-sheet.xlsx
+892b333f-6657-43d9-baa9-cd80e2d68b1b,2026-12-14,curation sheet 2026-12-14,cellosaurus,relation implements clo reviewedBy,,JH,JH,curation-sheet.xlsx
+8cc3d04c-3e86-4d76-a89a-ca757de48543,2026-12-14,curation sheet 2026-12-14,chemblrdf,relation extends chembl reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+b79cf88a-db6d-444b-a081-873627a2079b,2026-12-14,curation sheet 2026-12-14,chemblrdf,relation uses rdf reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+999bdab1-96aa-498c-a85b-c8f7e275c3a8,2026-12-14,curation sheet 2026-12-14,chemspider,relation implements inchi reviewedBy,,JH,JH,curation-sheet.xlsx
+adeace12-e5ab-4140-ac12-b18421d81fc0,2026-12-14,curation sheet 2026-12-14,comptox,relation related_to dsstox reviewedBy,,JH,JH,curation-sheet.xlsx
+babebbe5-eabc-4f2a-bf70-71ab955ad5d3,2026-12-14,curation sheet 2026-12-14,comptox,relation related_to dsstox note,,"Proposed by GB as uses; related to, as the dataset dates DSSTox (2019) after the CompTox Chemicals Dashboard (2016). JH, 12 Dec 2026.",JH,curation-sheet.xlsx
+55ce4a23-498c-467a-bf5c-80d805f8433a,2026-12-14,curation sheet 2026-12-14,ctd,relation implements go reviewedBy,,JH,JH,curation-sheet.xlsx
+387b38f3-dd6e-466c-860e-b03e6cd1fc7c,2026-12-14,curation sheet 2026-12-14,dbzach,relation implements miame reviewedBy,,JH,JH,curation-sheet.xlsx
+5592deb7-19e3-4009-bd22-251480a3c445,2026-12-14,curation sheet 2026-12-14,dixa,relation implements isaconfig_dixa reviewedBy,,JH,JH,curation-sheet.xlsx
+51e49165-d396-42d4-8b36-4627fc8560c3,2026-12-14,curation sheet 2026-12-14,dixa,relation implements isatab reviewedBy,,JH,JH,curation-sheet.xlsx
+3968848e-cd11-4eef-ad94-f951c8e421e9,2026-12-14,curation sheet 2026-12-14,dixa,relation related_to tggates reviewedBy,,JH,JH,curation-sheet.xlsx
+f593f99d-2830-4e17-a65c-46a40e89f565,2026-12-14,curation sheet 2026-12-14,ec_inventory,relation implements cas_rn reviewedBy,,JH,JH,curation-sheet.xlsx
+dfaa4780-e20d-4305-a4d7-84ab92e975a1,2026-12-14,curation sheet 2026-12-14,echemportal,relation implements oht reviewedBy,,JH,JH,curation-sheet.xlsx
+c5b9ffbd-ec49-4dbf-9623-c1f8539188ec,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to agritox reviewedBy,,JH,JH,curation-sheet.xlsx
+617cb34d-1db4-4014-89b6-fe30fb83f7ad,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to aicis reviewedBy,,JH,JH,curation-sheet.xlsx
+ff1eff12-4a88-4b34-bdf7-b46442845b36,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to apvma_cr reviewedBy,,JH,JH,curation-sheet.xlsx
+8a7b5303-b728-4a76-8126-135d217826de,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to cesar reviewedBy,,JH,JH,curation-sheet.xlsx
+7c83ec64-9ada-4fe9-9388-3b7dc121fbe9,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to cheminfo reviewedBy,,JH,JH,curation-sheet.xlsx
+ae0d4ec3-7cf5-4ce5-b03e-9d7f8f7911d8,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to comptox reviewedBy,,JH,JH,curation-sheet.xlsx
+facfb55b-afaa-4ce1-8483-25a8ddf6bcaf,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to echa_bpr reviewedBy,,JH,JH,curation-sheet.xlsx
+7d8153ea-bfb3-4e92-929a-5b4f193f084f,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to echa_chem_reach reviewedBy,,JH,JH,curation-sheet.xlsx
+31776ab6-c587-40a1-b608-5178bec5baa7,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to ecotox reviewedBy,,JH,JH,curation-sheet.xlsx
+750fac77-29a1-4226-aa9d-833ed90c0220,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to epa_aquatic_life_benchmarks reviewedBy,,JH,JH,curation-sheet.xlsx
+dae217ce-7090-4536-91fc-db16c2bb5a31,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to epa_integrated_risk_information reviewedBy,,JH,JH,curation-sheet.xlsx
+2d39df6f-b3f4-4827-9fb7-8baf3ee91ee5,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to epa_substance_registry_services reviewedBy,,JH,JH,curation-sheet.xlsx
+6f50b773-3f26-483b-a5f6-36f9b5867cf1,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to ghs_j reviewedBy,,JH,JH,curation-sheet.xlsx
+980146cc-71b3-450d-a7d7-6100881b8ed6,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to icscs reviewedBy,,JH,JH,curation-sheet.xlsx
+a5737c2c-13b7-45b0-a1e4-409fdf4e5f01,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to igs reviewedBy,,JH,JH,curation-sheet.xlsx
+9bf53287-f40e-4aad-bf1f-7515a5426bd5,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to ipchem reviewedBy,,JH,JH,curation-sheet.xlsx
+0fd997f6-1c5f-40f3-a365-b3a2ce55c1cc,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to ipcs_inchem reviewedBy,,JH,JH,curation-sheet.xlsx
+3673f8d1-db9d-4c74-a64f-f9b141491527,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to j_check reviewedBy,,JH,JH,curation-sheet.xlsx
+3f222232-6bd4-4e85-a357-3ed0a42cd3a0,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to jecdb reviewedBy,,JH,JH,curation-sheet.xlsx
+03d33799-d8f2-4931-9001-0883c8fce442,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to oecd_existing_chemicals_database reviewedBy,,JH,JH,curation-sheet.xlsx
+dc78a90f-9d68-4b70-a8dc-4a68fd2e471c,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to openfoodtox reviewedBy,,JH,JH,curation-sheet.xlsx
+da0e9840-e1f6-49da-b46f-5dc37d3bb385,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to portail_substances_chimiques_psc reviewedBy,,JH,JH,curation-sheet.xlsx
+8c7334d2-95b7-4a1a-9eb9-fd8cb207367e,2026-12-14,curation sheet 2026-12-14,echemportal,relation related_to spin reviewedBy,,JH,JH,curation-sheet.xlsx
+7f7e0077-f9ed-46ed-b404-2a36675e6e54,2026-12-14,curation sheet 2026-12-14,enm_db,relation implements enm_ont reviewedBy,,JH,JH,curation-sheet.xlsx
+f166b8fa-ec33-4ef6-957f-f68dfaf9c7b7,2026-12-14,curation sheet 2026-12-14,enm_db,relation implements isatab reviewedBy,,JH,JH,curation-sheet.xlsx
+9a3340cd-5c8c-475f-9544-7f9bb6969f6f,2026-12-14,curation sheet 2026-12-14,enm_db,relation implements isatabnano reviewedBy,,JH,JH,curation-sheet.xlsx
+e7fc4708-d7c0-47e3-809c-a4238906429a,2026-12-14,curation sheet 2026-12-14,enm_db,relation implements opentox reviewedBy,,JH,JH,curation-sheet.xlsx
+c0e01b23-dd03-4422-ab37-c3d2bc701bd9,2026-12-14,curation sheet 2026-12-14,enm_db,relation implements rdf reviewedBy,,EW,EW,curation-sheet.xlsx
+ec6db137-aca3-498e-ac10-94de20dd78a3,2026-12-14,curation sheet 2026-12-14,enm_ont,relation extends bao reviewedBy,,JH,JH,curation-sheet.xlsx
+52b9e285-008a-44b4-b950-32abb18b17a7,2026-12-14,curation sheet 2026-12-14,enm_ont,relation extends chebi reviewedBy,,JH,JH,curation-sheet.xlsx
+6af15f5d-7665-4404-8a63-4ef35515b5e8,2026-12-14,curation sheet 2026-12-14,enm_ont,relation extends cl reviewedBy,,JH,JH,curation-sheet.xlsx
+13356837-fcf1-451e-8024-f1c789e95f9b,2026-12-14,curation sheet 2026-12-14,enm_ont,relation extends obi reviewedBy,,JH,JH,curation-sheet.xlsx
+cccaded4-b902-4190-9dfc-d79739b63dde,2026-12-14,curation sheet 2026-12-14,enm_ont,relation implements owl reviewedBy,,EW,EW,curation-sheet.xlsx
+d5ffda00-f189-4ebe-b249-d70b5c0b0e86,2026-12-14,curation sheet 2026-12-14,epa_substance_registry_services,relation implements cas_rn reviewedBy,,JH,JH,curation-sheet.xlsx
+8c66ce96-505d-4fc0-ae25-53762a574283,2026-12-14,curation sheet 2026-12-14,erm_id_db,relation implements european_registry_of_materials reviewedBy,,EW,EW,curation-sheet.xlsx
+fea55ff1-145b-456e-915d-ab0fc31deacf,2026-12-14,curation sheet 2026-12-14,erm_id_db,relation uses enm_ont reviewedBy,,EW,EW,curation-sheet.xlsx
+7efb7eb8-b908-40d2-9bfa-1e450a5aebc1,2026-12-14,curation sheet 2026-12-14,erm_id_db,relation uses google_datasetsearch reviewedBy,,EW,EW,curation-sheet.xlsx
+6d268f26-206c-4492-969f-b20767b76866,2026-12-14,curation sheet 2026-12-14,eutr_ki,relation related_to biostudies reviewedBy,,JH,JH,curation-sheet.xlsx
+1afb5a45-1284-417e-8b17-3071c4b7f0c3,2026-12-14,curation sheet 2026-12-14,fairaop,relation implements fipwiz reviewedBy,,JH,JH,curation-sheet.xlsx
+b33df9ea-8fcb-4ed7-8133-355459876497,2026-12-14,curation sheet 2026-12-14,fipwiz,relation implements nanopub reviewedBy,,JH,JH,curation-sheet.xlsx
+978b4a2a-8c4c-4cd6-bd20-90b8f5359c43,2026-12-14,curation sheet 2026-12-14,geo,relation implements miame reviewedBy,,JH,JH,curation-sheet.xlsx
+c1fa9bb1-5900-4783-a42b-9e917564e856,2026-12-14,curation sheet 2026-12-14,google_datasetsearch,relation implements schemadotorg reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+c471b4ae-967f-4625-9890-9d13fba68ff4,2026-12-14,curation sheet 2026-12-14,ipcs_inchem,relation related_to icscs reviewedBy,,JH,JH,curation-sheet.xlsx
+e4845930-a46d-4c25-b23c-952bae3bb7af,2026-12-14,curation sheet 2026-12-14,isaconfig_dixa,relation extends simpletox reviewedBy,,JH,JH,curation-sheet.xlsx
+93b89216-902c-44e9-8992-c354a04c033e,2026-12-14,curation sheet 2026-12-14,isaconfig_dixa,relation profiles isatab reviewedBy,,JH,JH,curation-sheet.xlsx
+d94833d6-f6ac-4bb9-b3f5-aa4754bf86eb,2026-12-14,curation sheet 2026-12-14,isajson,relation extends isatab reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+699c0c75-07b4-48ee-95bc-c6b032e4bbcc,2026-12-14,curation sheet 2026-12-14,isatab,relation extends magetab reviewedBy,,JH,JH,curation-sheet.xlsx
+e0a8ded7-ad47-4f20-a8d2-0115b3c3e818,2026-12-14,curation sheet 2026-12-14,isatabnano,relation extends isatab reviewedBy,,JH,JH,curation-sheet.xlsx
+308f3937-4ee5-49d8-975b-6aac8866df69,2026-12-14,curation sheet 2026-12-14,iuclid,relation related_to oht reviewedBy,,JH,JH,curation-sheet.xlsx
+c0685ff0-6ed0-4584-bb9c-abe2f48e4a1c,2026-12-14,curation sheet 2026-12-14,iupac_immunotox,relation extends iupac_toxgloss reviewedBy,,JH,JH,curation-sheet.xlsx
+0edd39bb-8a5b-416d-ad6e-696a2d9205e2,2026-12-14,curation sheet 2026-12-14,mageml,relation implements miame reviewedBy,,JH,JH,curation-sheet.xlsx
+6b59f2c8-4297-47fc-abec-25248fef19ab,2026-12-14,curation sheet 2026-12-14,magetab,relation deprecates mageml reviewedBy,,JH,JH,curation-sheet.xlsx
+ae7acba8-1c3c-46f8-9241-d5318a3b184d,2026-12-14,curation sheet 2026-12-14,magetab,relation implements miame reviewedBy,,JH,JH,curation-sheet.xlsx
+bcd30231-5506-4b57-9997-562b5d06698e,2026-12-14,curation sheet 2026-12-14,magetab,relation related_to arrayexpress reviewedBy,,JH,JH,curation-sheet.xlsx
+7d4c0cec-ee1b-409a-8d85-ef35217ffc17,2026-12-14,curation sheet 2026-12-14,mars,relation implements isajson reviewedBy,,JH,JH,curation-sheet.xlsx
+554948af-29bc-4156-8d38-b234ce2c69b9,2026-12-14,curation sheet 2026-12-14,massbank_eu,relation implements inchi reviewedBy,,JH,JH,curation-sheet.xlsx
+6b1d2947-12a4-40f2-8855-14d3e24cfba6,2026-12-14,curation sheet 2026-12-14,miriam,relation related_to sbml reviewedBy,,JH,JH,curation-sheet.xlsx
+448a7c27-6c6e-4557-b6b6-6f64f28b8c0c,2026-12-14,curation sheet 2026-12-14,nanoaop,relation extends aopwikirdf reviewedBy,,JH,JH,curation-sheet.xlsx
+8e69d379-70aa-45dd-a59c-76f695d92f12,2026-12-14,curation sheet 2026-12-14,nanoaop,relation implements enm_ont reviewedBy,,JH,JH,curation-sheet.xlsx
+bab52834-5d9f-480d-a5ce-a346bb5476e6,2026-12-14,curation sheet 2026-12-14,nanopub,relation uses rdf reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+046e453b-e010-40dc-b7d9-62af5ab6efc7,2026-12-14,curation sheet 2026-12-14,nsdi,relation extends enm_db reviewedBy,,JH,JH,curation-sheet.xlsx
+d9394958-041f-44b5-90af-85aa827c2437,2026-12-14,curation sheet 2026-12-14,obo,relation implements owl reviewedBy,,JH,JH,curation-sheet.xlsx
+27659b9f-54a0-4d7f-bb1b-90f5c623f12f,2026-12-14,curation sheet 2026-12-14,omex,relation related_to sbml reviewedBy,,JH,JH,curation-sheet.xlsx
+d22a348e-165a-48bd-a3d5-793bd14b3812,2026-12-14,curation sheet 2026-12-14,oorf,relation related_to rodaf reviewedBy,,JH,JH,curation-sheet.xlsx
+9485ce84-6a7d-4623-844f-8727107b4317,2026-12-14,curation sheet 2026-12-14,openfoodtox,relation implements oht reviewedBy,,JH,JH,curation-sheet.xlsx
+6cd5eaa3-c704-4c69-a831-0c69753e25f4,2026-12-14,curation sheet 2026-12-14,owl,relation implements rdf reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+c9939acd-181c-41ef-94c5-709a5d1d3765,2026-12-14,curation sheet 2026-12-14,parcfip,relation implements fipwiz reviewedBy,,JH,JH,curation-sheet.xlsx
+aae19fdb-ff16-48b2-b5c6-838ea18cac22,2026-12-14,curation sheet 2026-12-14,pbk,relation profiles sbml reviewedBy,,JH,JH,curation-sheet.xlsx
+3b40c6d2-8e52-477d-8387-9f720401e70d,2026-12-14,curation sheet 2026-12-14,pubchem,relation implements pubchem_cid reviewedBy,,JH,JH,curation-sheet.xlsx
+b781be66-79af-491b-8a64-fc65841f4f6c,2026-12-14,curation sheet 2026-12-14,pubchem,relation implements smiles reviewedBy,,JH,JH,curation-sheet.xlsx
+4d66e674-e946-4012-a7cc-11a244d895da,2026-12-14,curation sheet 2026-12-14,rdmtox,relation extends rdmkit reviewedBy,,JH,JH,curation-sheet.xlsx
+ca11a3e5-3d5a-43f2-94da-75a9cfe38535,2026-12-14,curation sheet 2026-12-14,recipe_aop,relation extends cookbook reviewedBy,,JH,JH,curation-sheet.xlsx
+d640a9b5-9250-4969-9942-d8ee9b2c1788,2026-12-14,curation sheet 2026-12-14,recipe_bao,relation extends cookbook reviewedBy,,JH,JH,curation-sheet.xlsx
+e6a8b84f-d54f-4acb-860d-aeb4d51c24f0,2026-12-14,curation sheet 2026-12-14,recipe_bao,relation recommends bao reviewedBy,,JH,JH,curation-sheet.xlsx
+2a12ca9f-032e-48ba-9905-0c0bdd330206,2026-12-14,curation sheet 2026-12-14,rrid,relation related_to cellosaurus reviewedBy,,JH,JH,curation-sheet.xlsx
+a2552a3f-8dbd-4751-b670-bdcd41388da7,2026-12-14,curation sheet 2026-12-14,sedml,relation related_to sbml reviewedBy,,JH,JH,curation-sheet.xlsx
+c3ac5ed7-eebd-4646-9250-3492851fd210,2026-12-14,curation sheet 2026-12-14,sparql,relation uses rdf reviewedBy,Egon,EW,EW,curation-sheet.xlsx
+ee8440e1-baab-45b0-bfb9-2ba9ca3792dd,2026-12-14,curation sheet 2026-12-14,tbc,relation related_to cebs reviewedBy,,JH,JH,curation-sheet.xlsx
+b1e67db6-495d-49bc-8e5a-4c9d29ee8b40,2026-12-14,curation sheet 2026-12-14,toxbank_dw,relation implements isatab reviewedBy,,JH,JH,curation-sheet.xlsx
+da2c59e4-9d01-40ed-ad72-056efa6105bb,2026-12-14,curation sheet 2026-12-14,toxbank_dw,relation implements opentox reviewedBy,,JH,JH,curation-sheet.xlsx
+2f23f350-b2b3-4b44-a3fa-7dc93c943ac7,2026-12-14,curation sheet 2026-12-14,toxcoll,relation extends fairsharing reviewedBy,,JH,JH,curation-sheet.xlsx
+d9736c39-cfa6-4a38-bab6-576e8b5036b1,2026-12-14,curation sheet 2026-12-14,toxtemp,relation extends gd211 reviewedBy,,JH,JH,curation-sheet.xlsx
+b6314e04-42ca-4cc6-87b6-b659fe2a8f1b,2026-12-14,curation sheet 2026-12-14,txg_mapr,relation extends tggates reviewedBy,,JH,JH,curation-sheet.xlsx
+56cfa1b7-56df-4b54-8ffd-f8a26af26fb4,2026-12-14,curation sheet 2026-12-14,uniprot,relation implements go reviewedBy,,JH,JH,curation-sheet.xlsx
+7d078ddf-e8c5-4415-a6a2-faa6e69ac58c,2026-12-14,curation sheet 2026-12-14,wprdf,relation uses identifiersorg reviewedBy,,EW,EW,curation-sheet.xlsx
+680e022e-11ab-43b6-a820-43f4b963f808,2026-12-14,curation sheet 2026-12-14,wprdf,relation uses owl reviewedBy,,EW,EW,curation-sheet.xlsx
+1444d686-1dd2-4029-9cdf-384c8312476f,2026-12-14,curation sheet 2026-12-14,wprdf,relation uses rdf reviewedBy,,EW,EW,curation-sheet.xlsx
+91695968-a105-4108-84a8-abd9a2680cec,2026-12-14,curation sheet 2026-12-14,wprdf,relation uses sparql reviewedBy,,EW,EW,curation-sheet.xlsx

@@ -250,7 +250,7 @@
  "name": "FAIR implementation ecosystem for toxicology",
  "description": "Standards, databases, policies and tools used in toxicology, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource, curated by the ELIXIR Toxicology Community together with the FAIRsharing Toxicology collection, with first publication dates, FAIRsharing types, lifecycle phases, sub-domains and relations.",
  "version": "1.5.7",
- "dateModified": "2026-12-07",
+ "dateModified": "2026-12-14",
  "license": {
   "@id": "https://creativecommons.org/licenses/by-sa/4.0/",
   "@type": "schema:CreativeWork",
@@ -1140,6 +1140,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.1016/j.taap.2018.02.006",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Pittman et al. describe AOP-DB as taking the AOP information held in AOP-Wiki and adding gene, chemical, disease and pathway associations mined from public databases, so it builds on and extends AOP-Wiki content."
     },
     {
@@ -1263,6 +1264,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.3389/ftox.2022.803983",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: AOP-DB RDF was made by mapping the tables of the SQL AOP-DB into RDF triples, which is the standard case of an RDF version extending its source database."
     },
     {
@@ -1270,6 +1272,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.3389/ftox.2022.803983",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The paper's vocabulary table includes the AOP Ontology (aopo prefix), and the live SPARQL endpoint types 157 key events as aopo:KeyEvent."
     },
     {
@@ -1622,6 +1625,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioadv/vbaf007",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: AOP-networkFinder builds and visualises networks from AOP-Wiki content without extending AOP-Wiki itself; it gets that content through the AOP-Wiki RDF SPARQL endpoint, so a link from aopnet to aopwikirdf would also hold."
     }
    ]
@@ -1681,6 +1685,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1089/aivt.2021.0010",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: AOPO does not import or build on AOP-Wiki (its OWL file imports only ChEBI, HP and BAO and never mentions AOP-Wiki), but AOP-Wiki RDF types AOP-Wiki content with AOPO classes, so the two are related; the precise edge would be aopwikirdf implements aopo."
     }
    ]
@@ -1779,8 +1784,9 @@
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#aop_wiki_id",
-     "hadRole": "implements",
-     "evidence": "curator"
+     "hadRole": "uses",
+     "evidence": "curator",
+     "reviewedBy": "EW"
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#aopdevhandbook",
@@ -1809,6 +1815,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.3389/fgene.2018.00661",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Martens et al. linked AOP-Wiki key events to WikiPathways molecular pathways and set up an AOP portal on WikiPathways, a cross-link in which neither resource extends the other."
     }
    ]
@@ -1866,6 +1873,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.3389/ftox.2022.803983",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: AOP-DB RDF was aligned with AOP-Wiki RDF and reuses its identifiers.org key-event IRIs, so the two are related; the AOP-DB RDF paper says it extends AOP-Wiki RDF, so the reverse edge, aopdbrdf extends aopwikirdf, would be more specific."
     },
     {
@@ -1880,6 +1888,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.1089/aivt.2021.0010",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Martens et al. converted all AOP-Wiki content into RDF, adding ontology annotations and links to external resources, so it is an RDF version that extends the source database."
     },
     {
@@ -1908,6 +1917,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://github.com/marvinm2/AOPWikiRDF",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The AOP-Wiki RDF documentation declares a ChEBI identifier prefix, and the live endpoint maps 446 stressor chemicals to ChEBI IDs, so it uses ChEBI as its chemical identifier standard."
     },
     {
@@ -2164,6 +2174,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkg091",
+     "reviewedBy": "JH",
      "note": "Brazma et al. 2003: ArrayExpress uses the annotation standard MIAME."
     },
     {
@@ -2195,6 +2206,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkg091",
+     "reviewedBy": "JH",
      "note": "Brazma et al. 2003: ArrayExpress uses the MAGE-ML data exchange format and takes submissions in it."
     }
    ]
@@ -2254,6 +2266,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1289/ehp.6497",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Tong et al. state that ArrayTrack's MicroarrayDB component stores microarray experiment information in MIAME-compliant form."
     }
    ]
@@ -2379,8 +2392,9 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.a6dcff",
-     "hadRole": "implements",
-     "evidence": "curator"
+     "hadRole": "uses",
+     "evidence": "curator",
+     "reviewedBy": "GB"
     }
    ]
   },
@@ -2452,6 +2466,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkj092",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: BioModels curates and distributes its models in SBML, which its founding paper names as the format for retrieving models."
     }
    ]
@@ -2488,7 +2503,7 @@
      "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
      "hadRole": "extends",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -2528,7 +2543,7 @@
      "relation": "https://w3id.org/fair-tox/dataset#bioschemas",
      "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -2570,6 +2585,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://bioschemas.org/profiles/ComputationalTool/1.0-RELEASE",
+     "reviewedBy": "JH",
      "note": "The profile page calls it a Bioschemas specification. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -2612,6 +2628,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE",
+     "reviewedBy": "JH",
      "note": "The profile page calls it a Bioschemas specification. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -2653,7 +2670,7 @@
      "relation": "https://w3id.org/fair-tox/dataset#bioschemas",
      "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -2692,6 +2709,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://bioschemas.org/developer/liveDeploys",
+     "reviewedBy": "JH",
      "note": "Live Deploys is the Bioschemas page that lists the sites using Bioschemas markup. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -2731,7 +2749,7 @@
      "relation": "https://w3id.org/fair-tox/dataset#bioschemas",
      "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -2771,6 +2789,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://bioschemas.org/profiles/Sample/0.2-RELEASE-2018_11_10",
+     "reviewedBy": "JH",
      "note": "The profile page calls it a Bioschemas profile. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -2811,7 +2830,7 @@
      "relation": "https://w3id.org/fair-tox/dataset#bioschemas",
      "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -3399,7 +3418,32 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.22427/NTP-DATA-107-022-001-000-3",
+     "reviewedBy": "JH",
      "note": "The complete DrugMatrix database (PostgreSQL dump with histopathology, clinical pathology, in vitro assay and normalised microarray data) is deposited in CEBS under its own DOI; Lea et al. 2017 (doi 10.1093/nar/gkw1077): CEBS guided search gives access to the DrugMatrix toxicogenomic profiles. Proposed by JH on 30 Oct 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.32b10v",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ntv8pe",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of CEBS, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ntv8pe",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of CEBS, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ntv8pe",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of CEBS, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
     }
    ]
   },
@@ -3440,7 +3484,8 @@
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.4dvtcz",
      "hadRole": "implements",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "JH"
     }
    ]
   },
@@ -3637,13 +3682,13 @@
      "relation": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
      "hadRole": "extends",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
      "hadRole": "uses",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -3733,6 +3778,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://www.chemspider.com/Chemical-Structure.2157.html",
+     "reviewedBy": "JH",
      "note": "ChemSpider record pages carry the InChI and InChIKey of the structure (here aspirin), and InChI is one of its search terms. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -4064,7 +4110,9 @@
      "relation": "https://w3id.org/fair-tox/dataset#dsstox",
      "hadRole": "related_to",
      "evidence": "literature",
-     "source": "https://doi.org/10.1016/j.comtox.2019.100096"
+     "source": "https://doi.org/10.1016/j.comtox.2019.100096",
+     "reviewedBy": "JH",
+     "note": "Proposed by GB as uses; related to, as the dataset dates DSSTox (2019) after the CompTox Chemicals Dashboard (2016). JH, 12 Dec 2026."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#dtxsid",
@@ -4376,6 +4424,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkac833",
+     "reviewedBy": "JH",
      "note": "Davis et al. 2023 (CTD update): CTD integrates imported Gene Ontology annotations, and GO biological process terms are its vocabulary for phenotypes. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -4710,6 +4759,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/toxsci/kfj097",
+     "reviewedBy": "JH",
      "note": "Burgoon et al. 2006: the subsystems of dbZach comply with the Minimum Information About a Microarray Experiment (MIAME). Proposed by JH on 30 Oct 2026."
     }
    ]
@@ -4851,6 +4901,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://bitbucket.org/kanterae/isaconfig-dixa",
+     "reviewedBy": "JH",
      "note": "The repository holds the ISAcreator configuration files for the diXa project; Hendrickx et al. 2015: data in diXa are described in ISA-Tab."
     },
     {
@@ -4858,6 +4909,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btu827",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Supplementary Table S1 of the diXa paper lists four Open TG-GATEs studies among the data in the diXa warehouse, so diXa aggregated TG-GATEs data without extending that resource."
     },
     {
@@ -4865,6 +4917,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btu827",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Hendrickx et al. state that diXa data are described in ISA-Tab format and that ISA-Tab tools check metadata completeness."
     }
    ]
@@ -5333,6 +5386,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://echa.europa.eu/information-on-chemicals/ec-inventory",
+     "reviewedBy": "JH",
      "note": "The EC Inventory lists the CAS number next to the EC number of each entry, where there is one. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -5532,6 +5586,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes APVMA-CR: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5539,6 +5594,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/news",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: eChemPortal's release notes (v2.0 in 2018 and later maintenance releases) state that its property-search fields follow the OECD Harmonised Templates."
     },
     {
@@ -5546,6 +5602,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes J-CHECK: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5553,6 +5610,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes JECDB: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5567,6 +5625,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes U.S. EPA ECOTOX: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5574,6 +5633,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes SPIN: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5581,6 +5641,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes ECHA Biocides: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5588,6 +5649,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes IPCHEM: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5595,6 +5657,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes AGRITOX: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5602,6 +5665,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes CESAR: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5609,6 +5673,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes AICIS assessments: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5616,6 +5681,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes IGS: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5623,6 +5689,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes EFSA Open Food Tox: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5630,6 +5697,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes ECHA REACH: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5637,6 +5705,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes ChemInfo: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5644,6 +5713,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes INERIS-PSC: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5651,6 +5721,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes NITE Japan-GHS: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5658,6 +5729,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes OECD HPV: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5665,6 +5737,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes US EPA SRS: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5672,6 +5745,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes ICSC: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5679,6 +5753,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes US EPA IRIS: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5686,6 +5761,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes EPA OPPALB: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5693,6 +5769,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes INCHEM: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -5700,6 +5777,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.echemportal.org/echemportal/content/participants",
+     "reviewedBy": "JH",
      "note": "eChemPortal's list of sources (read 1 Nov 2026, with the data behind it) includes CompTox Dashboard: eChemPortal searches it and links to its records. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -6529,6 +6607,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.3762/bjnano.6.165",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Jeliazkova et al. describe the AMBIT-based database as extending the OpenTox API and design and linking to OpenTox compound resources, so it implements the OpenTox API with nanomaterial extensions."
     },
     {
@@ -6536,6 +6615,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.3762/bjnano.6.165",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The database paper says database content is annotated with classes chosen from the eNanoMapper ontology."
     },
     {
@@ -6543,6 +6623,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.3762/bjnano.6.165",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The database paper describes importing ISA-Tab files into its data model, which also borrows ISA-Tab's protocol-application concept; the FAIRsharing record behind the earlier evidence could not be read to confirm it."
     },
     {
@@ -6550,12 +6631,14 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.3762/bjnano.6.165",
+     "reviewedBy": "JH",
      "note": "Jeliazkova et al. 2015: the import formats of the eNanoMapper database were being extended to ISA-Tab-Nano; added next to the existing enm_db implements isatab line."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
      "hadRole": "implements",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -6615,6 +6698,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://github.com/enanomapper/ontologies/blob/master/config/obi.props",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The eNanoMapper ontology build imports a slimmed OBI module (obi.owl, about 1,900 OBI classes in the published slim)."
     },
     {
@@ -6630,6 +6714,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://github.com/enanomapper/ontologies/blob/master/config/chebi.props",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The eNanoMapper ontology build imports a slimmed ChEBI module (from chebi_lite.obo, several hundred ChEBI classes in the published slim)."
     },
     {
@@ -6643,7 +6728,8 @@
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
      "hadRole": "implements",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "EW"
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.azqskx",
@@ -6658,6 +6744,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://github.com/enanomapper/ontologies/blob/master/config/clo.props",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The import configuration named 'clo' actually slims the Cell Ontology (cl.owl), so CL cell-type classes such as lung macrophage are imported into the eNanoMapper ontology."
     },
     {
@@ -6665,6 +6752,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://github.com/enanomapper/ontologies/blob/master/config/bao.props",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The eNanoMapper ontology build imports a slimmed BAO module (about 700 BAO classes), and the eNanoMapper database paper names BAO as reused content."
     }
    ]
@@ -6959,6 +7047,16 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
+    }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ntv8pe",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ntv8pe",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of CEBS, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
     }
    ]
   },
@@ -7272,6 +7370,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://cdxapps.epa.gov/oms-substance-registry-services/about-srs",
+     "reviewedBy": "JH",
      "note": "About SRS: each record gives basic information about a substance, such as its CAS number. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -7552,17 +7651,20 @@
     {
      "relation": "https://w3id.org/fair-tox/dataset#google_datasetsearch",
      "hadRole": "uses",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "EW"
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2gpf81",
      "hadRole": "uses",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "EW"
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.c26a4e",
      "hadRole": "implements",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -7889,7 +7991,6 @@
    "fairsharingRecord": "FAIRsharing.c26a4e",
    "fairsharingMatch": "confirmed",
    "reviewedBy": "JH",
-   "buildsOnFair": true,
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F1"
@@ -7903,13 +8004,15 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2b0d92",
-     "hadRole": "related_to",
-     "evidence": "curator"
+     "hadRole": "uses",
+     "evidence": "curator",
+     "reviewedBy": "EW"
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
-     "hadRole": "implements",
-     "evidence": "curator"
+     "hadRole": "uses",
+     "evidence": "curator",
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -8032,6 +8135,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1007/s00204-020-02802-6",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Krebs et al. 2020 report that EU-ToxRisk used BioStudies as the data warehouse of its knowledge platform, and BioStudies still hosts an EU-ToxRisk collection (about 1,300 S-TOXR studies); a repository is not a standard, so related_to is the right label."
     }
    ]
@@ -8462,9 +8566,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#fip_wizard",
-     "hadRole": "related_to",
+     "hadRole": "uses",
      "evidence": "literature",
      "source": "https://w3id.org/np/RAQMnw2u-ZG_zVkVIzEdtYn3o4tYqyhsnOhiWaMLG01Bc",
+     "reviewedBy": "MM",
      "note": "Checked 30 Oct 2026: the provenance of the FIP nanopublication names the FIP Wizard (https://fip.fair-wizard.com/wizard) as its creator, so the profile was built with that tool."
     },
     {
@@ -8472,6 +8577,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://w3id.org/np/RAQMnw2u-ZG_zVkVIzEdtYn3o4tYqyhsnOhiWaMLG01Bc",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Its nanopublication is typed fip:FAIR-Implementation-Profile and was generated by the FIP Wizard, so it is a profile built with the FIP model."
     }
    ]
@@ -9005,6 +9111,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://w3id.org/np/RAQMnw2u-ZG_zVkVIzEdtYn3o4tYqyhsnOhiWaMLG01Bc",
+     "reviewedBy": "JH",
      "note": "Checked 30 Oct 2026: FIPs are published as nanopublications: the Reference AOP FIP and the PARC Toxicology FIP (https://w3id.org/np/RAKa7vUwc8qVbktDqDSpuq7lRrrKcjPKvkB4Tn7WHvr7E) are each a nanopublication typed FAIR Implementation Profile."
     }
    ]
@@ -9303,6 +9410,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://www.ncbi.nlm.nih.gov/geo/info/MIAME.html",
+     "reviewedBy": "JH",
      "note": "GEO and MIAME page: GEO submission procedures are designed to follow the MIAME checklist. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -9549,7 +9657,7 @@
      "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
      "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -10360,6 +10468,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.inchem.org/pages/about.html",
+     "reviewedBy": "JH",
      "note": "INCHEM About page: INCHEM contains the International Chemical Safety Cards and serves them itself. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -10482,6 +10591,7 @@
      "relation": "https://w3id.org/fair-tox/dataset#simpletox",
      "hadRole": "extends",
      "evidence": "curator",
+     "reviewedBy": "JH",
      "note": "DJ, 29 Oct 2026: the SimpleTox study-data fields were adapted in the ISA-Tab configuration of diXa."
     },
     {
@@ -10489,6 +10599,7 @@
      "hadRole": "profiles",
      "evidence": "literature",
      "source": "https://rdamsc.bath.ac.uk/msc/m68",
+     "reviewedBy": "JH",
      "note": "The RDA Metadata Standards Catalog lists isaconfig-diXa as a profile of ISA-Tab."
     }
    ]
@@ -10529,7 +10640,7 @@
      "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
      "hadRole": "extends",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -10598,6 +10709,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btq415",
+     "reviewedBy": "JH",
      "note": "Rocca-Serra et al. 2010: ISA-Tab complements and extends the existing omics formats and shares its syntax and tab-delimited files with ArrayExpress' MAGE-Tab."
     },
     {
@@ -10670,6 +10782,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.1186/1472-6750-13-2",
+     "reviewedBy": "JH",
      "note": "Thomas et al. 2013: ISA-TAB-Nano is based on the ISA-TAB specification and extends its study file."
     }
    ]
@@ -10724,6 +10837,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://web.archive.org/web/2023/https://iuclid6.echa.europa.eu/",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The official IUCLID site describes IUCLID as the tool for recording, storing, submitting and exchanging chemical data in the OECD Harmonised Templates format. Relabelled 5 Oct 2026 from implements: the first IUCLID release (1993) predates the OECD harmonised templates; later IUCLID versions implement them."
     }
    ]
@@ -10794,6 +10908,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.1351/pac-rec-11-06-03",
+     "reviewedBy": "JH",
      "note": "Preface: the immunotoxicology glossary expands the definitions of the IUPAC toxicology glossary (2007) and includes its terms that are used often in immunotoxicology. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -11103,6 +11218,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1186/gb-2002-3-9-research0046",
+     "reviewedBy": "JH",
      "note": "Spellman et al. 2002: MAGE-OM, from which MAGE-ML is generated, is a MIAME-compliant conceptualisation of microarray experiments."
     }
    ]
@@ -11147,6 +11263,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1186/1471-2105-7-489",
+     "reviewedBy": "JH",
      "note": "Rayner et al. 2006 present MAGE-TAB as a MIAME-supportive format for microarray data."
     },
     {
@@ -11154,6 +11271,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1186/1471-2105-7-489",
+     "reviewedBy": "JH",
      "note": "Rayner et al. 2006: MAGE-TAB was designed from the structure of ArrayExpress investigations and ArrayExpress accepts submissions in it; ArrayExpress is older, so the link is not drawn as lineage."
     },
     {
@@ -11161,6 +11279,7 @@
      "hadRole": "deprecates",
      "evidence": "FAIRsharing",
      "source": "https://doi.org/10.25504/FAIRsharing.x964fb",
+     "reviewedBy": "JH",
      "note": "FAIRsharing deprecated MAGE-ML on 2016-02-16 and points to MAGE-TAB; Rayner et al. 2006 define a unique mapping between MAGE-TAB and MAGE-ML."
     }
    ]
@@ -11282,6 +11401,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://elixir-europe.github.io/MARS/#isa-json-as-metadata-carrier",
+     "reviewedBy": "JH",
      "note": "The MARS site: ISA-JSON is the metadata carrier of MARS, used to store and exchange metadata between end users and the target repositories, with a MARS ISA-JSON schema of its own. Proposed by JH on 29 Oct 2026."
     }
    ]
@@ -11341,6 +11461,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://github.com/MassBank/MassBank-web/blob/main/Documentation/MassBankRecordFormat.md",
+     "reviewedBy": "JH",
      "note": "MassBank record format 2.6.0: the InChI code (CH$IUPAC) is a mandatory field of every record. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -11750,6 +11871,7 @@
      "hadRole": "related_to",
      "evidence": "manuscript",
      "source": "manuscript draft, line 146",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The draft presents MIRIAM as an annotation guideline that complements SBML, and FAIRsharing notes that MIRIAM works with any structured model format, so neither one builds on the other."
     }
    ]
@@ -12036,6 +12158,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.1186/s13321-024-00833-0",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The nanosafety RDF links nanomaterials to MIEs and KEs that were looked up by SPARQL in AOP-Wiki RDF, and it is built for federated queries with that graph, so it adds a nanomaterial-stressor layer on top of it."
     },
     {
@@ -12043,6 +12166,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1186/s13321-024-00833-0",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The paper types nanomaterial classes with eNanoMapper ontology terms, which make up about half (49%) of its material-type annotations."
     },
     {
@@ -12417,7 +12541,7 @@
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
      "hadRole": "uses",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -12898,6 +13022,7 @@
      "relation": "https://doi.org/10.25504/FAIRsharing.r18yt0",
      "hadRole": "extends",
      "evidence": "curator",
+     "reviewedBy": "JH",
      "note": "Target changed by JH on 12 Nov 2026 from the eNanoMapper project (enanomapper), which is excluded as E1, to the eNanoMapper database (enm_db): a relation points at a resource."
     }
    ]
@@ -13107,6 +13232,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://obofoundry.org/principles/fp-002-format.html",
+     "reviewedBy": "JH",
      "note": "OBO Foundry principle 2: every ontology must have an OWL product. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -13482,6 +13608,7 @@
      "hadRole": "related_to",
      "evidence": "manuscript",
      "source": "manuscript draft, line 146",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The draft lists OMEX as the packaging format that complements SBML; an OMEX archive can hold SBML models, but neither standard extends the other."
     }
    ]
@@ -13633,6 +13760,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1016/j.yrtph.2021.105020",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: Harrill et al. 2021 cite R-ODAF as the parallel initiative that prescribes omics analysis steps, while the OORF covers reporting, so the two are related but independent."
     },
     {
@@ -13650,6 +13778,46 @@
      "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of ArrayExpress, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.41af40",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OORF, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.kkdpxe",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.41af40",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OORF, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.41af40",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OORF, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qv4b3c",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.41af40",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OORF, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.41af40",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OORF, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
     }
    ]
   },
@@ -13781,6 +13949,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox",
+     "reviewedBy": "JH",
      "note": "EFSA: OpenFoodTox 3.0, released in April 2026, is structured in line with the OECD Harmonised Templates. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -14107,7 +14276,7 @@
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
      "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -14250,9 +14419,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#fip_wizard",
-     "hadRole": "related_to",
+     "hadRole": "uses",
      "evidence": "literature",
      "source": "https://w3id.org/np/RAKa7vUwc8qVbktDqDSpuq7lRrrKcjPKvkB4Tn7WHvr7E",
+     "reviewedBy": "MM",
      "note": "Checked 30 Oct 2026: the provenance of the PARC Toxicology FIP v0.1.0 nanopublication names the FIP Wizard (https://fip.fair-wizard.com/wizard) as its creator, so the profile was built with that tool."
     },
     {
@@ -14260,6 +14430,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://w3id.org/np/RAKa7vUwc8qVbktDqDSpuq7lRrrKcjPKvkB4Tn7WHvr7E",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The PARC Toxicology FIP v0.1.0 nanopublication is typed fip:FAIR-Implementation-Profile and was generated by the FIP Wizard."
     }
    ]
@@ -14432,6 +14603,7 @@
      "hadRole": "profiles",
      "evidence": "literature",
      "source": "https://fair-pbk.github.io/fair-pbk-standard/specification/",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The FAIR PBK standard requires SBML Level 3 Version 2 or later and adds PBK-specific rules for units and for PBPKO, ChEBI and taxon annotation inside SBML's own mechanisms, so it is a profile of SBML, not an extension of the language."
     }
    ]
@@ -14695,6 +14867,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://pubchem.ncbi.nlm.nih.gov/docs/compounds",
+     "reviewedBy": "JH",
      "note": "PubChem documentation: compound pages have the accession CID, PubChem's identifier for a unique chemical structure. Proposed by JH on 1 Nov 2026."
     },
     {
@@ -14702,6 +14875,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://pubchem.ncbi.nlm.nih.gov/docs/glossary",
+     "reviewedBy": "JH",
      "note": "PubChem glossary: PubChem computes a SMILES for each compound and shows it on the summary pages. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -15028,6 +15202,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://rdmkit.elixir-europe.org/toxicology_data",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The page is RDMkit's own 'Your domain: Toxicology data' page, which adds toxicology-specific data management guidance to the general toolkit."
     }
    ]
@@ -15180,6 +15355,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://github.com/FAIRplus/the-fair-cookbook/issues/668",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: It is a recipe proposal filed with the FAIR Cookbook's recipe template to add an AOP key-event annotation recipe to the Cookbook, though the issue is still open and the recipe is not yet published."
     }
    ]
@@ -15234,6 +15410,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://github.com/FAIRplus/the-fair-cookbook/issues/666",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: It is a recipe proposal filed with the FAIR Cookbook's recipe template to add a cell-based assay metadata recipe to the Cookbook, though the issue is still open and the recipe is not yet published."
     },
     {
@@ -15241,6 +15418,7 @@
      "hadRole": "recommends",
      "evidence": "literature",
      "source": "https://github.com/FAIRplus/the-fair-cookbook/issues/666",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The recipe is filed as Guidance and tells data managers to annotate cell-based assay metadata with BAO terms, so it recommends BAO; it is not a database or tool that implements it."
     }
    ]
@@ -15405,6 +15583,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.7171/jbt.18-2902-002",
+     "reviewedBy": "JH",
      "note": "Flipped 2 Nov 2026 by JH from 'cellosaurus uses rrid': the RRID system uses Cellosaurus accessions (CVCL) as the RRIDs of cell lines (Bairoch, J Biomol Tech 2018), and Cellosaurus (first public release 2012) predates RRID (pilot from February 2014)."
     }
    ]
@@ -15678,6 +15857,7 @@
      "hadRole": "related_to",
      "evidence": "manuscript",
      "source": "manuscript draft, line 146",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The draft names SED-ML as the standard for simulation experiments that complements SBML; SED-ML points to models in SBML and other formats without extending SBML."
     }
    ]
@@ -15902,7 +16082,7 @@
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
      "hadRole": "uses",
      "evidence": "curator",
-     "reviewedBy": "Egon"
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -16252,6 +16432,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/toxsci/kfm090",
+     "reviewedBy": "JH",
      "note": "Fostel et al. 2007: the Tox Biology Checklist was proposed so that study data deposited in databases such as CEBS can be interpreted and compared across studies. Proposed by JH on 30 Oct 2026."
     }
    ]
@@ -16569,6 +16750,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1002/minf.201200114",
+     "reviewedBy": "JH",
      "note": "Kohonen et al. 2013: the data warehouse is built on the OpenTox standards."
     },
     {
@@ -16576,6 +16758,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1002/minf.201200114",
+     "reviewedBy": "JH",
      "note": "Kohonen et al. 2013: the data warehouse is built on the ISA-Tab data exchange format."
     }
    ]
@@ -16678,6 +16861,7 @@
      "hadRole": "extends",
      "evidence": "FAIRsharing",
      "source": "https://doi.org/10.25504/FAIRsharing.f60a10",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The record is a FAIRsharing collection that the ELIXIR Toxicology Community curates inside the registry, adding a toxicology selection on top of FAIRsharing."
     }
    ]
@@ -16940,6 +17124,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.14573/altex.1909271",
+     "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: ToxTemp was designed to meet all GD211 requirements and adds user guidance, acceptance criteria and description of the cell system, so as one reporting standard built on another it extends GD211 (FAIRsharing allows implements only from a database to a standard)."
     }
    ]
@@ -17035,8 +17220,9 @@
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#toxtemp",
-     "hadRole": "implements",
-     "evidence": "curator"
+     "hadRole": "uses",
+     "evidence": "curator",
+     "reviewedBy": "EW"
     }
    ]
   },
@@ -17137,6 +17323,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.1007/s00204-021-03141-w",
+     "reviewedBy": "JH",
      "note": "Callegaro et al. 2021: the modules of the human hepatocyte TXG-MAPr were obtained from the primary human hepatocyte TG-GATEs dataset. Proposed by JH on 30 Oct 2026."
     }
    ]
@@ -17320,6 +17507,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://www.uniprot.org/help/gene_ontology",
+     "reviewedBy": "JH",
      "note": "UniProt help: UniProtKB curators annotate gene products with GO terms, shown in the Function section of each entry. Proposed by JH on 1 Nov 2026."
     }
    ]
@@ -17422,6 +17610,7 @@
    "fairsharingMatch": "no record",
    "reviewedBy": "IM",
    "note": "Co-author addition 2 Nov 2026 (JH). Research 2 Nov 2026 (medium confidence): Kienhuis et al., ALTEX 2025, 42(1):111-120 (doi 10.14573/altex.2407211, PubMed e-publication 2024-10-09), introduce the VHP4Safety project, whose first research line builds the Virtual Human Platform (VHP) on tools and services, models and data, organised around three case studies; it is the earliest description found. The platform's source is the GitHub repository VHP4Safety/virtual-human-platform (AGPL-3.0; first commit 2025-01-13; releases from 0.6-5 of 2025-12-10 to 0.6-17 of 2026-05-14; last push 2026-10-27), whose README calls it the central web application of the project, providing access to tools, data and resources for human safety assessment. The earliest web capture of platform.vhp4safety.nl (https://web.archive.org/web/20250223123719/https://platform.vhp4safety.nl/, 2025-02-23) shows the project's documentation pages for the platform. The page read on 2 Nov 2026 lists the three case studies, laboratory methods and tools such as AOP-Wiki, QSPRpred, TXG-MAPr and ToxTempAssistant. The VHP4Safety project itself is excluded as E1 (row vhp4safety). FAIRsharing: no record (searched for VHP4Safety, Virtual Human Platform and platform.vhp4safety.nl).",
+   "buildsOnFair": true,
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
@@ -17430,6 +17619,104 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "In silico research"
+    }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://w3id.org/fair-tox/dataset#aopwikirdf",
+     "hadRole": "related_to",
+     "evidence": "literature",
+     "source": "https://platform.vhp4safety.nl/tools/aopwiki",
+     "reviewedBy": "JH",
+     "note": "The platform runs a query interface to AOP-Wiki RDF (AOP-Wiki Snorql UI) as one of its own services, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://w3id.org/fair-tox/dataset#compoundcloud",
+     "hadRole": "implements",
+     "evidence": "literature",
+     "source": "https://github.com/VHP4Safety/virtual-human-platform/blob/main/templates/data/data_details.html",
+     "reviewedBy": "JH",
+     "note": "The platform builds its compound pages from Compound Cloud, whose query service its code reads, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://w3id.org/fair-tox/dataset#ro-crate",
+     "hadRole": "implements",
+     "evidence": "literature",
+     "source": "https://github.com/VHP4Safety/virtual-human-platform/blob/main/app.py",
+     "reviewedBy": "JH",
+     "note": "The platform reads its case studies from an RO-Crate (VHP4Safety/ui-casestudy-config, which conforms to RO-Crate 1.1), as its code says, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://w3id.org/fair-tox/dataset#rodaf",
+     "hadRole": "related_to",
+     "evidence": "literature",
+     "source": "https://platform.vhp4safety.nl/tools/r_odaf",
+     "reviewedBy": "JH",
+     "note": "The platform runs an R Shiny interface to the R-ODAF framework as one of its own services, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://w3id.org/fair-tox/dataset#tess",
+     "hadRole": "uses",
+     "evidence": "literature",
+     "source": "https://platform.vhp4safety.nl/tools/aopwiki_database",
+     "reviewedBy": "JH",
+     "note": "The platform's tool pages show training materials from ELIXIR TeSS through its widget, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://w3id.org/fair-tox/dataset#toxmcp",
+     "hadRole": "related_to",
+     "evidence": "literature",
+     "source": "https://doi.org/10.1016/j.namjnl.2026.100154",
+     "reviewedBy": "JH",
+     "note": "Teunis et al. 2026: ToxMCP was developed by the platform-building team and is being tested in the project's case studies. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://w3id.org/fair-tox/dataset#tta",
+     "hadRole": "related_to",
+     "evidence": "literature",
+     "source": "https://platform.vhp4safety.nl/tools/toxtemp_assistant",
+     "reviewedBy": "JH",
+     "note": "The platform lists ToxTempAssistant among its own services, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "hadRole": "implements",
+     "evidence": "literature",
+     "source": "https://platform.vhp4safety.nl/data/S-VHPS29",
+     "reviewedBy": "JH",
+     "note": "The platform's dataset pages declare conformance to the Bioschemas Dataset profile 1.0-RELEASE in their markup, seen 12 Dec 2026; they leave out keywords, which the profile requires. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "hadRole": "uses",
+     "evidence": "literature",
+     "source": "https://github.com/VHP4Safety/virtual-human-platform/blob/main/README.md",
+     "reviewedBy": "JH",
+     "note": "The platform adds data from Wikidata to its compound pages, as its README says, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.991d4e",
+     "hadRole": "implements",
+     "evidence": "literature",
+     "source": "https://platform.vhp4safety.nl/tools/wikibase",
+     "reviewedBy": "JH",
+     "note": "The platform's tool pages declare conformance to the Bioschemas ComputationalTool profile 1.0-RELEASE in their markup, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.mtjvme",
+     "hadRole": "uses",
+     "evidence": "literature",
+     "source": "https://platform.vhp4safety.nl/data",
+     "reviewedBy": "JH",
+     "note": "The platform's data page shows the datasets of the project's BioStudies collection, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.wy4egf",
+     "hadRole": "uses",
+     "evidence": "literature",
+     "source": "https://platform.vhp4safety.nl/data",
+     "reviewedBy": "JH",
+     "note": "The platform's data page reads datasets and models from the project's Zenodo community, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
     }
    ]
   },
@@ -17714,22 +18001,26 @@
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2b0d92",
      "hadRole": "uses",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "EW"
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.87ccfd",
      "hadRole": "uses",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "EW"
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
      "hadRole": "uses",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "EW"
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
      "hadRole": "uses",
-     "evidence": "curator"
+     "evidence": "curator",
+     "reviewedBy": "EW"
     }
    ]
   },
