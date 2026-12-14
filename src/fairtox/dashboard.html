@@ -568,6 +568,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({'&': '&amp;', '<': 
 const isUrl = s => /^https?:\/\//.test(s || '');
 const isNanopub = s => /\/np\/RA[\w-]{43}/.test(s || '');   // a nanopublication IRI, at w3id.org or purl.org
 const link = (href, text) => isUrl(href) ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>` : esc(text);
+const typeLink = t => link(META.typeNanopub[t] || META.typeIri[t] || '', t);   // an FSR type opens its nanopublication, else its term
 const plural = (k, one, many) => `${k} ${k === 1 ? one : many}`;
 // items side by side with a thin line between them, from HTML that is already escaped
 const parts = xs => xs.filter(Boolean).map(x => `<span class="part">${x}</span>`).join('');
@@ -1307,7 +1308,7 @@ function details(n) {
     panelHead(esc(n.name) + dagger(n)),
     n.abbr && `<p class="m">${esc(n.abbr)}</p>`,
     n.description && `<p>${esc(n.description)}</p>`,
-    '<dl>' + row('Type', esc(n.fairsharingType)) + row('FSR type', n.fsrType.map(t => termLink(META.typeIri, t)).join(', ')) +
+    '<dl>' + row('Type', esc(n.fairsharingType)) + row('FSR type', n.fsrType.map(typeLink).join(', ')) +
       row('Class', n.fsrCategory !== n.fsrType.join() && termLink(META.typeIri, n.fsrCategory)) +
       row('Principles', n.principles.map(p => termLink(META.principleIri, p)).join(', ')) +
       row('Declarations', fip && `${fip.declarations}, of which ${own} to resources in this dataset`) +
@@ -1493,7 +1494,7 @@ function pick(s, focus = true) {
   state.sel = null;
   releaseAutoIsolated();
   isolatedOptOut = null;
-  $('panel').innerHTML = `<div class="p-head"><h2 id="p-name" tabindex="-1">${parts(heading(s).map(esc))}</h2><button type="button" class="close" data-close aria-label="Close the details">×</button></div>` +
+  $('panel').innerHTML = `<div class="p-head"><h2 id="p-name" tabindex="-1">${parts(s.p && !s.o ? [esc(s.p), ENABLED_BY[s.p].map(typeLink).join(', ')] : heading(s).map(esc))}</h2><button type="button" class="close" data-close aria-label="Close the details">×</button></div>` +
     `<p class="m">${plural(lists.reduce((k, [, ns]) => k + ns.length, 0), 'resource', 'resources')} whose FSR types enable ${s.p ? link(META.principleIri[s.p], s.p) : 'a FAIR principle'}</p>` +
     lists.map(([o, ns]) => (s.o ? '' : `<h3>${parts([esc(oName(o)), ns.length])}</h3>`) +
       `<ul class="rel">${ns.map(n => `<li><button type="button" data-key="${esc(n.key)}"><u>${esc(n.name)}</u></button></li>`).join('')}</ul>`).join('');
