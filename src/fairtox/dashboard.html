@@ -372,9 +372,9 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   </div>
   <p class="notes" id="typology-notes" aria-live="polite" hidden></p>
   <div class="notes" id="how">
-    <p>Timeline of the FAIR implementation ecosystem for toxicology. Toxicology is represented as a boundary domain between the <a href="#g-origin-life-sciences">life sciences</a> and regulatory decision-making, relying on shared infrastructure for the generation and integration of evidence for chemical risk assessment.</p>
+    <p>Timeline of the FAIR implementation ecosystem for toxicology. Toxicology is represented as a boundary domain between the <a href="#g-origin-life-sciences">life sciences</a> and regulatory decision-making.</p>
     <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. As we focus on toxicology, an arrow <span class="key" id="k-arrow"></span> from toxicology resource A to B means that B builds on or uses A. Lighter lines <span class="key" id="k-light"></span> denote all other relationships, including those with generic and life-science resources.</p>
-    <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding sub-domain. Select every sub-domain and Other to include resources without a sub-domain assignment as well. FAIR Implementation Communities are included in the resource inventory but omitted from the figure altogether. <span id="timeline-exclusions" aria-live="polite"></span></p>
+    <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding sub-domain. Select every sub-domain and Other to include resources without a sub-domain assignment as well. FAIR Implementation Communities are included in the resource inventory but not shown.</p>
   </div>
   <p class="notes" id="how-net" hidden>Unlike the Timeline, this network view focuses on relationships, which pull related resources together<span id="net-groups"></span>; distance has no independent meaning.<br>Colour: <button type="button" class="net-origin" data-origin="Generic" aria-pressed="false"><span class="dot" data-o="Generic" aria-hidden="true"></span>generic</button>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> and <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button> infrastructure; shape: <button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button>, <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>; size: number of relations. Select a colour or shape in the legend to highlight its resources, or select it again to clear. With FIP declarations on, the FAIR Implementation Profiles (FIPs) are outlined, dotted lines show what they declare, and the nodes move to a layout that includes them.</p>
 
@@ -713,7 +713,7 @@ function revealVisibleRelations() {
   if (edges.length) revealRelations(edges, Math.min(...edges.map(edge => byKey[edge.dataset.drawSrc || edge.dataset.src].x)));
 }
 matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', ev => { if (ev.matches) clearLaneReveal(); });
-const offText = (ns, compact = false) => {  // why some resources are listed but not drawn in the timeline, and so not counted in the FER typology
+const offText = ns => {  // why some resources are listed but not drawn in the timeline, and so not counted in the FER typology
   const c = ns.filter(community).length, s = ns.filter(n => !community(n) && outOfScope(n)).length;
   const rest = ns.filter(n => !community(n) && !outOfScope(n)), only = META.outOfScope.join(' or ');
   const u = rest.filter(n => !dated(n)).length, l = rest.filter(n => dated(n) && !placed(n)).length;
@@ -722,7 +722,6 @@ const offText = (ns, compact = false) => {  // why some resources are listed but
     c && plural(c, 'resource is a FAIR Implementation Community', 'resources are FAIR Implementation Communities')].filter(Boolean);
   if (!parts.length) return '';
   const summary = parts.join(', ').replace(/, (?=[^,]*$)/, ' and ');
-  if (compact) return `Currently, ${summary}${u || l ? `; ${u + l === 1 ? 'that resource is' : 'those resources are'} also omitted from the timeline and FER typology` : ''}.`;
   return `${summary}; ${u + l + s + c === 1 ? 'it is' : 'they are'} in the Resources list but not in the timeline or the FER typology.${s ? ` Select ${only} under Sub-domains to show that sub-domain's resources in both.` : ''}`;
 };
 
@@ -1048,7 +1047,6 @@ function notes() {   // selection and search feedback for the figure in view
   if (typologyOn()) { typologyNotes(); return; }
   const hits = NODES.filter(n => n.pass && matches(n)).length, match = state.q.length ? `${plural(hits, 'resource matches', 'resources match')} the search.` : '';
   const seen = plural(NODES.filter(n => n.shown).length, 'resource', 'resources'), k = +net.dataset.nodes;
-  $('timeline-exclusions').textContent = offText(NODES.filter(n => n.pass), true);
   $('notes').textContent = (!networkOn() ? [match]
     : k ? [match]   // what the network draws is counted in its corner
     : [`None of the ${seen} in the timeline has a relation to another of them.`]).filter(Boolean).join(' ');
