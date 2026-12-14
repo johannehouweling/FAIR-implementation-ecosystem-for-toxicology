@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.5.7](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.6...v1.5.7) (2026-12-14)
+
+
+### Dashboard and code
+
+* **site:** reword the Relations view caption ([64cf1d4](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/64cf1d448577fb1162ce46578ec0e6f7d5d5e7e1))
+* **site:** shorten the timeline caption ([2f74a06](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/2f74a06f0c0954a7ed79e7d4f1532b1f078cff43))
+* **site:** small lectorial changes on about page ([5dc9255](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/5dc9255628cff4bbd22cb0723ac8c7e39d436ec2))
+
 ## [1.5.6](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.5...v1.5.6) (2026-12-13)
 
 
