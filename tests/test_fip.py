@@ -179,8 +179,10 @@ class FipTest(TempDir):
         self.assertEqual([meta['typeIri'].get(x) for x in labels], [model.FIP + 'Registry', model.FER, model.FIC])
         self.assertEqual(meta.get('principleIri', {}).get('F1'), 'https://w3id.org/fair/principles/terms/F1')
         self.assertTrue(meta.get('ontologyIri', '').startswith(model.FIP + 'FIP-Ontology_'))   # the version read
+        self.assertTrue(meta['typeNanopub']['Registry'].startswith('https://w3id.org/fair/fip/np/Registry/RA'))
         html = pathlib.Path(ROOT, 'src', 'fairtox', 'dashboard.html').read_text(encoding='utf-8')
-        for code in ("row('FSR type', n.fsrType.map(t => termLink(META.typeIri, t)).join(', '))",
+        for code in ("row('FSR type', n.fsrType.map(typeLink).join(', '))",   # a type's name opens its nanopublication
+                     "[esc(s.p), ENABLED_BY[s.p].map(typeLink).join(', ')]",   # so do a principle's FER types
                      "row('Class', n.fsrCategory !== n.fsrType.join() && termLink(META.typeIri, n.fsrCategory))",
                      "row('Principles', n.principles.map(p => termLink(META.principleIri, p)).join(', '))",
                      "list('Declared usage in', DECLS.filter(d => d.dst === n.key).map(d => "

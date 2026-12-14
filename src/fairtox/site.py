@@ -270,6 +270,8 @@ def page_meta(doc):
         'toxLanes': model.FIGURE_LANES[2:], 'laneDef': model.LANE_DEF, 'classes': list(CLASSES.values()),
         'classDef': {CLASSES[k]: v for k, v in CLASS_DEF.items()},
         'typeIri': {v: k for k, v in type_labels().items()},   # label -> term, the links in the details
+        # label -> the nanopublication that defines the type, which its name opens in place of the term
+        'typeNanopub': {type_labels()[t]: n for t, n in fip.type_nanopubs().items()},
         'principleIri': fip.principles(),   # F1 -> the FAIR principle's term
         # group -> principle -> the FER types that enable it alone: the rows of the FER typology view
         'principles': {g: {p: model.principle_names()[p] for p in ps} for g, ps in model.PRINCIPLES.items()},

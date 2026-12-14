@@ -121,6 +121,16 @@ def principles():
     return {str(p).rsplit('/', 1)[-1]: str(p) for p in model.fip_ontology().objects(None, F['refers-to-principle'])}
 
 
+def type_nanopubs():
+    """FSR type -> the nanopublication that defines it: of the content index of the ontology version read, the
+    elements https://w3id.org/fair/fip/np/<type>/<id>. A type without one is left out."""
+    g, np = model.fip_ontology(), 'https://w3id.org/fair/fip/np/'
+    index = g.value(URIRef(model.fip_ontology_version_iri()), URIRef('https://w3id.org/kpxl/gen/terms/hasContentIndex'))
+    found = {model.FIP + e[len(np):].split('/')[0]: e for e in map(str, g.objects(index, NPX.includesElement))
+             if e.startswith(np)}
+    return {t: found[t] for t in model.fsr_types() if t in found}
+
+
 def read(offline=False):
     """Walk the FIPs: FIP -> declaration index -> valid declarations -> the latest valid description of each declared
     resource. Online, the query answers are renewed and missing nanopublications fetched; offline, only the cache is
