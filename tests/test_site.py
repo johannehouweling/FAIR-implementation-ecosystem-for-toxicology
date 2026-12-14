@@ -172,7 +172,9 @@ class SiteTest(TempDir):
             self.assertEqual(page.locator('#screening tfoot td').all_inner_texts(), ['6', '4', '1', '1'])
             self.assertEqual(page.locator('#type-counts tfoot td').all_inner_texts(), ['1', '0', '2', '3'])
             self.assertEqual(page.locator('#domain-counts tfoot td').all_inner_texts(), ['1', '0', '1', '2'])
-            self.assertEqual(page.locator('#link-counts tfoot td').all_inner_texts(), ['2', '0', '1', '1 (50.0%)'])
+            self.assertEqual(page.locator('#link-counts thead tr:nth-child(2) th').all_inner_texts(),
+                             ['Generic', 'Life sciences', 'Either, n (%)'])
+            self.assertEqual(page.locator('#link-counts tfoot td').all_inner_texts(), ['2', '1', '0', '1 (50.0%)'])
             self.assertEqual(page.locator('#life-links tfoot td').all_inner_texts(), ['0', '0', '0', '0'])
             self.assertFalse(page.locator('#venn .region').first.evaluate('t => t.classList.contains("empty")'))
             self.assertEqual(page.locator('#venn .region').first.evaluate('t => t.firstChild.data'), '1')
