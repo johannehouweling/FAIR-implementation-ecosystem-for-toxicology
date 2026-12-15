@@ -12479,14 +12479,6 @@
      "source": "https://doi.org/10.25504/FAIRsharing.ak8p5g",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of MicroArray Gene Expression Tabular Format, read 15 Dec 2026. Added by JH on 15 Dec 2026."
-    },
-    {
-     "relation": "https://doi.org/10.25504/FAIRsharing.x964fb",
-     "hadRole": "deprecates",
-     "evidence": "FAIRsharing",
-     "source": "https://doi.org/10.25504/FAIRsharing.x964fb",
-     "reviewedBy": "JH",
-     "note": "FAIRsharing deprecated MAGE-ML on 2016-02-16 and points to MAGE-TAB; Rayner et al. 2006 define a unique mapping between MAGE-TAB and MAGE-ML."
     }
    ]
   },
@@ -18548,7 +18540,6 @@
    "fairsharingMatch": "confirmed",
    "reviewedBy": "IM",
    "note": "Research 5 Oct 2026 (medium confidence): The year 2020 is confirmed and now has a full date. The FAIRsharing record page gives schema.org datePublished 2020-06-09 10:43:55, matching yearCreation 2020. The record was first archived 2022-05-22, and its DataCite DOI 10.25504/FAIRsharing.f60a10 was only minted 2025-07-29. Subdomains: removed 'in vitro toxicology', which was too narrow. The collection spans regulatory, eco-toxicology, exposome, nano and toxicogenomics resources, so leave it empty or tag all of them. FAIRsharing match kept as confirmed. Proposed 9 Oct 2026: Curated FAIRsharing collection indexing toxicology standards, databases and policies, used from study planning through integration to regulatory assessment.",
-   "buildsOnFair": true,
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
@@ -18557,16 +18548,6 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "In silico research"
-    }
-   ],
-   "qualifiedRelation": [
-    {
-     "relation": "https://doi.org/10.25504/FAIRsharing.2abjs5",
-     "hadRole": "extends",
-     "evidence": "FAIRsharing",
-     "source": "https://doi.org/10.25504/FAIRsharing.f60a10",
-     "reviewedBy": "JH",
-     "note": "Checked 5 Oct 2026: The record is a FAIRsharing collection that the ELIXIR Toxicology Community curates inside the registry, adding a toxicology selection on top of FAIRsharing."
     }
    ]
   },
