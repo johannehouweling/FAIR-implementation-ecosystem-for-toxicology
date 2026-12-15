@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.0...v1.7.1) (2026-12-15)
+
+
+### Dashboard and code
+
+* **site:** count visits with GoatCounter ([9b5b85b](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/9b5b85bb75ccf42e79bd00448bd4690cc0e5da28))
+
 ## [1.7.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.6.0...v1.7.0) (2026-12-15)
 
 
