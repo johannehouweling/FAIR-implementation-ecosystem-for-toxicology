@@ -5952,3 +5952,5 @@ e83fb75a-3d2c-4a0b-a151-95411efde4bc,2026-12-15,curation sheet 2026-12-15,zenodo
 4f501fdb-e7b9-4426-9300-88b9f88f6a84,2026-12-15,curation sheet 2026-12-15,zenodo,relation,(new),implements fairprinc,JH,curation-sheet.xlsx
 6ab7f8aa-dca9-4edb-975d-bc5a8db15c87,2026-12-15,curation sheet 2026-12-15,zenodo,relation,(new),implements json_ld,JH,curation-sheet.xlsx
 ce990d5d-a3b9-4101-bf6a-f2c38220167d,2026-12-15,curation sheet 2026-12-15,zenodo,relation,(new),implements schemadotorg,JH,curation-sheet.xlsx
+a4be3b64-56d8-4084-b18d-a54f2bef2547,2026-12-15,curation sheet 2026-12-15,magetab,relation,deprecates mageml,(removed),JH,curation-sheet.xlsx
+c46f5621-18ac-40f0-ae72-c411c0189cc5,2026-12-15,curation sheet 2026-12-15,toxcoll,relation,extends fairsharing,(removed),JH,curation-sheet.xlsx
