@@ -76,6 +76,8 @@ Zenodo archives every release of the dashboard repository, as a dataset, through
 version and a link to this repository. The dashboard repository gets its release, with the same tag, from a workflow
 of its own, which the build keeps in place (`.github/dashboard-release.yml`). The dashboard asks Zenodo for the DOI
 of the version it shows when it opens, and links the DOI of all versions until Zenodo has archived that version.
+It counts its visits with [GoatCounter](https://www.goatcounter.com), which collects no personal data; a copy opened
+on this computer is not counted.
 Co-authors curate in a Google Sheet made with `fairtox sheet`; `fairtox ingest` reads it back row by row, as the
 [criteria](docs/inclusion-criteria.md#7-process) describe. A curator can also draw a relation between two dots of the
 Relations view in `fairtox edit`, the dashboard on their own computer, which saves it in the dataset and the change log;
