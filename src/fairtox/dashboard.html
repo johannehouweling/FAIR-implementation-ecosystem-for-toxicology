@@ -1530,14 +1530,13 @@ function pick(s, focus = true) {
 // it. Grouped, every origin is a fixed dot in a row, FOCI units from the next and in the order of the colours,
 // and a line with a spring of TIE ties each resource to its own; ungrouped, the network is turned to lie along the
 // width. So it is the same at every visit and on every screen; a filter hides dots and lines and moves none. Names and lines keep their size on screen at any
-// zoom (px) and dots grow with its square root (dot), so that zooming in parts them. A name shows where there is room
-// for it: from a zoom of HUBS screen pixels to a unit for a dot with NAMED relations or more and for one that a search
-// or a selection leaves lit, from NEAR for every dot. The view shows the whole network, or moves to the selected
+// zoom (px) and dots grow with its square root (dot), so that zooming in parts them. Which dots are named is told with
+// naming, below. The view shows the whole network, or moves to the selected
 // resource and its neighbours, at a zoom of FOCUS at most. A dot can be dragged: the dots it has a relation with come along by PULL
 // of its way and theirs by PULL of that, and on letting go every dot swings back to its own place on the library's own
 // spring, in SWING milliseconds. So a drag leaves the picture as it was.
 const net = $('net'), networkOn = () => $('v-network').checked;
-const N = {W: 1200, H: 600, PAD: 24, NAMED: 6, HUBS: .6, NEAR: 1.4, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500};
+const N = {W: 1200, H: 600, PAD: 24, TOP: 15, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500};
 const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') * e.data('weight') / Math.sqrt(e.cy().zoom());
 const dotSize = count => 8 * Math.sqrt(count || .5);   // a dot's area grows with its number of relations
 let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, groupShown = '', where = null;
@@ -1554,7 +1553,41 @@ lessMotion.addEventListener('change', () => {
 const visibleTies = n => n.connectedEdges().not('.off').filter(e => !e.source().hasClass('off') && !e.target().hasClass('off'));
 const ties = n => visibleTies(n).connectedNodes();
 const ring = n => { const t = visibleTies(n); return n.union(t).union(t.connectedNodes()); };
-const naming = () => cy.nodes().forEach(n => n.toggleClass('named', cy.zoom() >= (n.data('many') >= N.NAMED || n.hasClass('lit') ? N.HUBS : N.NEAR)));
+// Names, most related first, each where it overlaps no name already shown and no larger dot: the selected resource and an
+// outlined FIP always; what a selection or search lights, all that fit; otherwise, with the whole drawing in the box,
+// those of the TOP dots with the most relations drawn, and zoomed in as many more as the screen holds more of the
+// drawing, so that they come a few at a time. A dimmed dot has none.
+const nameSize = new Map();   // the rendered width and height of a name, which zooming leaves alone
+function nameBox(n) {
+  if (!nameSize.has(n.id())) {
+    ctx.font = `${SCREEN.FS}px ${C.sans}`;
+    const lines = [];
+    for (const word of n.data('name').split(' ')) {
+      const both = lines.length ? `${lines.at(-1)} ${word}` : word;
+      if (lines.length && ctx.measureText(both).width <= 104) lines[lines.length - 1] = both; else lines.push(word);
+    }
+    nameSize.set(n.id(), [Math.max(...lines.map(l => ctx.measureText(l).width)), lines.length * SCREEN.FS * 1.25]);
+  }
+  const [w, h] = nameSize.get(n.id()), p = n.renderedPosition(), y = p.y - n.renderedHeight() / 2 - 2;
+  return [p.x - w / 2, y - h, p.x + w / 2, y];
+}
+const naming = () => {
+  const z = cy.zoom(), shown = cy.nodes().not('.off, .dim'), taken = [], named = new Set();
+  const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  // the dots drawn above a dot (they stack by their relations) would cover its name
+  const dots = shown.map(m => { const p = m.renderedPosition(), r = m.renderedWidth() / 2; return [m, [p.x - r, p.y - r, p.x + r, p.y + r]]; });
+  const name = (n, sure) => {
+    const b = nameBox(n);
+    if (!sure && (taken.some(a => hit(a, b)) || dots.some(([m, d]) => m.data('many') > n.data('many') && hit(d, b)))) return;
+    taken.push(b); named.add(n.id());
+  };
+  const most = c => c.sort((a, b) => b.data('drawn') - a.data('drawn')).toArray();
+  const sure = shown.filter('.fip, .sel'), whole = Math.min((cy.width() - 2 * N.PAD) / N.W, (cy.height() - 2 * N.PAD) / N.H);   // the zoom that shows the whole box
+  sure.forEach(n => name(n, true));
+  most(shown.filter('.lit').not(sure)).forEach(n => name(n));
+  most(shown.not('.lit').not(sure).filter(n => n.data('drawn'))).slice(0, Math.round(N.TOP * Math.max(1, (z / whole) ** 2))).forEach(n => name(n));
+  cy.batch(() => cy.nodes().forEach(n => n.toggleClass('named', named.has(n.id()))));
+};
 const home = () => cy.nodes().stop().positions(n => n.scratch('_home'));
 function fit(animate = false) {
   cy.stop();   // a new selection or resize continues from the current view
@@ -1604,13 +1637,14 @@ function glide(group, decl, animate = true) {
 let growing = 0;
 function grow(drawnBy, animate) {
   const id = ++growing, nodes = cy.nodes(), from = nodes.map(n => n.data('size')), to = nodes.map(n => dotSize(drawnBy[n.id()]));
+  nodes.forEach(n => n.data('drawn', drawnBy[n.id()] || 0));   // what the names go by
   if (to.every((v, i) => v === from[i])) return;
   const t0 = performance.now(), T = animate ? fadeTime() : 0;
   const step = now => {
     if (id !== growing) return;   // a later change takes over from here
     const f = T ? Math.min(1, (now - t0) / T) : 1, ease = f * (2 - f);
     cy.batch(() => nodes.forEach((n, i) => n.data('size', from[i] + (to[i] - from[i]) * ease)));
-    if (f < 1) requestAnimationFrame(step);
+    if (f < 1) requestAnimationFrame(step); else naming();   // the names go by the sizes the dots end with
   };
   step(t0);
 }
@@ -1638,7 +1672,7 @@ function network(restoring = false) {
     cy = cytoscape({
       container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
       elements: [...keys.map((k, i) => ({position: start(i),
-          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: dotSize(drawnBy[k]), hue: HUE[origin(byKey[k].lane)], shape: NETWORK_SHAPE[kind(byKey[k])], weight: NETWORK_WEIGHT[kind(byKey[k])], lone: !many[k], fip: fips.has(k)}})),
+          data: {id: k, name: short(byKey[k]), many: many[k] || 0, drawn: drawnBy[k] || 0, size: dotSize(drawnBy[k]), hue: HUE[origin(byKey[k].lane)], shape: NETWORK_SHAPE[kind(byKey[k])], weight: NETWORK_WEIGHT[kind(byKey[k])], lone: !many[k], fip: fips.has(k)}})),
         ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage, role: l.label}})),
         ...decls.map(d => ({data: {source: d.src, target: d.dst}, classes: 'decl'}))],
       layout: {name: 'preset'},
