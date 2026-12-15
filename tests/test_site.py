@@ -44,7 +44,7 @@ class SiteTest(TempDir):
                      "$('lic').innerHTML = link(META.license.url, META.license.name);",
                      'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
                      'value="relations"', '> Relations</label>', '> Show relations</label>', '<div id="net" ',
-                     '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)',
+                     '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'grow(drawnBy, !restoring)',
                      '<script src="cytoscape.min.js" defer></script>'):
             self.assertIn(code, html)
 

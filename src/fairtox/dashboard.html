@@ -383,7 +383,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   </div>
   <div class="notes" id="how-net" hidden>
     <p>The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together<span id="net-groups"></span>. Distance does not represent relationship strength.</p>
-    <p>Colour indicates infrastructure (<button type="button" class="net-origin" data-origin="Generic" aria-pressed="false"><span class="dot" data-o="Generic" aria-hidden="true"></span>generic</button>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> or <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button>), shape indicates resource type (<button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button> or <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>), and size reflects the number of relations. Select a colour or shape in the legend to toggle highlighting.</p>
+    <p>Colour indicates infrastructure (<button type="button" class="net-origin" data-origin="Generic" aria-pressed="false"><span class="dot" data-o="Generic" aria-hidden="true"></span>generic</button>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> or <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button>), shape indicates resource type (<button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button> or <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>), and size reflects the number of relations drawn. Select a colour or shape in the legend to toggle highlighting.</p>
     <p>Enabling FIP declarations outlines FAIR Implementation Profiles (FIPs), shows their declarations as dotted lines and adjusts the layout accordingly.</p>
   </div>
 
@@ -1537,6 +1537,7 @@ function pick(s, focus = true) {
 const net = $('net'), networkOn = () => $('v-network').checked;
 const N = {W: 1200, H: 600, PAD: 24, NAMED: 6, HUBS: .6, NEAR: 1.4, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500};
 const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') * e.data('weight') / Math.sqrt(e.cy().zoom());
+const dotSize = count => 8 * Math.sqrt(count || .5);   // a dot's area grows with its number of relations
 let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, groupShown = '', where = null;
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const fadeTime = () => lessMotion.matches ? 0 : 600;
@@ -1596,6 +1597,21 @@ function glide(group, decl, animate = true) {
   cy.animate(view, step);
   setTimeout(() => later.animate({style: {opacity: 1}}, {duration: N.GLIDE / 2, complete: () => later.removeStyle('opacity')}), N.GLIDE);
 }
+// A dot's size counts the relations drawn: a filter grows or shrinks it, where it stands, over the fade time. The
+// library's own transitions would also delay the sizes that zooming sets, so the steps are set here.
+let growing = 0;
+function grow(drawnBy, animate) {
+  const id = ++growing, nodes = cy.nodes(), from = nodes.map(n => n.data('size')), to = nodes.map(n => dotSize(drawnBy[n.id()]));
+  if (to.every((v, i) => v === from[i])) return;
+  const t0 = performance.now(), T = animate ? fadeTime() : 0;
+  const step = now => {
+    if (id !== growing) return;   // a later change takes over from here
+    const f = T ? Math.min(1, (now - t0) / T) : 1, ease = f * (2 - f);
+    cy.batch(() => nodes.forEach((n, i) => n.data('size', from[i] + (to[i] - from[i]) * ease)));
+    if (f < 1) requestAnimationFrame(step);
+  };
+  step(t0);
+}
 function network(restoring = false) {
   mark();
   if (!window.cytoscape) {   // the library runs after this script: the page draws again when the document is ready
@@ -1606,6 +1622,9 @@ function network(restoring = false) {
   // and the declarations of the toxicology FIPs between resources of the timeline, for the FIP declarations switch
   const all = between(placed, true), many = {};
   for (const l of all) for (const k of [l.src, l.dst]) many[k] = (many[k] || 0) + 1;
+  // what is drawn: the relations between shown resources that the filters let through, which a dot's size counts
+  const lines = between(n => n.shown), drawnBy = {};
+  for (const l of lines) for (const k of [l.src, l.dst]) drawnBy[k] = (drawnBy[k] || 0) + 1;
   const lone = NODES.filter(n => placed(n) && !many[n.key]).sort((a, b) => laneIndex(a) - laneIndex(b) || byName(a, b));
   const decls = DECLS.filter(d => [d.src, d.dst].every(k => byKey[k] && placed(byKey[k]))), fips = new Set(decls.map(d => d.src));
   const set = [all.map(l => `${l.src} ${l.dst}`), lone.map(n => n.key), decls.map(d => `${d.src} ${d.dst}`)].join('|');
@@ -1613,11 +1632,11 @@ function network(restoring = false) {
     drawn = set;
     // every dot starts at a place of its own, by its turn in the data, so that the layout leaves nothing to chance
     const start = i => ({x: 14 * Math.sqrt(i + .5) * Math.cos(i * 2.4), y: 14 * Math.sqrt(i + .5) * Math.sin(i * 2.4)});
-    const keys = [...Object.keys(many), ...lone.map(n => n.key)], across = k => 8 * Math.sqrt(many[k] || .5);
+    const keys = [...Object.keys(many), ...lone.map(n => n.key)], across = k => dotSize(many[k]);   // the layout's sizes: the whole graph
     cy = cytoscape({
       container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
       elements: [...keys.map((k, i) => ({position: start(i),
-          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: across(k), hue: HUE[origin(byKey[k].lane)], shape: NETWORK_SHAPE[kind(byKey[k])], weight: NETWORK_WEIGHT[kind(byKey[k])], lone: !many[k], fip: fips.has(k)}})),
+          data: {id: k, name: short(byKey[k]), many: many[k] || 0, size: dotSize(drawnBy[k]), hue: HUE[origin(byKey[k].lane)], shape: NETWORK_SHAPE[kind(byKey[k])], weight: NETWORK_WEIGHT[kind(byKey[k])], lone: !many[k], fip: fips.has(k)}})),
         ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage, role: l.label}})),
         ...decls.map(d => ({data: {source: d.src, target: d.dst}, classes: 'decl'}))],
       layout: {name: 'preset'},
@@ -1746,7 +1765,7 @@ function network(restoring = false) {
     });
   }
   // Show filtered resources with visible relations or declarations, plus isolated resources when requested.
-  const lines = between(n => n.shown), on = new Set(lines.flatMap(l => [l.src, l.dst]));
+  const on = new Set(lines.flatMap(l => [l.src, l.dst]));
   const declOn = $('t-fip').checked, declared = declOn ? decls.filter(d => byKey[d.src].shown && byKey[d.dst].shown) : [];
   for (const d of declared) on.add(d.src).add(d.dst);
   // A selected resource may become isolated because its neighbours are filtered out or declarations are off.
@@ -1765,6 +1784,7 @@ function network(restoring = false) {
   net.dataset.decls = declared.length;
   net.setAttribute('aria-label', `Network of ${plural(dots, 'resource', 'resources')} of the timeline, linked by ${plural(lines.length, 'relation', 'relations')}` +
     (declared.length ? ` and ${plural(declared.length, 'FIP declaration', 'FIP declarations')}.` : '.'));
+  grow(drawnBy, !restoring);
   paint(!restoring);
   notes();
   // choosing the view or a filter shows the whole network again, or the selected resource; a switch of the
