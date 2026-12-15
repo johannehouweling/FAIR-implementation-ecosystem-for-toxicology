@@ -250,7 +250,7 @@
  "name": "FAIR implementation ecosystem for toxicology",
  "description": "Standards, databases, policies and tools used in toxicology, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource, curated by the ELIXIR Toxicology Community together with the FAIRsharing Toxicology collection, with first publication dates, FAIRsharing types, lifecycle phases, sub-domains and relations.",
  "version": "1.6.0",
- "dateModified": "2026-12-14",
+ "dateModified": "2026-12-15",
  "license": {
   "@id": "https://creativecommons.org/licenses/by-sa/4.0/",
   "@type": "schema:CreativeWork",
@@ -2170,6 +2170,14 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ArrayExpress, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.32b10v",
      "hadRole": "implements",
      "evidence": "literature",
@@ -2194,12 +2202,28 @@
      "note": "Asserted on FAIRsharing's record of ArrayExpress, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ak8p5g",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "reviewedBy": "JH",
+     "note": "Rayner et al. 2006: MAGE-TAB was designed from the structure of ArrayExpress investigations and ArrayExpress accepts submissions in it; ArrayExpress is older, so the link is not drawn as lineage. Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of ArrayExpress asserts, read 15 Dec 2026; was magetab related_to arrayexpress (literature, JH, https://doi.org/10.1186/1471-2105-7-489)."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.dj8nt8",
      "hadRole": "related_to",
      "evidence": "FAIRsharing",
      "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of ArrayExpress, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hkk309",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ArrayExpress, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.x964fb",
@@ -2356,6 +2380,32 @@
    "principles": [
     "I2",
     "I3"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4dvtcz",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mye76w",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioAssay Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mye76w",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioAssay Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mye76w",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioAssay Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -2424,6 +2474,24 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.x38D2k",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioImage Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.x38D2k",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioImage Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -2462,12 +2530,28 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6f7m6j",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.paz6mh",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioModels, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.9qv71f",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkj092",
      "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: BioModels curates and distributes its models in SBML, which its founding paper names as the format for retrieving models."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ap169a",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.paz6mh",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioModels, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2544,6 +2628,14 @@
      "hadRole": "implements",
      "evidence": "curator",
      "reviewedBy": "EW"
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.82f7b4",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Bioschemas ChemicalSubstance Profile, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2587,6 +2679,14 @@
      "source": "https://bioschemas.org/profiles/ComputationalTool/1.0-RELEASE",
      "reviewedBy": "JH",
      "note": "The profile page calls it a Bioschemas specification. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.991d4e",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Bioschemas ComputationalTool Profile, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2630,6 +2730,14 @@
      "source": "https://bioschemas.org/profiles/ComputationalWorkflow/1.0-RELEASE",
      "reviewedBy": "JH",
      "note": "The profile page calls it a Bioschemas specification. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.e457b5",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Bioschemas ComputationalWorkflow Profile, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2671,6 +2779,14 @@
      "hadRole": "implements",
      "evidence": "curator",
      "reviewedBy": "EW"
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Bioschemas Dataset Profile, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2750,6 +2866,22 @@
      "hadRole": "implements",
      "evidence": "curator",
      "reviewedBy": "EW"
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.8f9bbb",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ccaad2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Bioschemas MolecularEntity Profile, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ccaad2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Bioschemas MolecularEntity Profile, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2791,6 +2923,14 @@
      "source": "https://bioschemas.org/profiles/Sample/0.2-RELEASE-2018_11_10",
      "reviewedBy": "JH",
      "note": "The profile page calls it a Bioschemas profile. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.f3a3ca",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Bioschemas Sample Profile, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2831,6 +2971,14 @@
      "hadRole": "implements",
      "evidence": "curator",
      "reviewedBy": "EW"
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.fd7e23",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Bioschemas TrainingMaterial, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2875,12 +3023,76 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ewjdq6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioSamples, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ewjdq6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioSamples, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
      "hadRole": "related_to",
      "evidence": "FAIRsharing",
      "source": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of ArrayExpress, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.dj8nt8",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ewjdq6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioSamples, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.e1byny",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ewjdq6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioSamples, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.f3a3ca",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ewjdq6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioSamples, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hkk309",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ewjdq6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioSamples, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.mya1ff",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ewjdq6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioSamples, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ewjdq6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioSamples, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2948,6 +3160,22 @@
      "source": "https://doi.org/10.1093/nar/gkx965",
      "reviewedBy": "JH",
      "note": "Sarkans et al. 2018: one submission system for ENA, PRIDE, MetaboLights and BioSamples, with BioStudies holding the top-level record of every dataset."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mtjvme",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioStudies, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mtjvme",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioStudies, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -2998,6 +3226,24 @@
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
     }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.9ATgeT",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.f37bb6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Biocides in the environment, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.f37bb6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Biocides in the environment, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -3044,6 +3290,16 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "In silico research"
+    }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.68a369",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of The Blood Exposome Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -3486,6 +3742,14 @@
      "hadRole": "implements",
      "evidence": "curator",
      "reviewedBy": "JH"
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ATwSZG",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.hkk309",
+     "reviewedBy": "JH",
+     "note": "Flipped 2 Nov 2026 by JH from 'cellosaurus uses rrid': the RRID system uses Cellosaurus accessions (CVCL) as the RRIDs of cell lines (Bairoch, J Biomol Tech 2018), and Cellosaurus (first public release 2012) predates RRID (pilot from February 2014). Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of Cellosaurus asserts, read 15 Dec 2026; was rrid related_to cellosaurus (literature, JH, https://doi.org/10.7171/jbt.18-2902-002)."
     }
    ]
   },
@@ -3529,6 +3793,16 @@
    ],
    "fsr": [
     "http://purl.org/np/RA4b-LIptEtHjOVWfK1uvEwd0s9NAWtKKEHTsXklIC6fU#CERIF"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6945dq",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Common European Research project Information Format, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -3621,6 +3895,56 @@
    ],
    "fsr": [
     "https://w3id.org/np/RAiHZjVo32RyXg_i777br8u1oT-TW6ul20Xv5HAWszcis#ChEBI"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Chemical Entities of Biological Interest, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Chemical Entities of Biological Interest, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Chemical Entities of Biological Interest, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Chemical Entities of Biological Interest, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Chemical Entities of Biological Interest, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Chemical Entities of Biological Interest, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -3661,6 +3985,88 @@
    ],
    "fsr": [
     "http://purl.org/np/RAVAVosrskaZNJP2MtoEkVlNJXyuY4hB5fW2D4jOb4OvQ#ChEMBL"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4dvtcz",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4ndncv",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ccaad2",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hkk309",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.mye76w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.m3jtpg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChEMBL, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -3774,12 +4180,36 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.96f3gm",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChemSpider, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://www.chemspider.com/Chemical-Structure.2157.html",
      "reviewedBy": "JH",
      "note": "ChemSpider record pages carry the InChI and InChIKey of the structure (here aspirin), and InChI is one of its search terms. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hxvt6c",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.96f3gm",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChemSpider, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.96f3gm",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChemSpider, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -3839,12 +4269,76 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4dvtcz",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4ndncv",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
      "hadRole": "related_to",
      "evidence": "FAIRsharing",
      "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -3882,6 +4376,40 @@
    "principles": [
     "I2",
     "I3"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4dvtcz",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Line Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4dvtcz",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Line Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4dvtcz",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Line Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qnkw45",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4dvtcz",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cell Line Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -4120,6 +4648,46 @@
      "evidence": "literature",
      "source": "https://doi.org/10.1186/s13321-017-0247-6",
      "reviewedBy": "GB"
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.9ATgeT",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA CompTox Chemicals Dashboard, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA CompTox Chemicals Dashboard, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.e1124d",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA CompTox Chemicals Dashboard, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qv4b3c",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA CompTox Chemicals Dashboard, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA CompTox Chemicals Dashboard, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -4231,6 +4799,24 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
+    }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.522e02",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cosmetic ingredient database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.522e02",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Cosmetic ingredient database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -4420,12 +5006,68 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6hna78",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkac833",
      "reviewedBy": "JH",
      "note": "Davis et al. 2023 (CTD update): CTD integrates imported Gene Ontology annotations, and GO biological process terms are its vocabulary for phenotypes. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qnkw45",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -5152,6 +5794,48 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wkggtx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Dryad Digital Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wkggtx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Dryad Digital Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.me4qwe",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wkggtx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Dryad Digital Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wkggtx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Dryad Digital Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.t2e1ss",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wkggtx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Dryad Digital Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -5382,12 +6066,20 @@
    ],
    "qualifiedRelation": [
     {
-     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
-     "hadRole": "implements",
-     "evidence": "literature",
-     "source": "https://echa.europa.eu/information-on-chemicals/ec-inventory",
+     "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://fairsharing.org/6245",
      "reviewedBy": "JH",
-     "note": "The EC Inventory lists the CAS number next to the EC number of each entry, where there is one. Proposed by JH on 1 Nov 2026."
+     "note": "Asserted on FAIRsharing's record of EC Inventory, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://fairsharing.org/6245",
+     "reviewedBy": "JH",
+     "note": "The EC Inventory lists the CAS number next to the EC number of each entry, where there is one. Proposed by JH on 1 Nov 2026. Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of EC Inventory asserts, read 15 Dec 2026; was ec_inventory implements cas_rn (literature, JH, https://echa.europa.eu/information-on-chemicals/ec-inventory)."
     }
    ]
   },
@@ -5828,6 +6520,24 @@
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
     }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4b2234",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ECOTOXicology Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4b2234",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ECOTOXicology Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -5912,6 +6622,16 @@
    "principles": [
     "I2",
     "I3"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.g593w1",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EDAM Bioimaging Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -6223,12 +6943,44 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mya1ff",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of The European Genome-phenome Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mya1ff",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of The European Genome-phenome Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.32b10v",
      "hadRole": "implements",
      "evidence": "FAIRsharing",
      "source": "https://doi.org/10.25504/FAIRsharing.32b10v",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of MIAME, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.a55z32",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mya1ff",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of The European Genome-phenome Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mya1ff",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of The European Genome-phenome Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -6482,6 +7234,32 @@
     "F1",
     "F3",
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.dff3ef",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Electron Microscopy Public Image Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.dff3ef",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Electron Microscopy Public Image Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.x38D2k",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.dff3ef",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Electron Microscopy Public Image Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -6512,6 +7290,24 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.mtjvme",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.dj8nt8",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of European Nucleotide Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.mya1ff",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.dj8nt8",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of European Nucleotide Archive, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -6627,12 +7423,28 @@
      "note": "Checked 5 Oct 2026: The database paper describes importing ISA-Tab files into its data model, which also borrows ISA-Tab's protocol-application concept; the FAIRsharing record behind the earlier evidence could not be read to confirm it."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.b5c52c",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.r18yt0",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of data.eNanoMapper.net, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.njqq5b",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.3762/bjnano.6.165",
      "reviewedBy": "JH",
      "note": "Jeliazkova et al. 2015: the import formats of the eNanoMapper database were being extended to ISA-Tab-Nano; added next to the existing enm_db implements isatab line."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.r18yt0",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of data.eNanoMapper.net, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
@@ -6694,6 +7506,14 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2gpf81",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of eNanoMapper Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
      "hadRole": "extends",
      "evidence": "literature",
@@ -6727,9 +7547,11 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
-     "hadRole": "implements",
-     "evidence": "curator",
-     "reviewedBy": "EW"
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2gpf81",
+     "reviewedBy": "JH",
+     "note": "Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of eNanoMapper Ontology asserts, read 15 Dec 2026; was enm_ont implements owl (curator, EW, no source)."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.azqskx",
@@ -6789,6 +7611,32 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.fx0mw7",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Ensembl, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.fx0mw7",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Ensembl, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.fx0mw7",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Ensembl, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -6827,6 +7675,40 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "I2"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.azqskx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Environment Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.azqskx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Environment Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.azqskx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Environment Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.azqskx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Environment Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -7051,12 +7933,36 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4b2234",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4a5271",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA ChemView, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.ntv8pe",
      "hadRole": "related_to",
      "evidence": "FAIRsharing",
      "source": "https://doi.org/10.25504/FAIRsharing.ntv8pe",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of CEBS, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4a5271",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA ChemView, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4a5271",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA ChemView, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -8010,9 +8916,11 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
-     "hadRole": "uses",
-     "evidence": "curator",
-     "reviewedBy": "EW"
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.c26a4e",
+     "reviewedBy": "JH",
+     "note": "Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of European Registry of Materials Identifier asserts, read 15 Dec 2026; was european_registry_of_materials uses rdf (curator, EW, no source)."
     }
    ]
   },
@@ -8298,6 +9206,16 @@
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
     }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6hna78",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Exposure Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -8328,6 +9246,24 @@
    "principles": [
     "I2",
     "I3"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Experimental Factor Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.mtjvme",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Experimental Factor Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -8932,6 +9868,48 @@
    ],
    "fsr": [
     "https://w3id.org/np/RAqEeg0TsBbCE6tdp3xdZifswbiUEOh8psfJ8LoD5zrDc#FS"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2abjs5",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of FAIRsharing, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.8f9bbb",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2abjs5",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of FAIRsharing, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.WWI10U",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2abjs5",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of FAIRsharing, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2abjs5",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of FAIRsharing, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.2abjs5",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of FAIRsharing, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -8977,6 +9955,64 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6945dq",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.drtwnh",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of figshare, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.g4z879",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.drtwnh",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of figshare, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.drtwnh",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of figshare, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.drtwnh",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of figshare, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.me4qwe",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.drtwnh",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of figshare, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.drtwnh",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of figshare, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.drtwnh",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of figshare, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -9107,12 +10143,52 @@
    ],
    "qualifiedRelation": [
     {
-     "relation": "https://doi.org/10.25504/FAIRsharing.a6dcff",
-     "hadRole": "implements",
-     "evidence": "literature",
-     "source": "https://w3id.org/np/RAQMnw2u-ZG_zVkVIzEdtYn3o4tYqyhsnOhiWaMLG01Bc",
+     "relation": "https://doi.org/10.25504/FAIRsharing.8f9bbb",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.343864",
      "reviewedBy": "JH",
-     "note": "Checked 30 Oct 2026: FIPs are published as nanopublications: the Reference AOP FIP and the PARC Toxicology FIP (https://w3id.org/np/RAKa7vUwc8qVbktDqDSpuq7lRrrKcjPKvkB4Tn7WHvr7E) are each a nanopublication typed FAIR Implementation Profile."
+     "note": "Asserted on FAIRsharing's record of FAIR Implementation Profile Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.WWI10U",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.343864",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of FAIR Implementation Profile Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.a6dcff",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.343864",
+     "reviewedBy": "JH",
+     "note": "Checked 30 Oct 2026: FIPs are published as nanopublications: the Reference AOP FIP and the PARC Toxicology FIP (https://w3id.org/np/RAKa7vUwc8qVbktDqDSpuq7lRrrKcjPKvkB4Tn7WHvr7E) are each a nanopublication typed FAIR Implementation Profile. Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of FAIR Implementation Profile Ontology asserts, read 15 Dec 2026; was fipwiz implements nanopub (literature, JH, https://w3id.org/np/RAQMnw2u-ZG_zVkVIzEdtYn3o4tYqyhsnOhiWaMLG01Bc)."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.343864",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of FAIR Implementation Profile Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.cd2f9e",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.343864",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of FAIR Implementation Profile Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.343864",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of FAIR Implementation Profile Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -9154,6 +10230,16 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
+    }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.c7bb32",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Food and Feed Information Portal Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -9412,6 +10498,14 @@
      "source": "https://www.ncbi.nlm.nih.gov/geo/info/MIAME.html",
      "reviewedBy": "JH",
      "note": "GEO and MIAME page: GEO submission procedures are designed to follow the MIAME checklist. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.a55z32",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.5hc8vt",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Gene Expression Omnibus, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -9624,6 +10718,24 @@
    "principles": [
     "I2",
     "I3"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Gene Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Gene Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -9705,6 +10817,40 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.t2e1ss",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Harvard Dataverse Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.t2e1ss",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Harvard Dataverse Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.t2e1ss",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Harvard Dataverse Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.me4qwe",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.t2e1ss",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Harvard Dataverse Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -10222,6 +11368,32 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.d05nwx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of IntAct molecular interaction database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.d05nwx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of IntAct molecular interaction database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.d05nwx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of IntAct molecular interaction database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -10634,14 +11806,6 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F2"
-   ],
-   "qualifiedRelation": [
-    {
-     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
-     "hadRole": "extends",
-     "evidence": "curator",
-     "reviewedBy": "EW"
-    }
    ]
   },
   {
@@ -10689,6 +11853,14 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Investigation Study Assay Tabular, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
      "hadRole": "profiles",
      "evidence": "FAIRsharing",
@@ -10727,6 +11899,14 @@
      "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.yhLgTV",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
+     "reviewedBy": "JH",
+     "note": "Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of Investigation Study Assay Tabular asserts, read 15 Dec 2026; was isajson extends isatab (curator, EW, no source)."
     }
    ]
   },
@@ -11089,6 +12269,16 @@
    ],
    "fsr": [
     "http://purl.org/np/RAQKjgd7Ug9xSo4J0REW_AHGOJyaF9-ydj60nunqQ0qVg#JSON-LD"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.8f9bbb",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of JavaScript Object Notation for Linking Data, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -11214,6 +12404,14 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.x964fb",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of MicroArray Gene Expression Markup Language, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.32b10v",
      "hadRole": "implements",
      "evidence": "literature",
@@ -11260,19 +12458,27 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.32b10v",
-     "hadRole": "implements",
-     "evidence": "literature",
-     "source": "https://doi.org/10.1186/1471-2105-7-489",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ak8p5g",
      "reviewedBy": "JH",
-     "note": "Rayner et al. 2006 present MAGE-TAB as a MIAME-supportive format for microarray data."
+     "note": "Rayner et al. 2006 present MAGE-TAB as a MIAME-supportive format for microarray data. Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of MicroArray Gene Expression Tabular Format asserts, read 15 Dec 2026; was magetab implements miame (literature, JH, https://doi.org/10.1186/1471-2105-7-489)."
     },
     {
-     "relation": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
+     "relation": "https://doi.org/10.25504/FAIRsharing.5hc8vt",
      "hadRole": "related_to",
-     "evidence": "literature",
-     "source": "https://doi.org/10.1186/1471-2105-7-489",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ak8p5g",
      "reviewedBy": "JH",
-     "note": "Rayner et al. 2006: MAGE-TAB was designed from the structure of ArrayExpress investigations and ArrayExpress accepts submissions in it; ArrayExpress is older, so the link is not drawn as lineage."
+     "note": "Asserted on FAIRsharing's record of MicroArray Gene Expression Tabular Format, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.mtjvme",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ak8p5g",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of MicroArray Gene Expression Tabular Format, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.x964fb",
@@ -11457,12 +12663,36 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.dk451a",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of MassBank Europe, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.82f7b4",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.dk451a",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of MassBank Europe, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://github.com/MassBank/MassBank-web/blob/main/Documentation/MassBankRecordFormat.md",
      "reviewedBy": "JH",
      "note": "MassBank record format 2.6.0: the InChI code (CH$IUPAC) is a mandatory field of every record. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.dk451a",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of MassBank Europe, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -11497,6 +12727,24 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.91yrz6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Extracellular Matrix Interaction Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.91yrz6",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Extracellular Matrix Interaction Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -11567,6 +12815,16 @@
    ],
    "fsr": [
     "http://purl.org/np/RAt0hUGI9DUyQvTyIorbdbHDHKItMHif6GjSoIYUYvNxM#MeSH"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.qnkw45",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Medical Subject Headings, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -11606,6 +12864,14 @@
      "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.kkdpxe",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of MetaboLights, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -11783,6 +13049,14 @@
      "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.5hc8vt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wYScsE",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Minimum Information about Animal Toxicology Experiments, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -11831,6 +13105,22 @@
      "source": "https://doi.org/10.25504/FAIRsharing.53gp75",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of ISA-Tab, seen 23 Nov 2026. Added by JH on 23 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ak8p5g",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.a55z32",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Minimal Information about a high throughput SEQuencing Experiment, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.mtjvme",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.a55z32",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Minimal Information about a high throughput SEQuencing Experiment, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -11866,6 +13156,14 @@
    "note": "Research 5 Oct 2026 (high confidence): Le Novère et al., Nat Biotechnol, published online 2005-12-06 (Crossref). FAIRsharing year 2005 agrees. There is no live dedicated homepage: co.mbine.org/standards/miriam returns 404, and the COMBINE standards page lists only MIRIAM URIs. I kept the DOI as URL. The guidelines have not been revised since 2005 but are still applied in BioModels curation, so I kept active (borderline). Proposed 9 Oct 2026: Minimum-information guideline specifying the annotation and attribution metadata required for quantitative biochemical models, hence a metadata schema.",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Supporting-Resource",
    "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.27tnee",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ap169a",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Minimal Information Required In the Annotation of Models, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.9qv71f",
      "hadRole": "related_to",
@@ -12538,10 +13836,52 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.87ccfd",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.a6dcff",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Nanopublication Schema, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.WWI10U",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.a6dcff",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Nanopublication Schema, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.a6dcff",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Nanopublication Schema, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "profiles",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.a6dcff",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Nanopublication Schema, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.a6dcff",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Nanopublication Schema, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
-     "hadRole": "uses",
-     "evidence": "curator",
-     "reviewedBy": "EW"
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.a6dcff",
+     "reviewedBy": "JH",
+     "note": "Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of Nanopublication Schema asserts, read 15 Dec 2026; was nanopub uses rdf (curator, EW, no source)."
     }
    ]
   },
@@ -13228,12 +14568,84 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4dvtcz",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4ndncv",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6hna78",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://obofoundry.org/principles/fp-002-format.html",
      "reviewedBy": "JH",
      "note": "OBO Foundry principle 2: every ontology must have an OWL product. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.azqskx",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.j9y503",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -13381,6 +14793,16 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
+    }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ced127",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OECD Existing Chemicals Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -13951,6 +15373,14 @@
      "source": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox",
      "reviewedBy": "JH",
      "note": "EFSA: OpenFoodTox 3.0, released in April 2026, is structured in line with the OECD Harmonised Templates. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.80d69d",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EFSA OpenFoodTox, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -14173,6 +15603,40 @@
    ],
    "fsr": [
     "http://purl.org/np/RA1MzU1MPio-mtLzm1P7zfTBSMnTNc2I8HLNARhPjpif8#ORCID"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.2abjs5",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Open Researcher and Contributor ID Registry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.me4qwe",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Open Researcher and Contributor ID Registry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.t2e1ss",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Open Researcher and Contributor ID Registry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.wy4egf",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Open Researcher and Contributor ID Registry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -14232,6 +15696,32 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.g4z879",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of The Open Science Framework, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.me4qwe",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.g4z879",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of The Open Science Framework, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.nx58jg",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.g4z879",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of The Open Science Framework, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -14273,10 +15763,20 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.df383c",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Web Ontology Language, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
-     "hadRole": "implements",
-     "evidence": "curator",
-     "reviewedBy": "EW"
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "reviewedBy": "JH",
+     "note": "Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of Web Ontology Language asserts, read 15 Dec 2026; was owl implements rdf (curator, EW, no source)."
     }
    ]
   },
@@ -14707,6 +16207,16 @@
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
     }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.b71e74",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of INERIS - Chemical Substances Portal, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -14784,6 +16294,24 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.fx0mw7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.e1byny",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PRoteomics IDEntifications database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hkk309",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.e1byny",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PRoteomics IDEntifications database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -14821,6 +16349,24 @@
    "principles": [
     "I2",
     "I3"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4ndncv",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PRotein Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4ndncv",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PRotein Ontology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -14871,12 +16417,68 @@
      "note": "PubChem documentation: compound pages have the accession CID, PubChem's identifier for a unique chemical structure. Proposed by JH on 1 Nov 2026."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PubChem, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PubChem, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.96f3gm",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PubChem, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.9ATgeT",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PubChem, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.mye76w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PubChem, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qnkw45",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PubChem, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.qv4b3c",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://pubchem.ncbi.nlm.nih.gov/docs/glossary",
      "reviewedBy": "JH",
      "note": "PubChem glossary: PubChem computes a SMILES for each compound and shows it on the summary pages. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PubChem, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -15078,6 +16680,24 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "In silico research"
+    }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.WWI10U",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ad3e10",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of QSAR DataBase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ad3e10",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of QSAR DataBase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -15545,6 +17165,16 @@
    ],
    "fsr": [
     "http://purl.org/np/RAFP-uWPTN5u2kPR8pYeIgdbwyP1_KYZgoogYIv0Wp-fQ#ROR"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.PB6595",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.f73143",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Research Organization Registry ID Schema, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -15576,16 +17206,6 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F1"
-   ],
-   "qualifiedRelation": [
-    {
-     "relation": "https://doi.org/10.25504/FAIRsharing.hkk309",
-     "hadRole": "related_to",
-     "evidence": "literature",
-     "source": "https://doi.org/10.7171/jbt.18-2902-002",
-     "reviewedBy": "JH",
-     "note": "Flipped 2 Nov 2026 by JH from 'cellosaurus uses rrid': the RRID system uses Cellosaurus accessions (CVCL) as the RRIDs of cell lines (Bairoch, J Biomol Tech 2018), and Cellosaurus (first public release 2012) predates RRID (pilot from February 2014)."
-    }
    ]
   },
   {
@@ -15750,6 +17370,24 @@
    "principles": [
     "F2",
     "I2"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.8f9bbb",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Schema.org, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Schema.org, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -15853,12 +17491,28 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.27tnee",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6f7m6j",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Simulation Experiment Description Markup Language, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.9qv71f",
      "hadRole": "related_to",
      "evidence": "manuscript",
      "source": "manuscript draft, line 146",
      "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: The draft names SED-ML as the standard for simulation experiments that complements SBML; SED-ML points to models in SBML and other formats without extending SBML."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ap169a",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6f7m6j",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Simulation Experiment Description Markup Language, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -16080,9 +17734,11 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
-     "hadRole": "uses",
-     "evidence": "curator",
-     "reviewedBy": "EW"
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.87ccfd",
+     "reviewedBy": "JH",
+     "note": "Changed by JH on 15 Dec 2026 to the relation FAIRsharing's record of Simple Protocol and RDF Query Language Overview asserts, read 15 Dec 2026; was sparql uses rdf (curator, EW, no source)."
     }
    ]
   },
@@ -16367,6 +18023,46 @@
      "evidence": "literature",
      "source": "https://www.t3db.ca/about",
      "note": "T3DB About page: T3DB is modelled after and closely linked to HMDB and DrugBank. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.amcv1e",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -16434,6 +18130,14 @@
      "source": "https://doi.org/10.1093/toxsci/kfm090",
      "reviewedBy": "JH",
      "note": "Fostel et al. 2007: the Tox Biology Checklist was proposed so that study data deposited in databases such as CEBS can be interpreted and compared across studies. Proposed by JH on 30 Oct 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.wYScsE",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.jgbxr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Tox Biology Checklist, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -17414,6 +19118,48 @@
    ],
    "fsr": [
     "http://purl.org/np/RAT8JraaK8NUg89sUA5I8lJd-FyRfDvaDadRRJm_oC_nU#UBERON"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UBER anatomy ONtology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.284e1z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UBER anatomy ONtology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4ndncv",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UBER anatomy ONtology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UBER anatomy ONtology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "extends",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4c0b6b",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UBER anatomy ONtology, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -17503,12 +19249,76 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UniProt Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.4ndncv",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UniProt Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UniProt Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UniProt Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://www.uniprot.org/help/gene_ontology",
      "reviewedBy": "JH",
      "note": "UniProt help: UniProtKB curators annotate gene products with GO terms, shown in the Function section of each entry. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.87ccfd",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UniProt Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UniProt Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.e1byny",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UniProt Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of UniProt Knowledgebase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -17774,12 +19584,44 @@
    ],
    "qualifiedRelation": [
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Wikidata, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.9ATgeT",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Wikidata, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.PB6595",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://www.wikidata.org/wiki/Help:Items",
      "reviewedBy": "JH",
      "note": "Wikidata help on items: each item has a unique identifier starting with Q. Added by JH on 13 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Wikidata, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Wikidata, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     }
    ]
   },
@@ -17817,6 +19659,80 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1x53qk",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WikiPathways, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1x53qk",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WikiPathways, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1x53qk",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WikiPathways, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.6xq0ee",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1x53qk",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WikiPathways, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.96f3gm",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1x53qk",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WikiPathways, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.fx0mw7",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1x53qk",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WikiPathways, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.kkdpxe",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1x53qk",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WikiPathways, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1x53qk",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WikiPathways, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.1x53qk",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WikiPathways, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -17940,6 +19856,32 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.20sbr9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.07cf72",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WorkflowHub, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.WWI10U",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.07cf72",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WorkflowHub, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.07cf72",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of WorkflowHub, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   },
   {
@@ -18086,6 +20028,48 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.8f9bbb",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wy4egf",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Zenodo, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.WWI10U",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wy4egf",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Zenodo, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wy4egf",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Zenodo, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hzdzq8",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wy4egf",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Zenodo, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.me4qwe",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wy4egf",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Zenodo, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    }
    ]
   }
  ],
