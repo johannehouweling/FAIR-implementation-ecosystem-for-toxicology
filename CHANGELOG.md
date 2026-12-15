@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.7.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.6.0...v1.7.0) (2026-12-15)
+
+
+### Data
+
+* **data:** refresh 2026-12-15 ([aafb739](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/aafb739e354bc6fd1f370ff8695587c5526f5f7d))
+
+
+### Dashboard and code
+
+* **site:** clarify three sentences on the About page ([6225e2c](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/6225e2c3f483422b2edd1919c4f1b2c5e4f848b1))
+* **site:** link each FSR type to its nanopublication ([ee45d64](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/ee45d64e35a86e882b33b387006e858642c5cb57))
+* **site:** put phases and sub-domains before the links in About ([e8df006](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/e8df006784db4fba5102af8d7e720f11df165b41))
+* **site:** say what the direct-links table counts ([77fdd5f](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/77fdd5ff5da1fed00543807dfda9be098dac44a5))
+
 ## [1.6.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.5.7...v1.6.0) (2026-12-15)
 
 
