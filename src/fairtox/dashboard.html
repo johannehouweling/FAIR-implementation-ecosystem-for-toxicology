@@ -2108,9 +2108,9 @@ function resetFilters() {
   $('more').querySelectorAll('input[type=checkbox]').forEach(input => { input.checked = input.defaultChecked; });
   render();
 }
-// the FIP declarations are off when the timeline opens and on when the Relations view does; each view keeps its own
-// setting from then on
-const fipIn = {timeline: false, relations: true};
+// the FIP declarations are off when the timeline or the Relations view opens; each view keeps its own setting from
+// then on
+const fipIn = {timeline: false, relations: false};
 let fipView = null;
 $('t-fip').addEventListener('change', () => { fipIn[fipView] = $('t-fip').checked; });
 const seasonTree = $('season-tree');
