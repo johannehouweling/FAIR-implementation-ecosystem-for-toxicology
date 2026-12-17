@@ -42,7 +42,9 @@ dictionary and links each to its entry there.
 - `CHANGELOG.md`: what changed in each version; versions are tagged (`v0.2.0`).
 - `src/fairtox/`: the `fairtox` command line tool, with the dashboard's page, its editor for this computer
   (`edit.py`, `editor.js`) and the Cytoscape.js
-  (`cytoscape.min.js`, version 3.35.0, unchanged) that draws its Relations view. The browser tests in `tests/` open
+  (`cytoscape.min.js`, version 3.35.0, unchanged) that draws its Relations view, with the CiSE layout of its circle
+  views (`cytoscape-cise.js` 2.0.1 and the `layout-base.js` 2.0.1, `avsdf-base.js` 1.0.0 and `cose-base.js` 2.2.0 it
+  needs, unchanged, their licences in `cytoscape-cise-licences.txt`). The browser tests in `tests/` open
   the dashboard in Google Chrome and are skipped without the figures group (`uv sync --all-groups`).
 - `figures/`: Figures 1 and 2 of the paper, as SVG and PDF, with the two scripts that make them from the built
   dashboard and the dataset; `ro-crate-metadata.json` describes the folder as an RO-Crate. The scripts need Arial, and
@@ -121,7 +123,10 @@ CC BY-SA 4.0. The FIP declarations come from the nanopublications of the
 [Reference AOP FIP](https://w3id.org/np/RAQMnw2u-ZG_zVkVIzEdtYn3o4tYqyhsnOhiWaMLG01Bc), licensed CC0, or as stated in
 each. The dashboard's Relations view is drawn by [Cytoscape.js](https://js.cytoscape.org), licensed MIT and shipped
 unchanged as `src/fairtox/cytoscape.min.js` (Franz et al. 2016, Bioinformatics 32:309–311,
-doi:10.1093/bioinformatics/btv557).
+doi:10.1093/bioinformatics/btv557). Its circle views use the CiSE layout (Dogrusoz et al. 2013, IEEE Transactions on
+Visualization and Computer Graphics 19:953–966, doi:10.1109/TVCG.2012.178) through
+[cytoscape-cise](https://github.com/iVis-at-Bilkent/cytoscape.js-cise) and the files it needs, licensed MIT and shipped
+unchanged with their licences in `src/fairtox/cytoscape-cise-licences.txt`.
 
 ## How to cite
 

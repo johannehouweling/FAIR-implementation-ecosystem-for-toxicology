@@ -1,6 +1,7 @@
 """Build the static dashboard: index.html with the data embedded and its icon, plus the dataset and CSV downloads, the
 vocabulary (terms.ttl, terms.jsonld) and JSON-LD context (context.jsonld) that the dataset's own IRIs resolve to,
-and Cytoscape.js (cytoscape.min.js), which draws the page's Network view.
+and Cytoscape.js (cytoscape.min.js), which draws the page's Network view, with its CiSE layout (cytoscape-cise.js and the
+layout-base.js, avsdf-base.js and cose-base.js it needs, their licences in cytoscape-cise-licences.txt).
 
 The build, deployed to GitHub Pages, holds the included resources only, without curation fields.
 """
@@ -455,7 +456,7 @@ def _csv(fields, rows):
 
 def build(doc, outdir, offline=False):
     """Write index.html, the dataset, two CSV files, the vocabulary and the context into outdir from the dataset with
-    FAIRsharing added (fairsharing.enrich), the dashboard icon, and Cytoscape.js as released next to them. The FIP declarations, read
+    FAIRsharing added (fairsharing.enrich), the dashboard icon, and Cytoscape.js and its CiSE layout as released next to them. The FIP declarations, read
     online or from the local cache, are added to a copy of the dataset, which is not saved."""
     doc = model.normalise(fip.enrich(copy.deepcopy(doc), fip.read(offline)))
     names = pids.names([c for r in doc['hasPart'] if r.get('decision') == 'include'
@@ -489,6 +490,7 @@ def build(doc, outdir, offline=False):
     Path(outdir).mkdir(parents=True, exist_ok=True)
     for name, text in out.items():
         (Path(outdir) / name).write_text(text, encoding='utf-8', newline='')
-    for name in ('cytoscape.min.js', 'icon.svg', 'icon-dark.svg', 'tree-resource-seasons.svg'):
+    for name in ('cytoscape.min.js', 'layout-base.js', 'avsdf-base.js', 'cose-base.js', 'cytoscape-cise.js',
+                 'cytoscape-cise-licences.txt', 'icon.svg', 'icon-dark.svg', 'tree-resource-seasons.svg'):
         (Path(outdir) / name).write_bytes(files('fairtox').joinpath(name).read_bytes())
     return len(nodes), len(links)
