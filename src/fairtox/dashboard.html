@@ -1555,7 +1555,7 @@ let most = 1;
 const dotSize = count => count ? N.DOT[0] + (N.DOT[1] - N.DOT[0]) * (Math.min(count, most) - 1) / Math.max(1, most - 1) : .7 * N.DOT[0];
 // the circle views
 const CIRCLE_VIEWS = ['circles', 'types', 'fips'];
-let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, shownLayout = null, where = null;
+let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, shownLayout = null, where = null, circleOf = {};
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const fadeTime = () => lessMotion.matches ? 0 : 600;
 lessMotion.addEventListener('change', () => {
@@ -1706,8 +1706,10 @@ function network(restoring = false) {
         // a line runs from the colour of one resource to the colour of the other
         {selector: 'edge', style: {'curve-style': 'straight', width: px(1.2), 'line-fill': 'linear-gradient', 'line-opacity': .55,
           'line-gradient-stop-colors': e => [e.source().data('hue'), e.target().data('hue')], 'target-arrow-color': C.ink, 'arrow-scale': px(.7)}},
+        // in circles, a line within a circle is faint, so that the lines between circles stand out
+        {selector: 'edge.within', style: {'line-opacity': .14, width: px(.8)}},
         {selector: 'edge.decl', style: {'line-style': 'dotted', 'line-opacity': .8, width: px(1.4)}},
-        {selector: 'edge.lit', style: {'line-fill': 'solid', 'line-color': C.ink, 'line-opacity': 1}},
+        {selector: 'edge.lit', style: {'line-fill': 'solid', 'line-color': C.ink, 'line-opacity': 1, width: px(1.2)}},
         {selector: 'edge.lit[?lineage]', style: {'target-arrow-shape': 'triangle'}},
         {selector: '.dim', style: {opacity: .16, 'text-opacity': 0}},
         {selector: 'edge.dim', style: {opacity: .05}},
@@ -1720,7 +1722,7 @@ function network(restoring = false) {
     const declaredBy = {};
     for (const d of decls) (declaredBy[d.dst] ??= new Set()).add(d.src);
     for (const f of fips) declaredBy[f] = new Set([f]);
-    const circleOf = {
+    circleOf = {
       circles: k => origin(byKey[k].lane),
       types: k => kind(byKey[k]),
       fips: k => !declaredBy[k] ? origin(byKey[k].lane) : declaredBy[k].size === 1 ? `FIP ${[...declaredBy[k]][0]}` : null,
@@ -1866,13 +1868,17 @@ function network(restoring = false) {
   // choosing the view or a filter shows the whole network again, or the selected resource; a switch of the
   // declarations or of the grouping glides to its layout, and so does a filter in circles, where the resources shown
   // are laid out again
-  const group = $('t-group').value, inCircles = CIRCLE_VIEWS.includes(group);
+  const group = $('t-group').value, inCircles = CIRCLE_VIEWS.includes(group), named = inCircles && circleOf[group];
+  cy.batch(() => cy.edges().not('.decl').forEach(e => {
+    const a = named && named(e.data('source'));
+    e.toggleClass('within', !!a && a === named(e.data('target')));
+  }));
   $('net-how').textContent = {
     '': 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.',
     origin: 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together, while grouping by origin also pulls resources towards their origin\'s place, left to right in the order of the colour key.',
-    circles: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each origin on a circle, in an order that reduces crossing lines, and draws connected circles closer together.',
-    types: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each resource type on a circle, in an order that reduces crossing lines, and draws connected circles closer together.',
-    fips: 'The CiSE (Circular Spring Embedder) layout draws each FIP with the shown resources that it alone declares on a circle, a resource that both declare between them, and the other resources on a circle for each origin, and draws connected circles closer together.',
+    circles: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each origin on a circle, in an order that reduces crossing lines, and draws connected circles closer together; lines within a circle are faint.',
+    types: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each resource type on a circle, in an order that reduces crossing lines, and draws connected circles closer together; lines within a circle are faint.',
+    fips: 'The CiSE (Circular Spring Embedder) layout draws each FIP with the shown resources that it alone declares on a circle, a resource that both declare between them, and the other resources on a circle for each origin, and draws connected circles closer together; lines within a circle are faint.',
   }[group];
   const to = where(group, declOn, inCircles ? {keys: new Set(cy.nodes().not('.off').map(n => n.id())), lines: [...lines, ...declared],
     size: k => dotSize(drawnBy[k])} : null);

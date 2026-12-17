@@ -299,7 +299,7 @@ class SiteTest(TempDir):
         by['tool'].update(decision='include', date='2000')
         by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}]
         by['ctd']['qualifiedRelation'] = [{'relation': '#tool', 'hadRole': 'implements', 'evidence': 'curator'}]
-        pairs = {tuple(sorted((i, j))) for i in range(24) for j in ((i * 5 + 1) % 24, (i * 7 + 3) % 24) if j != i}
+        pairs = {tuple(sorted((i, j))) for i in range(24) for j in ((i * 5 + 2) % 24, (i * 7 + 3) % 24) if j != i}
         for i in range(24):   # 24 more, generic and life-science standards and databases, each related to some others
             doc['hasPart'].append({'key': f'r{i:02}', 'name': f'Resource {i}', 'decision': 'include', 'date': str(2001 + i % 20),
                                    'origin': ('Life Sciences', 'Generic')[i % 2],
@@ -310,7 +310,10 @@ class SiteTest(TempDir):
         self.build(doc)
         address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#relations'
         homes = "() => cy.nodes(':visible').map(n => [n.id(), Math.round(n.scratch('_home').x), Math.round(n.scratch('_home').y)]).sort()"
-        got, errors = [], []
+        # a line within a circle is faint (within), in the circle views only
+        within = ("() => [cy.edges('.within').length, cy.edges(':visible').not('.decl')"
+                  ".filter(e => origin(byKey[e.data('source')].lane) === origin(byKey[e.data('target')].lane)).length]")
+        got, errors, faint = [], [], {}
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')
             for order in (('circles', 'types', 'fips'), ('fips', 'types', 'circles')):
@@ -326,11 +329,17 @@ class SiteTest(TempDir):
                     # the relations between two generic or life-science resources too, which the view leaves out on opening
                     page.evaluate('() => { state.pair = new Set([0, 1, 2]); render(); }')
                     seen[g + ', every relation'] = page.evaluate(homes)
+                    faint[g] = page.evaluate(within)
                 got.append(seen)
                 note = page.evaluate("$('net-how').textContent")
+                page.select_option('#t-group', 'origin')
+                faint['origin'] = page.evaluate(within)
             browser.close()
         self.assertEqual(errors, [])
         self.assertEqual(got[0], got[1])
+        self.assertEqual(faint['circles'][0], faint['circles'][1])          # within an origin's circle
+        self.assertGreater(faint['circles'][0], 0)
+        self.assertEqual(faint['origin'][0], 0)                              # none outside the circle views
         opening, every = got[0]['circles'], got[0]['circles, every relation']
         self.assertEqual([k for k, *_ in opening], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(10)] + ['tool'])
         self.assertEqual([k for k, *_ in every], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(24)] + ['tool'])
