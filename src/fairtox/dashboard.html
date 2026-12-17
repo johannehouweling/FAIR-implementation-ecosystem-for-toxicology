@@ -1547,9 +1547,12 @@ function pick(s, focus = true) {
 // of its way and theirs by PULL of that, and on letting go every dot swings back to its own place on the library's own
 // spring, in SWING milliseconds. So a drag leaves the picture as it was.
 const net = $('net'), networkOn = () => $('v-network').checked;
-const N = {W: 1200, H: 600, PAD: 24, TOP: 15, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500, SEP: 6};
+const N = {W: 1200, H: 600, PAD: 24, TOP: 15, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500, SEP: 6, DOT: [10, 20]};
 const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') * e.data('weight') / Math.sqrt(e.cy().zoom());
-const dotSize = count => 8 * Math.sqrt(count || .5);   // a dot's area grows with its number of relations
+// a dot's width grows in step with its number of relations, from DOT[0] units with one to DOT[1] with the most that a
+// resource has (most), as the library's mapData maps a value; without one it is smaller still
+let most = 1;
+const dotSize = count => count ? N.DOT[0] + (N.DOT[1] - N.DOT[0]) * (Math.min(count, most) - 1) / Math.max(1, most - 1) : .7 * N.DOT[0];
 let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, shownLayout = null, where = null;
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const fadeTime = () => lessMotion.matches ? 0 : 600;
@@ -1669,6 +1672,7 @@ function network(restoring = false) {
   // and the declarations of the toxicology FIPs between resources of the timeline, for the FIP declarations switch
   const all = between(placed, true), many = {};
   for (const l of all) for (const k of [l.src, l.dst]) many[k] = (many[k] || 0) + 1;
+  most = Math.max(1, ...Object.values(many));
   // what is drawn: the relations between shown resources that the filters let through, which a dot's size counts
   const lines = between(n => n.shown), drawnBy = {};
   for (const l of lines) for (const k of [l.src, l.dst]) drawnBy[k] = (drawnBy[k] || 0) + 1;
