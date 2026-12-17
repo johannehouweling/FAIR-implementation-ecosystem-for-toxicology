@@ -45,7 +45,11 @@ class SiteTest(TempDir):
                      'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
                      'value="relations"', '> Relations</label>', '> Show relations</label>', '<div id="net" ',
                      '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="origin" selected>',
-                     '<script src="cytoscape.min.js" defer></script>'):
+                     '<option value="circles">Circles by origin</option><option value="types">Circles by resource type</option>',
+                     # the CiSE layout after the files it builds on
+                     '<script src="cytoscape.min.js" defer></script>\n<script src="layout-base.js" defer></script>\n'
+                     '<script src="avsdf-base.js" defer></script>\n<script src="cose-base.js" defer></script>\n'
+                     '<script src="cytoscape-cise.js" defer></script>'):
             self.assertIn(code, html)
 
     def test_about_counts_each_resource_once_per_phase_and_subdomain(self):
@@ -223,6 +227,15 @@ class SiteTest(TempDir):
         lib = pathlib.Path(self.path('site'), 'cytoscape.min.js').read_bytes()
         self.assertEqual(hashlib.sha256(lib).hexdigest(),
                          '71fa9ebec21a7ca2c40cff6aacc30d1f6464e363662ad4b2c197e1adc770cd94')
+        # its CiSE layout, cytoscape-cise 2.0.1, and the files it needs, as the npm registry publishes them (MIT), with
+        # their licences, which the files themselves do not carry
+        for name, sha in (('layout-base.js', 'ec15ab5df9af3f20708f4faab994accf91cda71848cd5bb10a23432cc50b6745'),       # 2.0.1
+                          ('avsdf-base.js', '209638822c9ce644aae2c22b779cec446f0bc5e3114ad7ececc126a76b4372f9'),       # 1.0.0
+                          ('cose-base.js', '7cae9509bd36235a63a85e71c8d9fa2cd0bc1d0c1ecc5b5a737976f39d040ddf'),        # 2.2.0
+                          ('cytoscape-cise.js', '4d29ba35704e548e733225c6326ec464bc2778c6561e0685c8d4ce3e18095f6f')):  # 2.0.1
+            self.assertEqual(hashlib.sha256(pathlib.Path(self.path('site'), name).read_bytes()).hexdigest(), sha, name)
+        notices = pathlib.Path(self.path('site'), 'cytoscape-cise-licences.txt').read_text(encoding='utf-8')
+        self.assertEqual(notices.count('Permission is hereby granted, free of charge'), 4)
 
     def test_the_network_draws_the_relations_between_the_resources_of_the_figure(self):
         # run in a browser: the Network view draws each relation whose two resources the figure draws
@@ -271,6 +284,47 @@ class SiteTest(TempDir):
         self.assertLess(*row)   # grouped by infrastructure, the toxicology resource lies left of the regulatory one
         self.assertTrue(all(a[1:] != b[1:] for a, b in zip(before, dragged)), (before, dragged))   # both moved
         self.assertEqual((after, selected), (before, None))                                       # and are back; no click
+
+    def test_the_circle_views_are_the_same_at_every_visit(self):
+        # run in a browser: Circles by origin and Circles by resource type, laid out by CiSE, place every resource the
+        # same at a second visit, whichever was chosen first, without an error, and say so
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest('needs the figures group and Google Chrome: uv sync --all-groups')
+        doc = fixture()
+        by = {r['key']: r for r in doc['hasPart']}
+        by['tool'].update(decision='include', date='2000')
+        by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}]
+        by['ctd']['qualifiedRelation'] = [{'relation': '#tool', 'hadRole': 'implements', 'evidence': 'curator'}]
+        pairs = {tuple(sorted((i, j))) for i in range(24) for j in ((i * 5 + 1) % 24, (i * 7 + 3) % 24) if j != i}
+        for i in range(24):   # 24 more, generic and life-science standards and databases, each related to some others
+            doc['hasPart'].append({'key': f'r{i:02}', 'name': f'Resource {i}', 'decision': 'include', 'date': str(2001 + i % 20),
+                                   'origin': ('Life Sciences', 'Generic')[i % 2],
+                                   'fairsharingType': ('Standard: model/format', 'Database: repository')[i % 3 // 2],
+                                   'qualifiedRelation': [{'relation': f'#r{b:02}', 'hadRole': 'related_to', 'evidence': 'curator'}
+                                                         for a, b in sorted(pairs) if a == i] +
+                                   ([{'relation': '#ctd', 'hadRole': 'related_to', 'evidence': 'curator'}] if i < 10 else [])})
+        self.build(doc)
+        address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#relations'
+        places = "g => Object.entries(where(g, false).at).map(([k, p]) => [k, Math.round(p.x), Math.round(p.y)]).sort()"
+        got, errors = [], []
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel='chrome')
+            for first, then in (('circles', 'types'), ('types', 'circles')):
+                page = browser.new_page(offline=True, viewport={'width': 1200, 'height': 900})
+                page.on('pageerror', lambda e: errors.append(str(e)))
+                page.goto(address)
+                page.wait_for_function('cy && cy.nodes().length')
+                got.append({g: page.evaluate(places, g) for g in (first, then)})
+                page.select_option('#t-group', 'circles')
+                page.wait_for_timeout(1200)
+                note = page.evaluate("$('net-how').textContent")
+            browser.close()
+        self.assertEqual(errors, [])
+        self.assertEqual(got[0], got[1])
+        self.assertEqual([k for k, *_ in got[0]['circles']], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(24)] + ['tool'])
+        self.assertTrue(note.startswith('The CiSE (Circular Spring Embedder) layout draws the resources of each origin'))
 
     def test_public_build_holds_included_resources_only(self):
         doc = fixture()
