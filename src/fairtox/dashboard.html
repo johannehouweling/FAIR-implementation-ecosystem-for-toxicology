@@ -114,7 +114,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #fig .lane-choice:focus-visible text { stroke: var(--ink-2); stroke-width: .5px; }
 #fig .lane-choice:focus-visible .lane-bar { stroke-width: 12px; }
 #fig .lane-choice.dim text { fill: var(--ink-2); }
-#fig .lane-choice[data-kind=type]:hover text, #fig .lane-choice[data-kind=type].active text, #fig .lane-choice[data-kind=type].active > :not(text, .hit) { fill: var(--ink); }
+#fig .lane-choice:is([data-kind=type], [data-kind=status]):hover text, #fig .lane-choice:is([data-kind=type], [data-kind=status]).active text, #fig .lane-choice[data-kind=type].active > :not(text, .hit) { fill: var(--ink); }
 #fig .lane-choice[data-kind=type].dim > :not(text, .hit) { opacity: .3; }
 #fig .lane-bar.dim { opacity: .16; }
 #fig .boundary { cursor: pointer; }
@@ -700,11 +700,11 @@ const pairOk = l => state.pair.has([l.src, l.dst].filter(k => byKey[k] && GENERI
 const between = (ok, any = false) => LINKS.filter(l => [l.src, l.dst].every(k => byKey[k] && ok(byKey[k])) && (any || relOk(l.label) && pairOk(l)));
 // Lineage only ticks the relation types by which a resource builds on an earlier one, and only those
 const LINEAGE = new Set(RELS.filter(r => META.relations[r].lineage));
-// chosen: in a chosen lane or origin, when one is chosen, and of a chosen type, when one is chosen in the key
+// chosen: in a chosen lane or origin, when one is chosen, and of a chosen type and status, when one is chosen in the key
 const selectedBy = (n, choices) => {
-  const types = [...choices].filter(c => c.startsWith('type:')).length;
-  return choices.size > 0 && (types === choices.size || choices.has(`lane:${laneOf(n)}`) || choices.has(`origin:${origin(laneOf(n))}`)) &&
-    (!types || choices.has(`type:${kind(n)}`));
+  const of = k => [...choices].filter(c => c.startsWith(k + ':')).length, types = of('type'), status = of('status');
+  return choices.size > 0 && (types + status === choices.size || choices.has(`lane:${laneOf(n)}`) || choices.has(`origin:${origin(laneOf(n))}`)) &&
+    (!types || choices.has(`type:${kind(n)}`)) && (!status || choices.has(`status:${n.maintained}`));
 };
 let laneReveal = [];
 function clearLaneReveal() {
@@ -1027,7 +1027,8 @@ function figure(G, svg) {
     s.setAttribute('fill', C.ink2); s.setAttribute('stroke', C.bg); s.setAttribute('stroke-width', G.RING_W);
   }, name, laneChoice('type', k, svg));
   lx += step;
-  item(textWidth('†', G.SMALL), (x, y) => text(x, y + mid, G.SMALL, '†', {fill: C.ink2}), 'No longer maintained');
+  // the status in the key is chosen as a type is: it highlights the resources that are no longer maintained
+  item(textWidth('†', G.SMALL), (x, y, p) => text(x, y + mid, G.SMALL, '†', {fill: C.ink2}, p), 'No longer maintained', laneChoice('status', 'discontinued', svg));
   if (fipOn) item(28 * u, (x, y) => el('path', {d: `M${x} ${y}H${x + 28 * u}`, ...dots}, svg), 'Declared in a FIP');
   return finish(Math.ceil(ly + G.SMALL * .5 + 10 * u));
 }
@@ -1095,7 +1096,7 @@ function paint(animateNetwork = networkOn()) {
     : state.pick ? inPick(byKey[k], state.pick) : !sel || near.has(k));
   fig.dataset.selectedLaneNodes = [...fig.querySelectorAll('.node')].filter(g => lit(g.dataset.key)).length;
   // a choice dims the other choices of its kind: the lanes and origins, or the types in the key
-  const types = [...state.selectedLanes].filter(c => c.startsWith('type:')), places = [...state.selectedLanes].filter(c => !types.includes(c));
+  const types = [...state.selectedLanes].filter(c => c.startsWith('type:')), places = [...state.selectedLanes].filter(c => /^(lane|origin):/.test(c));
   document.querySelectorAll('#how-net .net-type').forEach(button => {
     const active = state.selectedLanes.has(`type:${button.dataset.shape}`);
     button.setAttribute('aria-pressed', String(active));
@@ -1109,7 +1110,7 @@ function paint(animateNetwork = networkOn()) {
   fig.querySelectorAll('.lane-choice').forEach(g => {
     const active = state.selectedLanes.has(`${g.dataset.kind}:${g.dataset.name}`);
     g.classList.toggle('active', active);
-    g.classList.toggle('dim', (g.dataset.kind === 'type' ? types : places).length > 0 && !active);
+    g.classList.toggle('dim', ({type: types, status: []}[g.dataset.kind] || places).length > 0 && !active);
     g.setAttribute('aria-checked', String(active));
   });
   fig.querySelectorAll('.lane-bar').forEach(g => {
