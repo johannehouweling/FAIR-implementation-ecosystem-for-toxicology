@@ -286,8 +286,9 @@ class SiteTest(TempDir):
         self.assertEqual((after, selected), (before, None))                                       # and are back; no click
 
     def test_the_circle_views_are_the_same_at_every_visit(self):
-        # run in a browser: Circles by origin and Circles by resource type, laid out by CiSE, place every resource the
-        # same at a second visit, whichever was chosen first, without an error, and say so
+        # run in a browser: Circles by origin and Circles by resource type, laid out by CiSE, place the resources shown
+        # the same at a second visit, whichever was chosen first, lay them out again when a filter shows more, without
+        # an error, and say so
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -307,24 +308,33 @@ class SiteTest(TempDir):
                                    ([{'relation': '#ctd', 'hadRole': 'related_to', 'evidence': 'curator'}] if i < 10 else [])})
         self.build(doc)
         address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#relations'
-        places = "g => Object.entries(where(g, false).at).map(([k, p]) => [k, Math.round(p.x), Math.round(p.y)]).sort()"
+        homes = "() => cy.nodes(':visible').map(n => [n.id(), Math.round(n.scratch('_home').x), Math.round(n.scratch('_home').y)]).sort()"
         got, errors = [], []
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')
-            for first, then in (('circles', 'types'), ('types', 'circles')):
+            for order in (('circles', 'types'), ('types', 'circles')):
                 page = browser.new_page(offline=True, viewport={'width': 1200, 'height': 900})
                 page.on('pageerror', lambda e: errors.append(str(e)))
                 page.goto(address)
                 page.wait_for_function('cy && cy.nodes().length')
-                got.append({g: page.evaluate(places, g) for g in (first, then)})
-                page.select_option('#t-group', 'circles')
-                page.wait_for_timeout(1200)
+                seen = {}
+                for g in order:
+                    page.evaluate('() => { state.pair = new Set([0, 1]); render(); }')   # no relation between two generic
+                    page.select_option('#t-group', g)                                     # or life-science resources
+                    seen[g] = page.evaluate(homes)
+                    # the relations between two generic or life-science resources too, which the view leaves out on opening
+                    page.evaluate('() => { state.pair = new Set([0, 1, 2]); render(); }')
+                    seen[g + ', every relation'] = page.evaluate(homes)
+                got.append(seen)
                 note = page.evaluate("$('net-how').textContent")
             browser.close()
         self.assertEqual(errors, [])
         self.assertEqual(got[0], got[1])
-        self.assertEqual([k for k, *_ in got[0]['circles']], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(24)] + ['tool'])
-        self.assertTrue(note.startswith('The CiSE (Circular Spring Embedder) layout draws the resources of each origin'))
+        opening, every = got[0]['circles'], got[0]['circles, every relation']
+        self.assertEqual([k for k, *_ in opening], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(10)] + ['tool'])
+        self.assertEqual([k for k, *_ in every], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(24)] + ['tool'])
+        self.assertNotEqual(opening, [x for x in every if x[0] in {k for k, *_ in opening}])   # laid out again
+        self.assertTrue(note.startswith('The CiSE (Circular Spring Embedder) layout draws the shown resources of each origin'))
 
     def test_public_build_holds_included_resources_only(self):
         doc = fixture()

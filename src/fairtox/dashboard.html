@@ -1538,7 +1538,9 @@ function pick(s, focus = true) {
 // and a line with a spring of TIE ties each resource to its own. In circles, the CiSE layout (cytoscape-cise.js,
 // published next to this page with the files it needs) puts the resources of each origin or resource type on a circle
 // of their own and places the circles by their relations. Ungrouped or in circles, the network is turned to lie along
-// the width. So it is the same at every visit and on every screen; a filter hides dots and lines and moves none. Names and lines keep their size on screen at any
+// the width. So it is the same at every visit and on every screen; a filter hides dots and lines and moves none,
+// except in circles, where the resources it leaves are laid out again by the same rule and the dots glide to their new
+// places. Names and lines keep their size on screen at any
 // zoom (px) and dots grow with its square root (dot), so that zooming in parts them. Which dots are named is told with
 // naming, below. The view shows the whole network, or moves to the selected
 // resource and its neighbours, at a zoom of FOCUS at most. A dot can be dragged: the dots it has a relation with come along by PULL
@@ -1548,7 +1550,7 @@ const net = $('net'), networkOn = () => $('v-network').checked;
 const N = {W: 1200, H: 600, PAD: 24, TOP: 15, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500, SEP: 6};
 const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') * e.data('weight') / Math.sqrt(e.cy().zoom());
 const dotSize = count => 8 * Math.sqrt(count || .5);   // a dot's area grows with its number of relations
-let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, groupShown = '', where = null;
+let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, shownLayout = null, where = null;
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const fadeTime = () => lessMotion.matches ? 0 : 600;
 lessMotion.addEventListener('change', () => {
@@ -1619,26 +1621,26 @@ function fit(animate = false) {
     cy.animate(view, {duration: fadeTime(), easing: 'ease-in-out-cubic', complete: () => { focusing = false; }});
   } else cy.viewport(view);
 }
-// the declarations or the grouping were switched: the dots move to their places in that layout and the view
-// with them, in step; switched on, the declarations and the resources only they bring fade in once the dots are
-// there; with the system setting for less motion at once
-function glide(group, decl, animate = true) {
-  const lit = decl && !declShown, to = where(group, decl).at;
+// the declarations or the grouping were switched, or in circles a filter: the dots move to their places in that
+// layout (to) and the view with them, in step; switched on, the declarations and the resources only they bring fade
+// in once the dots are there; with the system setting for less motion at once. The names go by the new places.
+function glide(to, decl, animate = true) {
+  const lit = decl && !declShown;
   declShown = decl;
-  groupShown = group;
+  shownLayout = to;
   cy.stop();
   cy.elements().stop(true);   // a click while the dots move: they go on from where they are
   const from = cy.nodes().map(n => ({...n.position()})), z = cy.zoom(), p = {...cy.pan()};
-  cy.nodes().forEach(n => n.scratch('_home', {...to[n.id()]}));
+  cy.nodes().forEach(n => n.scratch('_home', {...to.at[n.id()]}));
   fit();   // the dots in their places, and the view of them
-  if (!animate || lessMotion.matches) return;
+  if (!animate || lessMotion.matches) return naming();
   const view = {zoom: cy.zoom(), pan: {...cy.pan()}}, step = {duration: N.GLIDE, easing: 'ease-in-out-cubic'};
   const lines = lit ? cy.edges('.decl').not('.off') : cy.collection(), brought = $('t-lone').checked ? cy.collection() : lines.connectedNodes('[?lone]'), later = lines.union(brought);
   cy.nodes().forEach((n, i) => brought.has(n) || n.position(from[i]));
   cy.viewport({zoom: z, pan: p});
   later.style('opacity', 0);
   cy.nodes().not(brought).forEach(n => n.animate({position: n.scratch('_home')}, step));
-  cy.animate(view, step);
+  cy.animate(view, {...step, complete: () => naming()});
   setTimeout(() => later.animate({style: {opacity: 1}}, {duration: N.GLIDE / 2, complete: () => later.removeStyle('opacity')}), N.GLIDE);
 }
 // A dot's size counts the relations drawn: a filter grows or shrinks it, where it stands, over the fade time. The
@@ -1709,13 +1711,16 @@ function network(restoring = false) {
     });
     // A layout, grouped or not and with or without the declarations as lines, by the rules above. It is worked out on
     // a copy off screen: the window, the zoom and what is shown leave it alone, and the library does not fit it to a
-    // box, which would stretch it. Each one is made when it is first asked for.
-    const place = (group, decl, ref) => {
-      if (!keys.length) return {at: {}, big: new Set()};
-      const spot = {}, copy = cytoscape({headless: true, styleEnabled: true, layout: {name: 'preset'},
+    // box, which would stretch it. Each one is made when it is first asked for. In circles, a layout of the resources
+    // that are shown (shown: their keys, their lines and the sizes of their dots) follows the layout of all (ref), in
+    // which the others keep their places.
+    const place = (group, decl, ref, shown) => {
+      if (!keys.length || shown && !shown.keys.size) return {at: {...ref?.at}, big: new Set()};
+      const spot = {...ref?.at}, copy = cytoscape({headless: true, styleEnabled: true, layout: {name: 'preset'},
         style: [{selector: 'node', style: {width: 'data(size)', height: 'data(size)'}}],
-        elements: [...keys.map((k, i) => ({position: start(i), data: {id: k, many: many[k] || 0, size: across(k), rank: i}})),
-          ...[...all, ...(decl ? decls : [])].map(l => ({data: {source: l.src, target: l.dst}}))]});
+        elements: [...keys.flatMap((k, i) => shown && !shown.keys.has(k) ? []
+            : [{position: start(i), data: {id: k, many: many[k] || 0, size: shown ? shown.size(k) : across(k), rank: i}}]),
+          ...(shown ? shown.lines : [...all, ...(decl ? decls : [])]).map(l => ({data: {source: l.src, target: l.dst}}))]});
       const comps = copy.elements().components().sort((a, b) => b.length - a.length), large = comps[0], ids = large.nodes().map(n => n.id());
       const small = comps.slice(1).filter(c => c.nodes().length > 1).sort((a, b) => b.nodes().length - a.nodes().length);
       const alone = copy.nodes().filter(n => n.connectedEdges().empty()).sort((a, b) => a.data('rank') - b.data('rank'));
@@ -1779,16 +1784,17 @@ function network(restoring = false) {
       return {at: spot, big: new Set(ids)};
     };
     const places = {};
-    where = (group, decl) => {
+    where = (group, decl, shown) => {
       decl &&= decls.length > 0;   // without declarations the two layouts are one
-      return places[group + decl] ??= place(group, decl, decl ? where(group, false) : null);   // with them, it follows the one without
+      const whole = places[group + decl] ??= place(group, decl, decl ? where(group, false) : null);   // with them, it follows the one without
+      return !shown ? whole : places[[group, decl, ...shown.keys, ...shown.lines.map(l => `${l.src}>${l.dst}`)].join(' ')] ??= place(group, decl, whole, shown);
     };
     // a dot that is caught takes the dots around it along from where they are, also while they still swing, as far as
     // the filters show them; with the system setting for less motion all are back at once
     let was;
     declShown = $('t-fip').checked;
-    groupShown = $('t-group').value;
-    const first = where(groupShown, declShown).at;
+    shownLayout = where($('t-group').value, declShown);
+    const first = shownLayout.at;
     cy.nodes().forEach(n => { n.position(first[n.id()]); n.scratch('_home', {...first[n.id()]}); });
     cy.on('grab', 'node', ev => { hideTip(); cy.nodes().stop(); was = {...ev.target.position()}; });
     cy.on('drag', 'node', ev => {
@@ -1839,15 +1845,18 @@ function network(restoring = false) {
   paint(!restoring);
   notes();
   // choosing the view or a filter shows the whole network again, or the selected resource; a switch of the
-  // declarations or of the grouping glides to its layout
-  const group = $('t-group').value;
+  // declarations or of the grouping glides to its layout, and so does a filter in circles, where the resources shown
+  // are laid out again
+  const group = $('t-group').value, inCircles = group === 'circles' || group === 'types';
   $('net-how').textContent = {
     '': 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.',
     origin: 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together, while grouping by origin also pulls resources towards their origin\'s place, left to right in the order of the colour key.',
-    circles: 'The CiSE (Circular Spring Embedder) layout draws the resources of each origin on a circle, in an order that reduces crossing lines, and draws connected circles closer together.',
-    types: 'The CiSE (Circular Spring Embedder) layout draws the resources of each resource type on a circle, in an order that reduces crossing lines, and draws connected circles closer together.',
+    circles: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each origin on a circle, in an order that reduces crossing lines, and draws connected circles closer together.',
+    types: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each resource type on a circle, in an order that reduces crossing lines, and draws connected circles closer together.',
   }[group];
-  if (declOn !== declShown || group !== groupShown) glide(group, declOn, !restoring); else fit();
+  const to = where(group, declOn, inCircles ? {keys: new Set(cy.nodes().not('.off').map(n => n.id())), lines: [...lines, ...declared],
+    size: k => dotSize(drawnBy[k])} : null);
+  if (to !== shownLayout) glide(to, declOn, !restoring); else fit();
   window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
 for (const e of document.querySelectorAll('#how-net .dot')) e.style.background = HUE[e.dataset.o];
