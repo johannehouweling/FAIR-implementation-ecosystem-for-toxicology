@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.2](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.1...v1.7.2) (2026-12-17)
+
+
+### Dashboard and code
+
+* **site:** name fewer dots in the Relations view, without overlaps ([b7ef4d5](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/b7ef4d5dc531fa39d14241a6471dcdbcee29283d))
+* **site:** the Relations view opens grouped by origin ([7642faa](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/7642faaaf5a6bf3e1706e00e0e34a0d6eac24a61))
+
 ## [1.7.1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.0...v1.7.1) (2026-12-15)
 
 
