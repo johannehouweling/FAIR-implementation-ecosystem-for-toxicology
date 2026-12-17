@@ -356,7 +356,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <label><input class="sr" type="radio" name="view" value="about" id="v-about"> About</label>
   </fieldset>
   <div class="local" role="group" aria-label="View options">
-    <select id="t-group" aria-label="Group the network by" data-tooltip="Arranges the resources by their relations alone, near a place for each origin, or on a circle for each origin or resource type"><option value="">Ungrouped</option><option value="origin" selected>By origin</option><option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>
+    <select id="t-group" aria-label="Group the network by" data-tooltip="Arranges the resources by their relations alone, near a place for each origin, or on circles: for each origin, resource type or FIP"><option value="">Ungrouped</option><option value="origin" selected>By origin</option><option value="circles">Circles by origin</option><option value="types">Circles by resource type</option><option value="fips">Circles by FIP</option></select>
     <label class="chip"><input type="checkbox" id="t-links" checked> Show relations</label>
     <label class="chip"><input type="checkbox" id="t-lineage"> Lineage only</label>
     <label class="chip"><input type="checkbox" id="t-fip"> FIP declarations</label>
@@ -1553,6 +1553,8 @@ const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') * e.data('weig
 // resource has (most), as the library's mapData maps a value; without one it is smaller still
 let most = 1;
 const dotSize = count => count ? N.DOT[0] + (N.DOT[1] - N.DOT[0]) * (Math.min(count, most) - 1) / Math.max(1, most - 1) : .7 * N.DOT[0];
+// the circle views
+const CIRCLE_VIEWS = ['circles', 'types', 'fips'];
 let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, shownLayout = null, where = null;
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const fadeTime = () => lessMotion.matches ? 0 : 600;
@@ -1713,6 +1715,16 @@ function network(restoring = false) {
         {selector: '.off', style: {display: 'none'}},
       ],
     });
+    // the circle of a resource in each circle view, by name: its origin; its resource type; or the FIP that declares it,
+    // with that FIP, where one does, and none, so that it stands free, where two do
+    const declaredBy = {};
+    for (const d of decls) (declaredBy[d.dst] ??= new Set()).add(d.src);
+    for (const f of fips) declaredBy[f] = new Set([f]);
+    const circleOf = {
+      circles: k => origin(byKey[k].lane),
+      types: k => kind(byKey[k]),
+      fips: k => !declaredBy[k] ? origin(byKey[k].lane) : declaredBy[k].size === 1 ? `FIP ${[...declaredBy[k]][0]}` : null,
+    };
     // A layout, grouped or not and with or without the declarations as lines, by the rules above. It is worked out on
     // a copy off screen: the window, the zoom and what is shown leave it alone, and the library does not fit it to a
     // box, which would stretch it. Each one is made when it is first asked for. In circles, a layout of the resources
@@ -1733,12 +1745,14 @@ function network(restoring = false) {
       const mine = k => origin(byKey[k].lane), groups = group === 'origin' ? Object.keys(HUE).filter(g => ids.some(k => mine(k) === g)) : [];
       const extra = copy.add([...groups.map((g, i) => ({locked: true, position: {x: (i - (groups.length - 1) / 2) * N.FOCI, y: 0}, data: {id: `group ${g}`, many: 0, size: 1}})),
         ...(groups.length ? ids.map(k => ({data: {source: k, target: `group ${mine(k)}`, tie: 1}})) : [])]);
-      // in circles, the CiSE layout with the origins or the resource types as its clusters, SEP units between two dots on
-      // a circle; its random numbers start alike at every run, so that the picture is the same at every visit
-      const circle = {circles: k => Object.keys(HUE).indexOf(mine(k)), types: k => Object.keys(NETWORK_SHAPE).indexOf(kind(byKey[k]))}[group];
-      if (circle) {
+      // in circles, the CiSE layout with a cluster for each circle, numbered in the order of the resources, SEP units
+      // between two dots on a circle; its random numbers start alike at every run, so that the picture is the same at
+      // every visit
+      const named = circleOf[group], number = new Map();
+      if (named) {
         layoutBase.RandomSeed.seed = 1;
-        large.layout({name: 'cise', clusters: n => circle(n.id()) + 1, animate: false, fit: false, nodeSeparation: N.SEP}).run();
+        large.layout({name: 'cise', clusters: n => { const c = named(n.id()); return c === null ? null : number.get(c) ?? number.set(c, number.size + 1).get(c); },
+          animate: false, fit: false, nodeSeparation: N.SEP}).run();
       } else large.union(extra).layout({name: 'cose', animate: false, randomize: false, fit: false, nodeRepulsion: n => 15000 * Math.max(1, n.data('many')), nodeOverlap: 20,
         idealEdgeLength: () => 60, edgeElasticity: e => e.data('tie') ? N.TIE : 100 * (2 + Math.min(e.source().data('many'), e.target().data('many')) ** 2), gravity: 25, componentSpacing: 60}).run();
       const ps = large.nodes().map(n => ({...n.position()}));
@@ -1790,8 +1804,9 @@ function network(restoring = false) {
     const places = {};
     where = (group, decl, shown) => {
       decl &&= decls.length > 0;   // without declarations the two layouts are one
-      const whole = places[group + decl] ??= place(group, decl, decl ? where(group, false) : null);   // with them, it follows the one without
-      return !shown ? whole : places[[group, decl, ...shown.keys, ...shown.lines.map(l => `${l.src}>${l.dst}`)].join(' ')] ??= place(group, decl, whole, shown);
+      // in circles, the resources shown, turned towards the layout of all without the declarations
+      if (shown) return places[[group, decl, ...shown.keys, ...shown.lines.map(l => `${l.src}>${l.dst}`)].join(' ')] ??= place(group, decl, where(group, false), shown);
+      return places[group + decl] ??= place(group, decl, decl ? where(group, false) : null);   // with them, it follows the one without
     };
     // a dot that is caught takes the dots around it along from where they are, also while they still swing, as far as
     // the filters show them; with the system setting for less motion all are back at once
@@ -1851,12 +1866,13 @@ function network(restoring = false) {
   // choosing the view or a filter shows the whole network again, or the selected resource; a switch of the
   // declarations or of the grouping glides to its layout, and so does a filter in circles, where the resources shown
   // are laid out again
-  const group = $('t-group').value, inCircles = group === 'circles' || group === 'types';
+  const group = $('t-group').value, inCircles = CIRCLE_VIEWS.includes(group);
   $('net-how').textContent = {
     '': 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.',
     origin: 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together, while grouping by origin also pulls resources towards their origin\'s place, left to right in the order of the colour key.',
     circles: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each origin on a circle, in an order that reduces crossing lines, and draws connected circles closer together.',
     types: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each resource type on a circle, in an order that reduces crossing lines, and draws connected circles closer together.',
+    fips: 'The CiSE (Circular Spring Embedder) layout draws each FIP with the shown resources that it alone declares on a circle, a resource that both declare between them, and the other resources on a circle for each origin, and draws connected circles closer together.',
   }[group];
   const to = where(group, declOn, inCircles ? {keys: new Set(cy.nodes().not('.off').map(n => n.id())), lines: [...lines, ...declared],
     size: k => dotSize(drawnBy[k])} : null);
@@ -2150,7 +2166,9 @@ lessMotion.addEventListener('change', resetSeasonTree);
 resetSeasonTree();
 
 $('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
-['t-fip', 't-group'].forEach(id => $(id).addEventListener('change', render));
+$('t-fip').addEventListener('change', render);
+// the circles of the FIPs are drawn with their declarations: choosing them switches the declarations on
+$('t-group').addEventListener('change', () => { if ($('t-group').value === 'fips') $('t-fip').checked = fipIn[fipView] = true; render(); });
 $('t-lineage').addEventListener('change', () => {
   state.rel.clear();
   ($('t-lineage').checked ? LINEAGE : RELS).forEach(r => state.rel.add(r));

@@ -45,7 +45,8 @@ class SiteTest(TempDir):
                      'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
                      'value="relations"', '> Relations</label>', '> Show relations</label>', '<div id="net" ',
                      '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="origin" selected>',
-                     '<option value="circles">Circles by origin</option><option value="types">Circles by resource type</option>',
+                     '<option value="circles">Circles by origin</option><option value="types">Circles by resource type</option>'
+                     '<option value="fips">Circles by FIP</option>',
                      # the CiSE layout after the files it builds on
                      '<script src="cytoscape.min.js" defer></script>\n<script src="layout-base.js" defer></script>\n'
                      '<script src="avsdf-base.js" defer></script>\n<script src="cose-base.js" defer></script>\n'
@@ -286,7 +287,7 @@ class SiteTest(TempDir):
         self.assertEqual((after, selected), (before, None))                                       # and are back; no click
 
     def test_the_circle_views_are_the_same_at_every_visit(self):
-        # run in a browser: Circles by origin and Circles by resource type, laid out by CiSE, place the resources shown
+        # run in a browser: the circle views, laid out by CiSE, place the resources shown
         # the same at a second visit, whichever was chosen first, lay them out again when a filter shows more, without
         # an error, and say so
         try:
@@ -312,7 +313,7 @@ class SiteTest(TempDir):
         got, errors = [], []
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')
-            for order in (('circles', 'types'), ('types', 'circles')):
+            for order in (('circles', 'types', 'fips'), ('fips', 'types', 'circles')):
                 page = browser.new_page(offline=True, viewport={'width': 1200, 'height': 900})
                 page.on('pageerror', lambda e: errors.append(str(e)))
                 page.goto(address)
