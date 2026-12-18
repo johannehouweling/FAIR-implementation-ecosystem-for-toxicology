@@ -349,12 +349,12 @@ class SiteTest(TempDir):
         # run in a browser: the address #nanotoxicology chooses that field above the timeline; its resource is lit and
         # named, and the table under the timeline names it. A click on a second field adds it, to the address and as a
         # column of its own, which the address opens again; a click on the first leaves it; Escape returns to the whole
-        # timeline. The fields hold in the Relations view, which lights their resources, and in the FER typology, which
-        # counts theirs alone; a type chosen in the key narrows the timeline and the table within them. The buttons and the
-        # Subdomains list are one choice; the subdomains the figure leaves out have no button, but the list and the address
-        # choose them. A field leaves out the
-        # relations between two generic or life science resources until no field is chosen. A selected resource lights itself
-        # and its neighbours, its relations drawn in full, and the overview keeps every name
+        # timeline. The fields hold in the Relations view, which
+        # lights their resources, and in the FER typology, which counts theirs alone; a type chosen in the key narrows
+        # the timeline and the table within them. The buttons and the Subdomains list are one choice; the subdomains the
+        # figure leaves out have no button, but the list and the address choose them. A field leaves out the relations
+        # between two generic or life science resources until no field is chosen. A selected resource lights itself and
+        # its neighbours, its relations drawn in full, the others leave no trace, and the overview keeps every name
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -404,7 +404,8 @@ class SiteTest(TempDir):
             pairs.append(page.evaluate('[...state.pair].sort()'))
             after, hidden = page.evaluate(keys % ''), page.locator('#field-uses').is_hidden()
             page.evaluate("select('ctd')")
-            selected = [page.evaluate(keys % s) for s in ('.dim', '.named')] + [page.evaluate("document.querySelectorAll('#fig g.edge.full').length")]
+            selected = [page.evaluate(keys % s) for s in ('.dim', '.named')] + [page.evaluate("document.querySelectorAll('#fig g.edge.full').length"),
+                                                                             page.evaluate("[...document.querySelectorAll('#fig .edge')].filter(g => g.style.opacity === '0.05').length")]
             page.evaluate('closePanel()')
             page.click('#more-b')
             page.click('#f-sub > summary')
@@ -427,7 +428,7 @@ class SiteTest(TempDir):
         self.assertFalse(set(buttons) & set(model.OUTSIDE_MANUSCRIPT_SCOPE))
         self.assertEqual(shared, [['nanotoxicology', 'toxicogenomics'], ['Toxicogenomics'], ['exposome']])
         self.assertEqual(pairs, [[0, 1], [0, 1, 2], [0, 1, 2]])
-        self.assertEqual(selected, [['oecd_gd'], ['ctd', 'exo', 'oecd_gd'], 1])
+        self.assertEqual(selected, [['oecd_gd'], ['ctd', 'exo', 'oecd_gd'], 1, 0])
         self.assertEqual(across, [['ctd', 'exo'], ['ctd', 'exo'], True, [['ctd'], [[], ['ctd']]]])
 
     def test_public_build_holds_included_resources_only(self):
