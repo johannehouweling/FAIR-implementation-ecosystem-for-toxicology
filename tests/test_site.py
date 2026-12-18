@@ -44,7 +44,7 @@ class SiteTest(TempDir):
                      "$('lic').innerHTML = link(META.license.url, META.license.name);",
                      'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
                      'value="relations"', '> Relations</label>', '> Show relations</label>', '<div id="net" ',
-                     '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="origin" selected>',
+                     '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'id="field-question"', 'function uses(', 'markovClustering(', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="origin" selected>',
                      '<option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>',
                      # the CiSE layout after the files it builds on
                      '<script src="cytoscape.min.js" defer></script>\n<script src="layout-base.js" defer></script>\n'
@@ -343,7 +343,70 @@ class SiteTest(TempDir):
         self.assertEqual([k for k, *_ in opening], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(10)] + ['tool'])
         self.assertEqual([k for k, *_ in every], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(24)] + ['tool'])
         self.assertNotEqual(opening, [x for x in every if x[0] in {k for k, *_ in opening}])   # laid out again
-        self.assertTrue(note.startswith('The CiSE (Circular Spring Embedder) layout draws the shown resources of each origin'))
+        self.assertTrue(note.startswith('Each circle represents a resource origin (generic, life sciences, toxicology or regulatory)'))
+
+    def test_fields_light_what_they_use_side_by_side_and_escape_returns_to_the_whole_timeline(self):
+        # run in a browser: the address #nanotoxicology chooses that field above the timeline; its resource is lit and
+        # named, and the table under the timeline names it. A click on a second field adds it, to the address and as a
+        # column of its own, which the address opens again; a click on the first leaves it; Escape returns to the whole
+        # timeline. The fields hold in the Relations view, which lights their resources, and in the FER typology, which
+        # counts theirs alone; a type chosen in the key narrows the timeline and the table within them. The sub-domains the
+        # figure leaves out are not offered: their buttons are off, their address does nothing
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest('needs the figures group and Google Chrome: uv sync --all-groups')
+        doc = fixture()
+        by = {r['key']: r for r in doc['hasPart']}
+        by['exo']['subdomains'], by['ctd']['subdomains'] = ['nanotoxicology'], ['toxicogenomics']
+        self.build(doc)
+        keys = '[...document.querySelectorAll("#fig .node%s")].map(g => g.dataset.key).sort()'
+        seen = """() => ({chosen: [...document.querySelectorAll('#field-buttons [aria-pressed=true]')].map(b => b.textContent),
+          hash: location.hash, columns: [...document.querySelectorAll('#field-uses section')].map(s => [s.querySelector('h4').textContent,
+          [...new Set([...s.querySelectorAll('a[data-key]')].map(b => b.dataset.key))].sort()])})"""
+        got = []
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel='chrome')
+            page = browser.new_page(offline=True, viewport={'width': 1440, 'height': 900})
+            address = pathlib.Path(self.path('site'), 'index.html').as_uri()
+            page.goto(address + '#nanotoxicology')
+            page.wait_for_function('document.querySelector("#fig .node")')
+            drawn, lit, named = (page.evaluate(keys % s) for s in ('', ':not(.dim)', '.named'))
+            got.append(page.evaluate(seen))
+            page.click('#field-buttons [data-field="toxicogenomics"]')
+            got.append(page.evaluate(seen) | {'lit': page.evaluate(keys % ':not(.dim)')})
+            page.reload()
+            page.wait_for_function('document.querySelector("#fig .node")')
+            got.append(page.evaluate(seen))
+            page.click('#view label:has-text("Relations")')
+            page.wait_for_function('cy && cy.nodes(".lit").length')
+            across = [page.evaluate("cy.nodes('.lit').map(n => n.id()).sort()")]
+            page.click('#view label:has-text("FER typology")')
+            across += [page.evaluate('NODES.filter(counted).map(n => n.key).sort()'), page.locator('#field-question').is_visible()]
+            page.click('#view label:has-text("Timeline")')
+            database = '#fig .lane-choice[data-kind="type"][data-name="database"]'
+            page.click(database)
+            across.append([page.evaluate(keys % ':not(.dim)'), page.evaluate(
+                "[...document.querySelectorAll('#field-uses section')].map(s => [...s.querySelectorAll('a[data-key]')].map(a => a.dataset.key))")])
+            page.click(database)
+            page.click('#field-buttons [data-field="nanotoxicology"]')
+            got.append(page.evaluate(seen))
+            page.keyboard.press('Escape')
+            after, hidden = page.evaluate(keys % ''), page.locator('#field-uses').is_hidden()
+            page.goto(address + '#exposome')
+            page.wait_for_function('document.querySelector("#fig .node")')
+            off = page.evaluate("[...document.querySelectorAll('#field-buttons button:disabled')].map(b => b.textContent)")
+            unchosen = page.evaluate(seen)['chosen']
+            browser.close()
+        self.assertEqual((drawn, lit, named), (['ctd', 'exo', 'oecd_gd'], ['exo'], ['exo']))
+        both = {'chosen': ['Nanotoxicology', 'Toxicogenomics'], 'hash': '#nanotoxicology+toxicogenomics',
+                'columns': [['Nanotoxicology', ['exo']], ['Toxicogenomics', ['ctd']]]}
+        self.assertEqual(got, [{'chosen': ['Nanotoxicology'], 'hash': '#nanotoxicology', 'columns': [['Nanotoxicology', ['exo']]]},
+                               both | {'lit': ['ctd', 'exo']}, both,
+                               {'chosen': ['Toxicogenomics'], 'hash': '#toxicogenomics', 'columns': [['Toxicogenomics', ['ctd']]]}])
+        self.assertEqual((after, hidden), (['ctd', 'exo', 'oecd_gd'], True))
+        self.assertEqual((off, unchosen), (['Exposome', 'Eco-toxicology'], []))
+        self.assertEqual(across, [['ctd', 'exo'], ['ctd', 'exo'], True, [['ctd'], [[], ['ctd']]]])
 
     def test_public_build_holds_included_resources_only(self):
         doc = fixture()
@@ -446,7 +509,7 @@ class SiteTest(TempDir):
         data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))
         self.assertEqual(data['meta']['outOfScope'], list(model.OUTSIDE_MANUSCRIPT_SCOPE))
         self.assertLessEqual(set(model.OUTSIDE_MANUSCRIPT_SCOPE), set(model.SUBDOMAINS))   # a misspelt one would leave nothing out
-        self.assertIn('!n.subdomains.some(s => state.sub.has(s))', html)   # drawn when a visitor chooses their sub-domain
+        self.assertIn('!n.subdomains.some(s => state.sub.has(s) || state.fields.has(s))', html)   # drawn when a visitor chooses its sub-domain or field
 
     def test_build_follows_the_journal_figure_rules(self):
         # Scientific Data: white only, one sans-serif face, sentence-case labels, the 183 mm export, a data dictionary
