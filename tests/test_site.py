@@ -350,8 +350,9 @@ class SiteTest(TempDir):
         # named, and the table under the timeline names it. A click on a second field adds it, to the address and as a
         # column of its own, which the address opens again; a click on the first leaves it; Escape returns to the whole
         # timeline. The fields hold in the Relations view, which lights their resources, and in the FER typology, which
-        # counts theirs alone; a type chosen in the key narrows the timeline and the table within them. The subdomains the
-        # figure leaves out are not offered: their buttons are off, their address does nothing. A field leaves out the
+        # counts theirs alone; a type chosen in the key narrows the timeline and the table within them. The buttons and the
+        # Subdomains list are one choice; the subdomains the figure leaves out have no button, but the list and the address
+        # choose them. A field leaves out the
         # relations between two generic or life science resources until no field is chosen. A selected resource lights and
         # names itself and its neighbours, its relations drawn in full
         try:
@@ -378,6 +379,8 @@ class SiteTest(TempDir):
             got.append(page.evaluate(seen))
             page.click('#field-buttons [data-field="toxicogenomics"]')
             got.append(page.evaluate(seen) | {'lit': page.evaluate(keys % ':not(.dim)')})
+            ticked = "[...document.querySelectorAll('#f-sub input:checked')].map(i => i.parentNode.dataset.value)"
+            shared = [page.evaluate(ticked)]
             page.reload()
             page.wait_for_function('document.querySelector("#fig .node")')
             got.append(page.evaluate(seen))
@@ -403,10 +406,15 @@ class SiteTest(TempDir):
             page.evaluate("select('ctd')")
             selected = [page.evaluate(keys % s) for s in ('.dim', '.named')] + [page.evaluate("document.querySelectorAll('#fig g.edge.full').length")]
             page.evaluate('closePanel()')
-            page.goto(address + '#exposome')
+            page.click('#more-b')
+            page.click('#f-sub > summary')
+            page.click('#f-sub [data-value="toxicogenomics"] input')   # the list chooses as the button does
+            shared.append(page.evaluate(seen)['chosen'])
+            page.keyboard.press('Escape')
+            page.goto(address + '#exposome')   # no button, but the address and the list choose it
             page.wait_for_function('document.querySelector("#fig .node")')
-            off = page.evaluate("[...document.querySelectorAll('#field-buttons button:disabled')].map(b => b.textContent)")
-            unchosen = page.evaluate(seen)['chosen']
+            buttons = page.evaluate("[...document.querySelectorAll('#field-buttons button')].map(b => b.dataset.field)")
+            shared.append(page.evaluate(ticked))
             browser.close()
         self.assertEqual((drawn, lit, named), (['ctd', 'exo', 'oecd_gd'], ['exo'], ['exo']))
         both = {'chosen': ['Nanotoxicology', 'Toxicogenomics'], 'hash': '#nanotoxicology+toxicogenomics',
@@ -415,7 +423,9 @@ class SiteTest(TempDir):
                                both | {'lit': ['ctd', 'exo']}, both,
                                {'chosen': ['Toxicogenomics'], 'hash': '#toxicogenomics', 'columns': [['Toxicogenomics', ['ctd']]]}])
         self.assertEqual((after, hidden), (['ctd', 'exo', 'oecd_gd'], True))
-        self.assertEqual((off, unchosen), (['Exposome', 'Eco-toxicology'], []))
+        self.assertEqual(len(buttons), len(model.SUBDOMAINS) - len(model.OUTSIDE_MANUSCRIPT_SCOPE))
+        self.assertFalse(set(buttons) & set(model.OUTSIDE_MANUSCRIPT_SCOPE))
+        self.assertEqual(shared, [['nanotoxicology', 'toxicogenomics'], ['Toxicogenomics'], ['exposome']])
         self.assertEqual(pairs, [[0, 1], [0, 1, 2], [0, 1, 2]])
         self.assertEqual(selected, [['oecd_gd'], ['ctd', 'exo'], 1])
         self.assertEqual(across, [['ctd', 'exo'], ['ctd', 'exo'], True, [['ctd'], [[], ['ctd']]]])
@@ -521,7 +531,7 @@ class SiteTest(TempDir):
         data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))
         self.assertEqual(data['meta']['outOfScope'], list(model.OUTSIDE_MANUSCRIPT_SCOPE))
         self.assertLessEqual(set(model.OUTSIDE_MANUSCRIPT_SCOPE), set(model.SUBDOMAINS))   # a misspelt one would leave nothing out
-        self.assertIn('!n.subdomains.some(s => state.sub.has(s) || state.fields.has(s))', html)   # drawn when a visitor chooses its subdomain or field
+        self.assertIn('!n.subdomains.some(s => state.fields.has(s))', html)   # drawn when a visitor chooses its subdomain or field
 
     def test_build_follows_the_journal_figure_rules(self):
         # Scientific Data: white only, one sans-serif face, sentence-case labels, the 183 mm export, a data dictionary
