@@ -7,7 +7,7 @@ abstract: >-
   It combines the resources named in the
   ELIXIR Toxicology Community paper on ten years of the FAIR principles with the FAIRsharing Toxicology
   collection, records when each resource was first published, its FAIRsharing type, lifecycle phase,
-  sub-domains and relations, and includes the code to curate the dataset and build its dashboard.
+  subdomains and relations, and includes the code to curate the dataset and build its dashboard.
 authors:
   - given-names: Jente
     family-names: Houweling

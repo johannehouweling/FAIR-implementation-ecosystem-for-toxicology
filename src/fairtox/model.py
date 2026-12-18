@@ -154,8 +154,8 @@ SUBDOMAINS = {
     'AOP-based mechanistic knowledge': 'Integration and tools.',
     'computational and predictive toxicology': 'Integration and tools.',
 }
-# Sub-domains outside the scope of the manuscript (criteria, section 6); the others are in scope. A resource whose
-# sub-domains are all outside it is listed on the dashboard but not drawn. Empty the tuple to draw them again.
+# Subdomains outside the scope of the manuscript (criteria, section 6); the others are in scope. A resource whose
+# subdomains are all outside it is listed on the dashboard but not drawn. Empty the tuple to draw them again.
 OUTSIDE_MANUSCRIPT_SCOPE = ('exposome', 'eco-toxicology')
 DATE_BASIS = {
     'publication': 'Online publication of the paper that first describes the resource.',
@@ -275,7 +275,7 @@ SAME = {
 # Lists with values that have no outside concept, and so terms of ours, each list a concept scheme with this definition.
 TERM_SETS = {
     'phase': 'Data life-cycle phases that a toxicology resource acts on.',
-    'subdomains': 'Toxicology sub-domains that a resource serves, where no outside concept exists.',
+    'subdomains': 'Toxicology subdomains that a resource serves, where no outside concept exists.',
     'maintained': 'Maintenance statuses of a resource, where no outside concept exists.',
     'hadRole': "FAIRsharing's labels for relations between records, and uses, the dataset's own, read subject first.",
 }
@@ -433,7 +433,7 @@ def new_document(resources=()):
         'description': 'Standards, databases, policies and tools used in toxicology, each typed as a FAIR-Enabling '
                        'Resource or another FAIR Supporting Resource, curated '
                        'by the ELIXIR Toxicology Community together with the FAIRsharing Toxicology collection, with '
-                       'first publication dates, FAIRsharing types, lifecycle phases, sub-domains and relations.',
+                       'first publication dates, FAIRsharing types, lifecycle phases, subdomains and relations.',
         'version': __version__, 'dateModified': '', 'inLanguage': 'en', 'license': LICENSE,
         'creator': {'@list': [*AUTHORS, CREATOR]}, 'funding': FUNDING,
         'keywords': KEYWORDS, 'creditText': FAIRSHARING_CREDIT, 'isBasedOn': [COLLECTION_DOI],
@@ -539,7 +539,7 @@ def vocabulary(doc):
 # ---- derived values --------------------------------------------------------------------------------------------------
 
 def lane(r):
-    """Dashboard lane by phase (display only, never stored): generic and life-science resources have
+    """Dashboard lane by phase (display only, never stored): generic and life science resources have
     their own lanes; a toxicology resource sits in the lane of its phase."""
     if r.get('origin') == 'Generic':
         return 'Generic infrastructure'
@@ -550,7 +550,7 @@ def lane(r):
 
 def in_figure(r):
     """Whether the figure draws a resource, as the dashboard does: included, dated and in a lane, not a FAIR
-    Implementation Community, and not one whose sub-domains are all outside the manuscript's scope."""
+    Implementation Community, and not one whose subdomains are all outside the manuscript's scope."""
     sub = set(r.get('subdomains', []))
     return (r.get('decision') == 'include' and FIC not in r.get('fsrType', []) and bool(_year(r)) and bool(lane(r))
             and not (sub and sub <= set(OUTSIDE_MANUSCRIPT_SCOPE)))
@@ -798,7 +798,7 @@ def check(doc):
                 e(f'{k}: contact {c!r} must be an ORCID or ROR link')
         for s in r.get('subdomains', []):
             if s not in SUBDOMAINS:
-                e(f'{k}: sub-domain {s!r} is not an allowed value')
+                e(f'{k}: subdomain {s!r} is not an allowed value')
         span = r.get('span') or []
         for s in span:
             if s not in PHASES:

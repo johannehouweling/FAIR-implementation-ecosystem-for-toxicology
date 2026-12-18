@@ -58,7 +58,7 @@ class SiteTest(TempDir):
         by['tool'].update(decision='include', date='2000')
         doc['hasPart'].append({'key': 'schema', 'name': 'Schema', 'decision': 'include', 'date': '2001',
                                'origin': 'Life Sciences', 'fairsharingType': 'Standard: model/format'})
-        ctd = by['ctd']   # two phases, two sub-domains and two links, only one of them confirmed
+        ctd = by['ctd']   # two phases, two subdomains and two links, only one of them confirmed
         ctd['subdomains'] = ['nanotoxicology', 'toxicogenomics']
         ctd['fsrType'] = [model.FIP + 'Persistency-Policy']
         ctd['qualifiedRelation'] += [{'relation': '#tool', 'hadRole': 'extends', 'reviewedBy': 'AB'},
@@ -74,9 +74,9 @@ class SiteTest(TempDir):
                                                            [['Data integration', 'Regulatory assessment'], ['ctd']]])
         for s in ctd['subdomains']:
             self.assertEqual(a['subdomains'][s], [0, 1, 1, 1])
-        self.assertEqual(a['subdomains']['No sub-domain assigned'], [0, 0, 1, 1])
+        self.assertEqual(a['subdomains']['No subdomain assigned'], [0, 0, 1, 1])
         self.assertEqual(a['subdomains']['All resources'], [0, 1, 2, 2])
-        self.assertEqual(a['subdomains']['Multiple sub-domains'], [0, 1, 1, 1])
+        self.assertEqual(a['subdomains']['Multiple subdomains'], [0, 1, 1, 1])
         self.assertEqual(a['links'], {'Data generation': [0, 0, 0, 0], 'Data integration': [1, 1, 1, 1],
                                       'Regulatory assessment': [2, 1, 1, 1], 'All phases': [2, 1, 1, 1]})
         self.assertEqual(a['lifeLinks']['implements'], [1, 1, 1, 0])
@@ -299,7 +299,7 @@ class SiteTest(TempDir):
         by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}]
         by['ctd']['qualifiedRelation'] = [{'relation': '#tool', 'hadRole': 'implements', 'evidence': 'curator'}]
         pairs = {tuple(sorted((i, j))) for i in range(24) for j in ((i * 5 + 2) % 24, (i * 7 + 3) % 24) if j != i}
-        for i in range(24):   # 24 more, generic and life-science standards and databases, each related to some others
+        for i in range(24):   # 24 more, generic and life science standards and databases, each related to some others
             doc['hasPart'].append({'key': f'r{i:02}', 'name': f'Resource {i}', 'decision': 'include', 'date': str(2001 + i % 20),
                                    'origin': ('Life Sciences', 'Generic')[i % 2],
                                    'fairsharingType': ('Standard: model/format', 'Database: repository')[i % 3 // 2],
@@ -323,14 +323,14 @@ class SiteTest(TempDir):
                 seen = {}
                 for g in order:
                     page.evaluate('() => { state.pair = new Set([0, 1]); render(); }')   # no relation between two generic
-                    page.select_option('#t-group', g)                                     # or life-science resources
+                    page.select_option('#t-group', g)                                     # or life science resources
                     seen[g] = page.evaluate(homes)
-                    # the relations between two generic or life-science resources too, which the view leaves out on opening
+                    # the relations between two generic or life science resources too, which the view leaves out on opening
                     page.evaluate('() => { state.pair = new Set([0, 1, 2]); render(); }')
                     seen[g + ', every relation'] = page.evaluate(homes)
                     faint[g] = page.evaluate(within)
                 got.append(seen)
-                note = page.evaluate("$('net-how').textContent")
+                note = page.evaluate("$('net-how').parentElement.textContent")
                 page.select_option('#t-group', 'origin')
                 faint['origin'] = page.evaluate(within)
             browser.close()
@@ -343,14 +343,14 @@ class SiteTest(TempDir):
         self.assertEqual([k for k, *_ in opening], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(10)] + ['tool'])
         self.assertEqual([k for k, *_ in every], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(24)] + ['tool'])
         self.assertNotEqual(opening, [x for x in every if x[0] in {k for k, *_ in opening}])   # laid out again
-        self.assertTrue(note.startswith('Each circle represents a resource origin (generic, life sciences, toxicology or regulatory)'))
+        self.assertTrue(note.startswith('Each circle represents a resource origin (generic, life sciences, toxicology or regulatory), shape indicates resource type'))
 
     def test_fields_light_what_they_use_side_by_side_and_escape_returns_to_the_whole_timeline(self):
         # run in a browser: the address #nanotoxicology chooses that field above the timeline; its resource is lit and
         # named, and the table under the timeline names it. A click on a second field adds it, to the address and as a
         # column of its own, which the address opens again; a click on the first leaves it; Escape returns to the whole
         # timeline. The fields hold in the Relations view, which lights their resources, and in the FER typology, which
-        # counts theirs alone; a type chosen in the key narrows the timeline and the table within them. The sub-domains the
+        # counts theirs alone; a type chosen in the key narrows the timeline and the table within them. The subdomains the
         # figure leaves out are not offered: their buttons are off, their address does nothing
         try:
             from playwright.sync_api import sync_playwright
@@ -509,7 +509,7 @@ class SiteTest(TempDir):
         data = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))
         self.assertEqual(data['meta']['outOfScope'], list(model.OUTSIDE_MANUSCRIPT_SCOPE))
         self.assertLessEqual(set(model.OUTSIDE_MANUSCRIPT_SCOPE), set(model.SUBDOMAINS))   # a misspelt one would leave nothing out
-        self.assertIn('!n.subdomains.some(s => state.sub.has(s) || state.fields.has(s))', html)   # drawn when a visitor chooses its sub-domain or field
+        self.assertIn('!n.subdomains.some(s => state.sub.has(s) || state.fields.has(s))', html)   # drawn when a visitor chooses its subdomain or field
 
     def test_build_follows_the_journal_figure_rules(self):
         # Scientific Data: white only, one sans-serif face, sentence-case labels, the 183 mm export, a data dictionary
