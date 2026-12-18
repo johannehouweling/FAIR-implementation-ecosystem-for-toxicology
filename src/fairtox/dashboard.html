@@ -72,14 +72,14 @@ select:focus-visible, .drop:focus-visible { outline-offset: -1px; }
 summary.drop { display: block; line-height: 22px; list-style: none; }
 summary.drop::-webkit-details-marker { display: none; }
 .menu:has(:checked) > .drop { font-weight: 600; }
-/* as wide as its longest value, so that nothing moves when one is chosen; the long sub-domains get an ellipsis */
+/* as wide as its longest value, so that nothing moves when one is chosen; the long subdomains get an ellipsis */
 .menu > .drop { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #f-type > .drop { width: 120px; }
 #f-sub > .drop { width: 190px; }
 #f-src > .drop { width: 230px; }
 #f-rel > .drop { width: 150px; }
 #f-pair > .drop { width: 180px; }
-/* several types, sub-domains or sources at once: ticked in a list below the box, which closes on a click outside it or on Escape */
+/* several types, subdomains or sources at once: ticked in a list below the box, which closes on a click outside it or on Escape */
 .menu { position: relative; }
 .menu > div { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; display: grid; width: max-content; padding: 6px 12px;
   background: var(--bg); border: 1px solid var(--rule); border-radius: 3px; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); }
@@ -159,13 +159,11 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
    within limits, and lower than the screen, so that on a phone the page above and below it stays within reach of a finger */
 #net { width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; }
-/* the fields above the timeline, pressed while chosen; several can be chosen */
+/* the fields above the timeline, framed like the other buttons and filled while chosen; several can be chosen */
 .ask, .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
 .ask { margin: 12px 0 4px; }
 .ask h2 { font-size: 16px; font-weight: 600; margin: 0 6px 0 0; }
-.fields button { font: inherit; font-size: 14px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 16px; background: var(--bg); color: var(--ink); cursor: pointer; }
-.fields button:hover:enabled { border-color: var(--ink); }
-.fields button:disabled { color: var(--ink-2); border-color: var(--grid); cursor: default; }
+.fields button { box-sizing: border-box; height: 32px; font: inherit; font-size: 14px; padding: 4px 12px; border: 1px solid var(--ink); border-radius: 3px; background: var(--bg); color: var(--ink); cursor: pointer; }
 .fields button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .fields button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 /* what the chosen fields use, under the timeline: a column for each field and a row for each purpose, the rows lined up
@@ -181,7 +179,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .uses-grid .what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .uses a[data-key] { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 2px; }
 .uses a[data-key]:hover { text-decoration-color: var(--ink); }
-.uses .nw { white-space: nowrap; }
+.nw { white-space: nowrap; }   /* keeps a word, a dot or a bracket with what follows */
 @media (max-width: 820px) {
   .uses-grid, .uses-grid > * { display: block; }
   .uses-grid .row-names { display: none; }
@@ -392,14 +390,14 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   </div>
   <div id="more" class="more" role="group" aria-label="Filters">
     <!-- tooltips are titles: on hover only, so each label stands on its own -->
-    <fieldset class="group"><legend class="sr">Type, sub-domain, source, relation type and relations between</legend><details id="f-type" class="menu"><summary class="drop" data-tooltip="The kind of resource, as FAIRsharing registers it: standard, database, policy or collection; tools are the software and services FAIRsharing does not register; with several ticked, a resource of any of them is shown"><span class="sr">Type filter: </span><span id="f-type-v">Types</span></summary><div role="group" aria-label="Types"></div></details><details id="f-sub" class="menu"><summary class="drop" data-tooltip="Show resources serving any selected sub-domain; Other includes resources without a sub-domain assignment. Select all entries to include all sub-domains."><span class="sr">Sub-domain filter: </span><span id="f-sub-v">Sub-domains</span></summary><div role="group" aria-label="Sub-domains"></div></details><details id="f-src" class="menu"><summary class="drop" data-tooltip="Where a resource was found, as About counts it: the FAIRsharing Toxicology collection, a toxicology FAIR Implementation Profile (FIP), a community document that mentions it, or domain experts; with several ticked, a resource found in any of them is shown"><span class="sr">Source filter: </span><span id="f-src-v">Sources</span></summary><div role="group" aria-label="Sources"></div></details><details id="f-rel" class="menu"><summary class="drop" data-tooltip="The relations of the ticked types are drawn; all are ticked when the page opens"><span class="sr">Relation type filter: </span><span id="f-rel-v">Relation types</span></summary><div role="group" aria-label="Relation types"></div></details><details id="f-pair" class="menu"><summary class="drop" data-tooltip="The relations between the ticked kinds of resource are drawn; all are ticked when the page opens"><span class="sr">Relations between filter: </span><span id="f-pair-v">Relations between</span></summary><div role="group" aria-label="Relations between"></div></details></fieldset>
+    <fieldset class="group"><legend class="sr">Type, subdomain, source, relation type and relations between</legend><details id="f-type" class="menu"><summary class="drop" data-tooltip="The kind of resource, as FAIRsharing registers it: standard, database, policy or collection; tools are the software and services FAIRsharing does not register; with several ticked, a resource of any of them is shown"><span class="sr">Type filter: </span><span id="f-type-v">Types</span></summary><div role="group" aria-label="Types"></div></details><details id="f-sub" class="menu"><summary class="drop" data-tooltip="The subdomains to explore, the same choice as the buttons under Explore by subdomain: their resources and those they inherit are lit."><span class="sr">Explore by subdomain: </span><span id="f-sub-v">Subdomains</span></summary><div role="group" aria-label="Subdomains"></div></details><details id="f-src" class="menu"><summary class="drop" data-tooltip="Where a resource was found, as About counts it: the FAIRsharing Toxicology collection, a toxicology FAIR Implementation Profile (FIP), a community document that mentions it, or domain experts; with several ticked, a resource found in any of them is shown"><span class="sr">Source filter: </span><span id="f-src-v">Sources</span></summary><div role="group" aria-label="Sources"></div></details><details id="f-rel" class="menu"><summary class="drop" data-tooltip="The relations of the ticked types are drawn; all are ticked when the page opens"><span class="sr">Relation type filter: </span><span id="f-rel-v">Relation types</span></summary><div role="group" aria-label="Relation types"></div></details><details id="f-pair" class="menu"><summary class="drop" data-tooltip="The relations between the ticked kinds of resource are drawn; all are ticked when the page opens"><span class="sr">Relations between filter: </span><span id="f-pair-v">Relations between</span></summary><div role="group" aria-label="Relations between"></div></details></fieldset>
     <fieldset id="f-lines" class="group"><legend>Lines</legend><label class="chip"><input type="checkbox" id="t-lineage"> Lineage only</label><label class="chip"><input type="checkbox" id="t-fip"> FIP declarations</label></fieldset>
     <fieldset id="f-class" class="group"><legend>Class</legend></fieldset>
     <!-- the lane chips change with the layout, so they come after the controls that do not -->
     <fieldset id="f-lanes" class="group"><legend>Origin</legend><fieldset id="f-tox" class="tox"><legend>Toxicology</legend><fieldset id="f-mode" class="mode"><legend class="sr">Toxicology lanes by</legend><label class="chip" data-tooltip="Toxicology resources in the lane of the data life-cycle phase they act on, the earliest if several"><input type="radio" name="mode" checked> Phase</label><label class="chip" data-tooltip="Toxicology resources in the lane of the creator type that made them, or of two or more together"><input type="radio" name="mode" id="by-creator"> Creator</label></fieldset></fieldset></fieldset>
   </div>
 
-  <div class="ask" id="field-question" role="group" aria-labelledby="field-question-h"><h2 id="field-question-h">Explore by sub-domain</h2><div class="fields" id="field-buttons"></div></div>
+  <div class="ask" id="field-question" role="group" aria-labelledby="field-question-h"><h2 id="field-question-h">Explore by subdomain</h2><div class="fields" id="field-buttons"></div></div>
   <p class="notes" id="notes" aria-live="polite"></p>
   <div class="viz" id="viz">
     <a class="skip fig-skip" href="#list">Skip the figure</a>
@@ -412,11 +410,10 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   <div class="notes" id="how">
     <p>Timeline of the FAIR implementation ecosystem for toxicology. Toxicology is represented as a boundary domain between the <a href="#g-origin-life-sciences">life sciences</a> and regulatory decision-making.</p>
     <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. Lines <span class="key" id="k-light"></span> denote the relationships between resources, in the colour of the upper lane they join; Relation types and Relations between, under Filters, hide groups of them.</p>
-    <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding sub-domain. Select every sub-domain and Other to include resources without a sub-domain assignment as well. FAIR Implementation Communities are included in the resource inventory but not shown.</p>
+    <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding subdomain. FAIR Implementation Communities are included in the resource inventory but not shown.</p>
   </div>
   <div class="notes" id="how-net" hidden>
-    <p><span id="net-how">The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.</span> Distance does not indicate relationship strength.</p>
-    <p>Colour indicates infrastructure (<button type="button" class="net-origin" data-origin="Generic" aria-pressed="false"><span class="dot" data-o="Generic" aria-hidden="true"></span>generic</button>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> or <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button>), shape indicates resource type (<button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button> or <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>), and size reflects the number of relations drawn. Select a colour or shape in the legend to toggle highlighting.</p>
+    <p><span id="net-colour">Colour indicates infrastructure</span> <span class="nw">(<button type="button" class="net-origin" data-origin="Generic" aria-pressed="false"><span class="dot" data-o="Generic" aria-hidden="true"></span>generic</button></span>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> or <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button>), <span id="net-shape">shape indicates resource type</span> <span class="nw">(<button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button></span>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button> or <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>), and size reflects the number of relations drawn. <span id="net-how">The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.</span> Distance does not indicate relationship strength. Select a colour or shape in the legend to toggle highlighting.</p>
     <p>Enabling FIP declarations outlines FAIR Implementation Profiles (FIPs), shows their declarations as dotted lines and adjusts the layout accordingly.</p>
   </div>
 
@@ -439,15 +436,15 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <div>
         <h3>Scope</h3>
         <p>This dataset maps the resources used to share and reuse toxicology data in assessments of chemical risks to human health. It covers experimental and computational studies, from data generation and integration to regulatory assessment.</p>
-        <p>Sub-domains describe the scientific context of a resource: <span id="scope-subdomains"></span>. Resources specific to <span id="scope-partial"></span> remain in the dataset but appear on the timeline only when that sub-domain is selected. Data life cycle phases describe the tasks a resource supports: <span id="scope-phases"></span>. A resource may span several sub-domains and phases.</p>
-        <p>The selection of sub-domains reflects the expertise of the contributing curators and is non-exhaustive. We invite contributions from the wider toxicology community to extend coverage.</p>
+        <p>Subdomains describe the scientific context of a resource: <span id="scope-subdomains"></span>. Resources specific to <span id="scope-partial"></span> remain in the dataset but appear on the timeline only when that subdomain is selected. Data life cycle phases describe the tasks a resource supports: <span id="scope-phases"></span>. A resource may span several subdomains and phases.</p>
+        <p>The selection of subdomains reflects the expertise of the contributing curators and is non-exhaustive. We invite contributions from the wider toxicology community to extend coverage.</p>
       </div>
       <div>
         <h3>Exploring the ecosystem</h3>
         <p>The dashboard provides complementary perspectives on the FAIR implementation ecosystem for toxicology.</p>
         <ul class="views">
           <li><b><a href="#timeline">Timeline</a></b> — Shows the emergence of resources over time, grouped by origin and data life cycle phase.</li>
-          <li><b><a href="#relations">Relations</a></b> — Shows the relationships among toxicology resources and their connections to generic and life-science infrastructure.</li>
+          <li><b><a href="#relations">Relations</a></b> — Shows the relationships among toxicology resources and their connections to generic and life science infrastructure.</li>
           <li><b><a href="#fer-typology">FER typology</a></b> — Maps FAIR-Enabling Resources (FERs) to the FAIR principles they enable, distinguishing their origins.</li>
           <li><b><a href="#resources">Resources</a></b> — Lists all included resources and their associated metadata.</li>
         </ul>
@@ -506,14 +503,14 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 
     <div class="pair table-section">
       <div>
-        <h3>Sub-domains across the data life cycle</h3>
-        <p>Each resource contributes to every applicable sub-domain and phase. Resources without a sub-domain assignment remain in the phase totals.</p>
+        <h3>Subdomains across the data life cycle</h3>
+        <p>Each resource contributes to every applicable subdomain and phase. Resources without a subdomain assignment remain in the phase totals.</p>
       </div>
       <div>
         <div class="tablewrap">
-          <table id="domain-counts"><caption>Toxicology resources by sub-domain and data life cycle phase</caption></table>
+          <table id="domain-counts"><caption>Toxicology resources by subdomain and data life cycle phase</caption></table>
         </div>
-        <p class="note"><span class="short">G, data generation. I, data integration. R, regulatory assessment. </span>Rows and columns overlap. The last column counts each resource once per row. <a href="#subdomain-glossary">Sub-domain definitions</a></p>
+        <p class="note"><span class="short">G, data generation. I, data integration. R, regulatory assessment. </span>Rows and columns overlap. The last column counts each resource once per row. <a href="#subdomain-glossary">Subdomain definitions</a></p>
       </div>
     </div>
 
@@ -538,11 +535,11 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 
     <div class="pair table-section" id="life-sciences">
       <div>
-        <h4>How toxicology builds on life-science infrastructure</h4>
-        <p>Each link connects a toxicology resource to a life-science target. A resource may extend several targets, and several resources may implement the same specification.</p>
+        <h4>How toxicology builds on life science infrastructure</h4>
+        <p>Each link connects a toxicology resource to a life science target. A resource may extend several targets, and several resources may implement the same specification.</p>
       </div>
       <div>
-        <div class="tablewrap"><table id="life-links"><caption>Direct links from toxicology to life-science resources</caption></table></div>
+        <div class="tablewrap"><table id="life-links"><caption>Direct links from toxicology to life science resources</caption></table></div>
         <p class="note">Toxicology resources and Targets count distinct resources; Links counts relations. The All types row counts each resource once, even when it is linked by several relation types.</p>
       </div>
     </div>
@@ -550,7 +547,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <div class="pair" id="subdomain-glossary">
       <div>
         <h3>Glossary</h3>
-        <p class="note">Sub-domains, data life cycle phases, origins, relation labels and FAIRsharing registries, as the <a href="#dict">data dictionary</a> defines them. Each term links to its entry there; the links below a definition give the concept identifiers (IRIs) used in the dataset where applicable.</p>
+        <p class="note">Subdomains, data life cycle phases, origins, relation labels and FAIRsharing registries, as the <a href="#dict">data dictionary</a> defines them. Each term links to its entry there; the links below a definition give the concept identifiers (IRIs) used in the dataset where applicable.</p>
       </div>
       <dl class="glossary" id="glossary"></dl>
     </div>
@@ -636,18 +633,17 @@ const GENERIC = META.lanes.filter(l => !META.toxLanes.includes(l));
 const laneNames = () => byCreator() ? [...GENERIC, ...META.creatorLanes] : META.lanes;
 const dated = n => Number.isInteger(n.year);
 const community = n => n.fsrType.some(t => META.communities.includes(t));   // listed, never drawn
-// listed; drawn only when the Sub-domain filter asks for one of its sub-domains, or it is a field chosen
-const outOfScope = n => n.subdomains.length > 0 && n.subdomains.every(s => META.outOfScope.includes(s)) && !n.subdomains.some(s => state.sub.has(s) || state.fields.has(s));
+// listed; drawn only when one of its subdomains is chosen
+const outOfScope = n => n.subdomains.length > 0 && n.subdomains.every(s => META.outOfScope.includes(s)) && !n.subdomains.some(s => state.fields.has(s));
 const placed = n => dated(n) && laneNames().includes(laneOf(n)) && !community(n) && !outOfScope(n);
 // The fields a visitor works on, chosen above the timeline, one or several: the own resources of each, the toxicology
-// resources of that sub-domain, and those it inherits, the generic and life-science resources they relate to. The
+// resources of that subdomain, and those it inherits, the generic and life science resources they relate to. The
 // timeline names them and draws their relations in full, and the table under it says what they are for, field by field.
 let fieldOwn = new Set(), fieldInherited = new Set(), lenses = new Map();
 const inField = k => fieldOwn.has(k) || fieldInherited.has(k);
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');   // the fields in the address: #nanotoxicology+toxicogenomics
-// the fields an address names, or null when it names anything else; the sub-domains the figure leaves out are not
-// offered for now
-const fieldsOf = hash => { const fs = hash.split('+').map(h => META.subdomains.find(f => slug(f) === h && !META.outOfScope.includes(f))); return fs.every(Boolean) ? fs : null; };
+// the fields an address names, or null when it names anything else
+const fieldsOf = hash => { const fs = hash.split('+').map(h => META.subdomains.find(f => slug(f) === h)); return fs.every(Boolean) ? fs : null; };
 const DEGREE = {};   // relations per resource, any label
 for (const l of LINKS) for (const k of [l.src, l.dst]) DEGREE[k] = (DEGREE[k] || 0) + 1;
 function lens(field) {   // a field's own resources and those it inherits
@@ -655,8 +651,17 @@ function lens(field) {   // a field's own resources and those it inherits
   for (const l of LINKS) for (const [a, b] of [[l.src, l.dst], [l.dst, l.src]]) if (own.has(a) && byKey[b] && byKey[b].origin !== 'Toxicology') inherited.add(b);
   return {own, inherited};
 }
+// A field leaves out the relations between two generic or life science resources, and gives them back once no field is
+// chosen, unless the visitor ticked them again in between
+let pairAuto = false;
 function setFields(fields) {   // in the order of the buttons
-  state.fields = new Set(META.subdomains.filter(f => fields.includes(f)));
+  const had = state.fields.size, next = META.subdomains.filter(f => fields.includes(f));
+  state.fields.clear();
+  next.forEach(f => state.fields.add(f));
+  for (const c of $('f-sub').lastChild.children) c.firstChild.checked = state.fields.has(c.dataset.value);
+  if (!had && state.fields.size && state.pair.has(2)) { state.pair.delete(2); pairAuto = true; }
+  else if (had && !state.fields.size && pairAuto) { state.pair.add(2); pairAuto = false; }
+  $('f-pair').lastChild.children[2].querySelector('input').checked = state.pair.has(2);
   lenses = new Map([...state.fields].map(f => [f, lens(f)]));
   fieldOwn = new Set([...lenses.values()].flatMap(f => [...f.own]));
   fieldInherited = new Set([...lenses.values()].flatMap(f => [...f.inherited]));
@@ -728,8 +733,7 @@ function shape(type, x, y, r, parent) {  // circle = standard, square = database
 
 // the relation types that occur; under Relation types and Relations between a tick means drawn, and all are ticked on open
 const RELS = Object.keys(META.relations).filter(r => LINKS.some(l => l.label === r));
-const state = {lanes: new Set([...META.lanes, ...META.creatorLanes]), selectedLanes: new Set(), cls: new Set(META.classes), type: new Set(), sub: new Set(), src: new Set(), rel: new Set(RELS), pair: new Set([0, 1, 2]), fields: new Set(), q: [], sel: null, pick: null, boundary: null, col: 3, dir: 1};
-const NO_SUBDOMAIN = '__no_subdomain__';   // a filter choice, not a dataset sub-domain
+const state = {lanes: new Set([...META.lanes, ...META.creatorLanes]), selectedLanes: new Set(), cls: new Set(META.classes), type: new Set(), src: new Set(), rel: new Set(RELS), pair: new Set([0, 1, 2]), fields: new Set(), q: [], sel: null, pick: null, boundary: null, col: 3, dir: 1};
 // An automatic Isolated switch belongs to the current selection, not to the user's setting.
 let autoIsolated = false, isolatedOptOut = null;
 function releaseAutoIsolated() {
@@ -740,7 +744,6 @@ function releaseAutoIsolated() {
 }
 // resources without an FSR type pass the Class filter
 const passes = n => (!laneOf(n) || state.lanes.has(laneOf(n))) && (!state.type.size || state.type.has(n.registry)) &&
-  (!state.sub.size || n.subdomains.some(s => state.sub.has(s)) || !n.subdomains.length && state.sub.has(NO_SUBDOMAIN)) &&
   (!state.src.size || n.sources.some(s => state.src.has(s))) &&
   (!n.fsrCategory || state.cls.has(n.fsrCategory));
 const matches = n => state.q.every(w => hay[n.key].includes(w));
@@ -750,7 +753,7 @@ const mark = () => { for (const n of NODES) { n.pass = passes(n); n.shown = n.pa
 // the relation types and the kinds under Relations between ticked; with every one (any), what
 // both lay out from, so that a tick hides lines and moves nothing
 const relOk = label => state.rel.has(label);
-// the kind of a relation under Relations between: how many of its two resources are in the generic and life-science lanes
+// the kind of a relation under Relations between: how many of its two resources are in the generic and life science lanes
 const pairOk = l => state.pair.has([l.src, l.dst].filter(k => byKey[k] && GENERIC.includes(laneOf(byKey[k]))).length);
 const between = (ok, any = false) => LINKS.filter(l => [l.src, l.dst].every(k => byKey[k] && ok(byKey[k])) && (any || relOk(l.label) && pairOk(l)));
 // Lineage only ticks the relation types by which a resource builds on an earlier one, and only those
@@ -798,7 +801,7 @@ const offText = ns => {  // why some resources are listed but not drawn in the t
     c && plural(c, 'resource is a FAIR Implementation Community', 'resources are FAIR Implementation Communities')].filter(Boolean);
   if (!parts.length) return '';
   const summary = parts.join(', ').replace(/, (?=[^,]*$)/, ' and ');
-  return `${summary}; ${u + l + s + c === 1 ? 'it is' : 'they are'} in the Resources list but not in the timeline or the FER typology.${s ? ` Select ${only} under Sub-domains to show that sub-domain's resources in both.` : ''}`;
+  return `${summary}; ${u + l + s + c === 1 ? 'it is' : 'they are'} in the Resources list but not in the timeline or the FER typology.${s ? ` Select ${only} under Subdomains to show that subdomain's resources in both.` : ''}`;
 };
 
 // Stacking: the fewest tracks a lane needs so that no labels overlap (first fit by left edge), then a few sweeps in
@@ -1222,26 +1225,28 @@ function paint(animateNetwork = networkOn()) {
     const on = boundary ? crosses(g.dataset.src, g.dataset.dst) && lit(g.dataset.src) && lit(g.dataset.dst)
       : sel ? (g.dataset.src === sel || g.dataset.dst === sel) && matches(byKey[g.dataset.src]) && matches(byKey[g.dataset.dst])
       : lit(g.dataset.src) && lit(g.dataset.dst);
-    g.style.opacity = !on ? .05 : sel || boundary || state.fields.size ? .95 : '';
+    g.style.opacity = !on ? 0 : sel || boundary || state.fields.size ? .95 : '';   // no trace of what is not lit
     if (on && g.matches('g.edge')) fig.dataset.activeLinks++;
     if (g.matches('g.edge')) g.classList.toggle('full', on && chosen);   // a relation lit apart is drawn in full
   });
-  // The names shown: what is lit, all of it on opening, the selected resource first and then the most related, each
+  // The names shown: in the overview every name, also when a resource is selected, those of what is not lit in grey;
+  // with fields chosen what is lit. The selected resource comes first, then what is lit, then the most related, each
   // where it overlaps no name already shown and, but for the selected one, no other lit marker
   if (!fig.hasAttribute('hidden')) {
     const boxes = [], named = new Set();
     const meet = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
     const marks = [...fig.querySelectorAll('.node:not(.dim)')].map(g => [g, g.querySelector('.mark').getBBox()]);
     const free = (g, box) => g.dataset.key === sel || !marks.some(([o, m]) => o !== g && meet(m, box));
-    [...fig.querySelectorAll('.node:not(.dim)')]
-      .sort((a, b) => (b.dataset.key === sel) - (a.dataset.key === sel) || (DEGREE[b.dataset.key] || 0) - (DEGREE[a.dataset.key] || 0))
+    [...fig.querySelectorAll(state.fields.size ? '.node:not(.dim)' : '.node')]
+      .sort((a, b) => (b.dataset.key === sel) - (a.dataset.key === sel) || a.classList.contains('dim') - b.classList.contains('dim') ||
+        (DEGREE[b.dataset.key] || 0) - (DEGREE[a.dataset.key] || 0))
       .forEach(g => { const box = g.querySelector('text').getBBox(); if (!boxes.some(b => meet(b, box)) && free(g, box)) { boxes.push(box); named.add(g); } });
     fig.querySelectorAll('.node').forEach(g => g.classList.toggle('named', named.has(g)));
     fig.dataset.overlaps = overlaps(fig);
   }
   // the network: neighbours by the lines it shows, the declarations among them when they are on; a selected resource that it does not draw
   // dims nothing. What stays lit during a search or a selection is named where there is room, and the lines of the
-  // selected resource turn dark, with an arrowhead where one builds on the other.
+  // selected resource turn black.
   if (cy && !animateNetwork) {
     cy.elements().stop(true, true);
     cy.style().selector('node, edge').style('transition-duration', 0).update();
@@ -1431,7 +1436,7 @@ function details(n) {
       row('Principles', n.principles.map(p => termLink(META.principleIri, p)).join(', ')) +
       row('Declarations', fip && `${fip.declarations}, of which ${own} to resources in this dataset`) +
       row('Lane', !TOX.has(n.lane) && esc(n.lane)) + row('Phase', esc(n.phase)) + row('Span', esc(n.span.join(', '))) +
-      row('Made by', esc(made(n))) + row('Builds on FAIR', builds(n) && 'Yes') + row('Sub-domains', esc(n.subdomains.join(', '))) +
+      row('Made by', esc(made(n))) + row('Builds on FAIR', builds(n) && 'Yes') + row('Subdomains', esc(n.subdomains.join(', '))) +
       row('First published', date) + row('Creator', creator) + row('Status', status) + '</dl>',
     urls.length && `<p class="links">${parts(urls)}</p>`,
     list('Declared usage in', DECLS.filter(d => d.dst === n.key).map(d => `<li>${btn(d.src, short(byKey[d.src]))}</li>`)),
@@ -1565,14 +1570,14 @@ function alluvial() {
   alluv.dataset.nodes = all;
   bg.setAttribute('height', H);
   alluv.setAttribute('viewBox', `0 0 ${A.W} ${H}`);
-  alluv.setAttribute('aria-label', `FAIR principles that ${plural(all, 'resource', 'resources')} of the timeline${state.fields.size ? ' used by the chosen sub-domains' : ''}${state.q.length ? ' matching the search' : ''} ` +
+  alluv.setAttribute('aria-label', `FAIR principles that ${plural(all, 'resource', 'resources')} of the timeline${state.fields.size ? ' used by the chosen subdomains' : ''}${state.q.length ? ' matching the search' : ''} ` +
     `${all === 1 ? 'enables' : 'enable'}, by origin. Resources per principle: ` +
     `${rows.map(r => `${r.p} ${r.total}`).join(', ')}. Select a principle or an origin for its resources; the Resources view lists all resources.`);
   typologyNotes(all, seen);
   light();
 }
 function typologyNotes(all = enablers().length, seen = NODES.filter(counted).length) {
-  $('typology-notes').textContent = `${all} of the ${plural(seen, 'resource', 'resources')} in the timeline${state.fields.size ? ' used by the chosen sub-domains' : ''}${state.q.length ? ' matching the search' : ''} ` +
+  $('typology-notes').textContent = `${all} of the ${plural(seen, 'resource', 'resources')} in the timeline${state.fields.size ? ' used by the chosen subdomains' : ''}${state.q.length ? ' matching the search' : ''} ` +
     `${all === 1 ? 'enables' : 'enable'} a FAIR principle. A resource counts under each principle that one of its FSR types enables in the FIP ontology: ` +
     'the counts on the left include a resource once for each principle it enables, while the numbers on the right count each resource once by origin.' +
     (state.sel && !enablers().some(n => n.key === state.sel) ? ' The selected resource has no visible band in this view.' : '');
@@ -1671,7 +1676,7 @@ const ring = n => { const t = visibleTies(n); return n.union(t).union(t.connecte
 // Names, most related first, each where it overlaps no name already shown and no larger dot: the selected resource and an
 // outlined FIP always; what a selection or search lights, all that fit; otherwise, with the whole drawing in the box,
 // those of TOP dots, half of them the toxicology and regulatory resources with the most relations drawn and half the
-// generic and life-science ones, and zoomed in as many more as the screen holds more of the drawing, so that they come
+// generic and life science ones, and zoomed in as many more as the screen holds more of the drawing, so that they come
 // a few at a time. A dimmed dot has none.
 const nameSize = new Map();   // the rendered width and height of a name, which zooming leaves alone
 function nameBox(n) {
@@ -1807,14 +1812,13 @@ function network(restoring = false) {
         {selector: 'node.fip', style: {'background-color': C.bg, 'border-color': 'data(hue)', 'border-width': px(3.5), label: 'data(name)', 'font-weight': 600, 'z-index': 1000}},   // above every dot, which stacks by its relations
         // a line runs from the colour of one resource to the colour of the other
         {selector: 'edge', style: {'curve-style': 'straight', width: px(1.2), 'line-fill': 'linear-gradient', 'line-opacity': .55,
-          'line-gradient-stop-colors': e => [e.source().data('hue'), e.target().data('hue')], 'target-arrow-color': C.ink, 'arrow-scale': px(.7)}},
+          'line-gradient-stop-colors': e => [e.source().data('hue'), e.target().data('hue')]}},
         // in circles, a line within a circle is faint, so that the lines between circles stand out
         {selector: 'edge.within', style: {'line-opacity': .14, width: px(.8)}},
         {selector: 'edge.decl', style: {'line-style': 'dotted', 'line-opacity': .8, width: px(1.4)}},
-        {selector: 'edge.lit', style: {'line-fill': 'solid', 'line-color': C.ink, 'line-opacity': 1, width: px(1.2)}},
-        {selector: 'edge.lit[?lineage]', style: {'target-arrow-shape': 'triangle'}},
+        {selector: 'edge.lit', style: {'line-fill': 'solid', 'line-color': C.ink, 'line-opacity': 1, width: px(1.2)}},   // a selected resource's, in black
         {selector: '.dim', style: {opacity: .16, 'text-opacity': 0}},
-        {selector: 'edge.dim', style: {opacity: .05}},
+        {selector: 'edge.dim', style: {opacity: 0}},
         {selector: 'node.sel', style: {'border-color': C.ink, 'border-width': px(2.4)}},
         {selector: '.off', style: {display: 'none'}},
       ],
@@ -1967,15 +1971,21 @@ function network(restoring = false) {
   // are laid out again
   const group = $('t-group').value, inCircles = CIRCLE_VIEWS.includes(group), named = inCircles && circleOf[group];
   cy.batch(() => cy.edges().not('.decl').forEach(e => {
-    const a = named && named(e.data('source'));
-    e.toggleClass('within', !!a && a === named(e.data('target')));
+    const a = named && named(e.data('source'));   // faint within a circle, but for toxicology's and regulatory's own
+    e.toggleClass('within', !!a && a === named(e.data('target')) && !(group === 'circles' && ['Toxicology', 'Regulatory'].includes(a)));
   }));
-  $('net-how').textContent = {
-    '': 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.',
-    origin: 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together, while grouping by origin also pulls resources towards their origin\'s place, left to right in the order of the colour key.',
-    circles: 'Each circle represents a resource origin (generic, life sciences, toxicology or regulatory), shape indicates resource type (standard, database or collection, policy or tool), and size reflects the number of relations drawn. The Circular Spring Embedder algorithm orders resources along each circumference to reduce edge crossings and positions connected circles closer together. Faint lines denote relations within a domain.',
-    types: 'Each circle represents a resource type (standard, database or collection, policy or tool), colour indicates resource origin (generic, life sciences, toxicology or regulatory), and size reflects the number of relations drawn. The Circular Spring Embedder algorithm orders resources along each circumference to reduce edge crossings and positions connected circles closer together. Faint lines denote relations within a resource type.',
+  // the note: what colour and shape mean, in the words of the layout, and how the layout places the resources
+  const cose = 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together',
+    cise = 'The Circular Spring Embedder algorithm orders resources along each circumference to reduce edge crossings and positions connected circles closer together. Faint lines denote relations within';
+  const [colour, shape, how] = {
+    '': ['Colour indicates infrastructure', 'shape indicates resource type', `${cose}.`],
+    origin: ['Colour indicates infrastructure', 'shape indicates resource type', `${cose}, while grouping by origin also pulls resources towards their origin's place, left to right in the order of the colour key.`],
+    circles: ['Each circle represents a resource origin', 'shape indicates resource type', `${cise} the generic and life science circles.`],
+    types: ['Colour indicates resource origin', 'each circle represents a resource type', `${cise} a resource type.`],
   }[group];
+  $('net-colour').textContent = colour;
+  $('net-shape').textContent = shape;
+  $('net-how').textContent = how;
   const to = where(group, declOn, inCircles ? {keys: new Set(cy.nodes().not('.off').map(n => n.id())), lines: [...lines, ...declared],
     size: k => dotSize(drawnBy[k])} : null);
   if (to !== shownLayout) glide(to, declOn, !restoring); else fit();
@@ -2003,7 +2013,7 @@ const COLS = [
   {t: 'Phase or lane', v: n => `${laneIndex(n)} ${n.date || '9999'}`, c: n => esc(laneText(n))},
   {t: 'Span', v: n => n.span.join(', '), c: n => esc(n.span.join(', ')) || '<span class="m">—</span>'},
   {t: 'Made by', by: 'creator type', v: made, c: n => esc(made(n)) || '<span class="m">—</span>'},
-  {t: 'Sub-domains', v: n => n.subdomains.join(', '), c: n => esc(n.subdomains.join(', ')) || '<span class="m">—</span>'},
+  {t: 'Subdomains', v: n => n.subdomains.join(', '), c: n => esc(n.subdomains.join(', ')) || '<span class="m">—</span>'},
   {t: 'FSR type', v: n => n.fsrType.join(', '), c: n => esc(n.fsrType.join(', ')) || '<span class="m">—</span>'},
   {t: 'FAIRsharing', v: n => n.fairsharing && n.name, c: n => n.fairsharing ? link(n.fairsharing, 'record') : '<span class="m">—</span>'},
 ];
@@ -2019,7 +2029,7 @@ $('thead').addEventListener('click', ev => {
 function table() {
   if ($('list').hidden) return;   // avoid sorting and rendering the resource list behind the other views
   const col = COLS[state.col], v = n => String(col.v(n) || '');
-  const rows = NODES.filter(n => n.pass && matches(n))
+  const rows = NODES.filter(n => n.pass && matches(n) && (!state.fields.size || inField(n.key)))
     .sort((a, b) => (!v(a) - !v(b)) || state.dir * v(a).localeCompare(v(b), 'en', {numeric: true}) || byName(a, b));
   $('thead').querySelectorAll('th').forEach((th, i) => {
     if (i === state.col) th.setAttribute('aria-sort', state.dir > 0 ? 'ascending' : 'descending'); else th.removeAttribute('aria-sort');
@@ -2072,7 +2082,7 @@ function about() {
     $(id).insertAdjacentHTML('beforeend', `<thead>${head}</thead><tbody>${body.join('')}</tbody>${foot}`);
   };
   matrix('type-counts', ['Type', ...ORIGINS.map(oName), 'Total'], a.types);
-  matrix('domain-counts', ['Sub-domain', ...phases, 'Distinct'], a.subdomains);
+  matrix('domain-counts', ['Subdomain', ...phases, 'Distinct'], a.subdomains);
   matrix('link-counts', ['Phase', 'Total', 'Generic', 'Life sciences', 'Either, n (%)'], Object.fromEntries(
     Object.entries(a.links).map(([p, [n, life, generic, any]]) =>
       [p, [n, generic, life, n ? `${any} (${(100 * any / n).toFixed(1)}%)` : '—']])), true);
@@ -2195,21 +2205,22 @@ $('t-lineage').parentNode.dataset.tooltip = `Only the relations by which a resou
   [...LINEAGE].map(words).join(', ')}; ticks these, and no other, under Relation types`;
 $('t-fip').parentNode.dataset.tooltip = 'Dotted lines from each toxicology FAIR Implementation Profile (FIP) to the resources it declares';
 for (const owner of document.querySelectorAll('[data-tooltip]')) tooltipDescription(owner);
-// Type, Sub-domain and Source: lists of checkboxes, several at once; a resource passes when it has any of those ticked;
-// Relation types: a tick means that the relations of that type are drawn; all are ticked on open
+// Type and Source: lists of checkboxes, several at once; a resource passes when it has any of those ticked; Subdomains:
+// the subdomains explored, the same choice as the buttons; Relation types: a tick means that the relations of that type
+// are drawn; all are ticked on open
 const MENUS = [['f-type', state.type, ['Standard', 'Database', 'Policy', 'Collection', 'Tool'], 'types'],
-  ['f-sub', state.sub, [...META.subdomains, NO_SUBDOMAIN], 'sub-domains'], ['f-src', state.src, META.sourceList, 'sources'],
+  ['f-sub', state.fields, META.subdomains, 'subdomains'], ['f-src', state.src, META.sourceList, 'sources'],
   ['f-rel', state.rel, RELS, 'relation types']];
-const menuLabel = v => v === NO_SUBDOMAIN ? 'Other (no sub-domain)' : capital(words(v));
-for (const [id, set, values] of MENUS) for (const v of values) addChip($(id).lastChild, menuLabel(v), on => on ? set.add(v) : set.delete(v), null, set.has(v)).dataset.value = v;
-// Relations between: by how many generic or life-science resources a relation joins; all three are ticked on open
-['Toxicology resources', 'Toxicology and generic or life-science resources', 'Generic and life-science resources'].forEach((text, k) =>
-  addChip($('f-pair').lastChild, text, on => on ? state.pair.add(k) : state.pair.delete(k)));
+const menuLabel = v => capital(words(v));
+for (const [id, set, values] of MENUS) for (const v of values) addChip($(id).lastChild, menuLabel(v), on => id === 'f-sub' ? chooseField(v, on) : on ? set.add(v) : set.delete(v), null, set.has(v)).dataset.value = v;
+// Relations between: by how many generic or life science resources a relation joins; all three are ticked on open
+['Toxicology resources', 'Toxicology and generic or life science resources', 'Generic and life science resources'].forEach((text, k) =>
+  addChip($('f-pair').lastChild, text, on => { if (on) state.pair.add(k); else state.pair.delete(k); if (k === 2) pairAuto = false; }));
 // a list closes on a click outside it; Escape closes it and resets filters
 addEventListener('click', ev => { for (const d of document.querySelectorAll('.menu[open]')) if (!d.contains(ev.target)) d.open = false; });
 function resetFilters() {
   setFields([]);   // the whole timeline again
-  state.type.clear(); state.sub.clear(); state.src.clear(); RELS.forEach(r => state.rel.add(r)); state.pair.add(0).add(1).add(2);
+  state.type.clear(); state.src.clear(); RELS.forEach(r => state.rel.add(r)); state.pair.add(0).add(1).add(2);
   state.cls.clear(); META.classes.forEach(c => state.cls.add(c));
   state.lanes.clear(); [...META.lanes, ...META.creatorLanes].forEach(lane => state.lanes.add(lane));
   state.selectedLanes.clear(); state.boundary = null;
@@ -2372,21 +2383,23 @@ function render() {
   if (state.sel && !byKey[state.sel].pass) closePanel();   // a filter hid the selected resource: undim the figure
   if (state.pick) pick(state.pick, false);   // keep the selection and refresh its resources across views and filters
 }
-// The fields above the timeline, one button for each sub-domain; a click chooses a field, or leaves it, beside those chosen
-for (const field of META.subdomains) {
+// A field is chosen, or left, beside those chosen, by its button or in the Subdomains list
+function chooseField(f, on) {
+  if (state.sel || state.pick) closePanel();
+  state.boundary = null;
+  setFields(on ? [...state.fields, f] : [...state.fields].filter(x => x !== f));
+}
+// The fields above the timeline, one button for each subdomain the figure draws; the others only in the list
+for (const field of META.subdomains.filter(f => !META.outOfScope.includes(f))) {
   const b = Object.assign(document.createElement('button'), {type: 'button', textContent: capital(field)});
   b.dataset.field = field;
   b.setAttribute('aria-pressed', 'false');
-  b.disabled = META.outOfScope.includes(field);   // not offered for now, as fieldsOf
   $('field-buttons').append(b);
 }
 $('field-buttons').addEventListener('click', ev => {
   const b = ev.target.closest('button');
   if (!b) return;
-  if (state.sel || state.pick) closePanel();
-  state.boundary = null;
-  const f = b.dataset.field;
-  setFields(state.fields.has(f) ? [...state.fields].filter(x => x !== f) : [...state.fields, f]);
+  chooseField(b.dataset.field, !state.fields.has(b.dataset.field));
   render();
 });
 // Used by the chosen fields, by type: a row for each FER type, the type of resource that enables one FAIR principle, in
@@ -2413,7 +2426,7 @@ function uses() {
   box.innerHTML = `<div class="uses-grid" style="--fields: ${cols.length}; --rows: ${rows.length + 1}">` +
     `<div class="row-names"><span></span>${rows.map(([, linked]) => `<span>${linked}</span>`).join('')}</div>` +
     cols.map((c, i) => `<section aria-labelledby="field-uses-${i}"><div class="head"><h4 id="field-uses-${i}"><a href="#g-${esc(dictId('subdomains', c.f))}">${esc(capital(c.f))}</a></h4>` +
-      `<span>${plural(c.own.filter(shows).length + c.inherited.filter(shows).length, 'resource', 'resources')}, ${c.inherited.filter(shows).length} inherited from generic and life-science infrastructure</span></div>` +
+      `<span>${plural(c.own.filter(shows).length + c.inherited.filter(shows).length, 'resource', 'resources')}, ${c.inherited.filter(shows).length} inherited from generic and life science infrastructure</span></div>` +
       rows.map(([what, , get]) => `<p><span class="what">${what}: </span>${cell(get(c))}</p>`).join('') + '</section>').join('') + '</div>';
 }
 $('field-uses').addEventListener('click', ev => {

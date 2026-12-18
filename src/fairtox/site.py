@@ -42,7 +42,7 @@ CLASS_DEF = {model.FER: 'Essential to the operationalisation of the FAIR princip
              model.FSR: 'Any other resource that supports FAIR implementation.'}   # as the criteria define them
 COLLECTION = 'FAIRsharing Toxicology collection'   # the collection as a source, named as in the criteria
 
-# Short scope notes for the dashboard. The curation lists group some sub-domains by activity.
+# Short scope notes for the dashboard. The curation lists group some subdomains by activity.
 SUBDOMAIN_SCOPE = {
     'conventional toxicology': 'Experimental assessment of toxicity in living organisms (in vivo) or isolated biological systems (in vitro).',
     'nanotoxicology': 'Adverse effects of nanoparticles, their mechanisms and their dependence on exposure.',
@@ -239,8 +239,8 @@ def about_counts(doc):
     domains = [s for s in model.SUBDOMAINS if s not in model.OUTSIDE_MANUSCRIPT_SCOPE]
     groups = {s: {k for k, r in tox.items() if s in r.get('subdomains', [])} for s in domains}
     multiple = {k for k in tox if sum(k in group for group in groups.values()) > 1}
-    groups['Multiple sub-domains'] = multiple
-    groups['No sub-domain assigned'] = set(tox).difference(*groups.values())
+    groups['Multiple subdomains'] = multiple
+    groups['No subdomain assigned'] = set(tox).difference(*groups.values())
     groups['All resources'] = set(tox)
     types = {v[0]: [] for v in model.TYPES.values()}
     for r in drawn.values():
@@ -357,7 +357,7 @@ FIELDS = [
                     'Resource (any other FSR). The Class filter uses it; resources without a type always pass it.', None),
     ('principles', 'Derived: the FAIR principles the FSR types enable in the FIP ontology, such as F1; empty when they '
                    'enable none.', None),
-    ('origin', 'Where the resource comes from, what it was made for: generic FAIR, generic life-science or toxicology '
+    ('origin', 'Where the resource comes from, what it was made for: generic FAIR, generic life science or toxicology '
                'infrastructure.', 'origin'),
     ('phase', 'The earliest data life cycle phase supported by a toxicology resource. It determines the timeline lane.',
      'phase'),
@@ -367,7 +367,7 @@ FIELDS = [
      'attribution whose role (hadRole) is the kind of creator.', 'creatorType'),
     ('buildsOnFair', f'Derived: true for a toxicology resource first published in {model.FAIR_PUBLISHED} or later that implements, '
                      'extends or profiles a generic resource.', None),
-    ('subdomains', 'Toxicology sub-domains the resource serves.', 'subdomains'),
+    ('subdomains', 'Toxicology subdomains the resource serves.', 'subdomains'),
     ('datePublished, dateReleased, dateAdopted, dateCreated, date',
      'When the resource first became public: YYYY, YYYY-MM or YYYY-MM-DD, in the field of what the date refers to '
      '(publication, release, adoption, FAIRsharing year, or not recorded). resources.csv gives it as date, with '
