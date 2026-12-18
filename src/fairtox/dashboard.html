@@ -695,9 +695,6 @@ const PRINT = {W: 183 / 25.4 * 72, M: 11, LEFT: 20, RIGHT: 2, TAIL: 65, FS: 5, B
 const ORIGIN = {[GENERIC[0]]: 'Generic', [GENERIC[1]]: 'Life sciences', [META.toxLanes.at(-1)]: 'Regulatory'};
 const origin = lane => ORIGIN[lane] || 'Toxicology';
 const HUE = {Generic: '#eb6834', 'Life sciences': '#1baf7a', Toxicology: '#6250d6', Regulatory: '#a23b8f'};
-// a line's colour: the origin of its more general end, the upper one in the timeline (Generic, Life sciences,
-// Toxicology, Regulatory, as HUE lists them)
-const upperOrigin = l => [origin(byKey[l.src].lane), origin(byKey[l.dst].lane)].sort((a, b) => Object.keys(HUE).indexOf(a) - Object.keys(HUE).indexOf(b))[0];
 const tint = c => '#' + [1, 3, 5].map(i => Math.round(255 - .55 * (255 - parseInt(c.slice(i, i + 2), 16)))
   .toString(16).padStart(2, '0')).join('');   // 55 % of the colour on white
 const XU = (G, v) => G.LEFT + v / units(Y1) * (G.W - G.LEFT - G.RIGHT - G.TAIL), X = (G, y) => XU(G, units(y));
@@ -1800,7 +1797,7 @@ function network(restoring = false) {
       container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
       elements: [...keys.map((k, i) => ({position: start(i),
           data: {id: k, name: short(byKey[k]), many: many[k] || 0, drawn: drawnBy[k] || 0, size: dotSize(drawnBy[k]), hue: HUE[origin(byKey[k].lane)], shape: NETWORK_SHAPE[kind(byKey[k])], weight: NETWORK_WEIGHT[kind(byKey[k])], lone: !many[k], fip: fips.has(k)}})),
-        ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage, role: l.label, hue: tint(HUE[upperOrigin(l)])}})),
+        ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage, role: l.label}})),
         ...decls.map(d => ({data: {source: d.src, target: d.dst}, classes: 'decl'}))],
       layout: {name: 'preset'},
       style: [
@@ -1813,12 +1810,13 @@ function network(restoring = false) {
         // with the declarations shown, a FAIR Implementation Profile is outlined, always named, and what it declares is a
         // dotted line
         {selector: 'node.fip', style: {'background-color': C.bg, 'border-color': 'data(hue)', 'border-width': px(3.5), label: 'data(name)', 'font-weight': 600, 'z-index': 1000}},   // above every dot, which stacks by its relations
-        // as in the timeline, a line is in a tint of the colour of its more general end; the network keeps its own width
-        {selector: 'edge', style: {'curve-style': 'straight', width: px(1.2), 'line-color': 'data(hue)', 'line-opacity': .55}},
+        // a line runs from the colour of one resource to the colour of the other
+        {selector: 'edge', style: {'curve-style': 'straight', width: px(1.2), 'line-fill': 'linear-gradient', 'line-opacity': .55,
+          'line-gradient-stop-colors': e => [e.source().data('hue'), e.target().data('hue')]}},
         // in circles, a line within a circle is faint, so that the lines between circles stand out
         {selector: 'edge.within', style: {'line-opacity': .14, width: px(.8)}},
         {selector: 'edge.decl', style: {'line-style': 'dotted', 'line-opacity': .8, width: px(1.4)}},
-        {selector: 'edge.lit', style: {'line-color': C.ink, 'line-opacity': 1, width: px(1.2)}},   // a selected resource's, in black
+        {selector: 'edge.lit', style: {'line-fill': 'solid', 'line-color': C.ink, 'line-opacity': 1, width: px(1.2)}},   // a selected resource's, in black
         {selector: '.dim', style: {opacity: .16, 'text-opacity': 0}},
         {selector: 'edge.dim', style: {opacity: 0}},
         {selector: 'node.sel', style: {'border-color': C.ink, 'border-width': px(2.4)}},
@@ -1973,8 +1971,8 @@ function network(restoring = false) {
   // are laid out again
   const group = $('t-group').value, inCircles = CIRCLE_VIEWS.includes(group), named = inCircles && circleOf[group];
   cy.batch(() => cy.edges().not('.decl').forEach(e => {
-    const a = named && named(e.data('source'));
-    e.toggleClass('within', !!a && a === named(e.data('target')));
+    const a = named && named(e.data('source'));   // faint within a circle, but for toxicology's and regulatory's own
+    e.toggleClass('within', !!a && a === named(e.data('target')) && !(group === 'circles' && ['Toxicology', 'Regulatory'].includes(a)));
   }));
   // the note: what colour and shape mean, in the words of the layout, and how the layout places the resources
   const cose = 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together',
@@ -1982,7 +1980,7 @@ function network(restoring = false) {
   const [colour, shape, how] = {
     '': ['Colour indicates infrastructure', 'shape indicates resource type', `${cose}.`],
     origin: ['Colour indicates infrastructure', 'shape indicates resource type', `${cose}, while grouping by origin also pulls resources towards their origin's place, left to right in the order of the colour key.`],
-    circles: ['Each circle represents a resource origin', 'shape indicates resource type', `${cise} a domain.`],
+    circles: ['Each circle represents a resource origin', 'shape indicates resource type', `${cise} the generic and life science circles.`],
     types: ['Colour indicates resource origin', 'each circle represents a resource type', `${cise} a resource type.`],
   }[group];
   $('net-colour').textContent = colour;
