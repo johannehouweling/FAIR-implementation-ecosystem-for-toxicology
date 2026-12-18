@@ -1229,15 +1229,17 @@ function paint(animateNetwork = networkOn()) {
     if (on && g.matches('g.edge')) fig.dataset.activeLinks++;
     if (g.matches('g.edge')) g.classList.toggle('full', on && chosen);   // a relation lit apart is drawn in full
   });
-  // The names shown: what is lit, all of it on opening, the selected resource first and then the most related, each
+  // The names shown: in the overview every name, also when a resource is selected, those of what is not lit in grey;
+  // with fields chosen what is lit. The selected resource comes first, then what is lit, then the most related, each
   // where it overlaps no name already shown and, but for the selected one, no other lit marker
   if (!fig.hasAttribute('hidden')) {
     const boxes = [], named = new Set();
     const meet = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
     const marks = [...fig.querySelectorAll('.node:not(.dim)')].map(g => [g, g.querySelector('.mark').getBBox()]);
     const free = (g, box) => g.dataset.key === sel || !marks.some(([o, m]) => o !== g && meet(m, box));
-    [...fig.querySelectorAll('.node:not(.dim)')]
-      .sort((a, b) => (b.dataset.key === sel) - (a.dataset.key === sel) || (DEGREE[b.dataset.key] || 0) - (DEGREE[a.dataset.key] || 0))
+    [...fig.querySelectorAll(state.fields.size ? '.node:not(.dim)' : '.node')]
+      .sort((a, b) => (b.dataset.key === sel) - (a.dataset.key === sel) || a.classList.contains('dim') - b.classList.contains('dim') ||
+        (DEGREE[b.dataset.key] || 0) - (DEGREE[a.dataset.key] || 0))
       .forEach(g => { const box = g.querySelector('text').getBBox(); if (!boxes.some(b => meet(b, box)) && free(g, box)) { boxes.push(box); named.add(g); } });
     fig.querySelectorAll('.node').forEach(g => g.classList.toggle('named', named.has(g)));
     fig.dataset.overlaps = overlaps(fig);
