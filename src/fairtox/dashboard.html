@@ -1225,7 +1225,7 @@ function paint(animateNetwork = networkOn()) {
     const on = boundary ? crosses(g.dataset.src, g.dataset.dst) && lit(g.dataset.src) && lit(g.dataset.dst)
       : sel ? (g.dataset.src === sel || g.dataset.dst === sel) && matches(byKey[g.dataset.src]) && matches(byKey[g.dataset.dst])
       : lit(g.dataset.src) && lit(g.dataset.dst);
-    g.style.opacity = !on ? .05 : sel || boundary || state.fields.size ? .95 : '';
+    g.style.opacity = !on ? 0 : sel || boundary || state.fields.size ? .95 : '';   // no trace of what is not lit
     if (on && g.matches('g.edge')) fig.dataset.activeLinks++;
     if (g.matches('g.edge')) g.classList.toggle('full', on && chosen);   // a relation lit apart is drawn in full
   });
@@ -1819,7 +1819,7 @@ function network(restoring = false) {
         {selector: 'edge.lit', style: {'line-fill': 'solid', 'line-color': C.ink, 'line-opacity': 1, width: px(1.2)}},
         {selector: 'edge.lit[?lineage]', style: {'target-arrow-shape': 'triangle'}},
         {selector: '.dim', style: {opacity: .16, 'text-opacity': 0}},
-        {selector: 'edge.dim', style: {opacity: .05}},
+        {selector: 'edge.dim', style: {opacity: 0}},
         {selector: 'node.sel', style: {'border-color': C.ink, 'border-width': px(2.4)}},
         {selector: '.off', style: {display: 'none'}},
       ],
