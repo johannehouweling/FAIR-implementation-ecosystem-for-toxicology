@@ -346,7 +346,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <label><input class="sr" type="radio" name="view" value="about" id="v-about"> About</label>
   </fieldset>
   <div class="local" role="group" aria-label="View options">
-    <select id="t-group" aria-label="Group the network by" data-tooltip="Arranges the resources by their relations alone, near a place for each origin, or on circles: for each origin, resource type or FIP"><option value="">Ungrouped</option><option value="origin" selected>By origin</option><option value="circles">Circles by origin</option><option value="types">Circles by resource type</option><option value="fips">Circles by FIP</option></select>
+    <select id="t-group" aria-label="Group the network by" data-tooltip="Arranges the resources by their relations alone, near a place for each origin, or on a circle for each origin or resource type"><option value="">Ungrouped</option><option value="origin" selected>By origin</option><option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>
     <label class="chip"><input type="checkbox" id="t-links" checked> Show relations</label>
     <label class="chip"><input type="checkbox" id="t-lineage"> Lineage only</label>
     <label class="chip"><input type="checkbox" id="t-fip"> FIP declarations</label>
@@ -1544,7 +1544,7 @@ const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') * e.data('weig
 let most = 1;
 const dotSize = count => count ? N.DOT[0] + (N.DOT[1] - N.DOT[0]) * (Math.min(count, most) - 1) / Math.max(1, most - 1) : .7 * N.DOT[0];
 // the circle views
-const CIRCLE_VIEWS = ['circles', 'types', 'fips'];
+const CIRCLE_VIEWS = ['circles', 'types'];
 let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, shownLayout = null, where = null, circleOf = {};
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const fadeTime = () => lessMotion.matches ? 0 : 600;
@@ -1707,15 +1707,10 @@ function network(restoring = false) {
         {selector: '.off', style: {display: 'none'}},
       ],
     });
-    // the circle of a resource in each circle view, by name: its origin; its resource type; or the FIP that declares it,
-    // with that FIP, where one does, and none, so that it stands free, where two do
-    const declaredBy = {};
-    for (const d of decls) (declaredBy[d.dst] ??= new Set()).add(d.src);
-    for (const f of fips) declaredBy[f] = new Set([f]);
+    // the circle of a resource in each circle view, by name: its origin or its resource type
     circleOf = {
       circles: k => origin(byKey[k].lane),
       types: k => kind(byKey[k]),
-      fips: k => !declaredBy[k] ? origin(byKey[k].lane) : declaredBy[k].size === 1 ? `FIP ${[...declaredBy[k]][0]}` : null,
     };
     // A layout, grouped or not and with or without the declarations as lines, by the rules above. It is worked out on
     // a copy off screen: the window, the zoom and what is shown leave it alone, and the library does not fit it to a
@@ -1868,7 +1863,6 @@ function network(restoring = false) {
     origin: 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together, while grouping by origin also pulls resources towards their origin\'s place, left to right in the order of the colour key.',
     circles: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each origin on a circle, in an order that reduces crossing lines, and draws connected circles closer together; lines within a circle are faint.',
     types: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each resource type on a circle, in an order that reduces crossing lines, and draws connected circles closer together; lines within a circle are faint.',
-    fips: 'The CiSE (Circular Spring Embedder) layout draws each FIP with the shown resources that it alone declares on a circle, a resource that both declare between them, and the other resources on a circle for each origin, and draws connected circles closer together; lines within a circle are faint.',
   }[group];
   const to = where(group, declOn, inCircles ? {keys: new Set(cy.nodes().not('.off').map(n => n.id())), lines: [...lines, ...declared],
     size: k => dotSize(drawnBy[k])} : null);
@@ -2149,9 +2143,7 @@ lessMotion.addEventListener('change', resetSeasonTree);
 resetSeasonTree();
 
 $('more-b').addEventListener('click', ev => ev.currentTarget.setAttribute('aria-expanded', $('more').classList.toggle('open')));
-$('t-fip').addEventListener('change', render);
-// the circles of the FIPs are drawn with their declarations: choosing them switches the declarations on
-$('t-group').addEventListener('change', () => { if ($('t-group').value === 'fips') $('t-fip').checked = fipIn[fipView] = true; render(); });
+['t-fip', 't-group'].forEach(id => $(id).addEventListener('change', render));
 $('t-lineage').addEventListener('change', () => {
   state.rel.clear();
   ($('t-lineage').checked ? LINEAGE : RELS).forEach(r => state.rel.add(r));
