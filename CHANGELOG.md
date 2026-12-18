@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.7.4](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.3...v1.7.4) (2026-12-18)
+
+
+### Dashboard and code
+
+* **site:** drop the instructions, the Esc hint and the dataset dates from the header ([35e5e39](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/35e5e398a0b677973b072fc87b5b14e8be04f34a))
+* **site:** take the circles by FIP out of the Relations view for now ([d3ade4b](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/d3ade4bad7cbbdb51b9092f755b13c00dbf13c61))
+
 ## [1.7.3](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.2...v1.7.3) (2026-12-18)
 
 
