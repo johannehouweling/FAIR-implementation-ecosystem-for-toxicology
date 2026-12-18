@@ -353,8 +353,8 @@ class SiteTest(TempDir):
         # counts theirs alone; a type chosen in the key narrows the timeline and the table within them. The buttons and the
         # Subdomains list are one choice; the subdomains the figure leaves out have no button, but the list and the address
         # choose them. A field leaves out the
-        # relations between two generic or life science resources until no field is chosen. A selected resource lights and
-        # names itself and its neighbours, its relations drawn in full
+        # relations between two generic or life science resources until no field is chosen. A selected resource lights itself
+        # and its neighbours, its relations drawn in full, and the overview keeps every name
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -427,7 +427,7 @@ class SiteTest(TempDir):
         self.assertFalse(set(buttons) & set(model.OUTSIDE_MANUSCRIPT_SCOPE))
         self.assertEqual(shared, [['nanotoxicology', 'toxicogenomics'], ['Toxicogenomics'], ['exposome']])
         self.assertEqual(pairs, [[0, 1], [0, 1, 2], [0, 1, 2]])
-        self.assertEqual(selected, [['oecd_gd'], ['ctd', 'exo'], 1])
+        self.assertEqual(selected, [['oecd_gd'], ['ctd', 'exo', 'oecd_gd'], 1])
         self.assertEqual(across, [['ctd', 'exo'], ['ctd', 'exo'], True, [['ctd'], [[], ['ctd']]]])
 
     def test_public_build_holds_included_resources_only(self):
