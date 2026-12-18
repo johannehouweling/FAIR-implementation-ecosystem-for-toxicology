@@ -67,6 +67,8 @@ input[type=search], select, .drop { box-sizing: border-box; height: 32px; max-wi
 input[type=search] { width: 172px; }
 select, .drop { appearance: none; padding-right: 28px; background: var(--bg) var(--down) no-repeat right 9px center / 12px; cursor: pointer; }
 .drop[aria-expanded=true], [open] > .drop { background-image: var(--up); }
+/* a framed control shows its focus on its frame, which nothing around it clips */
+select:focus-visible, .drop:focus-visible { outline-offset: -1px; }
 summary.drop { display: block; line-height: 22px; list-style: none; }
 summary.drop::-webkit-details-marker { display: none; }
 .menu:has(:checked) > .drop { font-weight: 600; }
@@ -105,6 +107,12 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #fig { display: block; width: 100%; min-width: 1080px; height: auto; }
 @media (max-width: 1113px) { #fig { min-width: 1440px; } }
 #fig .node { cursor: pointer; }
+/* on screen the timeline shows the names it chooses (named); any other on keyboard focus or under the pointer */
+#fig .node text { opacity: 0; }
+#fig .node.named text, #fig .node:hover text, #fig .node:focus text { opacity: 1; }
+/* on screen the lines are light, and drawn in full while lit apart: by a selection, a field, a search or a choice */
+#fig g.edge path { stroke-width: .6px; stroke-opacity: .45; }
+#fig g.edge.full path { stroke-width: .8px; stroke-opacity: 1; }
 #fig .lane-choice { cursor: pointer; }
 #fig .lane-choice:focus, #fig .lane-choice:focus-visible { outline: none; }
 #fig .lane-choice:hover text { fill: var(--ink-2); }
@@ -119,7 +127,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #fig .boundary .line { stroke: var(--grid); }
 #fig .boundary:hover .line, #fig .boundary:focus-visible .line, #fig .boundary.active .line { stroke: var(--ink-2); stroke-width: 2px; }
 #fig .node > :not(text), #fig .edge { transition: opacity 600ms ease; }
-#fig .node text { transition: fill 600ms ease; }
+#fig .node text { transition: fill 600ms ease, opacity 150ms ease; }
 #fig .lane-bar { transition: opacity 600ms ease; }
 #fig.drawing .node > :not(text), #fig.drawing .node text, #fig.drawing .edge, #fig.drawing .lane-bar { transition: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -151,6 +159,35 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
    within limits, and lower than the screen, so that on a phone the page above and below it stays within reach of a finger */
 #net { width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; }
+/* the fields above the timeline, pressed while chosen; several can be chosen */
+.ask, .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.ask { margin: 12px 0 4px; }
+.ask h2 { font-size: 16px; font-weight: 600; margin: 0 6px 0 0; }
+.fields button { font: inherit; font-size: 14px; padding: 4px 12px; border: 1px solid var(--rule); border-radius: 16px; background: var(--bg); color: var(--ink); cursor: pointer; }
+.fields button:hover:enabled { border-color: var(--ink); }
+.fields button:disabled { color: var(--ink-2); border-color: var(--grid); cursor: default; }
+.fields button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.fields button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* what the chosen fields use, under the timeline: a column for each field and a row for each purpose, the rows lined up
+   across the columns; on a narrow screen one list for each field, each line naming its purpose */
+.uses { margin: 10px 0 18px; font-size: 14px; }
+.uses h4 { font-size: 14px; font-weight: 600; margin: 0; }
+.uses-grid { display: grid; grid-template-columns: 15em repeat(var(--fields), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); column-gap: 14px; }
+.uses-grid > * { grid-row: span var(--rows); display: grid; grid-template-rows: subgrid; }
+.uses-grid > * > * { margin: 0; padding: 3px 0; border-top: 1px solid var(--grid); }
+.uses-grid > * > :first-child { border-top: 0; padding-top: 0; }
+.row-names, .uses-grid .head span, .uses-grid .none { color: var(--ink-2); }
+.uses-grid .head span { display: block; }
+.uses-grid .what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.uses a[data-key] { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 2px; }
+.uses a[data-key]:hover { text-decoration-color: var(--ink); }
+.uses .nw { white-space: nowrap; }
+@media (max-width: 820px) {
+  .uses-grid, .uses-grid > * { display: block; }
+  .uses-grid .row-names { display: none; }
+  .uses-grid > section { margin-bottom: 10px; }
+  .uses-grid .what { position: static; width: auto; height: auto; clip-path: none; white-space: normal; color: var(--ink-2); }
+}
 .net-type, .net-origin { padding: 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
 .net-type:hover, .net-type[aria-pressed=true], .net-origin:hover, .net-origin[aria-pressed=true] { color: var(--ink); }
 .net-type.dim svg { opacity: .3; }
@@ -348,8 +385,6 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   <div class="local" role="group" aria-label="View options">
     <select id="t-group" aria-label="Group the network by" data-tooltip="Arranges the resources by their relations alone, near a place for each origin, or on a circle for each origin or resource type"><option value="">Ungrouped</option><option value="origin" selected>By origin</option><option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>
     <label class="chip"><input type="checkbox" id="t-links" checked> Show relations</label>
-    <label class="chip"><input type="checkbox" id="t-lineage"> Lineage only</label>
-    <label class="chip"><input type="checkbox" id="t-fip"> FIP declarations</label>
     <label class="chip" data-tooltip="Also show resources with no visible relations. Enabled temporarily when a selected resource needs it; change this setting to keep your choice."><input type="checkbox" id="t-lone"> Isolated</label>
     <button type="button" id="more-b" class="drop" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
     <p id="count" class="count" aria-live="polite"></p>
@@ -358,11 +393,13 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   <div id="more" class="more" role="group" aria-label="Filters">
     <!-- tooltips are titles: on hover only, so each label stands on its own -->
     <fieldset class="group"><legend class="sr">Type, sub-domain, source, relation type and relations between</legend><details id="f-type" class="menu"><summary class="drop" data-tooltip="The kind of resource, as FAIRsharing registers it: standard, database, policy or collection; tools are the software and services FAIRsharing does not register; with several ticked, a resource of any of them is shown"><span class="sr">Type filter: </span><span id="f-type-v">Types</span></summary><div role="group" aria-label="Types"></div></details><details id="f-sub" class="menu"><summary class="drop" data-tooltip="Show resources serving any selected sub-domain; Other includes resources without a sub-domain assignment. Select all entries to include all sub-domains."><span class="sr">Sub-domain filter: </span><span id="f-sub-v">Sub-domains</span></summary><div role="group" aria-label="Sub-domains"></div></details><details id="f-src" class="menu"><summary class="drop" data-tooltip="Where a resource was found, as About counts it: the FAIRsharing Toxicology collection, a toxicology FAIR Implementation Profile (FIP), a community document that mentions it, or domain experts; with several ticked, a resource found in any of them is shown"><span class="sr">Source filter: </span><span id="f-src-v">Sources</span></summary><div role="group" aria-label="Sources"></div></details><details id="f-rel" class="menu"><summary class="drop" data-tooltip="The relations of the ticked types are drawn; all are ticked when the page opens"><span class="sr">Relation type filter: </span><span id="f-rel-v">Relation types</span></summary><div role="group" aria-label="Relation types"></div></details><details id="f-pair" class="menu"><summary class="drop" data-tooltip="The relations between the ticked kinds of resource are drawn; all are ticked when the page opens"><span class="sr">Relations between filter: </span><span id="f-pair-v">Relations between</span></summary><div role="group" aria-label="Relations between"></div></details></fieldset>
+    <fieldset id="f-lines" class="group"><legend>Lines</legend><label class="chip"><input type="checkbox" id="t-lineage"> Lineage only</label><label class="chip"><input type="checkbox" id="t-fip"> FIP declarations</label></fieldset>
     <fieldset id="f-class" class="group"><legend>Class</legend></fieldset>
     <!-- the lane chips change with the layout, so they come after the controls that do not -->
     <fieldset id="f-lanes" class="group"><legend>Origin</legend><fieldset id="f-tox" class="tox"><legend>Toxicology</legend><fieldset id="f-mode" class="mode"><legend class="sr">Toxicology lanes by</legend><label class="chip" data-tooltip="Toxicology resources in the lane of the data life-cycle phase they act on, the earliest if several"><input type="radio" name="mode" checked> Phase</label><label class="chip" data-tooltip="Toxicology resources in the lane of the creator type that made them, or of two or more together"><input type="radio" name="mode" id="by-creator"> Creator</label></fieldset></fieldset></fieldset>
   </div>
 
+  <div class="ask" id="field-question" role="group" aria-labelledby="field-question-h"><h2 id="field-question-h">Explore by sub-domain</h2><div class="fields" id="field-buttons"></div></div>
   <p class="notes" id="notes" aria-live="polite"></p>
   <div class="viz" id="viz">
     <a class="skip fig-skip" href="#list">Skip the figure</a>
@@ -371,13 +408,14 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <button type="button" id="panel-side" class="side" aria-label="Move details to the left" data-tooltip="Move details to the left"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <p class="notes" id="typology-notes" aria-live="polite" hidden></p>
+  <section class="uses" id="field-uses" aria-label="Used by the chosen fields" hidden></section>
   <div class="notes" id="how">
     <p>Timeline of the FAIR implementation ecosystem for toxicology. Toxicology is represented as a boundary domain between the <a href="#g-origin-life-sciences">life sciences</a> and regulatory decision-making.</p>
-    <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. As we focus on toxicology, an arrow <span class="key" id="k-arrow"></span> from toxicology resource A to B means that B builds on or uses A. Lighter lines <span class="key" id="k-light"></span> denote all other relationships, including those among generic and life-science resources; Relations between, under Filters, hides a group of them.</p>
+    <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. Lines <span class="key" id="k-light"></span> denote the relationships between resources, in the colour of the upper lane they join; Relation types and Relations between, under Filters, hide groups of them.</p>
     <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding sub-domain. Select every sub-domain and Other to include resources without a sub-domain assignment as well. FAIR Implementation Communities are included in the resource inventory but not shown.</p>
   </div>
   <div class="notes" id="how-net" hidden>
-    <p><span id="net-how">The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.</span> Distance does not represent relationship strength.</p>
+    <p><span id="net-how">The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.</span> Distance does not indicate relationship strength.</p>
     <p>Colour indicates infrastructure (<button type="button" class="net-origin" data-origin="Generic" aria-pressed="false"><span class="dot" data-o="Generic" aria-hidden="true"></span>generic</button>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> or <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button>), shape indicates resource type (<button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button> or <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>), and size reflects the number of relations drawn. Select a colour or shape in the legend to toggle highlighting.</p>
     <p>Enabling FIP declarations outlines FAIR Implementation Profiles (FIPs), shows their declarations as dotted lines and adjusts the layout accordingly.</p>
   </div>
@@ -598,9 +636,33 @@ const GENERIC = META.lanes.filter(l => !META.toxLanes.includes(l));
 const laneNames = () => byCreator() ? [...GENERIC, ...META.creatorLanes] : META.lanes;
 const dated = n => Number.isInteger(n.year);
 const community = n => n.fsrType.some(t => META.communities.includes(t));   // listed, never drawn
-// listed; drawn only when the Sub-domain filter asks for one of its sub-domains
-const outOfScope = n => n.subdomains.length > 0 && n.subdomains.every(s => META.outOfScope.includes(s)) && !n.subdomains.some(s => state.sub.has(s));
+// listed; drawn only when the Sub-domain filter asks for one of its sub-domains, or it is a field chosen
+const outOfScope = n => n.subdomains.length > 0 && n.subdomains.every(s => META.outOfScope.includes(s)) && !n.subdomains.some(s => state.sub.has(s) || state.fields.has(s));
 const placed = n => dated(n) && laneNames().includes(laneOf(n)) && !community(n) && !outOfScope(n);
+// The fields a visitor works on, chosen above the timeline, one or several: the own resources of each, the toxicology
+// resources of that sub-domain, and those it inherits, the generic and life-science resources they relate to. The
+// timeline names them and draws their relations in full, and the table under it says what they are for, field by field.
+let fieldOwn = new Set(), fieldInherited = new Set(), lenses = new Map();
+const inField = k => fieldOwn.has(k) || fieldInherited.has(k);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');   // the fields in the address: #nanotoxicology+toxicogenomics
+// the fields an address names, or null when it names anything else; the sub-domains the figure leaves out are not
+// offered for now
+const fieldsOf = hash => { const fs = hash.split('+').map(h => META.subdomains.find(f => slug(f) === h && !META.outOfScope.includes(f))); return fs.every(Boolean) ? fs : null; };
+const DEGREE = {};   // relations per resource, any label
+for (const l of LINKS) for (const k of [l.src, l.dst]) DEGREE[k] = (DEGREE[k] || 0) + 1;
+function lens(field) {   // a field's own resources and those it inherits
+  const own = new Set(NODES.filter(n => n.origin === 'Toxicology' && !community(n) && n.subdomains.includes(field)).map(n => n.key)), inherited = new Set();
+  for (const l of LINKS) for (const [a, b] of [[l.src, l.dst], [l.dst, l.src]]) if (own.has(a) && byKey[b] && byKey[b].origin !== 'Toxicology') inherited.add(b);
+  return {own, inherited};
+}
+function setFields(fields) {   // in the order of the buttons
+  state.fields = new Set(META.subdomains.filter(f => fields.includes(f)));
+  lenses = new Map([...state.fields].map(f => [f, lens(f)]));
+  fieldOwn = new Set([...lenses.values()].flatMap(f => [...f.own]));
+  fieldInherited = new Set([...lenses.values()].flatMap(f => [...f.inherited]));
+  for (const b of $('field-buttons').children) b.setAttribute('aria-pressed', String(state.fields.has(b.dataset.field)));
+  try { history.replaceState(null, '', state.fields.size ? '#' + [...state.fields].map(slug).join('+') : location.pathname + location.search); } catch { /* a page opened from a file */ }
+}
 const TOX = new Set([...META.toxLanes, ...META.creatorLanes]);
 const LANE_DEF = {...META.laneDef, ...META.creatorLaneDef};
 const byName = (a, b) => a.name.localeCompare(b.name);
@@ -628,7 +690,6 @@ const PRINT = {W: 183 / 25.4 * 72, M: 11, LEFT: 20, RIGHT: 2, TAIL: 65, FS: 5, B
 const ORIGIN = {[GENERIC[0]]: 'Generic', [GENERIC[1]]: 'Life sciences', [META.toxLanes.at(-1)]: 'Regulatory'};
 const origin = lane => ORIGIN[lane] || 'Toxicology';
 const HUE = {Generic: '#eb6834', 'Life sciences': '#1baf7a', Toxicology: '#6250d6', Regulatory: '#a23b8f'};
-const ARROW = '#4a3aa7';
 const tint = c => '#' + [1, 3, 5].map(i => Math.round(255 - .55 * (255 - parseInt(c.slice(i, i + 2), 16)))
   .toString(16).padStart(2, '0')).join('');   // 55 % of the colour on white
 const XU = (G, v) => G.LEFT + v / units(Y1) * (G.W - G.LEFT - G.RIGHT - G.TAIL), X = (G, y) => XU(G, units(y));
@@ -667,7 +728,7 @@ function shape(type, x, y, r, parent) {  // circle = standard, square = database
 
 // the relation types that occur; under Relation types and Relations between a tick means drawn, and all are ticked on open
 const RELS = Object.keys(META.relations).filter(r => LINKS.some(l => l.label === r));
-const state = {lanes: new Set([...META.lanes, ...META.creatorLanes]), selectedLanes: new Set(), cls: new Set(META.classes), type: new Set(), sub: new Set(), src: new Set(), rel: new Set(RELS), pair: new Set([0, 1, 2]), q: [], sel: null, pick: null, boundary: null, col: 3, dir: 1};
+const state = {lanes: new Set([...META.lanes, ...META.creatorLanes]), selectedLanes: new Set(), cls: new Set(META.classes), type: new Set(), sub: new Set(), src: new Set(), rel: new Set(RELS), pair: new Set([0, 1, 2]), fields: new Set(), q: [], sel: null, pick: null, boundary: null, col: 3, dir: 1};
 const NO_SUBDOMAIN = '__no_subdomain__';   // a filter choice, not a dataset sub-domain
 // An automatic Isolated switch belongs to the current selection, not to the user's setting.
 let autoIsolated = false, isolatedOptOut = null;
@@ -741,13 +802,17 @@ const offText = ns => {  // why some resources are listed but not drawn in the t
 };
 
 // Stacking: the fewest tracks a lane needs so that no labels overlap (first fit by left edge), then a few sweeps in
-// which every resource takes the free track nearest to the mean height of the resources it links to.
+// which every resource takes the free track nearest to the mean height of the resources it links to. On opening, every
+// name is shown, as in print; with fields chosen only those of the resources they use (paint), and any other resource
+// takes the room of its marker only. On screen, too, the resources of a cluster of related resources first take
+// neighbouring tracks.
 function layout(shown, links, G) {
   const nb = {}, dx = G.R + 5 * G.u, right = G.W - G.RIGHT;
   // Labels in the column of earlier years end before the axis break: right of the marker when they fit, else left of
   // it, as the name without its parenthesis or the abbreviation, or cut at a word when neither side holds the label.
   const brk = (XU(G, COL) + X(G, YB) - G.GAP) / 2, edge = G.M + 8 * G.u;
   for (const l of links) { (nb[l.src] ||= []).push(l.dst); (nb[l.dst] ||= []).push(l.src); }
+  const roomy = n => G.print || !state.fields.size || inField(n.key);
   const lanes = [];
   for (const lane of laneNames()) {
     const ns = shown.filter(n => laneOf(n) === lane);
@@ -766,6 +831,7 @@ function layout(shown, links, G) {
       n.flip = n.x + dx + n.w > (col ? brk : right);
       n.l = n.flip ? n.x - dx - n.w : n.x - rad(n, G);
       n.r = n.flip ? n.x + rad(n, G) : n.x + dx + n.w;
+      if (!roomy(n)) { n.l = n.x - rad(n, G) - 2 * G.u; n.r = n.x + rad(n, G) + 2 * G.u; }   // a name not shown takes no room
     }
     ns.sort((a, b) => a.l - b.l || byName(a, b));
     const ends = [];
@@ -791,11 +857,11 @@ function layout(shown, links, G) {
     }
   };
   place();
-  for (let pass = 0; pass < 4; pass++) for (const b of lanes) {
+  // every resource takes the free track nearest to the height it is wanted at (null: the topmost free track)
+  const pack = want => { for (const b of lanes) {
     const ends = new Array(b.tracks).fill(-Infinity);
     for (const n of b.nodes) {
-      const ys = (nb[n.key] || []).map(k => byKey[k]).filter(m => m && m.shown).map(m => m.y);
-      const target = ys.length ? ys.reduce((s, v) => s + v, 0) / ys.length : null;
+      const target = want(n);
       let best = -1, cost = Infinity;
       for (let t = 0; t < b.tracks; t++) {
         if (ends[t] + G.GAP > n.l) continue;
@@ -805,13 +871,42 @@ function layout(shown, links, G) {
       if (best < 0) { best = b.tracks++; ends.push(-Infinity); }  // a guard; left-edge order always leaves a free track
       ends[best] = n.r; n.track = best; n.y = trackY(b, best);
     }
+  } };
+  const mean = idle => n => {
+    const ys = (nb[n.key] || []).map(k => byKey[k]).filter(m => m && m.shown).map(m => m.y);
+    return ys.length ? ys.reduce((s, v) => s + v, 0) / ys.length : idle(n);
+  };
+  // on screen a cluster's resources are wanted in neighbouring tracks of their lane, the clusters in order of height
+  const rank = !G.print && clusters(shown, links);
+  if (rank) {
+    const want = {};
+    for (const b of lanes) [...b.nodes].sort((a, c) => (rank[a.key] ?? 0) - (rank[c.key] ?? 0) || a.track - c.track)
+      .forEach((n, i, o) => { want[n.key] = trackY(b, (i + .5) / o.length * b.tracks - .5); });
+    pack(n => want[n.key]);
   }
+  for (let pass = 0; pass < 4; pass++) pack(mean(n => rank ? n.y : null));
   place();
   return lanes;
 }
+// Clusters of related resources by Markov clustering (Cytoscape.js), numbered in the order of their mean height; each
+// set of resources and relations is clustered once. Before the library has loaded there are none: the page is drawn
+// again when it has.
+const clustered = new Map();
+function clusters(shown, links) {
+  if (typeof cytoscape === 'undefined') return null;
+  const key = `${shown.map(n => n.key).join(' ')}|${links.length}`;
+  if (!clustered.has(key)) {
+    const c = cytoscape({headless: true, elements: [...shown.map(n => ({data: {id: n.key}})), ...links.map(l => ({data: {source: l.src, target: l.dst}}))]});
+    clustered.set(key, c.elements().markovClustering({expandFactor: 2, inflateFactor: 2}).map(cl => cl.nodes().map(n => n.id())));
+  }
+  const rank = {};
+  clustered.get(key).filter(ids => ids.length).map(ids => [ids, ids.reduce((s, k) => s + byKey[k].y, 0) / ids.length])
+    .sort((a, b) => a[1] - b[1]).forEach(([ids], i) => ids.forEach(k => { rank[k] = i; }));
+  return rank;
+}
 
-function overlaps(svg) {  // O(n^2) over label boxes, fine for a few hundred labels
-  const b = [...svg.querySelectorAll('.node text')].map(t => t.getBBox());
+function overlaps(svg) {  // O(n^2) over the names shown, fine for a few hundred labels
+  const b = [...svg.querySelectorAll('.node.named text')].map(t => t.getBBox());
   let k = 0;
   for (let i = 0; i < b.length; i++) for (let j = i + 1; j < b.length; j++)
     if (b[i].x < b[j].x + b[j].width && b[j].x < b[i].x + b[i].width && b[i].y < b[j].y + b[j].height && b[j].y < b[i].y + b[i].height) k++;
@@ -846,7 +941,7 @@ function figure(G, svg) {
   const shown = NODES.filter(n => n.shown);
   const pairs = between(n => n.shown, true);
   const links = G.print ? reduced(pairs) : pairs;
-  const lanes = layout(shown, links, G), u = G.u, sw = G.SW, dx = G.R + 5 * u, a = 7 * u;
+  const lanes = layout(shown, links, G), u = G.u, sw = G.SW, dx = G.R + 5 * u;
   const bold = G.print ? 'bold' : 600;   // in print a weight every editor maps to Helvetica or Arial Bold
   svg.textContent = '';
   svg.setAttribute('font-family', G.print ? PRINT_FONT : C.sans);
@@ -859,8 +954,6 @@ function figure(G, svg) {
     el('rect', {x: extra['text-anchor'] === 'end' ? x - w : x, y: y - size * .85, width: w, height: size * 1.1, fill: C.bg}, parent);
     return text(x, y, size, s, extra, parent);
   };
-  const arrow = (x, y, parent, deg) => el('path', {d: `M${x} ${y}l${-a} ${-a / 2}v${a}Z`, fill: ARROW,
-    ...(deg ? {transform: `rotate(${deg} ${x} ${y})`} : {})}, parent);
 
   const boundaries = el('g', {}, svg);
   for (const [i, b] of lanes.slice(1).entries()) {
@@ -906,39 +999,35 @@ function figure(G, svg) {
     if (G.print) text(x + 4 * u, G.TOP - G.FS * .6, G.FS, `FAIR principles, ${fair}`, {'font-weight': bold});
   }
 
-  // Links run from the earlier resource (src) to the one that builds on or uses it (dst); related_to links, which have no
-  // arrowhead, from the left one of the pair. Every link ends at its target's marker: from the left, or at 45 degrees
+  // Links run from the left resource of a pair to the right one, whatever the relation's direction, which the details
+  // of a selected resource give. Every link ends at its target's marker: from the left, or at 45 degrees
   // from the upper or lower left when the label is on the marker's left, which clears that label and any marker right
   // above or below. A link to a target that is not well right of its source leaves the source upwards or downwards when
   // the target still lies to its right, else on the left, and comes round on the left; so it never starts where links
   // into the source end. Between two resources on one track it runs half a track above, clear of labels and markers,
   // when the target is close, labelled on its left or behind other resources of the track.
-  // Only lineage within the toxicology infrastructure is dark, an arrow; every other relation is a light line in a
-  // tint of the colour of the upper lane it links, drawn first, under the arrows.
-  const dark = l => l.lineage && [l.src, l.dst].every(k => origin(laneOf(byKey[k])) === 'Toxicology');
+  // Every relation is a light line in a tint of the colour of the upper lane it links, without an arrowhead.
   const gLinks = el('g', {fill: 'none'}, svg), pt = xy => xy.join(' '), q = Math.SQRT1_2, j = 4 * u;
   let nLinks = 0, nDecls = 0;
   const drawn = pairs.filter(l => relOk(l.label) && pairOk(l));   // in print without the relations a drawn chain implies
-  if ($('t-links').checked) for (const l of (G.print ? reduced(drawn) : drawn).sort((x, y) => dark(x) - dark(y))) {
+  if ($('t-links').checked) for (const l of G.print ? reduced(drawn) : drawn) {
     let s = byKey[l.src], t = byKey[l.dst];
-    if (!l.lineage && t.x < s.x) [s, t] = [t, s];
-    const rs = rad(s, G) + u, rt = rad(t, G) + 3 * u, h = dark(l) ? a / 2 : 0, k = 28 * u;   // h: the line stops mid-arrowhead
-    const flat = Math.abs(t.y - s.y) < G.TRACK / 2, back = t.x - rt - h < s.x + rs + 2 * k;
+    if (t.x < s.x) [s, t] = [t, s];
+    const rs = rad(s, G) + u, rt = rad(t, G) + 3 * u, k = 28 * u;
+    const flat = Math.abs(t.y - s.y) < G.TRACK / 2, back = t.x - rt < s.x + rs + 2 * k;
     const blocked = flat && shown.some(n => n !== s && n !== t && Math.abs(n.y - s.y) < 1 && n.r > Math.min(s.x, t.x) && n.l < Math.max(s.x, t.x));
     const v = flat && (back || t.flip || blocked) ? 1 : t.flip ? Math.sign(t.y - s.y) : 0;   // enter from the left (0), upper (1) or lower (-1) left
     const side = (v ? t.x < s.x : back) ? -1 : 1, arch = v && flat;               // leave to the left (-1) or right, upwards for an arch
-    const rise = !v && back && t.x - rt - h > s.x;                                 // leave upwards or downwards
+    const rise = !v && back && t.x - rt > s.x;                                 // leave upwards or downwards
     const out = arch ? [side * q, -q] : rise ? [0, Math.sign(t.y - s.y)] : [side, 0], dir = v ? [q, v * q] : [1, 0];
-    const p0 = [s.x + out[0] * rs, s.y + out[1] * rs], tip = [t.x - dir[0] * rt, t.y - dir[1] * rt], e = [tip[0] - dir[0] * h, tip[1] - dir[1] * h];
+    const p0 = [s.x + out[0] * rs, s.y + out[1] * rs], e = [t.x - dir[0] * rt, t.y - dir[1] * rt];
     // m: how far back a 45-degree entry reaches, to the labels' left edge (layout) at most, so that no link leaves the figure
     const c = Math.max(k, Math.abs(e[0] - p0[0]) / 2), m = Math.max(k, Math.min(Math.abs(e[1] - p0[1]) / 2, e[0] - G.M - 8 * u)), yr = s.y - G.TRACK / 2;
     const d = arch ? `M${pt(p0)}Q${pt([p0[0] + side * j, yr])} ${pt([p0[0] + 2 * side * j, yr])}H${e[0] - 2 * j}Q${pt([e[0] - j, yr])} ${pt(e)}`
       : rise ? `M${pt(p0)}C${pt([p0[0], p0[1] + .55 * (e[1] - p0[1])])} ${pt([e[0] - .55 * (e[0] - p0[0]), e[1]])} ${pt(e)}`   // a quarter ellipse
       : `M${pt(p0)}C${pt([p0[0] + side * c, p0[1]])} ${pt(v ? [e[0] - m, e[1] - v * m] : [e[0] - c, e[1]])} ${pt(e)}`;
     const g = el('g', G.print ? {} : {class: 'edge', 'data-src': l.src, 'data-dst': l.dst, 'data-draw-src': s.key}, gLinks);
-    const ink = dark(l) ? ARROW : tint(HUE[origin(laneOf(s.y < t.y ? s : t))]);
-    const p = el('path', {d, stroke: ink, 'stroke-width': sw * (dark(l) ? 1.2 : .7)}, g);
-    if (dark(l)) arrow(tip[0], tip[1], g, 45 * v);
+    el('path', {d, stroke: tint(HUE[origin(laneOf(s.y < t.y ? s : t))]), 'stroke-width': sw * .7}, g);
     nLinks++;
   }
   // FIP declarations, on screen only and when switched on: dotted lines from each FIP to the resources it declares
@@ -1039,7 +1128,6 @@ function draw() {  // the screen figure
   fig.dataset.nodes = shown.length;
   fig.dataset.links = nLinks;
   fig.dataset.decls = nDecls;
-  fig.dataset.overlaps = overlaps(fig);
   fig.setAttribute('aria-label', `Timeline of ${plural(shown.length, 'resource', 'resources')} for toxicology, ${Y0} to ${Y1 - 1}, ` +
     `in ${plural(lanes.length, 'lane', 'lanes')} (${lanes.map(b => b.lane).join(', ')}), with ${plural(nLinks, 'relation', 'relations')} drawn` +
     (nDecls ? ` and ${plural(nDecls, 'FIP declaration', 'FIP declarations')}. ` : '. ') +
@@ -1086,8 +1174,11 @@ function paint(animateNetwork = networkOn()) {
   });
   fig.dataset.crossingNodes = crossing.size;
   fig.dataset.crossingLines = crossingLines;
-  const lit = k => matches(byKey[k]) && (boundary ? crossing.has(k) : state.selectedLanes.size ? selectedBy(byKey[k], state.selectedLanes)
-    : state.pick ? inPick(byKey[k], state.pick) : !sel || near.has(k));
+  // what is lit: a boundary's crossings, else the key's choices, else a principle or origin, else a selected resource and
+  // its neighbours, else everything; each within the chosen fields, but for a selected resource, which shows all its own
+  const within = k => !state.fields.size || inField(k);
+  const lit = k => matches(byKey[k]) && (boundary ? crossing.has(k) && within(k) : state.selectedLanes.size ? selectedBy(byKey[k], state.selectedLanes) && within(k)
+    : state.pick ? inPick(byKey[k], state.pick) && within(k) : sel ? near.has(k) : within(k));
   fig.dataset.selectedLaneNodes = [...fig.querySelectorAll('.node')].filter(g => lit(g.dataset.key)).length;
   // a choice dims the other choices of its kind: the lanes and origins, or the types in the key
   const types = [...state.selectedLanes].filter(c => c.startsWith('type:')), places = [...state.selectedLanes].filter(c => /^(lane|origin):/.test(c));
@@ -1126,13 +1217,28 @@ function paint(animateNetwork = networkOn()) {
     if (lit(g.dataset.key)) fig.dataset.activeNodes++;
   });
   fig.dataset.activeLinks = 0;
+  const chosen = !!(sel || boundary || state.selectedLanes.size || state.pick || state.q.length || state.fields.size);
   fig.querySelectorAll('.edge').forEach(g => {
     const on = boundary ? crosses(g.dataset.src, g.dataset.dst) && lit(g.dataset.src) && lit(g.dataset.dst)
       : sel ? (g.dataset.src === sel || g.dataset.dst === sel) && matches(byKey[g.dataset.src]) && matches(byKey[g.dataset.dst])
       : lit(g.dataset.src) && lit(g.dataset.dst);
-    g.style.opacity = !on ? .05 : sel || boundary ? .95 : '';
+    g.style.opacity = !on ? .05 : sel || boundary || state.fields.size ? .95 : '';
     if (on && g.matches('g.edge')) fig.dataset.activeLinks++;
+    if (g.matches('g.edge')) g.classList.toggle('full', on && chosen);   // a relation lit apart is drawn in full
   });
+  // The names shown: what is lit, all of it on opening, the selected resource first and then the most related, each
+  // where it overlaps no name already shown and, but for the selected one, no other lit marker
+  if (!fig.hasAttribute('hidden')) {
+    const boxes = [], named = new Set();
+    const meet = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    const marks = [...fig.querySelectorAll('.node:not(.dim)')].map(g => [g, g.querySelector('.mark').getBBox()]);
+    const free = (g, box) => g.dataset.key === sel || !marks.some(([o, m]) => o !== g && meet(m, box));
+    [...fig.querySelectorAll('.node:not(.dim)')]
+      .sort((a, b) => (b.dataset.key === sel) - (a.dataset.key === sel) || (DEGREE[b.dataset.key] || 0) - (DEGREE[a.dataset.key] || 0))
+      .forEach(g => { const box = g.querySelector('text').getBBox(); if (!boxes.some(b => meet(b, box)) && free(g, box)) { boxes.push(box); named.add(g); } });
+    fig.querySelectorAll('.node').forEach(g => g.classList.toggle('named', named.has(g)));
+    fig.dataset.overlaps = overlaps(fig);
+  }
   // the network: neighbours by the lines it shows, the declarations among them when they are on; a selected resource that it does not draw
   // dims nothing. What stays lit during a search or a selection is named where there is room, and the lines of the
   // selected resource turn dark, with an arrowhead where one builds on the other.
@@ -1141,9 +1247,9 @@ function paint(animateNetwork = networkOn()) {
     cy.style().selector('node, edge').style('transition-duration', 0).update();
   }
   if (cy) cy.batch(() => {
-    const me = cy.getElementById(sel || '').not('.off'), hood = ring(me), tell = me.nonempty() || !!state.pick || state.q.length > 0;
+    const me = cy.getElementById(sel || '').not('.off'), hood = ring(me), tell = me.nonempty() || !!state.pick || state.q.length > 0 || state.fields.size > 0;
     const ok = n => matches(byKey[n.id()]) && (!state.selectedLanes.size || selectedBy(byKey[n.id()], state.selectedLanes)) &&
-      (!state.pick || inPick(byKey[n.id()], state.pick)) && (me.empty() || hood.has(n));
+      (!state.pick || inPick(byKey[n.id()], state.pick)) && (me.nonempty() || !state.fields.size || inField(n.id())) && (me.empty() || hood.has(n));
     cy.nodes().forEach(n => n.toggleClass('dim', !ok(n)).toggleClass('lit', tell && ok(n)).toggleClass('sel', me.has(n)));
     cy.edges().forEach(e => {
       const on = me.empty() ? ok(e.source()) && ok(e.target()) : hood.has(e);
@@ -1160,6 +1266,7 @@ function paint(animateNetwork = networkOn()) {
   }
   light();
   updateCounts();
+  uses();   // the table follows what the timeline lights
 }
 
 function showTip(title, text, x, y) {
@@ -1390,7 +1497,9 @@ const ENABLED_BY = Object.assign({}, ...Object.values(META.principles));   // F1
 // the resources in the timeline that match the search and enable principle p (any, without p), of origin o (any, without o)
 const inPick = (n, s) => (!s.o || n.origin === s.o) &&
   (s.p ? n.principles.includes(s.p) : n.principles.some(q => q in ENABLED_BY));
-const enablers = (p, o) => NODES.filter(n => n.shown && matches(n) && inPick(n, {p, o}));
+// what the FER typology counts: the resources shown, matching the search, and of the chosen fields if any
+const counted = n => n.shown && matches(n) && (!state.fields.size || inField(n.key));
+const enablers = (p, o) => NODES.filter(n => counted(n) && inPick(n, {p, o}));
 const heading = s => s.p && s.o ? [s.p, oName(s.o)] : s.p ? [s.p, ENABLED_BY[s.p].join(', ')] : [oName(s.o)];
 const A = {W: 800, U: 2.2, SLOT: 16, GAP: 5, GROUP: 14, TOP: 40, XB: 20, XC: 30, XL: 322, XR: 630, NW: 7};
 function alluvial() {
@@ -1452,18 +1561,18 @@ function alluvial() {
   });
   text(A.XC, 16, SCREEN.SMALL, 'FAIR principle and the FER type that enables it', {fill: C.ink2});
   text(xr, 16, SCREEN.SMALL, 'Origin', {fill: C.ink2});
-  const H = Math.ceil(bottom + 14), all = enablers().length, seen = NODES.filter(n => n.shown && matches(n)).length;
+  const H = Math.ceil(bottom + 14), all = enablers().length, seen = NODES.filter(counted).length;
   alluv.dataset.nodes = all;
   bg.setAttribute('height', H);
   alluv.setAttribute('viewBox', `0 0 ${A.W} ${H}`);
-  alluv.setAttribute('aria-label', `FAIR principles that ${plural(all, 'resource', 'resources')} of the timeline${state.q.length ? ' matching the search' : ''} ` +
+  alluv.setAttribute('aria-label', `FAIR principles that ${plural(all, 'resource', 'resources')} of the timeline${state.fields.size ? ' used by the chosen sub-domains' : ''}${state.q.length ? ' matching the search' : ''} ` +
     `${all === 1 ? 'enables' : 'enable'}, by origin. Resources per principle: ` +
     `${rows.map(r => `${r.p} ${r.total}`).join(', ')}. Select a principle or an origin for its resources; the Resources view lists all resources.`);
   typologyNotes(all, seen);
   light();
 }
-function typologyNotes(all = enablers().length, seen = NODES.filter(n => n.shown && matches(n)).length) {
-  $('typology-notes').textContent = `${all} of the ${plural(seen, 'resource', 'resources')} in the timeline${state.q.length ? ' matching the search' : ''} ` +
+function typologyNotes(all = enablers().length, seen = NODES.filter(counted).length) {
+  $('typology-notes').textContent = `${all} of the ${plural(seen, 'resource', 'resources')} in the timeline${state.fields.size ? ' used by the chosen sub-domains' : ''}${state.q.length ? ' matching the search' : ''} ` +
     `${all === 1 ? 'enables' : 'enable'} a FAIR principle. A resource counts under each principle that one of its FSR types enables in the FIP ontology: ` +
     'the counts on the left include a resource once for each principle it enables, while the numbers on the right count each resource once by origin.' +
     (state.sel && !enablers().some(n => n.key === state.sel) ? ' The selected resource has no visible band in this view.' : '');
@@ -1537,7 +1646,7 @@ function pick(s, focus = true) {
 // of its way and theirs by PULL of that, and on letting go every dot swings back to its own place on the library's own
 // spring, in SWING milliseconds. So a drag leaves the picture as it was.
 const net = $('net'), networkOn = () => $('v-network').checked;
-const N = {W: 1200, H: 600, PAD: 24, TOP: 15, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500, SEP: 6, DOT: [10, 20]};
+const N = {W: 1200, H: 600, PAD: 24, TOP: 16, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500, SEP: 6, DOT: [10, 20]};
 const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') * e.data('weight') / Math.sqrt(e.cy().zoom());
 // a dot's width grows in step with its number of relations, from DOT[0] units with one to DOT[1] with the most that a
 // resource has (most), as the library's mapData maps a value; without one it is smaller still
@@ -1561,8 +1670,9 @@ const ties = n => visibleTies(n).connectedNodes();
 const ring = n => { const t = visibleTies(n); return n.union(t).union(t.connectedNodes()); };
 // Names, most related first, each where it overlaps no name already shown and no larger dot: the selected resource and an
 // outlined FIP always; what a selection or search lights, all that fit; otherwise, with the whole drawing in the box,
-// those of the TOP dots with the most relations drawn, and zoomed in as many more as the screen holds more of the
-// drawing, so that they come a few at a time. A dimmed dot has none.
+// those of TOP dots, half of them the toxicology and regulatory resources with the most relations drawn and half the
+// generic and life-science ones, and zoomed in as many more as the screen holds more of the drawing, so that they come
+// a few at a time. A dimmed dot has none.
 const nameSize = new Map();   // the rendered width and height of a name, which zooming leaves alone
 function nameBox(n) {
   if (!nameSize.has(n.id())) {
@@ -1591,7 +1701,9 @@ const naming = () => {
   const sure = shown.filter('.fip, .sel'), whole = Math.min((cy.width() - 2 * N.PAD) / N.W, (cy.height() - 2 * N.PAD) / N.H);   // the zoom that shows the whole box
   sure.forEach(n => name(n, true));
   most(shown.filter('.lit').not(sure)).forEach(n => name(n));
-  most(shown.not('.lit').not(sure).filter(n => n.data('drawn'))).slice(0, Math.round(N.TOP * Math.max(1, (z / whole) ** 2))).forEach(n => name(n));
+  const rest = shown.not('.lit').not(sure).filter(n => n.data('drawn')), half = Math.round(N.TOP / 2 * Math.max(1, (z / whole) ** 2));
+  const shared = n => GENERIC.includes(laneOf(byKey[n.id()])), own = most(rest.filter(n => !shared(n))), other = most(rest.filter(shared));
+  for (let i = 0; i < half; i++) for (const n of [own[i], other[i]]) if (n) name(n);   // in turn, so that neither half takes the other's room
   cy.batch(() => cy.nodes().forEach(n => n.toggleClass('named', named.has(n.id()))));
 };
 const home = () => cy.nodes().stop().positions(n => n.scratch('_home'));
@@ -1861,8 +1973,8 @@ function network(restoring = false) {
   $('net-how').textContent = {
     '': 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.',
     origin: 'The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together, while grouping by origin also pulls resources towards their origin\'s place, left to right in the order of the colour key.',
-    circles: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each origin on a circle, in an order that reduces crossing lines, and draws connected circles closer together; lines within a circle are faint.',
-    types: 'The CiSE (Circular Spring Embedder) layout draws the shown resources of each resource type on a circle, in an order that reduces crossing lines, and draws connected circles closer together; lines within a circle are faint.',
+    circles: 'Each circle represents a resource origin (generic, life sciences, toxicology or regulatory), shape indicates resource type (standard, database or collection, policy or tool), and size reflects the number of relations drawn. The Circular Spring Embedder algorithm orders resources along each circumference to reduce edge crossings and positions connected circles closer together. Faint lines denote relations within a domain.',
+    types: 'Each circle represents a resource type (standard, database or collection, policy or tool), colour indicates resource origin (generic, life sciences, toxicology or regulatory), and size reflects the number of relations drawn. The Circular Spring Embedder algorithm orders resources along each circumference to reduce edge crossings and positions connected circles closer together. Faint lines denote relations within a resource type.',
   }[group];
   const to = where(group, declOn, inCircles ? {keys: new Set(cy.nodes().not('.off').map(n => n.id())), lines: [...lines, ...declared],
     size: k => dotSize(drawnBy[k])} : null);
@@ -1879,8 +1991,7 @@ for (const e of document.querySelectorAll('#how-net .net-type')) {
   e.prepend(svg);
   e.addEventListener('click', () => chooseLane({dataset: {kind: 'type', name: e.dataset.shape}}));
 }
-// the two kinds of line, in the text under the timeline, as the timeline draws them
-$('k-arrow').innerHTML = `<svg width="28" height="8" viewBox="0 0 28 8" aria-hidden="true"><path d="M0 4H24.5" stroke="${ARROW}" stroke-width="1.2"/><path d="M28 4l-7-3.5v7Z" fill="${ARROW}"/></svg>`;
+// the lines, in the text under the timeline, as the timeline draws them
 $('k-light').innerHTML = `<svg width="28" height="8" viewBox="0 0 28 8" aria-hidden="true">${Object.values(HUE).map((c, i) =>
   `<path d="M${i * 7} 4h7" stroke="${tint(c)}" stroke-width="1.5"/>`).join('')}</svg>`;   // thicker than in the key, to be seen in text
 
@@ -2097,6 +2208,7 @@ for (const [id, set, values] of MENUS) for (const v of values) addChip($(id).las
 // a list closes on a click outside it; Escape closes it and resets filters
 addEventListener('click', ev => { for (const d of document.querySelectorAll('.menu[open]')) if (!d.contains(ev.target)) d.open = false; });
 function resetFilters() {
+  setFields([]);   // the whole timeline again
   state.type.clear(); state.sub.clear(); state.src.clear(); RELS.forEach(r => state.rel.add(r)); state.pair.add(0).add(1).add(2);
   state.cls.clear(); META.classes.forEach(c => state.cls.add(c));
   state.lanes.clear(); [...META.lanes, ...META.creatorLanes].forEach(lane => state.lanes.add(lane));
@@ -2250,15 +2362,67 @@ function render() {
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
   for (const e of [$('how'), $('t-links').parentNode]) e.hidden = !timeline;
-  $('t-fip').parentNode.hidden = !timeline && !web;   // the declarations, in the timeline and in the network
-  $('t-lineage').parentNode.hidden = !timeline && !web;
+  $('field-question').hidden = !timeline && !web && !on;   // the fields hold across the three figures
+  $('f-lines').hidden = !timeline && !web;   // lineage only and the declarations, in the timeline and in the network
   $('t-lone').parentNode.hidden = $('t-group').hidden = !web;
   if (timeline) draw(); else if (on) alluvial(); else if (web) network(restoreNetwork); else mark();
+  uses();
   table();
   updateCounts();
   if (state.sel && !byKey[state.sel].pass) closePanel();   // a filter hid the selected resource: undim the figure
   if (state.pick) pick(state.pick, false);   // keep the selection and refresh its resources across views and filters
 }
+// The fields above the timeline, one button for each sub-domain; a click chooses a field, or leaves it, beside those chosen
+for (const field of META.subdomains) {
+  const b = Object.assign(document.createElement('button'), {type: 'button', textContent: capital(field)});
+  b.dataset.field = field;
+  b.setAttribute('aria-pressed', 'false');
+  b.disabled = META.outOfScope.includes(field);   // not offered for now, as fieldsOf
+  $('field-buttons').append(b);
+}
+$('field-buttons').addEventListener('click', ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  if (state.sel || state.pick) closePanel();
+  state.boundary = null;
+  const f = b.dataset.field;
+  setFields(state.fields.has(f) ? [...state.fields].filter(x => x !== f) : [...state.fields, f]);
+  render();
+});
+// Used by the chosen fields, by type: a row for each FER type, the type of resource that enables one FAIR principle, in
+// the order of the FER typology; a column for each field, with its own resources, then those it inherits, the most
+// related first; an empty cell is a type not recorded
+const FER_ROWS = Object.values(META.principles).flatMap(o => Object.entries(o));   // [principle, the FER types that enable it]
+function uses() {
+  const box = $('field-uses'), fields = [...state.fields];
+  box.hidden = !fields.length || document.querySelector('#view :checked').value !== 'timeline';
+  if (box.hidden) return;
+  const order = keys => [...keys].map(k => byKey[k]).sort((a, b) => (DEGREE[b.key] || 0) - (DEGREE[a.key] || 0) || byName(a, b));
+  const aim = n => n.principles || [];
+  // a name links to its resource, as its address does (#ctd), and selects it here; its dot keeps to its first word
+  const names = ns => ns.map(n => { const [first, ...rest] = n.name.split(' ');
+    return `<a href="#${esc(n.key)}" data-key="${esc(n.key)}"><span class="nw"><span class="dot" style="background:${HUE[origin(laneOf(n))]}"></span>${esc(first)}</span>${rest.length ? ' ' + esc(rest.join(' ')) : ''}</a>`; }).join(', ');
+  const shows = n => n.pass && matches(n) && (!state.selectedLanes.size || selectedBy(n, state.selectedLanes)) && (!state.pick || inPick(n, state.pick));
+  const cols = fields.map(f => ({f, own: order(lenses.get(f).own), inherited: order(lenses.get(f).inherited)}));
+  // a row: its name, the same opening each type's nanopublication, and its resources in a column
+  const rows = FER_ROWS.map(([p, types]) => [types.join(', '), types.map(typeLink).join(', '), c => [c.own.filter(n => aim(n).includes(p)), c.inherited.filter(n => aim(n).includes(p))]]);
+  if (cols.some(c => c.own.some(n => !aim(n).length))) rows.push(['Other FAIR supporting resources', 'Other FAIR supporting resources', c => [c.own.filter(n => !aim(n).length), []]]);
+  // an empty cell: none recorded, or none of what the Filters, the search or the key leave
+  const cell = ([a, b]) => { const s = [...a, ...b].filter(shows);
+    return s.length ? names(s) : `<span class="none">${a.length + b.length ? 'None shown' : 'Unrecorded'}</span>`; };
+  box.innerHTML = `<div class="uses-grid" style="--fields: ${cols.length}; --rows: ${rows.length + 1}">` +
+    `<div class="row-names"><span></span>${rows.map(([, linked]) => `<span>${linked}</span>`).join('')}</div>` +
+    cols.map((c, i) => `<section aria-labelledby="field-uses-${i}"><div class="head"><h4 id="field-uses-${i}"><a href="#g-${esc(dictId('subdomains', c.f))}">${esc(capital(c.f))}</a></h4>` +
+      `<span>${plural(c.own.filter(shows).length + c.inherited.filter(shows).length, 'resource', 'resources')}, ${c.inherited.filter(shows).length} inherited from generic and life-science infrastructure</span></div>` +
+      rows.map(([what, , get]) => `<p><span class="what">${what}: </span>${cell(get(c))}</p>`).join('') + '</section>').join('') + '</div>';
+}
+$('field-uses').addEventListener('click', ev => {
+  const b = ev.target.closest('a[data-key]');
+  if (!b) return;
+  ev.preventDefault();   // the fields stay in the address
+  select(b.dataset.key);
+  $('viz').scrollIntoView({block: 'nearest', behavior: lessMotion.matches ? 'auto' : 'smooth'});
+});
 header(); dictionary(); describeGlossaryLinks(); render();
 // A link to a view (#network) opens it, as that address does when the page loads; a link into the data dictionary
 // opens the dictionary first
@@ -2275,14 +2439,22 @@ addEventListener('click', ev => {
 // does nothing.
 const hash = location.hash.slice(1), term = $(hash), view = hash === 'list' ? $('v-list') : document.querySelector(`#view [value="${CSS.escape(hash)}"]`);   // #list: where the skip links lead
 if (Object.hasOwn(byKey, hash)) select(hash);
+else if (fieldsOf(hash)) { setFields(fieldsOf(hash)); render(); }   // one field or several
 else if (term && $('dict').contains(term)) { $('v-about').checked = term.closest('details').open = true; render(); term.scrollIntoView(); }
 else if (view) { view.checked = true; render(); }
 else if (term && $('about').contains(term)) { $('v-about').checked = true; render(); term.scrollIntoView(); }
 else if (hash.startsWith('g-')) { $('v-about').checked = true; render(); $(hash)?.scrollIntoView(); }   // a glossary term
+addEventListener('hashchange', () => {   // the address of fields opened in a page already open, or Back from the glossary
+  const fs = fieldsOf(location.hash.slice(1));
+  if (!fs) return;
+  document.querySelector('#view [value="timeline"]').checked = true;
+  setFields(fs);
+  render();
+});
 addEventListener('pageshow', ev => {
   if (!ev.persisted) { render(); revealVisibleRelations(); }   // restore controls, then animate the initial timeline once
 });
-addEventListener('DOMContentLoaded', () => networkOn() && render());   // Cytoscape.js has run by now: the network, when the page opens on it
+addEventListener('DOMContentLoaded', () => render());   // Cytoscape.js has run by now: the network, when the page opens on it, and the timeline's clusters
 </script>
 </body>
 </html>
