@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.5](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.4...v1.7.5) (2026-12-18)
+
+
+### Dashboard and code
+
+* **site:** explore the timeline by sub-domain ([c28dbe8](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/c28dbe8668fdae0595dba0690a93da5cf74ebf2a))
+
 ## [1.7.4](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.3...v1.7.4) (2026-12-18)
 
 
