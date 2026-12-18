@@ -45,8 +45,7 @@ class SiteTest(TempDir):
                      'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
                      'value="relations"', '> Relations</label>', '> Show relations</label>', '<div id="net" ',
                      '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="origin" selected>',
-                     '<option value="circles">Circles by origin</option><option value="types">Circles by resource type</option>'
-                     '<option value="fips">Circles by FIP</option>',
+                     '<option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>',
                      # the CiSE layout after the files it builds on
                      '<script src="cytoscape.min.js" defer></script>\n<script src="layout-base.js" defer></script>\n'
                      '<script src="avsdf-base.js" defer></script>\n<script src="cose-base.js" defer></script>\n'
@@ -316,7 +315,7 @@ class SiteTest(TempDir):
         got, errors, faint = [], [], {}
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')
-            for order in (('circles', 'types', 'fips'), ('fips', 'types', 'circles')):
+            for order in (('circles', 'types'), ('types', 'circles')):
                 page = browser.new_page(offline=True, viewport={'width': 1200, 'height': 900})
                 page.on('pageerror', lambda e: errors.append(str(e)))
                 page.goto(address)
