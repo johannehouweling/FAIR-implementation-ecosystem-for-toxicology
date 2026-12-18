@@ -351,7 +351,9 @@ class SiteTest(TempDir):
         # column of its own, which the address opens again; a click on the first leaves it; Escape returns to the whole
         # timeline. The fields hold in the Relations view, which lights their resources, and in the FER typology, which
         # counts theirs alone; a type chosen in the key narrows the timeline and the table within them. The subdomains the
-        # figure leaves out are not offered: their buttons are off, their address does nothing
+        # figure leaves out are not offered: their buttons are off, their address does nothing. A field leaves out the
+        # relations between two generic or life science resources until no field is chosen. A selected resource lights and
+        # names itself and its neighbours, its relations drawn in full
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -372,6 +374,7 @@ class SiteTest(TempDir):
             page.goto(address + '#nanotoxicology')
             page.wait_for_function('document.querySelector("#fig .node")')
             drawn, lit, named = (page.evaluate(keys % s) for s in ('', ':not(.dim)', '.named'))
+            pairs = [page.evaluate('[...state.pair].sort()')]
             got.append(page.evaluate(seen))
             page.click('#field-buttons [data-field="toxicogenomics"]')
             got.append(page.evaluate(seen) | {'lit': page.evaluate(keys % ':not(.dim)')})
@@ -391,8 +394,15 @@ class SiteTest(TempDir):
             page.click(database)
             page.click('#field-buttons [data-field="nanotoxicology"]')
             got.append(page.evaluate(seen))
+            page.click('#field-buttons [data-field="toxicogenomics"]')   # no field left: all three again
+            pairs.append(page.evaluate('[...state.pair].sort()'))
+            page.click('#field-buttons [data-field="toxicogenomics"]')
             page.keyboard.press('Escape')
+            pairs.append(page.evaluate('[...state.pair].sort()'))
             after, hidden = page.evaluate(keys % ''), page.locator('#field-uses').is_hidden()
+            page.evaluate("select('ctd')")
+            selected = [page.evaluate(keys % s) for s in ('.dim', '.named')] + [page.evaluate("document.querySelectorAll('#fig g.edge.full').length")]
+            page.evaluate('closePanel()')
             page.goto(address + '#exposome')
             page.wait_for_function('document.querySelector("#fig .node")')
             off = page.evaluate("[...document.querySelectorAll('#field-buttons button:disabled')].map(b => b.textContent)")
@@ -406,6 +416,8 @@ class SiteTest(TempDir):
                                {'chosen': ['Toxicogenomics'], 'hash': '#toxicogenomics', 'columns': [['Toxicogenomics', ['ctd']]]}])
         self.assertEqual((after, hidden), (['ctd', 'exo', 'oecd_gd'], True))
         self.assertEqual((off, unchosen), (['Exposome', 'Eco-toxicology'], []))
+        self.assertEqual(pairs, [[0, 1], [0, 1, 2], [0, 1, 2]])
+        self.assertEqual(selected, [['oecd_gd'], ['ctd', 'exo'], 1])
         self.assertEqual(across, [['ctd', 'exo'], ['ctd', 'exo'], True, [['ctd'], [[], ['ctd']]]])
 
     def test_public_build_holds_included_resources_only(self):

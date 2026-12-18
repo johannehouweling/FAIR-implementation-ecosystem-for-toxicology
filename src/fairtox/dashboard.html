@@ -653,8 +653,15 @@ function lens(field) {   // a field's own resources and those it inherits
   for (const l of LINKS) for (const [a, b] of [[l.src, l.dst], [l.dst, l.src]]) if (own.has(a) && byKey[b] && byKey[b].origin !== 'Toxicology') inherited.add(b);
   return {own, inherited};
 }
+// A field leaves out the relations between two generic or life science resources, and gives them back once no field is
+// chosen, unless the visitor ticked them again in between
+let pairAuto = false;
 function setFields(fields) {   // in the order of the buttons
+  const had = state.fields.size;
   state.fields = new Set(META.subdomains.filter(f => fields.includes(f)));
+  if (!had && state.fields.size && state.pair.has(2)) { state.pair.delete(2); pairAuto = true; }
+  else if (had && !state.fields.size && pairAuto) { state.pair.add(2); pairAuto = false; }
+  $('f-pair').lastChild.children[2].querySelector('input').checked = state.pair.has(2);
   lenses = new Map([...state.fields].map(f => [f, lens(f)]));
   fieldOwn = new Set([...lenses.values()].flatMap(f => [...f.own]));
   fieldInherited = new Set([...lenses.values()].flatMap(f => [...f.inherited]));
@@ -2208,7 +2215,7 @@ const menuLabel = v => v === NO_SUBDOMAIN ? 'Other (no subdomain)' : capital(wor
 for (const [id, set, values] of MENUS) for (const v of values) addChip($(id).lastChild, menuLabel(v), on => on ? set.add(v) : set.delete(v), null, set.has(v)).dataset.value = v;
 // Relations between: by how many generic or life science resources a relation joins; all three are ticked on open
 ['Toxicology resources', 'Toxicology and generic or life science resources', 'Generic and life science resources'].forEach((text, k) =>
-  addChip($('f-pair').lastChild, text, on => on ? state.pair.add(k) : state.pair.delete(k)));
+  addChip($('f-pair').lastChild, text, on => { if (on) state.pair.add(k); else state.pair.delete(k); if (k === 2) pairAuto = false; }));
 // a list closes on a click outside it; Escape closes it and resets filters
 addEventListener('click', ev => { for (const d of document.querySelectorAll('.menu[open]')) if (!d.contains(ev.target)) d.open = false; });
 function resetFilters() {
