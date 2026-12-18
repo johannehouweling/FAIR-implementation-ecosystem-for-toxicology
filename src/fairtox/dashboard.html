@@ -58,16 +58,9 @@ header p { margin: 0; max-width: 80ch; }
 .intro { display: grid; gap: 6px; min-width: 0; }
 .lede { color: var(--ink-2); font-size: 15px; }
 .header-tools { display: grid; justify-items: end; gap: 6px; min-width: 0; text-align: right; }
-.dataset-dates { color: var(--ink-2); font-size: 12px; }
 .search { max-width: 100%; }
-.search-hint, .guidance-slot { color: var(--ink-2); font-size: 12px; }
-/* Reserve the tallest guidance at the current width, including when a view hides it. */
-.guidance-slot { display: grid; width: 100%; }
-.guidance-slot > p { grid-area: 1 / 1; width: 100%; }
-.guidance-reserve { visibility: hidden; pointer-events: none; }
-.header-tools.about-mode .search, .header-tools.about-mode #search-hint { visibility: hidden; }
+.header-tools.about-mode .search { visibility: hidden; }
 @media (max-width: 800px) { header { grid-template-columns: minmax(0, 1fr); } }
-.search-hint kbd { padding: 4px 5px; border: 1px solid var(--rule); border-radius: 3px; color: var(--ink); font: 500 11px var(--sans); }
 /* a box in a 1 px rule of the ink with 3 px corners; a box that opens a list ends in a chevron, which turns up while
    the list is open, and a filter that is set shows its value in bold */
 input[type=search], select, .drop { box-sizing: border-box; height: 32px; max-width: 100%; padding: 4px 9px; color: var(--ink); background: var(--bg); border: 1px solid var(--ink); border-radius: 3px; }
@@ -337,9 +330,6 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     </div>
     <div class="header-tools">
       <div class="search" role="search" aria-label="Search the resources"><input id="q" type="search" placeholder="Search" data-tooltip="Search by name, alias or description" aria-label="Search resources by name, alias or description" autocomplete="off" spellcheck="false"></div>
-      <div class="guidance-slot" id="guidance-slot"><p id="timeline-controls"><span id="resource-guidance">Select a resource for details. </span><span id="relations-guidance" hidden>Select a resource for details and to focus on its relations. </span><span id="timeline-guidance">Select a domain to highlight it or a divider for crossing relations. </span><span id="typology-guidance" hidden>Select a band, principle or origin to list its resources. </span><span id="clear-guidance">Select again to clear.</span></p></div>
-      <p class="search-hint" id="search-hint"><kbd>Esc</kbd> clear selection, search &amp; filters</p>
-      <p class="dataset-dates" id="dataset-dates"></p>
     </div>
   </header>
 
@@ -2015,19 +2005,6 @@ function about() {
 
 function header() {
   document.title = $('title').textContent = META.title;
-  // Keep every view's guidance in the same grid cell so wrapping cannot move the tabs.
-  for (const [resource, extra] of [['resource-guidance', 'timeline-guidance'], ['resource-guidance', 'typology-guidance'], ['relations-guidance', null]]) {
-    const reserve = document.createElement('p');
-    reserve.className = 'guidance-reserve';
-    reserve.setAttribute('aria-hidden', 'true');
-    reserve.textContent = $(resource).textContent + (extra ? $(extra).textContent : '') + $('clear-guidance').textContent;
-    $('guidance-slot').append(reserve);
-  }
-  // The latest recorded year a resource first became public, independent of view filters.
-  const dates = NODES.map(n => n.date).filter(d => /^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(d));
-  const latestYear = dates.reduce((best, d) => d.slice(0, 4) > best ? d.slice(0, 4) : best, '');
-  $('dataset-dates').textContent = [META.dateModified && `Dataset last updated: ${META.dateModified}`,
-    latestYear && `Latest record from ${latestYear}`].filter(Boolean).join(' | ');
   $('lic').innerHTML = link(META.license.url, META.license.name);
   $('collection').href = META.collection;
   const fip = Object.values(FIPS)[0] || {};
@@ -2281,11 +2258,6 @@ function render() {
   $('b-print').parentNode.hidden = !timeline;           // the publication export of the timeline alone
   // so are how to read it and the settings of how it is drawn: the arrangement of its lanes, its relations and the FIP declarations
   for (const e of [$('how'), $('t-links').parentNode]) e.hidden = !timeline;
-  $('timeline-controls').hidden = !timeline && !web && !on;
-  $('resource-guidance').hidden = web;
-  $('relations-guidance').hidden = !web;
-  $('timeline-guidance').hidden = !timeline;
-  $('typology-guidance').hidden = !on;
   $('t-fip').parentNode.hidden = !timeline && !web;   // the declarations, in the timeline and in the network
   $('t-lineage').parentNode.hidden = !timeline && !web;
   $('t-lone').parentNode.hidden = $('t-group').hidden = !web;
