@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.7.6](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.5...v1.7.6) (2026-12-19)
+
+
+### Dashboard and code
+
+* **site:** blend the Relations view's line colours again, and keep toxicology's inner relations in full ([1a3bc21](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/1a3bc21d30204bbd3bf4091ffa0e7e6ce3267846))
+* **site:** draw the Relations view's lines in one colour, as the timeline ([8336c15](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/8336c152de26aeae42bf5cfadba0cd326b2884f6))
+* **site:** keep every name in the timeline when a resource is selected ([ed12069](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/ed12069244294ec5da319c56cbbe1e5dee0551a9))
+* **site:** leave no trace of the relations a choice fades ([2f724bd](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/2f724bdc69cf771a81c777de7f81adfda9aa13f2))
+* **site:** leave out generic and life science relations in a subdomain view ([ebdfe62](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/ebdfe624f173414da30110128627ff4aff19a3b5))
+* **site:** one subdomain choice for the buttons and the Subdomains list ([7d9a59e](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/7d9a59ee6544e8d07d994e6415e49774912199db))
+* **site:** write subdomain and life science without hyphens ([41542bb](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/41542bbb917fdbbb75f63dd40cc58f78039f3fb9))
+
 ## [1.7.5](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.4...v1.7.5) (2026-12-18)
 
 
