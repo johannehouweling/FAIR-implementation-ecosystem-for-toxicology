@@ -54,13 +54,10 @@ EXCLUSION = {
           'provide a basis for the development of FAIR supporting resources.',
     'E3': 'Unnamed or not identifiable (no homepage or DOI), and not found in the Wayback Machine.',
     'E4': 'Never publicly available.',
-    'E5': 'No documented toxicology use. Withdrawn on 12 Nov 2026: no longer assigned.',
-    'E6': 'Duplicate, version or component of another row (see Covered by).',
-    'E7': 'Outside chemical toxicology, which here does not include adverse events, preclinical safety testing of '
+    'E5': 'Duplicate, version or component of another row (see Covered by).',
+    'E6': 'Outside chemical toxicology, which here does not include adverse events, preclinical safety testing of '
           'pharmaceuticals, pesticides and veterinary medicines, or drug safety related to product manufacturing '
           'and R&D.',
-    'E8': 'Test method or guideline that standardises an experiment rather than data or metadata. Withdrawn on '
-          '12 Nov 2026: no longer assigned.',
 }
 # FAIRsharing registry and record type (id) behind each type label; Tool is ours, FAIRsharing registers no software.
 TYPES = {
@@ -778,8 +775,8 @@ def check(doc):
             e(f'{k}: decision is required')
         if (r.get('decision') == 'exclude') != bool(r.get('exclusionReason')):
             e(f'{k}: an exclusion reason is required exactly when the decision is exclude')
-        if r.get('exclusionReason') == 'E6' and r.get('coveredBy') not in by_key:
-            e(f'{k}: exclusion reason E6 needs Covered by naming another row')
+        if r.get('exclusionReason') == 'E5' and r.get('coveredBy') not in by_key:
+            e(f'{k}: exclusion reason E5 needs Covered by naming another row')
         if r.get('coveredBy') and (r['coveredBy'] not in by_key or r['coveredBy'] == k):
             e(f'{k}: covered by {r["coveredBy"]!r} is not another row')
         if r.get('decision') != 'exclude' and FIC not in r.get('fsrType', []):   # excluded rows and communities

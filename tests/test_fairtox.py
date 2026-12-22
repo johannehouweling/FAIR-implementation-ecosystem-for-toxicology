@@ -102,10 +102,14 @@ class RepositoryTest(unittest.TestCase):
             with open(os.path.join(ROOT, 'docs', name), encoding='utf-8') as f:
                 docs[name] = f.read()
         for name, vocab in model.VOCABULARIES.items():
-            text = docs['inclusion-criteria.md' if name == 'exclusionReason' else 'data-dictionary.md']   # E1-E8: criteria
+            text = docs['inclusion-criteria.md' if name == 'exclusionReason' else 'data-dictionary.md']   # E1-E6: criteria
             for value, meaning in vocab.items():
                 self.assertIn(value, text, f'{name}: {value}')
                 self.assertIn(meaning, text, f'{name}: {value}')
+        criteria = docs['inclusion-criteria.md']                 # one table row per exclusion reason, in the code's order
+        self.assertEqual(re.findall(r'^\| (E\d) \| ', criteria, re.M), list(model.EXCLUSION))
+        for code, reason in model.EXCLUSION.items():
+            self.assertIn(f'| {code} | {reason}', criteria)
 
     def test_a_signed_row_was_not_changed_elsewhere_after_its_signature(self):
         # A signature covers the columns up to Note; a process that changes one of them on a signed row empties

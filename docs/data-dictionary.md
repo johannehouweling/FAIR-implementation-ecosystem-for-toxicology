@@ -53,8 +53,8 @@ Curated fields are edited in the curation sheet; the column is given. `@id`, `id
 | `name` | Name | `schema:name` | Full name. |
 | `alternateName` | Aliases | `schema:alternateName` | Abbreviations and other names; the first short one is shown in the figure. |
 | `decision` | Decision |  | Screening decision (list below). |
-| `exclusionReason` | Exclusion reason |  | Code E1-E8 (criteria, section 4), required when the decision is exclude. |
-| `coveredBy` | Covered by |  | Key of the row that covers this one; required when the exclusion reason is E6. |
+| `exclusionReason` | Exclusion reason |  | Code E1-E6 (criteria, section 4), required when the decision is exclude. |
+| `coveredBy` | Covered by |  | Key of the row that covers this one; required when the exclusion reason is E5. |
 | `fairsharingType` | FAIRsharing type | `schema:additionalType` | FAIRsharing registry and record type, or Tool (list below), as text. |
 | `fsrType` | FSR type (multi-select) | `rdf:type` | FAIR Supporting Resource (FSR) types of the FIP ontology (list below; criteria, sections 5 and 6). |
 | `origin` | Origin | `schema:about` | Where the resource comes from, what it was made for (list below). |
@@ -120,7 +120,7 @@ The dashboard lane is derived and not stored; the criteria (section 6) say which
 
 ### Exclusion reason (`exclusionReason`)
 
-The codes E1-E8 and their meanings are the exclusion reasons of the criteria (section 4).
+The codes E1-E6 and their meanings are the exclusion reasons of the criteria (section 4).
 
 ### FAIRsharing type (`fairsharingType`)
 
@@ -350,4 +350,4 @@ The FAIRsharing type stays text (`schema:additionalType`), as FAIRsharing publis
 
 ## Change log
 
-`data/changes.csv` has one row per changed field: `id` (a random UUID, RFC 9562 version 4), `date`, `round` (the curation round, import or process), `key`, `field`, `old`, `new`, `by` (the Reviewed by initials from the sheet, or the command or process that made the change) and `source` (workbook file name, FAIRsharing Toxicology collection, FIP nanopublications, network editor for a relation drawn in `fairtox edit`, or the basis of the change). A change read back from the sheet is logged under the Reviewed by of its row or, for a relation, of the relation itself; `by` is empty when the curator gave no initials. Changes by research, verification, classification, relation check, phase proposal, screening, review, fairtox fip and fairtox fairsharing are proposals; JH marks a decision of a corresponding author; migration, rename, cleanup and labels only rename or move values, and model change also re-derived phases and creator types on 5 Oct 2026, as proposals. The log starts with the first version of the dataset, whose values have no line; a row or relation added later is one line (`(row)` or `relation`), and older lines may use field names renamed since (`type`, `stakeholder`, `stakeholders`). A change of `reviewedBy` to initials is a confirmation, and so is a row added in the sheet with initials (its `(row)` line). FIP identifiers (`fsr`) are replaced on each FIP import and not logged. The log is published with the code; it cites the manuscript drafts by section and line.
+`data/changes.csv` has one row per changed field: `id` (a random UUID, RFC 9562 version 4), `date`, `round` (the curation round, import or process), `key`, `field`, `old`, `new`, `by` (the Reviewed by initials from the sheet, or the command or process that made the change) and `source` (workbook file name, FAIRsharing Toxicology collection, FIP nanopublications, network editor for a relation drawn in `fairtox edit`, or the basis of the change). A change read back from the sheet is logged under the Reviewed by of its row or, for a relation, of the relation itself; `by` is empty when the curator gave no initials. Changes by research, verification, classification, relation check, phase proposal, screening, review, fairtox fip and fairtox fairsharing are proposals; JH marks a decision of a corresponding author; migration, rename, cleanup and labels only rename or move values, and model change also re-derived phases and creator types on 5 Oct 2026, as proposals. The log starts with the first version of the dataset, whose values have no line; a row or relation added later is one line (`(row)` or `relation`), and older lines may use field names renamed since (`type`, `stakeholder`, `stakeholders`). Lines dated before 22 Dec 2026 give the exclusion reasons in their earlier numbering (criteria, decision record). A change of `reviewedBy` to initials is a confirmation, and so is a row added in the sheet with initials (its `(row)` line). FIP identifiers (`fsr`) are replaced on each FIP import and not logged. The log is published with the code; it cites the manuscript drafts by section and line.

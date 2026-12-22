@@ -61,8 +61,8 @@ TASK_COLUMNS = [
      'sheet. It tells you why the row is here.'),
     ('Decision', 'decision', 'list:Decision', 12, 'include, exclude or undecided.'),
     ('Exclusion reason', 'exclusionReason', 'list:Exclusion reason', 10,
-     'Required when Decision is exclude. Codes E1-E8 are defined on the Instructions tab.'),
-    ('Covered by', 'coveredBy', 'keys', 14, 'For exclusion reason E6: the key of the row that covers this one.'),
+     'Required when Decision is exclude. Codes E1-E6 are defined on the Instructions tab.'),
+    ('Covered by', 'coveredBy', 'keys', 14, 'For exclusion reason E5: the key of the row that covers this one.'),
     ('FSR type', 'fsrType', 'list:FSR type', 28, 'What kind of FAIR resource this is: choose each one that applies. The '
      'Instructions tab says how to choose.'),
     ('FAIRsharing type', 'fairsharingType', 'list:FAIRsharing type', 32,
@@ -160,7 +160,7 @@ INSTRUCTIONS = [
     'Check a row left to right up to Note; the folded context after Note opens with the + above the column letters. '
     'A value is a proposal until a co-author checks its row; Note says where it comes from.',
     'Decision: include, exclude or undecided. Never delete a row; to drop a resource, set Decision to exclude and '
-    'choose an Exclusion reason (E1-E8, below). For E6, name the covering row in Covered by.',
+    'choose an Exclusion reason (E1-E6, below). For E5, name the covering row in Covered by.',
     'FSR type: each type that applies: those a toxicology FIP gives the resource, otherwise the best fit (a database is '
     'a registry). Class, Principles and Declared in follow from it. FAIR Implementation Community only for a community '
     'with its own FIC nanopublication, and with no other type; any other community is E1.',

@@ -610,10 +610,8 @@
    "E2": "Principle, framework, concept, opinion, strategy, plan or roadmap that does not have the potential to provide a basis for the development of FAIR supporting resources.",
    "E3": "Unnamed or not identifiable (no homepage or DOI), and not found in the Wayback Machine.",
    "E4": "Never publicly available.",
-   "E5": "No documented toxicology use. Withdrawn on 12 Nov 2026: no longer assigned.",
-   "E6": "Duplicate, version or component of another row (see Covered by).",
-   "E7": "Outside chemical toxicology, which here does not include adverse events, preclinical safety testing of pharmaceuticals, pesticides and veterinary medicines, or drug safety related to product manufacturing and R&D.",
-   "E8": "Test method or guideline that standardises an experiment rather than data or metadata. Withdrawn on 12 Nov 2026: no longer assigned."
+   "E5": "Duplicate, version or component of another row (see Covered by).",
+   "E6": "Outside chemical toxicology, which here does not include adverse events, preclinical safety testing of pharmaceuticals, pesticides and veterinary medicines, or drug safety related to product manufacturing and R&D."
   },
   "fairsharingType": {
    "Standard: model/format": "Data or metadata model, schema, exchange format.",
@@ -985,7 +983,7 @@
    "manuscriptEvidence": "III AOP; L120",
    "fairsharingMatch": "no record",
    "reviewedBy": "IM",
-   "note": "Research 5 Oct 2026 (medium confidence): Ives et al. 2017 (US EPA, EC JRC), Appl In Vitro Toxicol 3(4): issue date 2017-12-01 (PubMed), DOI registered 2017-12-11 (Crossref); no earlier online date. The paper annotated AOP-Wiki content as of 2016-12-04, so Event Component fields may predate it in AOP-Wiki (not verified). URL changed from the DOI to the AOP-Wiki Event Components page (live; Key Event pages still carry Process/Object/Action terms). Implemented inside AOP-Wiki, so curators may weigh E6 (aopwiki); kept include. FAIRsharing: no DOI-bearing record found via DataCite title search (prefix 10.25504); records without a DOI not checked (web search unavailable). Proposed 9 Oct 2026: Semantic annotation model linking each Key Event to ontology terms for process, object and action, applied when AOP knowledge is developed and integrated.",
+   "note": "Research 5 Oct 2026 (medium confidence): Ives et al. 2017 (US EPA, EC JRC), Appl In Vitro Toxicol 3(4): issue date 2017-12-01 (PubMed), DOI registered 2017-12-11 (Crossref); no earlier online date. The paper annotated AOP-Wiki content as of 2016-12-04, so Event Component fields may predate it in AOP-Wiki (not verified). URL changed from the DOI to the AOP-Wiki Event Components page (live; Key Event pages still carry Process/Object/Action terms). Implemented inside AOP-Wiki, so curators may weigh E5 (aopwiki); kept include. FAIRsharing: no DOI-bearing record found via DataCite title search (prefix 10.25504); records without a DOI not checked (web search unavailable). Proposed 9 Oct 2026: Semantic annotation model linking each Key Event to ontology terms for process, object and action, applied when AOP knowledge is developed and integrated.",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "I3"
@@ -1171,7 +1169,7 @@
     "The 2021 update of the EPA's adverse outcome pathway database"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "aopdb",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -1384,7 +1382,7 @@
     "jaylet2023"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "aophelp_2025",
    "fairsharingType": "Tool",
    "fsrType": [
@@ -1490,7 +1488,7 @@
     "AOP-KB"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "aopwiki",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -2118,7 +2116,7 @@
     "ArachnoServer"
    ],
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "fairsharingType": "Database: knowledgebase",
    "origin": "Life Sciences",
    "datePublished": "2009-08-13",
@@ -2133,7 +2131,7 @@
    ],
    "fairsharingRecord": "FAIRsharing.c54ywe",
    "fairsharingMatch": "confirmed",
-   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (high confidence): Added from the FAIRsharing Toxicology collection on 2026-10-05. Excluded E7: spider-venom toxinology is outside chemical toxicology. Date is the first paper (Wood et al., BMC Genomics, published 2009-08-13; Europe PMC/PubMed). The FAIRsharing year 2008 is not supported: the earliest web capture is from 2011. Homepage changed: arachnoserver.qfab.org no longer resolves, and the site is live at arachnoserver.org."
+   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (high confidence): Added from the FAIRsharing Toxicology collection on 2026-10-05. Excluded E6: spider-venom toxinology is outside chemical toxicology. Date is the first paper (Wood et al., BMC Genomics, published 2009-08-13; Europe PMC/PubMed). The FAIRsharing year 2008 is not supported: the earliest web capture is from 2011. Homepage changed: arachnoserver.qfab.org no longer resolves, and the site is live at arachnoserver.org."
   },
   {
    "@id": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
@@ -3356,7 +3354,7 @@
     "CAS Common Chemistry"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "cas_rn",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -3422,7 +3420,7 @@
     "CC BY 4.0"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "spdx-license",
    "fairsharingType": "Policy: institution",
    "fsrType": [
@@ -3455,7 +3453,7 @@
    "key": "cc_by_nc_4_0",
    "name": "Attribution-NonCommercial 4.0 International",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "spdx-license",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Data-usage-license"
@@ -3483,7 +3481,7 @@
    "key": "cc_by_nc_nd_4_0",
    "name": "Attribution-NonCommercial-NoDerivatives 4.0 International",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "spdx-license",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Data-usage-license"
@@ -3511,7 +3509,7 @@
    "key": "cc_by_nc_sa_4_0",
    "name": "Attribution-NonCommercial-ShareAlike 4.0 International",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "spdx-license",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Data-usage-license"
@@ -3539,7 +3537,7 @@
    "key": "cc_by_nd_4_0",
    "name": "Attribution-NoDerivatives 4.0 International",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "spdx-license",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Data-usage-license"
@@ -3570,7 +3568,7 @@
     "CC BY SA 4.0"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "spdx-license",
    "fairsharingType": "Policy: institution",
    "fsrType": [
@@ -4475,7 +4473,7 @@
    "key": "compact_identifier",
    "name": "compact identifier",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "identifiersorg",
    "url": "https://docs.identifiers.org/pages/identification_scheme",
    "manuscript": "absent",
@@ -4937,7 +4935,7 @@
     "CTCAE"
    ],
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "fairsharingType": "Standard: terminology artefact",
    "origin": "Life Sciences",
    "datePublished": "2003",
@@ -4952,7 +4950,7 @@
    ],
    "fairsharingRecord": "FAIRsharing.dcsw6j",
    "fairsharingMatch": "confirmed",
-   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (medium confidence): Excluded E7: clinical adverse-event grading is outside chemical toxicology (the criteria name it as an example). The CTCAE name began with v3.0 in 2003; Trotti et al., Semin Radiat Oncol, July 2003, describe its development. FAIRsharing year 2003 agrees. The old CTEP URL redirects to the DCTD trial-development page, which lists v3.0 to v6.0 (2025)."
+   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (medium confidence): Excluded E6: clinical adverse-event grading is outside chemical toxicology (the criteria name it as an example). The CTCAE name began with v3.0 in 2003; Trotti et al., Semin Radiat Oncol, July 2003, describe its development. FAIRsharing year 2003 agrees. The old CTEP URL redirects to the DCTD trial-development page, which lists v3.0 to v6.0 (2025)."
   },
   {
    "@id": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
@@ -5163,7 +5161,7 @@
    "key": "data_management_plan_wizard",
    "name": "Data Management Plan Wizard",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "data_stewardship_wizard_ds",
    "origin": "Generic",
    "manuscript": "absent",
@@ -5330,7 +5328,7 @@
     "DBETH"
    ],
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "fairsharingType": "Database: knowledgebase",
    "origin": "Life Sciences",
    "datePublished": "2011-11-17",
@@ -5342,7 +5340,7 @@
    "manuscript": "absent",
    "fairsharingRecord": "FAIRsharing.z1ars2",
    "fairsharingMatch": "confirmed",
-   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (high confidence): Added from the FAIRsharing Toxicology collection on 2026-10-05. Excluded E7: bacterial toxins (toxinology and infection) are outside chemical toxicology. Date is the online publication of Chakraborty et al., NAR, 2011-11-17 (Crossref), the same year as FAIRsharing. FAIRsharing status is deprecated, although the static site still resolves."
+   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (high confidence): Added from the FAIRsharing Toxicology collection on 2026-10-05. Excluded E6: bacterial toxins (toxinology and infection) are outside chemical toxicology. Date is the online publication of Chakraborty et al., NAR, 2011-11-17 (Crossref), the same year as FAIRsharing. FAIRsharing status is deprecated, although the static site still resolves."
   },
   {
    "@id": "https://w3id.org/fair-tox/dataset#dbzach",
@@ -5685,7 +5683,7 @@
    "key": "drugbank",
    "name": "DrugBank",
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Domain-Specific-Registry"
@@ -6192,7 +6190,7 @@
     "ECHA-CLP"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "echa_chem_reach",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -6219,7 +6217,7 @@
    "fairsharingRecord": "FAIRsharing.4782f1",
    "fairsharingMatch": "confirmed",
    "reviewedBy": "IM",
-   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (high confidence): Added from the FAIRsharing Toxicology collection on 2026-10-05. The public C&L Inventory was launched on 13 February 2012 (ECHA press release ECHA/PR/12/02, archived copy; confirmed by ECHA's news list of March 2012). FAIRsharing status is deprecated ('Data incorporated in ECHA CHEM'), and eChemPortal moved its links to ECHA CHEM on 2026-03-16, so the stand-alone database is marked discontinued. Kept as its own row because it had its own identity from 2012; alternatively E6, covered by echa_chem_reach. Proposed 9 Oct 2026: A database that indexes and serves records under stable identifiers, typed Domain-specific registry as databases are in FIPs.",
+   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (high confidence): Added from the FAIRsharing Toxicology collection on 2026-10-05. The public C&L Inventory was launched on 13 February 2012 (ECHA press release ECHA/PR/12/02, archived copy; confirmed by ECHA's news list of March 2012). FAIRsharing status is deprecated ('Data incorporated in ECHA CHEM'), and eChemPortal moved its links to ECHA CHEM on 2026-03-16, so the stand-alone database is marked discontinued. Kept as its own row because it had its own identity from 2012; alternatively E5, covered by echa_chem_reach. Proposed 9 Oct 2026: A database that indexes and serves records under stable identifiers, typed Domain-specific registry as databases are in FIPs.",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
@@ -8623,7 +8621,7 @@
     "eTRANSAFE hub"
    ],
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Domain-Specific-Registry"
@@ -8683,7 +8681,7 @@
    "key": "etransafe_datasharing",
    "name": "eTRANSAFE FAIR data-sharing guidelines",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "etransafe_repro",
    "fairsharingType": "Policy: project",
    "origin": "Toxicology",
@@ -8712,7 +8710,7 @@
    "key": "etransafe_modelverif",
    "name": "eTRANSAFE model verification guidelines",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "etransafe_repro",
    "fairsharingType": "Policy: project",
    "origin": "Toxicology",
@@ -8779,7 +8777,7 @@
     "eTRANSAFE: Building a sustainable framework to share reproducible drug safety knowledge with the public domain"
    ],
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "fairsharingType": "Policy: project",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/FAIR-Practice"
@@ -8937,7 +8935,7 @@
     "Europe PMS"
    ],
    "decision": "exclude",
-   "exclusionReason": "E5",
+   "exclusionReason": "E6",
    "fairsharingType": "Database: knowledgebase",
    "origin": "Life Sciences",
    "creator": "EMBL-EBI",
@@ -9061,7 +9059,7 @@
     "Methods Database"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "eutr_ki",
    "fairsharingType": "Database: knowledgebase",
    "origin": "Toxicology",
@@ -9096,7 +9094,7 @@
     "web-notebook-based data exploration and analysis module"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "eutr_ki",
    "fairsharingType": "Tool",
    "origin": "Toxicology",
@@ -9791,7 +9789,7 @@
    "key": "fairplus_etox_recipes",
    "name": "FAIRplus FAIRification recipes from the eTOX work",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "cookbook",
    "fairsharingType": "Tool",
    "origin": "Toxicology",
@@ -11250,7 +11248,7 @@
     "ImmPort"
    ],
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "fairsharingType": "Database: repository",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Domain-Specific-Registry"
@@ -12937,7 +12935,7 @@
     "MIAME/Tox"
    ],
    "decision": "exclude",
-   "exclusionReason": "E8",
+   "exclusionReason": "E5",
    "coveredBy": "arrayexpress",
    "fairsharingType": "Standard: reporting guideline",
    "fsrType": [
@@ -13224,7 +13222,7 @@
    "key": "mit_license",
    "name": "MIT License",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "spdx-license",
    "fairsharingType": "Policy: institution",
    "fsrType": [
@@ -13674,7 +13672,7 @@
     "cloud-based analysis environments"
    ],
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "nanocommons_project",
    "fairsharingType": "Tool",
    "origin": "Toxicology",
@@ -13755,7 +13753,7 @@
    "key": "nanopharos",
    "name": "nanoPharos",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "nanopharos_database",
    "manuscript": "absent",
    "fairsharingMatch": "no record",
@@ -13935,7 +13933,7 @@
    "key": "nanosafety_data_interface",
    "name": "Nanosafety Data Interface",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "nsdi",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -14047,7 +14045,7 @@
    "manuscript": "absent",
    "fairsharingRecord": "9432",
    "fairsharingMatch": "to check",
-   "note": "Proposed 2026-11-08 from the tox-data-products catalogue (https://arifdoenmez.github.io/tox-data-products/) via the FAIR-impact repositories sheet; values unchecked. ICE itself has no row: check whether ICE should be the row (E6).",
+   "note": "Proposed 2026-11-08 from the tox-data-products catalogue (https://arifdoenmez.github.io/tox-data-products/) via the FAIR-impact repositories sheet; values unchecked. ICE itself has no row: check whether ICE should be the row (E5).",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
@@ -14424,7 +14422,7 @@
    "key": "ntp_ames",
    "name": "DTT Bacterial Reverse Mutation (Ames) data (CEBS)",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "cebs",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -14448,7 +14446,7 @@
    "manuscript": "absent",
    "fairsharingMatch": "no record",
    "reviewedBy": "JH",
-   "note": "Proposed 2026-11-08 from the tox-data-products catalogue (https://arifdoenmez.github.io/tox-data-products/) via the FAIR-impact repositories sheet; values unchecked. A component of CEBS (row cebs): check E6.",
+   "note": "Proposed 2026-11-08 from the tox-data-products catalogue (https://arifdoenmez.github.io/tox-data-products/) via the FAIR-impact repositories sheet; values unchecked. A component of CEBS (row cebs): check E5.",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
@@ -15255,7 +15253,7 @@
    "key": "open_data_commons_open_database",
    "name": "Open Data Commons Open Database License",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "spdx-license",
    "fairsharingType": "Policy: institution",
    "fsrType": [
@@ -15316,7 +15314,7 @@
     "OpenAlex API"
    ],
    "decision": "exclude",
-   "exclusionReason": "E5",
+   "exclusionReason": "E6",
    "fairsharingType": "Database: knowledgebase",
    "origin": "Generic",
    "creator": "OurResearch",
@@ -15654,7 +15652,7 @@
     "OSDR"
    ],
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "fairsharingType": "Database: repository",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Domain-Specific-Registry"
@@ -16028,7 +16026,7 @@
    "key": "parctoxric",
    "name": "PARC TOXRIC FAIR Implementation Profile",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "parcfip",
    "fairsharingType": "Collection",
    "fsrType": [
@@ -17532,7 +17530,7 @@
     "CDISC SEND"
    ],
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "fairsharingType": "Standard: model/format",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Domain-Specific-Registry",
@@ -18010,7 +18008,7 @@
    "fairsharingRecord": "FAIRsharing.psn0h2",
    "fairsharingMatch": "confirmed",
    "reviewedBy": "IM",
-   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (high confidence): Lim et al., NAR, online 2009-11-06 (Crossref, Europe PMC); FAIRsharing year 2009 agrees. First web capture 2009-11-24 (t3db.org). The 2015 update is titled 'T3DB: the toxic exposome database' (https://doi.org/10.1093/nar/gku1004). Not E7, because it covers chemical toxicants and not only venoms or bacterial toxins. The site sits behind a Cloudflare challenge (403 to scripts) but is live in 2025 captures; URL moved to https. Include: member of the FAIRsharing Toxicology collection (I4). Proposed 9 Oct 2026: A database that indexes and serves records under stable identifiers, typed Domain-specific registry as databases are in FIPs.",
+   "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (high confidence): Lim et al., NAR, online 2009-11-06 (Crossref, Europe PMC); FAIRsharing year 2009 agrees. First web capture 2009-11-24 (t3db.org). The 2015 update is titled 'T3DB: the toxic exposome database' (https://doi.org/10.1093/nar/gku1004). Not E6, because it covers chemical toxicants and not only venoms or bacterial toxins. The site sits behind a Cloudflare challenge (403 to scripts) but is live in 2025 captures; URL moved to https. Include: member of the FAIRsharing Toxicology collection (I4). Proposed 9 Oct 2026: A database that indexes and serves records under stable identifiers, typed Domain-specific registry as databases are in FIPs.",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
@@ -18571,7 +18569,7 @@
    "key": "toxdataexplorer",
    "name": "ToxDataExplorer",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "eutr_ki",
    "fairsharingType": "Database: repository",
    "origin": "Toxicology",
@@ -18603,7 +18601,7 @@
    "key": "toxic_process_ontology",
    "name": "Toxic Process Ontology",
    "decision": "exclude",
-   "exclusionReason": "E7",
+   "exclusionReason": "E6",
    "origin": "Toxicology",
    "phase": "Data integration",
    "span": [
@@ -19163,7 +19161,7 @@
    "key": "uberon_2",
    "name": "UBERON",
    "decision": "exclude",
-   "exclusionReason": "E6",
+   "exclusionReason": "E5",
    "coveredBy": "uberon",
    "fsrType": [
     "https://w3id.org/fair/fip/terms/Structured-vocabulary"

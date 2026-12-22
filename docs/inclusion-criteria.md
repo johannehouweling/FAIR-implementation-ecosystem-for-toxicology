@@ -62,10 +62,8 @@ Each excluded row carries exactly one code.
 | E2 | Principle, framework, concept, opinion, strategy, plan or roadmap that does not have the potential to provide a basis for the development of FAIR supporting resources. | The AOP framework, IATA |
 | E3 | Unnamed or not identifiable (no homepage or DOI), and not found in the Wayback Machine. | Services or pipelines mentioned in passing without a name |
 | E4 | Never publicly available. | A resource that cannot be found online and has no archived release |
-| E5 | No documented toxicology use. Withdrawn on 12 Nov 2026: no longer assigned. | A generic resource named only outside a toxicology context |
-| E6 | Duplicate, version or component of another row (see Covered by). | An alternative name or a version without its own identity |
-| E7 | Outside chemical toxicology, which here does not include adverse events, preclinical safety testing of pharmaceuticals, pesticides and veterinary medicines, or drug safety related to product manufacturing and R&D. | Toxinology or clinical adverse-event grading resources |
-| E8 | Test method or guideline that standardises an experiment rather than data or metadata. Withdrawn on 12 Nov 2026: no longer assigned. | An OECD test guideline that describes how to run an assay |
+| E5 | Duplicate, version or component of another row (see Covered by). | An alternative name or a version without its own identity |
+| E6 | Outside chemical toxicology, which here does not include adverse events, preclinical safety testing of pharmaceuticals, pesticides and veterinary medicines, or drug safety related to product manufacturing and R&D. | Toxinology or clinical adverse-event grading resources |
 
 ## 5. Rules for borderline cases
 
@@ -84,9 +82,9 @@ Each excluded row carries exactly one code.
   toxicology page, or FAIRsharing and the Toxicology collection. The toxicology instance has origin Toxicology and a
   relation to the generic resource it builds on.
 - **Versions and successors.** A successor is its own row when it has its own name, identifier or paper (for example
-  ISA-JSON after ISA-Tab); otherwise it is covered by the original (E6).
+  ISA-JSON after ISA-Tab); otherwise it is covered by the original (E5).
 - **Licences.** A single data usage licence is not a row of its own: the SPDX License List, which lists it, covers
-  it (E6).
+  it (E5).
 - **RDF conversions.** A conversion is its own row only with its own identifier, endpoint or paper (AOP-Wiki RDF,
   AOP-DB RDF).
 - **Programmes and their data.** A screening programme counts only through a named data resource (for example the
@@ -271,6 +269,7 @@ Each excluded row carries exactly one code.
 | 12 Dec 2026 | About counts each toxicology resource on the default timeline once per applicable data life cycle phase and subdomain and once for its full span. Links to shared infrastructure comprise implements, extends or profiles relations to generic or life science resources on that timeline, irrespective of publication year. The Building on FAIR criterion is unchanged. Confirmation counts use the initials on each included resource or relation independently. | Proposed |
 | 12 Dec 2026 | About distinguishes the origins of linked resources. A toxicology resource linked to both origins counts once in their union. For life science targets, each relation type and the overall total report distinct subjects, distinct targets, links and links with recorded confirmation. | Proposed |
 | 13 Dec 2026 | The Source filter and the sources in resources.csv are the sources About counts, defined once: the FAIRsharing Toxicology collection, each FIP with its declaring community and declared resources, each published community document that mentions the resource, and domain experts. A FIP is no longer a source of itself, and the published documents that mention a resource are published with it. | Jente Houweling |
+| 22 Dec 2026 | The exclusion reasons are numbered E1 to E6, as the manuscript numbers them, without the two codes withdrawn on 12 Nov 2026. A duplicate, version or component of another row is E5 (E6 until now) and a resource outside chemical toxicology is E6 (E7 until now). The three rows that still carried a withdrawn code take the nearest reason: Europe PMC and OpenAlex, excluded for no documented toxicology use (E5 until now), take E6, and MIAME/Tox, excluded as a test method or guideline (E8 until now) and covered by ArrayExpress, takes E5; its Reviewed by is kept, and the co-author who confirmed it is asked to confirm the new reason. A row's note that named a renumbered code names its new number. The earlier rows of this record, the lines of `data/changes.csv` dated before 22 Dec 2026 and every release whose criteria list E1 to E8 keep the earlier numbers. | Jente Houweling |
 
 ## 9. Limitations
 
