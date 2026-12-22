@@ -5954,3 +5954,8 @@ e83fb75a-3d2c-4a0b-a151-95411efde4bc,2026-12-15,curation sheet 2026-12-15,zenodo
 ce990d5d-a3b9-4101-bf6a-f2c38220167d,2026-12-15,curation sheet 2026-12-15,zenodo,relation,(new),implements schemadotorg,JH,curation-sheet.xlsx
 a4be3b64-56d8-4084-b18d-a54f2bef2547,2026-12-15,curation sheet 2026-12-15,magetab,relation,deprecates mageml,(removed),JH,curation-sheet.xlsx
 c46f5621-18ac-40f0-ae72-c411c0189cc5,2026-12-15,curation sheet 2026-12-15,toxcoll,relation,extends fairsharing,(removed),JH,curation-sheet.xlsx
+8236acea-4e58-4f98-b5b1-7219b76d361f,2026-12-22,curation sheet 2026-12-22,db_alm,subdomains,,conventional toxicology,JH,curation-sheet.xlsx
+d6ade943-187f-490c-8019-9da863a5bc25,2026-12-22,curation sheet 2026-12-22,givimp,subdomains,,conventional toxicology,JH,curation-sheet.xlsx
+94fbe97d-aa05-4db5-b9e7-5b98c072fa96,2026-12-22,curation sheet 2026-12-22,glp,subdomains,,conventional toxicology,JH,curation-sheet.xlsx
+fcd744af-0118-4dc1-a4d1-07dd0f7796f4,2026-12-22,curation sheet 2026-12-22,igs,subdomains,,conventional toxicology,JH,curation-sheet.xlsx
+95040449-876a-49c4-b673-17be84d3477d,2026-12-22,curation sheet 2026-12-22,igs,reviewedBy,,JH,JH,curation-sheet.xlsx
