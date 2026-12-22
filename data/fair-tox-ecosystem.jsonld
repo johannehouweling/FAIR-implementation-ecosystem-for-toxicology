@@ -248,9 +248,9 @@
  "@id": "https://w3id.org/fair-tox/dataset",
  "@type": "schema:Dataset",
  "name": "FAIR implementation ecosystem for toxicology",
- "description": "Standards, databases, policies and tools used in toxicology, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource, curated by the ELIXIR Toxicology Community together with the FAIRsharing Toxicology collection, with first publication dates, FAIRsharing types, lifecycle phases, sub-domains and relations.",
+ "description": "Standards, databases, policies and tools used in toxicology, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource, curated by the ELIXIR Toxicology Community together with the FAIRsharing Toxicology collection, with first publication dates, FAIRsharing types, lifecycle phases, subdomains and relations.",
  "version": "1.7.6",
- "dateModified": "2026-12-15",
+ "dateModified": "2026-12-22",
  "license": {
   "@id": "https://creativecommons.org/licenses/by-sa/4.0/",
   "@type": "schema:CreativeWork",
@@ -5292,6 +5292,9 @@
    ],
    "creatorType": [
     "Regulator"
+   ],
+   "subdomains": [
+    "conventional toxicology"
    ],
    "dateReleased": "2001",
    "dateSource": "https://web.archive.org/web/20010424075725/http://ecvam-sis.jrc.it:80/",
@@ -10621,6 +10624,9 @@
    "creatorType": [
     "Regulator"
    ],
+   "subdomains": [
+    "conventional toxicology"
+   ],
    "dateAdopted": "2018-12-10",
    "dateSource": "https://doi.org/10.1787/9789264304796-en",
    "creator": "OECD",
@@ -10662,6 +10668,9 @@
    ],
    "creatorType": [
     "Regulator"
+   ],
+   "subdomains": [
+    "conventional toxicology"
    ],
    "dateAdopted": "1981-05-12",
    "dateSource": "https://legalinstruments.oecd.org/en/instruments/OECD-LEGAL-0194",
@@ -11203,6 +11212,9 @@
    "creatorType": [
     "Regulator"
    ],
+   "subdomains": [
+    "conventional toxicology"
+   ],
    "dateReleased": "2000",
    "dateSource": "https://web.archive.org/web/20000916034110/http://www.lua.nrw.de/igsstat/startigs.htm",
    "creator": "LANUK NRW (formerly LANUV / Landesumweltamt NRW), Germany",
@@ -11215,6 +11227,7 @@
    ],
    "fairsharingRecord": "FAIRsharing.801285",
    "fairsharingMatch": "confirmed",
+   "reviewedBy": "JH",
    "note": "Added from the FAIRsharing Toxicology collection on 2026-10-05. Research 5 Oct 2026 (low confidence): Added from the FAIRsharing Toxicology collection on 2026-10-05. FAIRsharing year 2006 replaced. IGS-public of the Landesumweltamt NRW was online by 2000-09-16 (earliest archive capture of its start page; a lower bound). A 2002 capture (igs.lua.nrw.de) says release 01/2001 added health hazards to IGS-public. The internal IGS for authorities is older. The agency became LANUV and is now LANUK. The old homepage igsvtu.lanuv.nrw.de redirects to igsvtu.lanuk.nrw.de, which showed a maintenance banner at check time with 'Release 05/2026 online'. Proposed 9 Oct 2026: A database that indexes and serves records under stable identifiers, typed Domain-specific registry as databases are in FIPs.",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
