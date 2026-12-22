@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.6...v1.8.0) (2026-12-22)
+
+
+### Data
+
+* **data:** refresh 2026-12-22 ([6cf1671](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/6cf16715285874dbb69f9614bd15da35b1db6422))
+
 ## [1.7.6](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.5...v1.7.6) (2026-12-19)
 
 
