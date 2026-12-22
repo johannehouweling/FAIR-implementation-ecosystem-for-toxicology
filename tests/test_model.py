@@ -37,7 +37,7 @@ class ModelTest(TempDir):
             ('ctd', 'creatorType', [], 'creator type is required'),
             ('tool', 'phase', 'Data generation', 'phase is required'),
             ('exo', 'creatorType', ['Lab'], 'creator type'),
-            ('parc', 'exclusionReason', 'E6', 'E6 needs Covered by'),
+            ('parc', 'exclusionReason', 'E5', 'E5 needs Covered by'),
             ('exo', 'subdomains', ['ecotox'], 'subdomain'),
             ('exo', 'url', 'ctdbase.org', 'http(s) URL'),
             ('exo', 'span', ['Data generation', 'Data integration'], 'earliest phase'),
