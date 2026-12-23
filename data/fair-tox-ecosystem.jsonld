@@ -250,7 +250,7 @@
  "name": "FAIR implementation ecosystem for toxicology",
  "description": "Standards, databases, policies and tools used in toxicology, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource, curated by the ELIXIR Toxicology Community together with the FAIRsharing Toxicology collection, with first publication dates, FAIRsharing types, lifecycle phases, subdomains and relations.",
  "version": "1.8.0",
- "dateModified": "2026-12-22",
+ "dateModified": "2026-12-23",
  "license": {
   "@id": "https://creativecommons.org/licenses/by-sa/4.0/",
   "@type": "schema:CreativeWork",
@@ -3174,6 +3174,14 @@
      "source": "https://doi.org/10.25504/FAIRsharing.mtjvme",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of BioStudies, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.x38D2k",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.mtjvme",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of BioStudies as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     }
    ]
   },
@@ -4141,6 +4149,24 @@
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
     }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.b5a070",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChemInfo as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.b5a070",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of ChemInfo as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    }
    ]
   },
   {
@@ -4656,6 +4682,14 @@
      "note": "Asserted on FAIRsharing's record of EPA CompTox Chemicals Dashboard, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ab25e3",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA CompTox Chemicals Dashboard as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
      "hadRole": "implements",
      "evidence": "FAIRsharing",
@@ -4670,6 +4704,14 @@
      "source": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of EPA CompTox Chemicals Dashboard, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hxvt6c",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA CompTox Chemicals Dashboard as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.qv4b3c",
@@ -5012,6 +5054,14 @@
      "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.6hna78",
      "hadRole": "implements",
      "evidence": "FAIRsharing",
@@ -5050,6 +5100,14 @@
      "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Comparative Toxicogenomics Database as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
@@ -5836,6 +5894,14 @@
      "source": "https://doi.org/10.25504/FAIRsharing.wkggtx",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of Dryad Digital Repository, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.wy4egf",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.wkggtx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Dryad Digital Repository as shares_code_with and shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     }
    ]
   },
@@ -6066,6 +6132,14 @@
     }
    ],
    "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ab25e3",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://fairsharing.org/6245",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EC Inventory as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
      "hadRole": "related_to",
@@ -7432,6 +7506,14 @@
      "note": "Asserted on FAIRsharing's record of data.eNanoMapper.net, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.c26a4e",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.r18yt0",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of data.eNanoMapper.net as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.njqq5b",
      "hadRole": "implements",
      "evidence": "literature",
@@ -7452,6 +7534,14 @@
      "hadRole": "implements",
      "evidence": "curator",
      "reviewedBy": "EW"
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qv4b3c",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.r18yt0",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of data.eNanoMapper.net as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     }
    ]
   },
@@ -7956,6 +8046,14 @@
      "source": "https://doi.org/10.25504/FAIRsharing.4a5271",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of EPA ChemView, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.4a5271",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EPA ChemView as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
@@ -11236,6 +11334,16 @@
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
     }
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.801285",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of IGS - Public Informationssystem für gefährliche Stoffe as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    }
    ]
   },
   {
@@ -11381,6 +11489,14 @@
     "F4"
    ],
    "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.1gr4tz",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.d05nwx",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of IntAct molecular interaction database as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
      "hadRole": "implements",
@@ -14627,6 +14743,14 @@
      "note": "Asserted on FAIRsharing's record of OBO Foundry, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.8f9bbb",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.847069",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of OBO Foundry as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
      "hadRole": "implements",
      "evidence": "literature",
@@ -15376,6 +15500,14 @@
      "source": "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox",
      "reviewedBy": "JH",
      "note": "EFSA: OpenFoodTox 3.0, released in April 2026, is structured in line with the OECD Harmonised Templates. Proposed by JH on 1 Nov 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qv4b3c",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.80d69d",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of EFSA OpenFoodTox as accepts, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
@@ -16308,6 +16440,14 @@
      "note": "Asserted on FAIRsharing's record of PRoteomics IDEntifications database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.e1byny",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of PRoteomics IDEntifications database as accepts, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.hkk309",
      "hadRole": "related_to",
      "evidence": "FAIRsharing",
@@ -16701,6 +16841,22 @@
      "source": "https://doi.org/10.25504/FAIRsharing.ad3e10",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of QSAR DataBase, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.hxvt6c",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ad3e10",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of QSAR DataBase as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qv4b3c",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.ad3e10",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of QSAR DataBase as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     }
    ]
   },
@@ -18044,6 +18200,14 @@
      "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.96f3gm",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.amcv1e",
      "hadRole": "implements",
      "evidence": "FAIRsharing",
@@ -18058,6 +18222,54 @@
      "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.dk451a",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.fbbcf8",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.fc4807",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.h3tjtr",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qt3w7z",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.s1ne3g",
+     "hadRole": "related_to",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.psn0h2",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Toxin and Toxin Target Database as shares_data_with, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
@@ -19600,12 +19812,36 @@
      "note": "Wikidata help on items: each item has a unique identifier starting with Q. Added by JH on 13 Nov 2026."
     },
     {
+     "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Wikidata as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
      "hadRole": "implements",
      "evidence": "FAIRsharing",
      "source": "https://doi.org/10.25504/FAIRsharing.6s749p",
      "reviewedBy": "JH",
      "note": "Asserted on FAIRsharing's record of Wikidata, read 15 Dec 2026. Added by JH on 15 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.qv4b3c",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Wikidata as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.r7Kwy7",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.6s749p",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of Wikidata as outputs, read 15 Dec 2026; recorded under the parent label. Added by JH on 23 Dec 2026."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.tfj7gt",
