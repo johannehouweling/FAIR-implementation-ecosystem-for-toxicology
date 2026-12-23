@@ -278,12 +278,12 @@ The criteria (section 6) say which relations are possible and what happens to on
 | related_to | 4 | no | The resources are related; no more precise label applies. | Database to Database, Database to Standard, Policy to Policy, Standard to Database, Standard to Standard |
 | uses | none: the dataset's own | yes | The subject uses the target. | not a FAIRsharing label |
 
-FAIRsharing's other eight labels are not used; FAIRsharing publishes no IRIs for any of its labels.
+FAIRsharing's other eight labels are not labels of the dataset; FAIRsharing publishes no IRIs for any of its labels.
 
 | FAIRsharing label | Here |
 |---|---|
-| accepts, outputs | Not used: children of implements in FAIRsharing's label list (`parent_id`). |
-| shares_code_with, shares_data_with | Not used: children of related_to in FAIRsharing's label list. |
+| accepts, outputs | Children of implements in FAIRsharing's label list (`parent_id`): recorded as implements under the rule of the criteria (section 6), the relation's note giving FAIRsharing's label. |
+| shares_code_with, shares_data_with | Children of related_to in FAIRsharing's label list: recorded as related_to under the same rule. |
 | collects | Collection membership: read from FAIRsharing when the dashboard is built and published on the collection (`dcat:resource`), not stored. |
 | part_of, measures_principle, has_associated_metric | Only between principles, metrics and benchmarks, which no included resource is. |
 
