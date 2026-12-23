@@ -97,9 +97,9 @@ The dashboard lane is derived and not stored; the criteria (section 6) say which
 |---|---|
 | Generic infrastructure | Resources not specific to a research domain. |
 | Life sciences infrastructure | Life-science resources, not specific to toxicology, that toxicology uses. |
-| Data generation | Toxicology resources whose earliest phase is data generation; it supports the planning of individual toxicology studies, the recording of their results and study context (metadata, protocols, data processing) and the deposition of study-level datasets linked to that context. |
-| Data integration | Toxicology resources whose earliest phase is data integration; it supports the linking of existing research output from different studies across test systems, stressors, exposures and endpoints, with mechanistic knowledge and models; includes the derivative objects this produces. |
-| Regulatory assessment | Toxicology resources whose earliest phase is regulatory assessment; it supports the reporting of studies for regulatory submission and the identification and evaluation of toxicology research outputs for a specified regulatory question. |
+| Data generation | Toxicology resources whose earliest phase is data generation (planning, conducting and documenting individual studies, and depositing the resulting data with their scientific context). |
+| Data integration | Toxicology resources whose earliest phase is data integration (harmonising and combining research outputs across studies, test systems, stressors, exposures and endpoints, and linking these outputs to mechanistic knowledge and computational models). |
+| Regulatory assessment | Toxicology resources whose earliest phase is regulatory assessment (identifying, evaluating and reporting toxicological evidence and associated methods in relation to a specific regulatory question). |
 
 | Lane (by creator) | Meaning |
 |---|---|
@@ -168,9 +168,9 @@ The IRIs are FAIRsharing's subject terms. Until 5 Nov 2026 the field was called 
 
 | Value | Meaning | IRI |
 |---|---|---|
-| Data generation | Supports the planning of individual toxicology studies, the recording of their results and study context (metadata, protocols, data processing) and the deposition of study-level datasets linked to that context. | `terms:phase-data-generation` |
-| Data integration | Supports the linking of existing research output from different studies across test systems, stressors, exposures and endpoints, with mechanistic knowledge and models; includes the derivative objects this produces. | `terms:phase-data-integration` |
-| Regulatory assessment | Supports the reporting of studies for regulatory submission and the identification and evaluation of toxicology research outputs for a specified regulatory question. | `terms:phase-regulatory-assessment` |
+| Data generation | planning, conducting and documenting individual studies, and depositing the resulting data with their scientific context. | `terms:phase-data-generation` |
+| Data integration | harmonising and combining research outputs across studies, test systems, stressors, exposures and endpoints, and linking these outputs to mechanistic knowledge and computational models. | `terms:phase-data-integration` |
+| Regulatory assessment | identifying, evaluating and reporting toxicological evidence and associated methods in relation to a specific regulatory question. | `terms:phase-regulatory-assessment` |
 
 ### Creator types (`creatorType`)
 

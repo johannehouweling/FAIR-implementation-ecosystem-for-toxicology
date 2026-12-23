@@ -109,19 +109,18 @@ STAKEHOLDER = {
 # The lifecycle phase of a toxicology resource: the phase it acts on; if several, the earliest at which it must be
 # applied. Every phase it acts on is recorded as its span.
 PHASES = {
-    'Data generation': 'Supports the planning of individual toxicology studies, the recording of their results and '
-                       'study context (metadata, protocols, data processing) and the deposition of study-level '
-                       'datasets linked to that context.',
-    'Data integration': 'Supports the linking of existing research output from different studies across test '
-                        'systems, stressors, exposures and endpoints, with mechanistic knowledge and models; includes '
-                        'the derivative objects this produces.',
-    'Regulatory assessment': 'Supports the reporting of studies for regulatory submission and the identification and '
-                             'evaluation of toxicology research outputs for a specified regulatory question.',
+    'Data generation': 'planning, conducting and documenting individual studies, and depositing the resulting data '
+                       'with their scientific context.',
+    'Data integration': 'harmonising and combining research outputs across studies, test systems, stressors, '
+                        'exposures and endpoints, and linking these outputs to mechanistic knowledge and '
+                        'computational models.',
+    'Regulatory assessment': 'identifying, evaluating and reporting toxicological evidence and associated methods '
+                             'in relation to a specific regulatory question.',
 }
 LANE_DEF = {
     'Generic infrastructure': 'Resources not specific to a research domain.',
     'Life sciences infrastructure': 'Life-science resources, not specific to toxicology, that toxicology uses.',
-    **{p: f'Toxicology resources whose earliest phase is {p.lower()}; it {d[0].lower()}{d[1:]}' for p, d in PHASES.items()},
+    **{p: f'Toxicology resources whose earliest phase is {p.lower()} ({d[:-1]}).' for p, d in PHASES.items()},
 }
 LANES = list(LANE_DEF)
 TOX_LANES = LANES[2:]
