@@ -140,7 +140,10 @@ Each excluded row carries exactly one code.
   archive capture (as a lower bound only), and, as a last resort, FAIRsharing's year of creation.
 - **Relations** use FAIRsharing's labels, as FAIRsharing documents them (data dictionary, Relations, which also
   lists the registry pairs FAIRsharing allows for each label), and one label of the dataset's own, uses, for a
-  resource that uses another. A relation must be possible: FAIRsharing allows its label between the FAIRsharing registries
+  resource that uses another. A relation that FAIRsharing holds between two included resources under a child label, and
+  that the dataset does not relate yet, is recorded under its parent label with evidence FAIRsharing, its note giving
+  FAIRsharing's label: accepts and outputs as implements, shares_code_with and shares_data_with as related_to. A
+  relation must be possible: FAIRsharing allows its label between the FAIRsharing registries
   of its two resources; a Tool, which FAIRsharing does not register, or a Collection also counts as the registry of
   each of its FSR typology columns (FAIR Data Policy as a Policy, FAIR specification as a Standard, FAIR Supporting
   Technology as a Database); and implements is also possible from a FAIR-Enabling Resource to a FAIR specification,
@@ -270,6 +273,7 @@ Each excluded row carries exactly one code.
 | 12 Dec 2026 | About distinguishes the origins of linked resources. A toxicology resource linked to both origins counts once in their union. For life science targets, each relation type and the overall total report distinct subjects, distinct targets, links and links with recorded confirmation. | Proposed |
 | 13 Dec 2026 | The Source filter and the sources in resources.csv are the sources About counts, defined once: the FAIRsharing Toxicology collection, each FIP with its declaring community and declared resources, each published community document that mentions the resource, and domain experts. A FIP is no longer a source of itself, and the published documents that mention a resource are published with it. | Jente Houweling |
 | 22 Dec 2026 | The exclusion reasons are numbered E1 to E6, as the manuscript numbers them, without the two codes withdrawn on 12 Nov 2026. A duplicate, version or component of another row is E5 (E6 until now) and a resource outside chemical toxicology is E6 (E7 until now). The three rows that still carried a withdrawn code take the nearest reason: Europe PMC and OpenAlex, excluded for no documented toxicology use (E5 until now), take E6, and MIAME/Tox, excluded as a test method or guideline (E8 until now) and covered by ArrayExpress, takes E5; its Reviewed by is kept, and the co-author who confirmed it is asked to confirm the new reason. A row's note that named a renumbered code names its new number. The earlier rows of this record, the lines of `data/changes.csv` dated before 22 Dec 2026 and every release whose criteria list E1 to E8 keep the earlier numbers. | Jente Houweling |
+| 23 Dec 2026 | A relation that FAIRsharing holds between two included resources under a child label is recorded under the parent label of FAIRsharing's label list: accepts and outputs as implements, shares_code_with and shares_data_with as related_to. Its evidence is FAIRsharing and its note gives FAIRsharing's own label. The 29 such pairs in the read of 15 Dec 2026 that the dataset did not relate are added through the curation sheet, signed JH. This amends the data dictionary's reading of 4 Nov 2026 that these four labels are not used and returns to its reading of 21 Oct 2026. | Jente Houweling |
 
 ## 9. Limitations
 
