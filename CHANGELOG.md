@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.9.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.8.0...v1.9.0) (2026-12-23)
+
+
+### Data
+
+* **data:** add the 29 relations FAIRsharing holds under child labels ([1a9308e](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/1a9308ebdd40aab1614e3997d48ed6a98b95c174))
+
+
+### Documentation
+
+* record FAIRsharing's child labels under their parent label ([065c2ab](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/065c2ab2bfe1e7b46b0da0aa4c9062d699086b2b))
+
 ## [1.8.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.7.6...v1.8.0) (2026-12-22)
 
 
