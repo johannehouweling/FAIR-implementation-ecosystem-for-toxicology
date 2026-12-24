@@ -283,7 +283,6 @@ def page_meta(doc):
         'subdomains': list(model.SUBDOMAINS),
         'concepts': {name: {v: model.concept(name, v) for v in model.VOCABULARIES[name]}
                      for name in ('subdomains', 'phase', 'origin', 'hadRole')},
-        'buildsOn': list(model.BUILDS_ON),
         'outOfScope': list(model.OUTSIDE_MANUSCRIPT_SCOPE),   # listed, not drawn; the page never names the manuscript
         'relations': {k: {'id': v[0], 'lineage': v[1], 'definition': v[2]} for k, v in model.RELATIONS.items()},
         'vocab': {**doc.get('vocabularies', model.VOCABULARIES), 'subdomains': SUBDOMAIN_SCOPE, 'registry': model.REGISTRIES},

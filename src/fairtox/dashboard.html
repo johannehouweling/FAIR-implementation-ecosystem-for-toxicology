@@ -2051,7 +2051,7 @@ function about() {
     .sort(([, a], [, b]) => a.localeCompare(b, 'en', {sensitivity: 'base'}));
   $('glossary').innerHTML = terms.map(([field, v]) => {
     const iri = (META.concepts[field] || {})[v];   // FAIRsharing publishes no IRIs for its registries
-    return `<div><dt id="g-${esc(dictId(field, v))}"><a href="#${esc(dictId(field, v))}">${esc(field === 'origin' ? oName(v) : capital(v))}</a></dt>` +
+    return `<div><dt id="g-${esc(dictId(field, v))}"><a href="#${esc(dictId(field, v))}">${esc(field === 'origin' ? oName(v) : capital(words(v)))}</a></dt>` +
       `<dd data-field="${field}">${esc(META.vocab[field][v])}${iri ? ' ' + link(iri, iri) : ''}</dd></div>`;
   }).join('');
   const mention = (field, values) => new Intl.ListFormat('en').format(values.map(v =>
@@ -2164,7 +2164,7 @@ const FIELDS = META.fields;   // site.FIELDS
 const dictId = (v, k) => (META.termAnchors?.[v] || {})[k] || `${v}-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 // Use the same vocabulary for glossary entries and for explanations at their links, including before About is opened.
 function glossaryTerms() {
-  const used = {subdomains: META.subdomains, phase: Object.keys(META.vocab.phase), origin: ORIGINS, hadRole: META.buildsOn,
+  const used = {subdomains: META.subdomains, phase: Object.keys(META.vocab.phase), origin: ORIGINS, hadRole: Object.keys(META.vocab.hadRole),
     registry: Object.keys(META.vocab.registry)};
   return Object.entries(used).flatMap(([field, values]) => values.map(value => [field, value]));
 }
