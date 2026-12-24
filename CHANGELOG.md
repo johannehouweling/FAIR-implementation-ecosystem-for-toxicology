@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.10.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.9.0...v1.10.0) (2026-12-24)
+
+
+### Data
+
+* **data:** reword the three data life cycle phases ([38a4f2f](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/38a4f2f8af0006f6c601f2e134229b3e1da848cc))
+
+
+### Dashboard and code
+
+* list every relation label in the About glossary ([bdb20ab](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/bdb20ab08f3408c9c820191239cb3ffa6e0a2602))
+
 ## [1.9.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.8.0...v1.9.0) (2026-12-23)
 
 
