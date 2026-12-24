@@ -191,7 +191,7 @@ class SiteTest(TempDir):
             self.assertTrue(page.locator('#glossary dt a').evaluate_all(   # each term has its entry in the dictionary
                 "as => as.every(a => document.getElementById('dict').contains(document.getElementById(a.hash.slice(1))))"))
             for field, vocab in (('phase', model.PHASES), ('subdomains', model.SUBDOMAINS), ('origin', model.ORIGIN),
-                                 ('hadRole', model.BUILDS_ON)):
+                                 ('hadRole', model.RELATIONS)):
                 self.assertEqual({model.concept(field, v) for v in vocab},
                                  set(page.locator(f'#glossary [data-field="{field}"] a').all_text_contents()))
             browser.close()
