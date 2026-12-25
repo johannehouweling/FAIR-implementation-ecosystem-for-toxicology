@@ -14,65 +14,30 @@ Dashboard: https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxi
 
 ## Contents
 
-- `data/fair-tox-ecosystem.jsonld`: the dataset (JSON-LD with schema.org, DCAT and the FIP ontology; FAIRsharing DOIs
-  as identifiers).
-- `data/changes.csv`: every change to a curated field or relation since the first version, with its own UUID, its
-  date, process or curator, and source; it is published with the code.
-- `docs/inclusion-criteria.md`: the rules (how resources are selected, classified, related and curated).
-- `docs/data-dictionary.md`: the format (fields with their terms, and the controlled vocabularies).
-- `queries/`: the SPARQL queries behind the counts of relations, hubs and resources without relations, run with
-  `fairtox query` over the resources in the figure.
-- `CHANGELOG.md`: what changed in each version; versions are tagged (`v0.2.0`).
-- `src/fairtox/`: the `fairtox` command line tool, with the dashboard's page, its editor for this computer
-  (`edit.py`, `editor.js`) and the Cytoscape.js
-  (`cytoscape.min.js`, version 3.35.0, unchanged) that draws its Relations view, with the CiSE layout of its circle
-  views (`cytoscape-cise.js` 2.0.1 and the `layout-base.js` 2.0.1, `avsdf-base.js` 1.0.0 and `cose-base.js` 2.2.0 it
-  needs, unchanged, their licences in `cytoscape-cise-licences.txt`), and groups related resources in the rows of its
-  timeline. The browser tests in `tests/` open
-  the dashboard in Google Chrome and are skipped without the figures group (`uv sync --all-groups`).
-- `figures/`: Figures 1 and 2 of the paper, as SVG and PDF, with the two scripts that make them from the built
-  dashboard and the dataset; `ro-crate-metadata.json` describes the folder as an RO-Crate. The scripts need Arial, and
-  Figure 1 Google Chrome.
+- [`data/fair-tox-ecosystem.jsonld`](data/fair-tox-ecosystem.jsonld) – Curated dataset in JSON-LD using Schema.org, DCAT and the FIP ontology, with FAIRsharing DOIs as identifiers.
+- [`data/changes.csv`](data/changes.csv) – Field and relationship changes, each with a UUID, date, curator or process, and source.
+- [`docs/inclusion-criteria.md`](docs/inclusion-criteria.md) – Resource selection, classification, relationships and curation workflow.
+- [`docs/data-dictionary.md`](docs/data-dictionary.md) – Field definitions, semantic mappings and controlled vocabularies.
+- [`queries/`](queries/) – SPARQL queries for relationship counts, network hubs and resources without recorded relationships.
+- [`CHANGELOG.md`](CHANGELOG.md) – Changes by release.
+- [`src/fairtox/`](src/fairtox/) – The `fairtox` command-line tool, interactive dashboard and local editor, including Cytoscape.js and the CiSE layout for network visualisation.
+- [`figures/`](figures/) – Figures 1 and 2 (SVG and PDF), their generation scripts and RO-Crate metadata.
 
 ## Data flow
 
-The dataset only stores curated resources; FAIRsharing record data and the FIP declarations are read when the outputs are
-built ([data dictionary](docs/data-dictionary.md#fields-added-at-build-time)). FAIRsharing is read with the login in
-`.env` (see `.env.example`). A pull request's build, which publishes nothing, uses the last cache of any day (`FAIRSHARING_CACHE_ANY_DAY`). The FIPs are read from their nanopublications, and the FIP ontology from its IRI
-(`https://w3id.org/fair/fip/terms/`), once, into `build/fip`; the names of creators given as ORCID or ROR links from those registries' public APIs, into
-`build/pids`. `--offline` reads the local caches in `build/fairsharing`, `build/fip` and `build/pids`, left by an earlier
-run, instead.
+The dataset stores only curated resources. FAIRsharing metadata and FIP declarations are retrieved at build time (see the [data dictionary](docs/data-dictionary.md#fields-added-at-build-time)). FAIRsharing credentials are read from `.env` (see `.env.example`). Pull request builds reuse the latest available cache (`FAIRSHARING_CACHE_ANY_DAY`) and publish nothing. FIP declarations and the [FIP ontology](https://w3id.org/fair/fip/terms/) are cached in `build/fip`, and creator names retrieved from ORCID and ROR in `build/pids`. Use `--offline` to reuse caches from a previous build.
 
-CI lints the code (ruff, its pyflakes rules), tests every change, runs `fairtox validate --strict`, checks the published dataset against CODATA's CDIF
-Discovery profile 1.1 (its SHACL rules, with pyshacl), checks that the links in the dataset and the
-documentation resolve (lychee; a link that fails is listed in the run's summary and does not stop the build; a link
-that resolved in the last seven days is not requested again;
-FAIRsharing, the Wayback Machine,
-the dataset's own w3id.org identifiers and a few sites that answer no automated client are left out), redraws the
-figures and, on `main`, commits the figures that changed. Then release-please
-keeps a release pull request open with the next version and its `CHANGELOG.md` entry, made from the Conventional
-Commits (`feat`, `fix`, `docs`) since the last release. A change to the data is committed as `feat(data)` and raises
-the middle number of the version; any other change is a `fix` or `docs` and raises the last. Merging the release
-pull request releases that version: release-please tags it and publishes a GitHub release, and the build publishes
-the dashboard, once for each version, so the dashboard always shows a released version.
-Dependabot proposes the updates of the actions and of the Python packages once a month, one pull request for each;
-its runs get no secrets, so they lint, test and validate but build no dashboard.
-Zenodo archives every release of the dashboard repository, as a dataset, through its GitHub link, and reads its
-`.zenodo.json`, which the build writes: the authors with ORCID iD and affiliation, the licence, the grants, the
-version and a link to this repository. The dashboard repository gets its release, with the same tag, from a workflow
-of its own, which the build keeps in place (`.github/dashboard-release.yml`). The dashboard asks Zenodo for the DOI
-of the version it shows when it opens, and links the DOI of all versions until Zenodo has archived that version.
-It counts its visits with [GoatCounter](https://www.goatcounter.com), which collects no personal data; a copy opened
-on this computer is not counted.
-Co-authors curate in a Google Sheet made with `fairtox sheet`; `fairtox ingest` reads it back row by row, as the
-[criteria](docs/inclusion-criteria.md#7-process) describe. A curator can also draw a relation between two dots of the
-Relations view in `fairtox edit`, the dashboard on their own computer, which saves it in the dataset and the change log;
-its line goes into the Sheet the same day. A freshly built sheet, once uploaded, needs "Allow multiple
-selections" switched on for Sub-domains, FSR type and Phase by hand, because an .xlsx cannot carry it. A workflow
-reads the sheet back once a week, then FAIRsharing, checking each new row against it, and the FIPs, and keeps
-one pull request open with what changed, and each run's report in the open issue "Data refresh report"; the report
-also lists the warnings that would stop main and where the live sheet differs from a fresh build; the run keeps the
-exported sheet for 90 days.
+CI lints and tests the code, runs `fairtox validate --strict`, validates the published dataset against CODATA's CDIF Discovery profile 1.1 using SHACL, checks links and regenerates the figures. Broken links are reported without failing the build. Updated figures are committed automatically on `main`.
+
+Release-please maintains a release pull request with the next version and `CHANGELOG.md` entry based on Conventional Commits. Data changes (`feat(data)`) trigger a minor release, while `fix` and `docs` trigger a patch release. Merging the pull request creates a tagged GitHub release and publishes the dashboard.
+
+Dependabot proposes monthly updates to GitHub Actions and Python dependencies. Its workflows run linting, tests and validation without building the dashboard.
+
+Zenodo archives each dashboard release as a dataset under the same version tag as the source code. Citation metadata are generated in `.zenodo.json`. The dashboard displays the version-specific DOI once available, otherwise linking to the DOI covering all versions. [GoatCounter](https://www.goatcounter.com) tracks visits to the published dashboard without collecting personal data.
+
+Co-authors curate resources through a shared Google Sheet (`fairtox sheet`, `fairtox ingest`) or the local dashboard editor (`fairtox edit`), following the [curation workflow](docs/inclusion-criteria.md#7-process). Newly uploaded sheets require multiple selections to be enabled manually for Sub-domains, FSR type and Phase.
+
+A weekly workflow imports sheet edits, checks FAIRsharing and FIP declarations, and opens or updates a pull request for review. Warnings and discrepancies are recorded in the *Data refresh report* issue. Exported sheets are retained for 90 days.
 
 ## Commands
 
