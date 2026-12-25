@@ -6,13 +6,9 @@
 [![Data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-lightgrey)](LICENSE-DATA)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-lightgrey)](LICENSE)
 
-A curated dataset of the resources used in toxicology to make data and metadata findable, accessible, interoperable
-and reusable, with the code to curate it and to publish its dashboard. It underlies Figures 1 and 2 of the ELIXIR
-Toxicology Community [preprint](https://doi.org/10.26434/chemrxiv.15013000/v1). The dataset is based on community
-publications, expert contributions, the FAIRsharing Toxicology collection and toxicology FAIR Implementation
-Profiles (FIPs). For each resource is recorded when it was first published, its FAIRsharing type,
-FAIR supporting resource (FSR) type according to the FIP ontology, the data life cycle phases it supports, its toxicology subdomains and its relations to other
-resources.
+The ELIXIR Toxicology Community curates this inventory of standards, databases, collections, policies and tools that help make toxicological data findable, accessible, interoperable and reusable (FAIR). The dataset assembles resources from on community publications, expert contributions, the [FAIRsharing Toxicology collection](https://doi.org/10.25504/FAIRsharing.f60a10) and toxicology FAIR Implementation Profiles (FIPs). Each resource is annotated by FAIRsharing record type and FAIR-supporting resource (FSR) type according to the [FIP ontology](https://w3id.org/fair/fip/terms/).
+
+This repository contains the data and code for [Figure 1](figures/fig1_ecosystem.pdf) and [Figure 2](figures/fig2_fers.pdf) of the preprint [*10 years of FAIR implementation in toxicology*](https://doi.org/10.26434/chemrxiv.15013000/v1).
 
 Dashboard: https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxicology-timeline/
 
