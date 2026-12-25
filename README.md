@@ -63,19 +63,13 @@ choices of the two FIPs per FIP question to `build/fip-convergence.md`. `validat
 markdown file, and `sheet --compare` lists where a workbook, such as the exported live sheet, differs from the one
 built.
 
-## Licences
+## Licences and attribution
 
-The code is licensed MIT ([LICENSE](LICENSE)). The dataset, documentation and dashboard are licensed CC BY-SA 4.0
-([LICENSE-DATA](LICENSE-DATA)) because they contain information from [FAIRsharing](https://fairsharing.org), licensed
-CC BY-SA 4.0. The FIP declarations come from the nanopublications of the
-[PARC Toxicology FIP](https://w3id.org/np/RAKa7vUwc8qVbktDqDSpuq7lRrrKcjPKvkB4Tn7WHvr7E) and the
-[Reference AOP FIP](https://w3id.org/np/RAQMnw2u-ZG_zVkVIzEdtYn3o4tYqyhsnOhiWaMLG01Bc), licensed CC0, or as stated in
-each. The dashboard's Relations view is drawn, and its timeline's rows grouped, by [Cytoscape.js](https://js.cytoscape.org), licensed MIT and shipped
-unchanged as `src/fairtox/cytoscape.min.js` (Franz et al. 2016, Bioinformatics 32:309–311,
-doi:10.1093/bioinformatics/btv557). Its circle views use the CiSE layout (Dogrusoz et al. 2013, IEEE Transactions on
-Visualization and Computer Graphics 19:953–966, doi:10.1109/TVCG.2012.178) through
-[cytoscape-cise](https://github.com/iVis-at-Bilkent/cytoscape.js-cise) and the files it needs, licensed MIT and shipped
-unchanged with their licences in `src/fairtox/cytoscape-cise-licences.txt`.
+- **Code** is released under the [MIT licence](LICENSE).
+- **Dataset, documentation and dashboard** are released under [CC BY-SA 4.0](LICENSE-DATA) and include information from [FAIRsharing](https://fairsharing.org/), licensed under the same terms.
+- **FIP declarations** are sourced from the [PARC Toxicology FIP](https://w3id.org/np/RAKa7vUwc8qVbktDqDSpuq7lRrrKcjPKvkB4Tn7WHvr7E) and [Reference AOP FIP](https://w3id.org/np/RAQMnw2u-ZG_zVkVIzEdtYn3o4tYqyhsnOhiWaMLG01Bc) nanopublications and are available under CC0 unless otherwise stated.
+
+The dashboard uses [Cytoscape.js](https://js.cytoscape.org/) ([Franz et al., 2016](https://doi.org/10.1093/bioinformatics/btv557)) for network visualisation and timeline grouping, and the [CiSE layout](https://github.com/iVis-at-Bilkent/cytoscape.js-cise) ([Dogrusoz et al., 2013](https://doi.org/10.1109/TVCG.2012.178)) for circular layouts. These libraries and their dependencies are distributed unchanged under the MIT licence. See the [bundled licence notices](src/fairtox/cytoscape-cise-licences.txt).
 
 ## How to cite
 
