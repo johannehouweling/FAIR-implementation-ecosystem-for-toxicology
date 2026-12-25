@@ -190,10 +190,14 @@ class SiteTest(TempDir):
             self.assertEqual(page.locator('#glossary [data-field="registry"]').count(), len(model.REGISTRIES))
             self.assertTrue(page.locator('#glossary dt a').evaluate_all(   # each term has its entry in the dictionary
                 "as => as.every(a => document.getElementById('dict').contains(document.getElementById(a.hash.slice(1))))"))
-            for field, vocab in (('phase', model.PHASES), ('subdomains', model.SUBDOMAINS), ('origin', model.ORIGIN),
-                                 ('hadRole', model.RELATIONS)):
+            for field, vocab in (('phase', model.PHASES), ('subdomains', model.SUBDOMAINS), ('origin', model.ORIGIN)):
                 self.assertEqual({model.concept(field, v) for v in vocab},
                                  set(page.locator(f'#glossary [data-field="{field}"] a').all_text_contents()))
+            self.assertEqual(page.locator('#glossary [data-field="hadRole"]').count(), 0)   # linked where About names them
+            self.assertEqual(set(page.locator('#infrastructure a:has(i)').all_text_contents()),
+                             {k.replace('_', ' ') for k in model.RELATIONS})
+            self.assertTrue(page.locator('a[href^="#g-"]').evaluate_all(   # no link to a term the glossary lacks
+                "as => as.every(a => document.getElementById(a.hash.slice(1)))"))
             browser.close()
 
     def test_the_page_counts_principles_as_the_figure_script_does(self):
