@@ -8,26 +8,13 @@
 
 A curated dataset of the resources used in toxicology to make data and metadata findable, accessible, interoperable
 and reusable, with the code to curate it and to publish its dashboard. It underlies Figures 1 and 2 of the ELIXIR
-Toxicology Community [preprint](https://doi.org/10.26434/chemrxiv.15013000/v1). The dataset draws on community
+Toxicology Community [preprint](https://doi.org/10.26434/chemrxiv.15013000/v1). The dataset is based on community
 publications, expert contributions, the FAIRsharing Toxicology collection and toxicology FAIR Implementation
-Profiles (FIPs). For each resource it records when it was first published, its FAIRsharing type,
-its types in the FIP ontology, the data life cycle phases it supports, its subdomains and its relations to other
+Profiles (FIPs). For each resource is recorded when it was first published, its FAIRsharing type,
+FAIR supporting resource (FSR) type according to the FIP ontology, the data life cycle phases it supports, its toxicology subdomains and its relations to other
 resources.
 
 Dashboard: https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxicology-timeline/
-
-The [About tab](https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxicology-timeline/#about)
-describes how the dataset is built and counts it before any filter: candidates by screening decision for each source
-(the FAIRsharing Toxicology collection, each FIP, the community white paper, each published INTOXICOM workshop
-report, the FAIRsharing community report and domain experts), resources by type and origin, toxicology resources
-linked to generic and life science infrastructure by phase and, for the
-[life science links](https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxicology-timeline/#life-sciences), by relation type, toxicology
-resources by the combination of phases they support (a Venn diagram that lists each region's resources) and by
-subdomain and phase. Each build derives these counts from the same records, relations and source snapshots;
-reordering them leaves the counts unchanged. Only aggregate counts appear on the page, and the downloads omit
-individual confirmation status. Its [glossary](https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxicology-timeline/#subdomain-glossary)
-takes the subdomains, phases, origins, relation labels and FAIRsharing registries it uses from the data
-dictionary and links each to its entry there.
 
 ## Contents
 
@@ -53,7 +40,7 @@ dictionary and links each to its entry there.
 
 ## Data flow
 
-The dataset stores only what is curated; FAIRsharing record data and the FIP declarations are read when the outputs are
+The dataset only stores curated resources; FAIRsharing record data and the FIP declarations are read when the outputs are
 built ([data dictionary](docs/data-dictionary.md#fields-added-at-build-time)). FAIRsharing is read with the login in
 `.env` (see `.env.example`). A pull request's build, which publishes nothing, uses the last cache of any day (`FAIRSHARING_CACHE_ANY_DAY`). The FIPs are read from their nanopublications, and the FIP ontology from its IRI
 (`https://w3id.org/fair/fip/terms/`), once, into `build/fip`; the names of creators given as ORCID or ROR links from those registries' public APIs, into
