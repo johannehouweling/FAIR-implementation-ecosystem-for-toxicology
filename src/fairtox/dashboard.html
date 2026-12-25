@@ -475,8 +475,9 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <div class="pair table-section with-details">
       <div>
         <h3>Resource annotation</h3>
-        <p>Origin indicates whether a resource was developed for toxicology, the broader life sciences or use across disciplines. Types follow the FAIRsharing registries, with a separate category, <a href="#g-registry-tool">Tool</a>, for software and services.</p>
         <p>The FAIR Supporting Resource (FSR) typology distinguishes FAIR-Enabling Resources (FERs) from other FSRs. The FER typology view groups resources by the principles their types enable in the FIP ontology (<span id="onto"></span>).</p>
+        <p>Types follow the <a href="https://fairsharing.gitbook.io/fairsharing/record-sections-and-fields/general-information/registry-type">FAIRsharing registries</a>, with a separate category, <a href="#g-registry-tool">Tool</a>, for software and services. Relations between resources use <a href="https://fairsharing.gitbook.io/fairsharing/associated-records">FAIRsharing's relationship labels</a> and one label of the dataset's own, <a href="#uses"><i>uses</i></a>.</p>
+        <p>Origin indicates whether a resource was developed for toxicology, the broader life sciences or use across disciplines.</p>
       </div>
       <div class="tablewrap">
         <table id="type-counts"><caption>Timeline resources by type and origin</caption></table>
@@ -517,7 +518,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <div class="pair table-section with-details" id="infrastructure">
       <div>
         <h3>Links to shared infrastructure</h3>
-        <p>Toxicology resources build on infrastructure developed for the life sciences or for use across disciplines. We count direct links labelled <a href="#g-implements"><i>implements</i></a>, <a href="#g-extends"><i>extends</i></a> or <a href="#g-profiles"><i>profiles</i></a> between resources on the default timeline.</p>
+        <p>Toxicology resources build on infrastructure developed for the life sciences or for use across disciplines. We count direct links labelled <a href="https://fairsharing.gitbook.io/fairsharing/associated-records/from-database-records"><i>implements</i></a>, <a href="https://fairsharing.gitbook.io/fairsharing/associated-records/from-standards-records"><i>extends</i></a> or <a href="https://fairsharing.gitbook.io/fairsharing/associated-records/from-standards-records"><i>profiles</i></a> between resources on the default timeline.</p>
         <p>The analysis includes all publication years and links with or without recorded confirmation. Missing links may reflect incomplete documentation.</p>
       </div>
       <div>
@@ -528,7 +529,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       </div>
       <details>
         <summary>Relations view and FIP declarations</summary>
-        <p>The Relations view also shows use and recommendation. Dotted lines indicate FIP declarations, which identify resources that a community reports using. These declarations are excluded from the count of links to shared infrastructure.</p>
+        <p>The Relations view also shows <a href="#uses"><i>uses</i></a>, <a href="https://fairsharing.gitbook.io/fairsharing/associated-records/from-data-policy-records"><i>recommends</i></a>, <a href="https://fairsharing.gitbook.io/fairsharing/associated-records/from-standards-records"><i>deprecates</i></a> and <a href="https://fairsharing.gitbook.io/fairsharing/associated-records/from-standards-records"><i>related to</i></a>. Dotted lines indicate FIP declarations, which identify resources that a community reports using. These declarations are excluded from the count of links to shared infrastructure.</p>
         <p><a href="https://js.cytoscape.org">Cytoscape.js</a> (MIT licence) positions resources according to their relations and, optionally, their origin; the circle views use the CiSE layout (<a href="https://doi.org/10.1109/TVCG.2012.178">Dogrusoz et al. 2013</a>; <a href="cytoscape-cise-licences.txt">MIT licence</a>). Distance has no quantitative interpretation.</p>
       </details>
     </div>
@@ -547,7 +548,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <div class="pair" id="subdomain-glossary">
       <div>
         <h3>Glossary</h3>
-        <p class="note">Subdomains, data life cycle phases, origins, relation labels and FAIRsharing registries, as the <a href="#dict">data dictionary</a> defines them. Each term links to its entry there; the links below a definition give the concept identifiers (IRIs) used in the dataset where applicable.</p>
+        <p class="note">Subdomains, data life cycle phases, origins and FAIRsharing registries, as the <a href="#dict">data dictionary</a> defines them. Each term links to its entry there; the links below a definition give the concept identifiers (IRIs) used in the dataset where applicable.</p>
       </div>
       <dl class="glossary" id="glossary"></dl>
     </div>
@@ -2051,7 +2052,7 @@ function about() {
     .sort(([, a], [, b]) => a.localeCompare(b, 'en', {sensitivity: 'base'}));
   $('glossary').innerHTML = terms.map(([field, v]) => {
     const iri = (META.concepts[field] || {})[v];   // FAIRsharing publishes no IRIs for its registries
-    return `<div><dt id="g-${esc(dictId(field, v))}"><a href="#${esc(dictId(field, v))}">${esc(field === 'origin' ? oName(v) : capital(words(v)))}</a></dt>` +
+    return `<div><dt id="g-${esc(dictId(field, v))}"><a href="#${esc(dictId(field, v))}">${esc(field === 'origin' ? oName(v) : capital(v))}</a></dt>` +
       `<dd data-field="${field}">${esc(META.vocab[field][v])}${iri ? ' ' + link(iri, iri) : ''}</dd></div>`;
   }).join('');
   const mention = (field, values) => new Intl.ListFormat('en').format(values.map(v =>
@@ -2164,7 +2165,7 @@ const FIELDS = META.fields;   // site.FIELDS
 const dictId = (v, k) => (META.termAnchors?.[v] || {})[k] || `${v}-${k.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 // Use the same vocabulary for glossary entries and for explanations at their links, including before About is opened.
 function glossaryTerms() {
-  const used = {subdomains: META.subdomains, phase: Object.keys(META.vocab.phase), origin: ORIGINS, hadRole: Object.keys(META.vocab.hadRole),
+  const used = {subdomains: META.subdomains, phase: Object.keys(META.vocab.phase), origin: ORIGINS,
     registry: Object.keys(META.vocab.registry)};
   return Object.entries(used).flatMap(([field, values]) => values.map(value => [field, value]));
 }
