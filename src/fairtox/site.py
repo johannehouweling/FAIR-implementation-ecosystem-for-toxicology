@@ -240,12 +240,25 @@ def about_counts(doc):
     groups = {s: {k for k, r in tox.items() if s in r.get('subdomains', [])} for s in domains}
     multiple = {k for k in tox if sum(k in group for group in groups.values()) > 1}
     groups['Multiple subdomains'] = multiple
-    groups['No subdomain assigned'] = set(tox).difference(*groups.values())
+    unassigned = 'No subdomain assigned'
+    groups[unassigned] = set(tox).difference(*groups.values())
     groups['All resources'] = set(tox)
     types = {v[0]: [] for v in model.TYPES.values()}
     for r in drawn.values():
         types.setdefault(model.registry(r) or 'Unclassified', []).append(r)
     types['All resources'] = list(drawn.values())
+
+    def between(names, of):
+        """The relations between two toxicology resources, of any label, by the groups of the two (of): a row for
+        each group with its cells for that group and every later one, each cell the pairs of resources it holds. A
+        relation is in every cell that the groups of its two resources give."""
+        cells = {}
+        for e in edges:
+            if e['subject'] in tox and e['target'] in tox:
+                pair = sorted((e['subject'], e['target']))
+                for cell in {tuple(sorted((x, y), key=names.index)) for x in of(tox[pair[0]]) for y in of(tox[pair[1]])}:
+                    cells.setdefault(cell, []).append(pair)
+        return [[x, [sorted(cells.get((x, y), [])) for y in names[i:]]] for i, x in enumerate(names)]
 
     def life_counts(items):   # subjects, targets, links, and links with a curator's initials
         return [len({e['subject'] for e in items}), len({e['target'] for e in items}),
@@ -260,6 +273,10 @@ def about_counts(doc):
                   for p, keys in {**phases, 'All phases': set(tox)}.items()},
         'lifeLinks': {role: life_counts([e for e in life_links if e['hadRole'] == role])
                       for role in model.BUILDS_ON} | {'All types': life_counts(life_links)},
+        # by the earliest phase of each resource, as the timeline places it, and by every subdomain it has
+        'relations': {'phases': between(list(phases), lambda r: [r['phase']]),
+                      'subdomains': between(domains + [unassigned], lambda r: [s for s in r.get('subdomains', []) if s in domains]
+                                            or [unassigned])},
     }
 
 

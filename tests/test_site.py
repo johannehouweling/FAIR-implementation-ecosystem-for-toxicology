@@ -82,6 +82,31 @@ class SiteTest(TempDir):
         self.assertEqual(a['lifeLinks']['implements'], [1, 1, 1, 0])
         self.assertEqual(a['lifeLinks']['extends'], [0, 0, 0, 0])  # the extension targets generic infrastructure
 
+    def test_about_counts_the_relations_between_toxicology_resources_by_phase_and_subdomain(self):
+        # every relation between two toxicology resources of the figure, of any label, in the cell of the earliest
+        # phases of the two and in the cell of each pair of subdomains they have; a resource without a subdomain has
+        # a row of its own, and a relation to generic infrastructure or to a resource that is not drawn is left out
+        doc = fixture()
+        by = {r['key']: r for r in doc['hasPart']}
+        by['tool'].update(decision='include', date='2000')
+        doc['hasPart'].append({'key': 'gen', 'name': 'Gen', 'decision': 'include', 'date': '2001', 'origin': 'Toxicology',
+                               'phase': 'Data generation', 'span': ['Data generation'], 'creatorType': ['Regulator'],
+                               'subdomains': ['toxicogenomics'], 'fairsharingType': 'Standard: model/format',
+                               'qualifiedRelation': [{'relation': '#ctd', 'hadRole': 'related_to'}]})
+        by['ctd']['subdomains'] = ['nanotoxicology', 'toxicogenomics']
+        by['ctd']['qualifiedRelation'] += [{'relation': '#tool', 'hadRole': 'extends'}]   # next to ctd implements exo
+        by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'recommends'}]
+        a = site.about_counts(model.normalise(doc))['relations']
+        up, across = [['ctd', 'gen']], [['ctd', 'oecd_gd']]
+        self.assertEqual(a['phases'], [['Data generation', [[], up, []]], ['Data integration', [[], across]],
+                                       ['Regulatory assessment', [[]]]])
+        names = [s for s in model.SUBDOMAINS if s not in model.OUTSIDE_MANUSCRIPT_SCOPE] + ['No subdomain assigned']
+        self.assertEqual([name for name, _ in a['subdomains']], names)
+        cells = {(x, names[i + j]): cell for i, (x, row) in enumerate(a['subdomains']) for j, cell in enumerate(row) if cell}
+        self.assertEqual(cells, {('nanotoxicology', 'toxicogenomics'): up, ('toxicogenomics', 'toxicogenomics'): up,
+                                 ('nanotoxicology', 'No subdomain assigned'): across,
+                                 ('toxicogenomics', 'No subdomain assigned'): across})
+
     def test_life_science_links_count_subjects_targets_and_relations_separately(self):
         doc = fixture()
         by = {r['key']: r for r in doc['hasPart']}
@@ -152,7 +177,9 @@ class SiteTest(TempDir):
             self.assertTrue(page.locator('#meta').is_hidden())
             self.assertTrue(page.locator('#venn .region').first.evaluate('t => t.classList.contains("empty")'))
             self.assertEqual(page.locator('#about p [id$="-count"]').count(), 0)
-            self.assertEqual(page.locator('#about table').count(), 5)
+            self.assertEqual(page.locator('#about table').count(), 7)
+            self.assertEqual(page.locator('#phase-relations td.zero').count(), 6)   # no relation between two toxicology
+            self.assertEqual(page.locator('#rollup .tie').count(), 0)               # resources yet: no cell, no line
             self.assertTrue(page.locator('#about table').evaluate_all(
                 'tables => tables.every(t => t.scrollWidth <= t.parentElement.clientWidth)'))
             self.assertTrue(page.locator('#domain-counts').evaluate('t => t.scrollWidth <= t.parentElement.clientWidth'))
@@ -169,6 +196,9 @@ class SiteTest(TempDir):
             ctd.update(phase='Data generation', span=['Data generation'], subdomains=['nanotoxicology'],
                        qualifiedRelation=[{'relation': '#s', 'hadRole': 'implements', 'evidence': 'curator',
                                            'reviewedBy': 'AB'}])
+            oecd = next(r for r in doc['hasPart'] if r['key'] == 'oecd_gd')   # and a relation between two subdomains
+            oecd.update(subdomains=['toxicogenomics'],
+                        qualifiedRelation=[{'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}])
             self.build(doc)
             page.goto('about:blank')
             page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri() + '#subdomain-glossary')
@@ -187,6 +217,17 @@ class SiteTest(TempDir):
             page.locator('#venn .combo').first.hover()
             self.assertIn(ctd['name'], page.locator('#tip').inner_text())
             self.assertEqual(page.locator('#venn .phase.on').count(), 1)
+            # the relation between the two toxicology resources: in the cell of their phases, in the cell of their
+            # subdomains, and as the one line of the diagram, which lists it
+            self.assertEqual(page.locator('#phase-relations tbody tr').first.locator('td').all_inner_texts(), ['0', '0', '1'])
+            self.assertEqual(page.locator('#subdomain-relations tbody tr').nth(1).locator('td').all_inner_texts(),
+                             ['', '0', '1', '0', '0', '0'])
+            self.assertEqual(page.locator('#rollup circle.field').count(), len(model.SUBDOMAINS) - len(model.OUTSIDE_MANUSCRIPT_SCOPE))
+            tie = page.locator('#rollup .tie')
+            self.assertEqual(tie.get_attribute('aria-label'),
+                             f"Nanotoxicology and toxicogenomics: 1 relation. {ctd['name']} – {oecd['name']}")
+            tie.hover()
+            self.assertIn(f"{ctd['name']} – {oecd['name']}", page.locator('#tip').inner_text())
             self.assertEqual(page.locator('#glossary [data-field="registry"]').count(), len(model.REGISTRIES))
             self.assertTrue(page.locator('#glossary dt a').evaluate_all(   # each term has its entry in the dictionary
                 "as => as.every(a => document.getElementById('dict').contains(document.getElementById(a.hash.slice(1))))"))
@@ -344,6 +385,34 @@ class SiteTest(TempDir):
         self.assertEqual([k for k, *_ in every], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(24)] + ['tool'])
         self.assertNotEqual(opening, [x for x in every if x[0] in {k for k, *_ in opening}])   # laid out again
         self.assertTrue(note.startswith('Each circle represents a resource origin (generic, life sciences, toxicology or regulatory), shape indicates resource type'))
+
+    def test_the_timeline_draws_the_relations_between_toxicology_resources_darker(self):
+        # run in a browser: on screen a relation between two toxicology resources (own) is as dark as a line lit by a
+        # selection, one that reaches generic or life science infrastructure stays light, and the print figure draws
+        # all alike
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest('needs the figures group and Google Chrome: uv sync --all-groups')
+        doc = fixture()
+        by = {r['key']: r for r in doc['hasPart']}
+        by['tool'].update(decision='include', date='2000')
+        by['ctd']['qualifiedRelation'] = [{'relation': '#tool', 'hadRole': 'implements', 'evidence': 'curator'}]
+        by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}]
+        self.build(doc)
+        opacity = "s => getComputedStyle(document.querySelector(s)).strokeOpacity"
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel='chrome')
+            page = browser.new_page(offline=True, viewport={'width': 1440, 'height': 900})
+            page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri())
+            page.wait_for_function('document.querySelector("#fig g.edge")')
+            own = page.evaluate("[...document.querySelectorAll('#fig g.edge.own')].map(g => [g.dataset.src, g.dataset.dst].sort())")
+            other = page.evaluate("[...document.querySelectorAll('#fig g.edge:not(.own)')].map(g => [g.dataset.src, g.dataset.dst].sort())")
+            seen = [page.evaluate(opacity, '#fig g.edge.own path'), page.evaluate(opacity, '#fig g.edge:not(.own) path'),
+                    page.evaluate("publicationSVG().includes('edge own')")]
+            browser.close()
+        self.assertEqual((own, other), ([['ctd', 'oecd_gd']], [['ctd', 'tool']]))
+        self.assertEqual(seen, ['1', '0.45', False])
 
     def test_fields_light_what_they_use_side_by_side_and_escape_returns_to_the_whole_timeline(self):
         # run in a browser: the address #nanotoxicology chooses that field above the timeline; its resource is lit and

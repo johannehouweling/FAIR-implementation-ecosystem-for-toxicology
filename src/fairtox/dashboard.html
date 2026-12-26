@@ -110,9 +110,10 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 /* on screen the timeline shows the names it chooses (named); any other on keyboard focus or under the pointer */
 #fig .node text { opacity: 0; }
 #fig .node.named text, #fig .node:hover text, #fig .node:focus text { opacity: 1; }
-/* on screen the lines are light, and drawn in full while lit apart: by a selection, a field, a search or a choice */
+/* on screen the lines are light, darker between two toxicology resources (own), and drawn in full while lit apart: by
+   a selection, a field, a search or a choice */
 #fig g.edge path { stroke-width: .6px; stroke-opacity: .45; }
-#fig g.edge.full path { stroke-width: .8px; stroke-opacity: 1; }
+#fig g.edge:is(.own, .full) path { stroke-width: .8px; stroke-opacity: 1; }
 #fig .lane-choice { cursor: pointer; }
 #fig .lane-choice:focus, #fig .lane-choice:focus-visible { outline: none; }
 #fig .lane-choice:hover text { fill: var(--ink-2); }
@@ -315,6 +316,20 @@ td:nth-child(4) { white-space: nowrap; }
 #venn .combo { cursor: pointer; outline: none; }
 #venn .hit { fill: var(--bg); fill-opacity: 0; stroke: var(--ink); stroke-opacity: 0; }
 #venn .combo:hover .hit, #venn .combo:focus-visible .hit { fill-opacity: .85; stroke-opacity: .5; }
+/* relations between groups of toxicology resources: numbered rows, a column under each number, the cells from the
+   diagonal on, each shaded by its share of the largest count */
+.about .tablewrap + .tablewrap { margin-top: 18px; }
+.about .table-section .between { min-width: min(100%, 34em); }   /* room for the caption over a table of few columns */
+.about .between th:not(:first-child), .about .between td, .about .between tr > :last-child { padding: 5px 8px; text-align: center; }
+.about .between .zero { color: var(--ink-2); }
+#rollup { display: block; margin: auto; width: 100%; max-width: 440px; font-size: 12px; }
+#rollup text { fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
+#rollup .field { fill-opacity: .13; stroke-width: 1.5; }
+#rollup .count { dominant-baseline: central; font-weight: 600; pointer-events: none; }
+#rollup .tie { cursor: pointer; outline: none; }
+#rollup .tie .line { stroke-opacity: .5; transition: stroke-opacity .15s; }
+#rollup .tie:hover .line, #rollup .tie:focus-visible .line { stroke-opacity: 1; }
+#rollup .tie text { paint-order: stroke; stroke: var(--bg); stroke-width: 3px; stroke-linejoin: round; dominant-baseline: central; pointer-events: none; }
 .season-tree { position: relative; width: min(100%, 280px); margin: 16px auto 0; }
 .season-tree button { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ink-2); cursor: pointer; }
 .season-tree img, .season-tree iframe { display: block; width: 100%; height: auto; aspect-ratio: 1; border: 0; filter: grayscale(1); }
@@ -409,7 +424,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   <section class="uses" id="field-uses" aria-label="Used by the chosen fields" hidden></section>
   <div class="notes" id="how">
     <p>Timeline of the FAIR implementation ecosystem for toxicology. Toxicology is represented as a boundary domain between the <a href="#g-origin-life-sciences">life sciences</a> and regulatory decision-making.</p>
-    <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. Lines <span class="key" id="k-light"></span> denote the relationships between resources, in the colour of the upper lane they join; Relation types and Relations between, under Filters, hide groups of them.</p>
+    <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. Lines <span class="key" id="k-light"></span> denote the relationships between resources, in the colour of the upper lane they join; darker lines join two toxicology resources. Relation types and Relations between, under Filters, hide groups of them.</p>
     <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding subdomain. FAIR Implementation Communities are included in the resource inventory but not shown.</p>
   </div>
   <div class="notes" id="how-net" hidden>
@@ -541,6 +556,22 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <div>
         <div class="tablewrap"><table id="life-links"><caption>Direct links from toxicology to life science resources</caption></table></div>
         <p class="note">Toxicology resources and Targets count distinct resources; Links counts relations. The All types row counts each resource once, even when it is linked by several relation types.</p>
+      </div>
+    </div>
+
+    <div class="pair table-section" id="toxicology-relations">
+      <div>
+        <h3>Relations among toxicology resources</h3>
+        <p>We count relations of any type between two toxicology resources on the default timeline, by the phases and the subdomains of both resources.</p>
+        <figure>
+          <svg id="rollup" viewBox="0 0 440 310" role="group" aria-label="Relations between toxicology resources by subdomain"></svg>
+        </figure>
+        <p class="note">Circle area indicates the number of resources of a subdomain; line width, the number of relations between two subdomains.</p>
+      </div>
+      <div>
+        <div class="tablewrap"><table id="phase-relations" class="between"><caption>Relations between toxicology resources by data life cycle phase</caption></table></div>
+        <div class="tablewrap"><table id="subdomain-relations" class="between"><caption>Relations between toxicology resources by subdomain</caption></table></div>
+        <p class="note">Each resource is counted in its earliest phase and in every subdomain it has; subdomain cells overlap.</p>
       </div>
     </div>
 
@@ -753,8 +784,10 @@ const mark = () => { for (const n of NODES) { n.pass = passes(n); n.shown = n.pa
 // the relation types and the kinds under Relations between ticked; with every one (any), what
 // both lay out from, so that a tick hides lines and moves nothing
 const relOk = label => state.rel.has(label);
-// the kind of a relation under Relations between: how many of its two resources are in the generic and life science lanes
-const pairOk = l => state.pair.has([l.src, l.dst].filter(k => byKey[k] && GENERIC.includes(laneOf(byKey[k]))).length);
+// the kind of a relation under Relations between: how many of its two resources are in the generic and life science
+// lanes; with none it joins two toxicology resources, and the timeline draws it darker
+const sharedEnds = l => [l.src, l.dst].filter(k => byKey[k] && GENERIC.includes(laneOf(byKey[k]))).length;
+const pairOk = l => state.pair.has(sharedEnds(l));
 const between = (ok, any = false) => LINKS.filter(l => [l.src, l.dst].every(k => byKey[k] && ok(byKey[k])) && (any || relOk(l.label) && pairOk(l)));
 // Lineage only ticks the relation types by which a resource builds on an earlier one, and only those
 const LINEAGE = new Set(RELS.filter(r => META.relations[r].lineage));
@@ -1009,7 +1042,8 @@ function figure(G, svg) {
   // the target still lies to its right, else on the left, and comes round on the left; so it never starts where links
   // into the source end. Between two resources on one track it runs half a track above, clear of labels and markers,
   // when the target is close, labelled on its left or behind other resources of the track.
-  // Every relation is a light line in a tint of the colour of the upper lane it links, without an arrowhead.
+  // Every relation is a light line in a tint of the colour of the upper lane it links, without an arrowhead; on screen
+  // one between two toxicology resources is darker (own).
   const gLinks = el('g', {fill: 'none'}, svg), pt = xy => xy.join(' '), q = Math.SQRT1_2, j = 4 * u;
   let nLinks = 0, nDecls = 0;
   const drawn = pairs.filter(l => relOk(l.label) && pairOk(l));   // in print without the relations a drawn chain implies
@@ -1029,7 +1063,7 @@ function figure(G, svg) {
     const d = arch ? `M${pt(p0)}Q${pt([p0[0] + side * j, yr])} ${pt([p0[0] + 2 * side * j, yr])}H${e[0] - 2 * j}Q${pt([e[0] - j, yr])} ${pt(e)}`
       : rise ? `M${pt(p0)}C${pt([p0[0], p0[1] + .55 * (e[1] - p0[1])])} ${pt([e[0] - .55 * (e[0] - p0[0]), e[1]])} ${pt(e)}`   // a quarter ellipse
       : `M${pt(p0)}C${pt([p0[0] + side * c, p0[1]])} ${pt(v ? [e[0] - m, e[1] - v * m] : [e[0] - c, e[1]])} ${pt(e)}`;
-    const g = el('g', G.print ? {} : {class: 'edge', 'data-src': l.src, 'data-dst': l.dst, 'data-draw-src': s.key}, gLinks);
+    const g = el('g', G.print ? {} : {class: sharedEnds(l) ? 'edge' : 'edge own', 'data-src': l.src, 'data-dst': l.dst, 'data-draw-src': s.key}, gLinks);
     el('path', {d, stroke: tint(HUE[origin(laneOf(s.y < t.y ? s : t))]), 'stroke-width': sw * .7}, g);
     nLinks++;
   }
@@ -2087,6 +2121,51 @@ function about() {
     Object.entries(a.links).map(([p, [n, life, generic, any]]) =>
       [p, [n, generic, life, n ? `${any} (${(100 * any / n).toFixed(1)}%)` : '—']])), true);
   matrix('life-links', ['Relation', 'Toxicology resources', 'Targets', 'Links', 'Confirmed links'], a.lifeLinks);
+
+  // Relations between two toxicology resources by the groups of the two: a numbered row for each group and a column
+  // under each number, the cells from the diagonal on, shaded by their share of the largest count
+  const between = (id, first, rows) => {
+    const most = Math.max(1, ...rows.flatMap(([, row]) => row.map(c => c.length)));
+    const shade = k => HUE.Toxicology + Math.round(115 * k / most).toString(16).padStart(2, '0');   // to 45 % of the colour
+    $(id).insertAdjacentHTML('beforeend', `<thead><tr><th scope="col">${first}</th>` +
+      rows.map(([name], i) => `<th scope="col"><abbr title="${esc(capital(name))}">${i + 1}</abbr></th>`).join('') + '</tr></thead><tbody>' +
+      rows.map(([name, row], i) => `<tr><th scope="row">${i + 1} ${esc(capital(name))}</th>${'<td></td>'.repeat(i)}` +
+        row.map(c => c.length ? `<td style="background: ${shade(c.length)}">${c.length}</td>` : '<td class="zero">0</td>').join('') + '</tr>').join('') + '</tbody>');
+  };
+  between('phase-relations', 'Phase', a.relations.phases);
+  between('subdomain-relations', 'Subdomain', a.relations.subdomains);
+  // The subdomains as circles around a centre, by area their number of resources, and the relations between two
+  // subdomains as a line, by width their number, with that number on it. Pointing at a line, by mouse, touch or
+  // keyboard, lists its relations in the page's tooltip; the list is in its label too, without hover.
+  const roll = $('rollup'), fields = a.relations.subdomains.slice(0, -1);   // without the resources of no subdomain
+  const turn = i => 2 * Math.PI * i / fields.length, spot = i => [220 + 92 * Math.sin(turn(i)), 155 - 92 * Math.cos(turn(i))];
+  const lines = el('g', {}, roll), unit = .85;
+  fields.forEach(([x, row], i) => row.slice(1, fields.length - i).forEach((pairs, j) => {
+    if (!pairs.length) return;
+    const [x1, y1] = spot(i), [x2, y2] = spot(i + j + 1), y = fields[i + j + 1][0];
+    const title = `${capital(x)} and ${y}`, names = pairs.map(pair => pair.map(k => byKey[k].name).join(' – ')).sort();
+    const g = el('g', {class: 'tie', tabindex: 0, role: 'img', 'aria-label': `${title}: ${plural(pairs.length, 'relation', 'relations')}. ${names.join(', ')}`}, lines);
+    el('path', {d: `M${x1} ${y1}L${x2} ${y2}`, class: 'line', stroke: HUE.Toxicology, 'stroke-width': unit * pairs.length, 'stroke-linecap': 'round'}, g);
+    el('path', {d: `M${x1} ${y1}L${x2} ${y2}`, stroke: 'transparent', 'stroke-width': 14}, g);
+    el('text', {x: (x1 + x2) / 2, y: (y1 + y2) / 2}, g, String(pairs.length));
+    const on = (cx, cy) => showTip([title, plural(pairs.length, 'relation', 'relations')], [names.join(', ')], cx, cy);
+    g.addEventListener('pointerenter', ev => on(ev.clientX, ev.clientY));
+    g.addEventListener('pointerleave', hideTip);
+    g.addEventListener('focus', () => { const r = g.getBoundingClientRect(); on(r.right, r.top); });
+    g.addEventListener('blur', hideTip);
+  }));
+  fields.forEach(([name], i) => {
+    const [x, y] = spot(i), k = a.subdomains[name].at(-1), r = 4.2 * Math.sqrt(k), sin = Math.sin(turn(i)), cos = Math.cos(turn(i));
+    el('circle', {cx: x, cy: y, r, fill: C.bg}, roll);   // the lines end under it, clear of its number
+    el('circle', {cx: x, cy: y, r, class: 'field', fill: HUE.Toxicology, stroke: HUE.Toxicology}, roll);
+    el('text', {x, y, class: 'count'}, roll, String(k));
+    // its name beside it, away from the centre: above, below, or to the side, on lines of a few words
+    const words = [];
+    for (const w of capital(name).split(' ')) if (words.length && `${words.at(-1)} ${w}`.length <= 16) words[words.length - 1] += ` ${w}`; else words.push(w);
+    const side = Math.abs(sin) > .5 && cos > -.3, below = cos <= -.3;
+    words.forEach((line, n) => el('text', {x: side ? x + Math.sign(sin) * (r + 6) : x, style: side ? `text-anchor: ${sin > 0 ? 'start' : 'end'}` : '',
+      y: side ? y + (n - (words.length - 1) / 2) * 14 + 4 : below ? y + r + 15 + n * 14 : y - r - 7 - (words.length - 1 - n) * 14}, roll, line));
+  });
 
   // One region per exact combination, including empty sets. The corresponding list is accessible without hover.
   const svg = $('venn'), centres = [[112, 104], [208, 104], [160, 187]];
