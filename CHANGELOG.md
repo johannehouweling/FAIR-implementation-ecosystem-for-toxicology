@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.10.1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.10.0...v1.10.1) (2026-12-26)
+
+
+### Dashboard and code
+
+* name and link FAIRsharing's relation labels in About ([bdc2ad0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/bdc2ad010577d2bae9dd8584e4f16b1e3d12a3b9))
+
 ## [1.10.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.9.0...v1.10.0) (2026-12-24)
 
 
