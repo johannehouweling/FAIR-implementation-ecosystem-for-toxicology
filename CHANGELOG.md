@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.12.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.11.0...v1.12.0) (2026-12-27)
+
+
+### Data
+
+* **data:** add a short name to resources and show it in the figure ([6017e1d](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/6017e1d2b83c5571caed309160abc5df27774ec2))
+* **data:** add PBPKO, bio.tools and 13 relations ([053582b](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/053582b5329fa5f3320dab0640196b6ed8fda367))
+
 ## [1.11.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.10.0...v1.11.0) (2026-12-27)
 
 
