@@ -6290,3 +6290,20 @@ f46862df-609c-4b87-87fe-810d84030268,2026-12-27,curation sheet 2026-12-27,toxml,
 02512180-fcaf-439b-b71f-8f9190da8d34,2026-12-27,curation sheet 2026-12-27,toxrtool,shortName,,ToxRTool,IM,curation-sheet.xlsx
 0076acf6-c2e8-44a7-a8bc-ee27198d3fef,2026-12-27,curation sheet 2026-12-27,uberon,shortName,,UBERON,JH,curation-sheet.xlsx
 bdf365b3-ecd3-4ef1-9129-6b378f5b9c25,2026-12-27,curation sheet 2026-12-27,xmls,shortName,,XMLS,JH,curation-sheet.xlsx
+8d13e308-fef4-4084-93f5-ef8bcd889fea,2026-12-27,curation sheet 2026-12-27,bio_tools,(row),(new),bio.tools,,curation-sheet.xlsx
+5c148d0d-42a8-40b1-8ab6-4dc680b7d2d5,2026-12-27,curation sheet 2026-12-27,pbpko,(row),(new),Physiologically Based Pharmacokinetic Ontology,,curation-sheet.xlsx
+52236d7d-a613-4d94-bc3a-fcdb0b91fe44,2026-12-27,curation sheet 2026-12-27,toxic_process_ontology,shortName,,TPO,IM,curation-sheet.xlsx
+65ef0825-d8c3-4730-bd22-e5f308222534,2026-12-27,curation sheet 2026-12-27,vhp4safety_platform,shortName,,VHP,IM,curation-sheet.xlsx
+6022695f-41c2-4486-afa7-017893dcae3b,2026-12-27,curation sheet 2026-12-27,aopo,relation,(new),extends obi,JH,curation-sheet.xlsx
+96ec2b35-fc15-4619-adcd-724fb0d783d1,2026-12-27,curation sheet 2026-12-27,obo,relation,(new),related_to pbpko,,curation-sheet.xlsx
+d15d9cf0-8e6a-422a-80bb-cc33bcf410c3,2026-12-27,curation sheet 2026-12-27,pbk,relation,(new),uses chebi,JH,curation-sheet.xlsx
+17a65ae7-9593-4e1e-8709-7bf299eacb1b,2026-12-27,curation sheet 2026-12-27,pbk,relation,(new),uses miriam,JH,curation-sheet.xlsx
+275ea69d-a0f4-4f7a-911e-8bf5a9e8d04d,2026-12-27,curation sheet 2026-12-27,pbk,relation,(new),uses pbpko,JH,curation-sheet.xlsx
+7d51ea65-0015-4c03-a82d-c66744f36029,2026-12-27,curation sheet 2026-12-27,pbpko,relation,(new),extends go,JH,curation-sheet.xlsx
+c649fdfe-a3f7-4906-b655-f0f8941ae967,2026-12-27,curation sheet 2026-12-27,pbpko,relation,(new),extends obi,JH,curation-sheet.xlsx
+8a0b64bc-d2d6-4147-bd5f-fd5464358359,2026-12-27,curation sheet 2026-12-27,pbpko,relation,(new),implements owl,JH,curation-sheet.xlsx
+506a2572-4210-4898-ad54-fc9c969e64b9,2026-12-27,curation sheet 2026-12-27,pbpko,relation,(new),related_to sbml,JH,curation-sheet.xlsx
+04d47874-1751-4ce8-80d4-b3c462066d00,2026-12-27,curation sheet 2026-12-27,pbpko,relation,(new),related_to uberon,JH,curation-sheet.xlsx
+2e82e1a1-afe7-4bea-bc22-f662fd95f6f9,2026-12-27,curation sheet 2026-12-27,rdmkit,relation,(new),uses bio_tools,,curation-sheet.xlsx
+d0459aa5-9130-4ec9-9475-1d3117cff710,2026-12-27,curation sheet 2026-12-27,rdmkit,relation,(new),uses fairsharing,,curation-sheet.xlsx
+9a9a0932-03e6-47f9-b154-07d9437b292e,2026-12-27,curation sheet 2026-12-27,rdmkit,relation,(new),uses tess,,curation-sheet.xlsx
