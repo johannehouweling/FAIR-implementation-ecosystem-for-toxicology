@@ -180,6 +180,12 @@ class SiteTest(TempDir):
             self.assertEqual(page.locator('#about table').count(), 7)
             self.assertEqual(page.locator('#phase-relations td.zero').count(), 6)   # no relation between two toxicology
             self.assertEqual(page.locator('#rollup .tie').count(), 0)               # resources yet: no cell, no line
+            self.assertEqual(page.locator('#rollup').evaluate(   # the diagram's text: one size, 8 px or more, none cut off
+                '''svg => { const texts = [...svg.querySelectorAll('text')], size = t => parseFloat(getComputedStyle(t).fontSize);
+                const box = svg.getBoundingClientRect(), rects = texts.map(t => t.getBoundingClientRect());
+                return [new Set(texts.map(size)).size, Math.min(...texts.map(size)) * svg.getScreenCTM().a >= 8,
+                  rects.every(r => r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom)]; }'''),
+                [1, True, True])
             self.assertTrue(page.locator('#about table').evaluate_all(
                 'tables => tables.every(t => t.scrollWidth <= t.parentElement.clientWidth)'))
             self.assertTrue(page.locator('#domain-counts').evaluate('t => t.scrollWidth <= t.parentElement.clientWidth'))

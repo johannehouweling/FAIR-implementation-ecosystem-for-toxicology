@@ -322,10 +322,10 @@ td:nth-child(4) { white-space: nowrap; }
 .about .table-section .between { min-width: min(100%, 34em); }   /* room for the caption over a table of few columns */
 .about .between th:not(:first-child), .about .between td, .about .between tr > :last-child { padding: 5px 8px; text-align: center; }
 .about .between .zero { color: var(--ink-2); }
-#rollup { display: block; margin: auto; width: 100%; max-width: 440px; font-size: 12px; }
+#rollup { display: block; margin: auto; width: 100%; max-width: 400px; font-size: 12px; }
 #rollup text { fill: var(--ink); text-anchor: middle; font-variant-numeric: tabular-nums; }
 #rollup .field { fill-opacity: .13; stroke-width: 1.5; }
-#rollup .count { dominant-baseline: central; font-weight: 600; pointer-events: none; }
+#rollup .size { dominant-baseline: central; font-weight: 600; pointer-events: none; }
 #rollup .tie { cursor: pointer; outline: none; }
 #rollup .tie .line { stroke-opacity: .5; transition: stroke-opacity .15s; }
 #rollup .tie:hover .line, #rollup .tie:focus-visible .line { stroke-opacity: 1; }
@@ -564,7 +564,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
         <h3>Relations among toxicology resources</h3>
         <p>We count relations of any type between two toxicology resources on the default timeline, by the phases and the subdomains of both resources.</p>
         <figure>
-          <svg id="rollup" viewBox="0 0 440 310" role="group" aria-label="Relations between toxicology resources by subdomain"></svg>
+          <svg id="rollup" viewBox="20 0 400 300" role="group" aria-label="Relations between toxicology resources by subdomain"></svg>
         </figure>
         <p class="note">Circle area indicates the number of resources of a subdomain; line width, the number of relations between two subdomains.</p>
       </div>
@@ -2158,7 +2158,7 @@ function about() {
     const [x, y] = spot(i), k = a.subdomains[name].at(-1), r = 4.2 * Math.sqrt(k), sin = Math.sin(turn(i)), cos = Math.cos(turn(i));
     el('circle', {cx: x, cy: y, r, fill: C.bg}, roll);   // the lines end under it, clear of its number
     el('circle', {cx: x, cy: y, r, class: 'field', fill: HUE.Toxicology, stroke: HUE.Toxicology}, roll);
-    el('text', {x, y, class: 'count'}, roll, String(k));
+    el('text', {x, y, class: 'size'}, roll, String(k));
     // its name beside it, away from the centre: above, below, or to the side, on lines of a few words
     const words = [];
     for (const w of capital(name).split(' ')) if (words.length && `${words.at(-1)} ${w}`.length <= 16) words[words.length - 1] += ` ${w}`; else words.push(w);
