@@ -673,7 +673,7 @@ const TOX = new Set([...META.toxLanes, ...META.creatorLanes]);
 const LANE_DEF = {...META.laneDef, ...META.creatorLaneDef};
 const byName = (a, b) => a.name.localeCompare(b.name);
 const laneIndex = n => { const i = META.lanes.indexOf(n.lane); return i < 0 ? META.lanes.length : i; };
-const hay = Object.fromEntries(NODES.map(n => [n.key, [n.name, ...(n.aliases || []), n.description || ''].join(' ').toLowerCase()]));
+const hay = Object.fromEntries(NODES.map(n => [n.key, [n.name, n.label, ...(n.aliases || []), n.description || ''].join(' ').toLowerCase()]));
 
 // Time: a plain axis from 2000 to the year after the latest one. Earlier years share one narrow column on its left,
 // still in year order: COL year-widths, then a break of BREAK year-widths.

@@ -307,7 +307,7 @@ CONTEXT = {
     'skos': 'http://www.w3.org/2004/02/skos/core#', 'rdf': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#', 'fip': FIP,
     'prov': 'http://www.w3.org/ns/prov#', 'spdx': 'http://spdx.org/rdf/terms#',
     'identifier': {'@id': 'schema:identifier', '@type': '@id'},
-    'name': 'schema:name', 'alternateName': {'@id': 'schema:alternateName', '@container': '@set'},
+    'name': 'schema:name', 'shortName': 'dct:alternative', 'alternateName': {'@id': 'schema:alternateName', '@container': '@set'},
     'description': 'schema:description', 'url': 'schema:url',   # text, as CDIF requires
     'creator': 'schema:creator', 'version': 'schema:version', 'inLanguage': 'schema:inLanguage',
     'givenName': 'schema:givenName', 'familyName': 'schema:familyName', 'affiliation': 'schema:affiliation',
@@ -404,8 +404,8 @@ def iri(curie):
 # 'declaredIn' and 'principles' are derived, 'fsr' (a declared resource's IRIs in the FIPs) is imported; 'declared-by',
 # 'fipDeclaration' and 'fsrNanopublication' exist only in the built site, 'fairsharing' only in the site, the sheet and
 # the submission export.
-CURATED = ['key', 'name', 'alternateName', 'decision', 'exclusionReason', 'coveredBy', 'fairsharingType', 'fsrType', 'origin',
-           'phase', 'span', 'creatorType', 'subdomains', *DATE_FIELDS.values(), 'dateSource', 'creator', 'contactPoint',
+CURATED = ['key', 'name', 'shortName', 'alternateName', 'decision', 'exclusionReason', 'coveredBy', 'fairsharingType', 'fsrType',
+           'origin', 'phase', 'span', 'creatorType', 'subdomains', *DATE_FIELDS.values(), 'dateSource', 'creator', 'contactPoint',
            'url', 'description', 'maintained', 'manuscript', 'manuscriptEvidence', 'mentionedIn', 'fairsharingRecord',
            'fairsharingMatch', 'reviewedBy', 'note']
 FIELD_ORDER = ['@id', 'identifier', 'schemaType'] + CURATED + ['buildsOnFair', 'fsrCategory', 'declaredIn', 'principles',
@@ -415,7 +415,7 @@ FIELD_ORDER = ['@id', 'identifier', 'schemaType'] + CURATED + ['buildsOnFair', '
 RELATION_ORDER = ['relation', 'hadRole', 'evidence', 'source', 'reviewedBy', 'note']
 LIST_FIELDS = {'alternateName', 'subdomains', 'creatorType', 'fsrType', 'span', 'mentionedIn', 'contactPoint'}
 # Curated fields added after the Sheet went live count in the row fingerprint only once set: Row versions stay valid.
-LATER = ('mentionedIn', 'contactPoint')
+LATER = ('mentionedIn', 'contactPoint', 'shortName')
 KEY_RE = re.compile(r'^[a-z0-9][a-z0-9_-]*$')
 CONTACT_RE = re.compile(r'^https://(orcid\.org/\d{4}-\d{4}-\d{4}-\d{3}[\dX]|ror\.org/0[a-z0-9]{6}\d{2})$')
 DATE_RE = re.compile(r'^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$')

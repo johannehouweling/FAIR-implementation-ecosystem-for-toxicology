@@ -54,30 +54,18 @@ SUBDOMAIN_SCOPE = {
 }
 
 
-NOT_A_NAME = re.compile(r'^[a-z]+\d+[a-z]?$|^Issue #|FAIRsharing\.')   # citation keys, issue numbers, record codes
 DANGLING = re.compile(r'(?:\s+(?:the|of|on|in|for|and|to|a)|[\s,;:–-])+$', re.I)   # a cut name never ends on these
 
 
-def clean_alias(r):
-    """The first alias when it is a usable short name, else ''."""
-    a = (r.get('alternateName') or [''])[0]
-    ok = a and a != r['name'] and len(a) <= 28 and re.search(r'[A-Z0-9]', a) and not NOT_A_NAME.search(a)
-    return a if ok else ''
-
-
 def label(r):
-    """The figure label: the name when short, else a clean short alias, else the name cut at a word."""
-    name = r['name'].strip()
-    if len(name) <= 28:
-        return name
-    if clean_alias(r):
-        return clean_alias(r)
+    """The figure label: the short name, else the name, a long one cut at a word."""
+    name = r.get('shortName') or r['name'].strip()
     return name if len(name) <= 40 else DANGLING.sub('', name[:40].rsplit(' ', 1)[0]) + '…'
 
 
 def abbr(r):
-    """The short alias shown after the name, unless the name already says it (ignoring case and punctuation)."""
-    a, flat = clean_alias(r), lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
+    """The short name shown after the name, unless the name already says it (ignoring case and punctuation)."""
+    a, flat = r.get('shortName', ''), lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
     return '' if not a or flat(a) in flat(r['name']) or flat(r['name']) in flat(a) else a
 
 
@@ -343,7 +331,8 @@ def zenodo(doc):
 FIELDS = [
     ('key', 'Stable short identifier, used in the dashboard\'s links (#key) and in the CSV files.', None),
     ('name', 'Full name.', None),
-    ('alternateName', 'Abbreviations and other names.', None),
+    ('shortName', 'Abbreviation or short form, shown in the figure.', None),
+    ('alternateName', 'Other names.', None),
     ('identifier', 'Persistent identifier: the FIC nanopublication of a FAIR Implementation Community, else the '
                    'FAIRsharing DOI, else https://w3id.org/fair-tox/dataset#key.', None),
     ('fairsharingType', 'FAIRsharing registry and record type, or Tool for software and services, which FAIRsharing '

@@ -52,6 +52,8 @@ TASK_COLUMNS = [
     ('Key', 'key', 'key', 16, 'Stable identifier, never changed. For a new row, type a short key: lowercase letters, '
      'digits, _ or -.'),
     ('Name', 'name', 'text', 36, 'Full name of the resource.'),
+    ('Short name', 'shortName', 'text', 22, 'The abbreviation or short form the resource is known by. Leave it empty when '
+     'there is none: the full name is used then.'),
     ('URL', 'url', 'text', 32, 'Main web address.'),
     ('Reviewed by', 'reviewedBy', 'text', 12, 'Your initials once you have checked the whole row: this confirms it.'),
     ('Sub-domains', 'subdomains', 'list:Sub-domains', 30, 'The toxicology sub-domains the resource belongs to: choose '
@@ -119,7 +121,7 @@ CONTEXT_COLUMNS = [
     ('In manuscript', 'manuscript', 'list:In manuscript', 14, 'cited, named, comment only or absent.'),
     ('Manuscript evidence', 'manuscriptEvidence', 'text', 26, 'Section and line numbers in the frozen draft.'),
     ('Aliases', 'alternateName', 'several', 18,
-     'Abbreviations and other names, separated by ";". The first one is shown in the figure.'),
+     'Other names, separated by ";".'),
     ('Row version', None, 'version', 12, GREY_NOTE + 'a fingerprint of the row when the sheet was made, which detects '
      'rows that changed elsewhere since. Do not edit it: an edited version makes the row wait.'),
 ]
@@ -603,7 +605,7 @@ def ingest(doc, path, force=False, read_back=(), refused=None):
         if not key:                                         # a row read back before is found again by its name
             key = next((k for k, r in rows.items() if k not in seen and r.get('name') == parsed['name']), '')
         if not key:
-            key = model.slug((parsed['alternateName'] or [parsed['name']])[0], set(rows) | seen)
+            key = model.slug(parsed['shortName'] or (parsed['alternateName'] or [parsed['name']])[0], set(rows) | seen)
             notes.append(f'Resources row {n}: new resource {parsed["name"]!r} gets key {key!r}')
         seen.add(key)
         row_of[key] = n

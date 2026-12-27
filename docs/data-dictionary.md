@@ -51,7 +51,8 @@ Curated fields are edited in the curation sheet; the column is given. `@id`, `id
 | `schemaType` |  | `rdf:type` | Derived: `schema:SoftwareApplication` for a tool, else `schema:CreativeWork`, next to the FSR types. |
 | `key` | Key | `dct:identifier` | Stable short identifier: lowercase letters, digits, `_` or `-`. A new key is made from whole words of the abbreviation or name, at most 16 characters. Never changes. |
 | `name` | Name | `schema:name` | Full name. |
-| `alternateName` | Aliases | `schema:alternateName` | Abbreviations and other names; the first short one is shown in the figure. |
+| `shortName` | Short name | `dct:alternative` | Abbreviation or short form the resource is known by, shown in the figure; without one the figure shows the name. |
+| `alternateName` | Aliases | `schema:alternateName` | Other names. |
 | `decision` | Decision |  | Screening decision (list below). |
 | `exclusionReason` | Exclusion reason |  | Code E1-E6 (criteria, section 4), required when the decision is exclude. |
 | `coveredBy` | Covered by |  | Key of the row that covers this one; required when the exclusion reason is E5. |

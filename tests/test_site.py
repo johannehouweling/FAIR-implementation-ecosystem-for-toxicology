@@ -652,11 +652,11 @@ class SiteTest(TempDir):
 class LabelTest(unittest.TestCase):
     def test_figure_labels(self):
         self.assertEqual(site.label({'name': 'AOP-Wiki', 'alternateName': ['AOP-wiki']}), 'AOP-Wiki')
-        self.assertEqual(site.label({'name': 'ChEBI (Chemical Entities of Biological Interest)',
-                                     'alternateName': ['ChEBI']}), 'ChEBI')
+        self.assertEqual(site.label({'name': 'Digital Object Identifier', 'shortName': 'DOI'}), 'DOI')
+        self.assertEqual([site.abbr({'name': n, 'shortName': s}) for n, s in (
+            ('Digital Object Identifier', 'DOI'), ('ChEBI (Chemical Entities of Biological Interest)', 'ChEBI'))], ['DOI', ''])
         self.assertEqual(site.label({'name': 'Nanomaterial data integrated with AOP knowledge in RDF',
                                      'alternateName': ['vanrijn2024']}), 'Nanomaterial data integrated with AOP…')
-        self.assertEqual(site.clean_alias({'name': 'AOP-helpFinder', 'alternateName': ['jaylet2023']}), '')
 
     def test_a_cut_label_does_not_end_on_a_stop_word(self):
         for name, cut in (('FAIR Cookbook recipe: Metadata for bioassay data with BAO', 'FAIR Cookbook recipe: Metadata…'),
