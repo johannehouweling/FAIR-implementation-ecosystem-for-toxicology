@@ -6162,3 +6162,131 @@ fbe5b546-27e9-48b3-be5b-ba0bd6ec3713,2026-12-27,curation sheet 2026-12-27,oorf,r
 5574c652-09b2-4274-8b78-f93b30ab1dad,2026-12-27,curation sheet 2026-12-27,toxmcp,relation,(new),uses oecd_qsar_toolbox,JH,curation-sheet.xlsx
 70156698-40df-41ec-aa43-5158a0020682,2026-12-27,curation sheet 2026-12-27,toxtemp,relation,(new),uses givimp,,curation-sheet.xlsx
 5c3a1373-4d3d-45eb-b181-6b617a38bdb8,2026-12-27,curation sheet 2026-12-27,wikipathways_aopportal,relation,(new),related_to aopdb,,curation-sheet.xlsx
+b541b776-4cc3-45a3-8be3-0414716c14b7,2026-12-27,curation sheet 2026-12-27,aicis,shortName,,AICIS,IM,curation-sheet.xlsx
+57fb6941-45aa-416f-92f2-ae1795f3e878,2026-12-27,curation sheet 2026-12-27,aop_ec,shortName,,Event Components,IM,curation-sheet.xlsx
+4eb7fc9b-3cd9-44ba-beaa-4407e13904ee,2026-12-27,curation sheet 2026-12-27,aop_wiki_id,shortName,,AOP-WIKI-ID,IM,curation-sheet.xlsx
+60656e12-f90a-4c6d-b958-55995b8b0e29,2026-12-27,curation sheet 2026-12-27,aopdb,shortName,,AOP-DB,IM,curation-sheet.xlsx
+b5455c0a-fa9a-4641-932b-2e8d56aba3cc,2026-12-27,curation sheet 2026-12-27,aopo,shortName,,AOP Ontology,IM,curation-sheet.xlsx
+8cb8e4c6-bc01-40ae-94a5-70e0ba8df030,2026-12-27,curation sheet 2026-12-27,aopxml,shortName,,AOP-XML,MM,curation-sheet.xlsx
+527a30e4-7ffb-4127-8d5f-8b83e8f4d54b,2026-12-27,curation sheet 2026-12-27,apvma_cr,shortName,,APVMA-CR,IM,curation-sheet.xlsx
+ab8cc6ca-1a09-41ec-be30-e3342348b383,2026-12-27,curation sheet 2026-12-27,bao,shortName,,BAO,IM,curation-sheet.xlsx
+4cae0d20-7209-4a06-8ad5-3a0d92ff66f6,2026-12-27,curation sheet 2026-12-27,biu,shortName,,BiU,IM,curation-sheet.xlsx
+03400816-17bf-47c8-a37a-ecfdb85390d7,2026-12-27,curation sheet 2026-12-27,cas_rn,shortName,,CAS RN,IM,curation-sheet.xlsx
+6a358526-638e-49ad-8133-4b5cbaf98498,2026-12-27,curation sheet 2026-12-27,cebs,shortName,,CEBS,GC,curation-sheet.xlsx
+bf3b6273-0ef4-4cd1-8568-20295884d384,2026-12-27,curation sheet 2026-12-27,cerif,shortName,,CERIF,JH,curation-sheet.xlsx
+5ed17b4c-4850-4793-95db-ed1e5ad0dd5f,2026-12-27,curation sheet 2026-12-27,cesar,shortName,,CESAR,IM,curation-sheet.xlsx
+3e81e6b4-0455-4ed8-9d24-7ebffa06cd14,2026-12-27,curation sheet 2026-12-27,chebi,shortName,,ChEBI,IM,curation-sheet.xlsx
+0a02dc81-6245-41eb-9d40-7815822aff45,2026-12-27,curation sheet 2026-12-27,cl,shortName,,Cell Ontology,IM,curation-sheet.xlsx
+f3eb6850-78dd-4d9f-b24b-395503d25799,2026-12-27,curation sheet 2026-12-27,cosing,shortName,,CosIng,IM,curation-sheet.xlsx
+3378e825-0aec-4aa6-aaf5-a811b933451f,2026-12-27,curation sheet 2026-12-27,cred,shortName,,CRED,IM,curation-sheet.xlsx
+49325d05-3b7f-480f-862c-5b292097d945,2026-12-27,curation sheet 2026-12-27,ctd,shortName,,CTD,IM,curation-sheet.xlsx
+2fdc5fe8-2dbc-4acf-9d5b-b9bf4cb308a4,2026-12-27,curation sheet 2026-12-27,cure,shortName,,CURE,JH,curation-sheet.xlsx
+259d6962-ba98-41cd-9964-80fc1b1764f1,2026-12-27,curation sheet 2026-12-27,data_stewardship_wizard_ds,shortName,,DS-Wizard,JH,curation-sheet.xlsx
+8f5bec0e-e669-437b-940b-4c1646615e5c,2026-12-27,curation sheet 2026-12-27,db_alm,shortName,,DB-ALM,JH,curation-sheet.xlsx
+356feaee-9576-49fc-ace6-e6f73a35a18c,2026-12-27,curation sheet 2026-12-27,dixa,shortName,,diXa,IM,curation-sheet.xlsx
+4196b4fe-a505-4923-a4cc-d923ea66205d,2026-12-27,curation sheet 2026-12-27,doi,shortName,,DOI,JH,curation-sheet.xlsx
+e4e5e310-3d4e-4db9-bdbd-cff1ab18fe18,2026-12-27,curation sheet 2026-12-27,dryad,shortName,,Dryad,JH,curation-sheet.xlsx
+80921d78-884e-47cc-803a-b9bcb0ed376f,2026-12-27,curation sheet 2026-12-27,dsld,shortName,,DSLD,IM,curation-sheet.xlsx
+40125d38-1794-4d74-89e1-330c4bfee626,2026-12-27,curation sheet 2026-12-27,echa_bpr,shortName,,ECHA-BPR,IM,curation-sheet.xlsx
+9e93758f-c7fa-4989-8b63-24ac93aa91fc,2026-12-27,curation sheet 2026-12-27,ecotox,shortName,,ECOTOX,IM,curation-sheet.xlsx
+5b6ebb74-bf62-4772-81f0-3636ab0dd1aa,2026-12-27,curation sheet 2026-12-27,edam_bioimaging,shortName,,EDAM-BIOIMAGING,IM,curation-sheet.xlsx
+7fe37f54-e799-49cf-895a-429d43ee088c,2026-12-27,curation sheet 2026-12-27,efsa_fairmem,shortName,,EFSA FAIR statement,IM,curation-sheet.xlsx
+b9bcc3aa-1d59-4ec2-92cf-640550abaaf0,2026-12-27,curation sheet 2026-12-27,ega,shortName,,EGA,JH,curation-sheet.xlsx
+ace39d25-c466-47a6-a278-23a9f52a4de2,2026-12-27,curation sheet 2026-12-27,empiar,shortName,,EMPIAR,IM,curation-sheet.xlsx
+070ecf7a-4275-4258-b743-d99465395c5f,2026-12-27,curation sheet 2026-12-27,ena,shortName,,ENA,IM,curation-sheet.xlsx
+5b3131c1-a63d-40ea-8b51-21f5d3505722,2026-12-27,curation sheet 2026-12-27,envo,shortName,,ENVO,IM,curation-sheet.xlsx
+dd0a3ec9-dde9-4fc0-9cd8-7bbd99945d3a,2026-12-27,curation sheet 2026-12-27,epa_cdr,shortName,,EPA CDR,IM,curation-sheet.xlsx
+47822df8-3cf0-4a7e-bb82-9f49ef0a908a,2026-12-27,curation sheet 2026-12-27,epa_chad,shortName,,CHAD,JH,curation-sheet.xlsx
+6790282b-aa2b-4661-93c1-791ac4f9df7e,2026-12-27,curation sheet 2026-12-27,epa_cpdat,shortName,,CPDat,JH,curation-sheet.xlsx
+f0aeab40-f412-454f-9bfe-62cfb1bb39ff,2026-12-27,curation sheet 2026-12-27,epa_integrated_risk_information,shortName,,EPA IRIS,IM,curation-sheet.xlsx
+579dfff5-308a-4fc9-a800-b41adf1ce50a,2026-12-27,curation sheet 2026-12-27,epa_toxrefdb,shortName,,ToxRefDB,JH,curation-sheet.xlsx
+ab8e7b27-3ab2-4712-b25b-836f603badae,2026-12-27,curation sheet 2026-12-27,epa_toxvaldb,shortName,,ToxValDB,JH,curation-sheet.xlsx
+68ad014b-5766-4997-934a-4679530dfd20,2026-12-27,curation sheet 2026-12-27,epicrdb,shortName,,EpiCrDB,IM,curation-sheet.xlsx
+dfe9dfbd-4752-4df1-83bb-3b2978590274,2026-12-27,curation sheet 2026-12-27,euon,shortName,,EUON,IM,curation-sheet.xlsx
+e00677e7-71b9-4067-b52b-495563e1d3a7,2026-12-27,curation sheet 2026-12-27,eutr_ki,shortName,,EU-ToxRisk Knowledge Portal,IM,curation-sheet.xlsx
+06766e0d-023e-49ed-828f-e93320901ff1,2026-12-27,curation sheet 2026-12-27,exo,shortName,,ExO,IM,curation-sheet.xlsx
+9f6ddee9-bea5-4025-b2e4-97dd3b2158b4,2026-12-27,curation sheet 2026-12-27,experimental_factor_ontology_efo,shortName,,EFO,JH,curation-sheet.xlsx
+75ef22dc-62f3-4923-b9a8-05591becf512,2026-12-27,curation sheet 2026-12-27,fairaop,shortName,,Reference AOP FIP,MM,curation-sheet.xlsx
+0d8eee07-07d4-4dc8-8c20-835b15f273fd,2026-12-27,curation sheet 2026-12-27,fairlite,shortName,,FAIR Lite,IM,curation-sheet.xlsx
+32cf9b9d-03cb-4f24-9439-5220b22b95b5,2026-12-27,curation sheet 2026-12-27,fairprinc,shortName,,FAIR principles,,curation-sheet.xlsx
+9a07a8d5-cf86-412b-890e-70d42f0599a6,2026-12-27,curation sheet 2026-12-27,fipwiz,shortName,,FIP,IM,curation-sheet.xlsx
+74c17208-3be6-414a-8187-81428389eafc,2026-12-27,curation sheet 2026-12-27,ftp,shortName,,FTP,JH,curation-sheet.xlsx
+229d0c98-fb06-454a-b25b-7f14e3933334,2026-12-27,curation sheet 2026-12-27,gd211,shortName,,OECD Guidance Document 211,JH,curation-sheet.xlsx
+11708a70-6842-4e86-a459-0cca6b2623f3,2026-12-27,curation sheet 2026-12-27,gd417,shortName,,OECD research data guidance,IM,curation-sheet.xlsx
+03c1bcea-c80b-491e-aabc-3a3aa450ea28,2026-12-27,curation sheet 2026-12-27,geo,shortName,,GEO,IM,curation-sheet.xlsx
+18de4669-0e3f-49c0-89af-3428ab683ab1,2026-12-27,curation sheet 2026-12-27,ghs_j,shortName,,GHS-J,IM,curation-sheet.xlsx
+ff5d7684-5731-4168-9773-3ebae4549ddc,2026-12-27,curation sheet 2026-12-27,givimp,shortName,,OECD GIVIMP,JH,curation-sheet.xlsx
+f64e23f2-9ea7-4fda-8d5e-201144f785b1,2026-12-27,curation sheet 2026-12-27,glp,shortName,,OECD GLP,JH,curation-sheet.xlsx
+df3ab7cb-2c2d-4a20-b4bc-1c3ad5aeec2f,2026-12-27,curation sheet 2026-12-27,go,shortName,,GO,IM,curation-sheet.xlsx
+57a87cd6-a51d-4985-a08a-067b8bb56264,2026-12-27,curation sheet 2026-12-27,hgnc,shortName,,HGNC,IM,curation-sheet.xlsx
+f1feb5b2-816b-46b5-b3cb-de9733f28ae8,2026-12-27,curation sheet 2026-12-27,http,shortName,,HTTP,JH,curation-sheet.xlsx
+c79bdc49-d0ee-4e90-9d69-58a6f0b35ccf,2026-12-27,curation sheet 2026-12-27,https,shortName,,HTTPS,JH,curation-sheet.xlsx
+0223e891-8164-4657-ad6a-6f0748562b2d,2026-12-27,curation sheet 2026-12-27,icscs,shortName,,ICSCs,IM,curation-sheet.xlsx
+de198cb5-abe7-4994-8a9b-ca11e6778ae9,2026-12-27,curation sheet 2026-12-27,igs,shortName,,IGS,JH,curation-sheet.xlsx
+534fc41d-d2e2-4d76-aa7f-d4dd26d9cf65,2026-12-27,curation sheet 2026-12-27,inchi,shortName,,InChI,IM,curation-sheet.xlsx
+d7214860-68f4-490a-81ce-91cb49955d1a,2026-12-27,curation sheet 2026-12-27,inhand,shortName,,INHAND,IM,curation-sheet.xlsx
+5f912f81-b1a8-4a38-9f49-13736e49a57d,2026-12-27,curation sheet 2026-12-27,intact,shortName,,IntAct,JH,curation-sheet.xlsx
+76a02bb3-9a94-4e1e-a7e3-8444609eb2c9,2026-12-27,curation sheet 2026-12-27,ipchem,shortName,,IPCHEM,IM,curation-sheet.xlsx
+e53fbbd3-771f-4527-a8f2-9e83a37135eb,2026-12-27,curation sheet 2026-12-27,ipcs_inchem,shortName,,IPCS INCHEM,IM,curation-sheet.xlsx
+0a5d221b-90bb-45ab-ab52-830f3d4b366d,2026-12-27,curation sheet 2026-12-27,isaconfig_dixa,shortName,,isaconfig-diXa,DJ,curation-sheet.xlsx
+81f805c8-bc5c-4435-b98e-b41cc0037af9,2026-12-27,curation sheet 2026-12-27,isatab,shortName,,ISA,IM,curation-sheet.xlsx
+8b2723e4-8aff-4032-b7c0-55ce7ebdb5ef,2026-12-27,curation sheet 2026-12-27,iuclid,shortName,,IUCLID,IM,curation-sheet.xlsx
+9bf5fe58-184a-40fd-9dc5-17d080b81655,2026-12-27,curation sheet 2026-12-27,iupac_immunotox,shortName,,IUPAC immunotox glossary,IM,curation-sheet.xlsx
+98d2ec2a-91fe-4f63-8304-4ebff93fcf64,2026-12-27,curation sheet 2026-12-27,iupac_toxgloss,shortName,,IUPAC toxicology glossary,IM,curation-sheet.xlsx
+5781c000-f6e5-439e-ab1e-348157cf8b2c,2026-12-27,curation sheet 2026-12-27,j_check,shortName,,J-CHECK,IM,curation-sheet.xlsx
+b81be001-126d-4e78-aaa0-e20f036ebe62,2026-12-27,curation sheet 2026-12-27,jecdb,shortName,,JECDB,IM,curation-sheet.xlsx
+7ef95e8e-5cba-4ee8-91e7-c3562c772548,2026-12-27,curation sheet 2026-12-27,json_ld,shortName,,JSON-LD,JH,curation-sheet.xlsx
+5d9c8bfe-d398-4b8a-b927-ebae6b39d974,2026-12-27,curation sheet 2026-12-27,klimisch,shortName,,Klimisch score,JH,curation-sheet.xlsx
+9526eda9-a3b5-4633-834b-a947f0d267c2,2026-12-27,curation sheet 2026-12-27,mageml,shortName,,MAGE-ML,DJ,curation-sheet.xlsx
+eb248008-ca22-4c61-b637-9d3f09782038,2026-12-27,curation sheet 2026-12-27,magetab,shortName,,MAGE-TAB,DJ,curation-sheet.xlsx
+fb53c464-f83f-4e3c-96b0-2cb7b05f5757,2026-12-27,curation sheet 2026-12-27,mars,shortName,,MARS,IM,curation-sheet.xlsx
+62b1d3c3-686f-46bf-8199-c62ca9d6139e,2026-12-27,curation sheet 2026-12-27,massbank_eu,shortName,,MassBank,JH,curation-sheet.xlsx
+25cb1317-f1d3-4df5-90af-fa525d49de98,2026-12-27,curation sheet 2026-12-27,matrixdb,shortName,,MatrixDB,JH,curation-sheet.xlsx
+63008c8c-0d0d-40ab-ae0b-9a04382c4dd3,2026-12-27,curation sheet 2026-12-27,mesh,shortName,,MeSH,JH,curation-sheet.xlsx
+338b8732-b7ac-4164-a494-7f7b56173ce3,2026-12-27,curation sheet 2026-12-27,miame,shortName,,MIAME,IM,curation-sheet.xlsx
+a19bd6f0-c956-47fd-9aef-fef968117716,2026-12-27,curation sheet 2026-12-27,miate,shortName,,MIATE,IM,curation-sheet.xlsx
+bb1e6968-b9fa-49c6-a288-ea28a72991b8,2026-12-27,curation sheet 2026-12-27,minseqe,shortName,,MINSEQE,JH,curation-sheet.xlsx
+5e39b9fd-d68b-420e-a357-e3e84016109c,2026-12-27,curation sheet 2026-12-27,miriam,shortName,,MIRIAM,IM,curation-sheet.xlsx
+47b93a6a-8a9c-4ba8-930d-d501aea43e10,2026-12-27,curation sheet 2026-12-27,miribel,shortName,,MIRIBEL,IM,curation-sheet.xlsx
+cef9830b-e7ba-4572-a8d2-8b4bade6f689,2026-12-27,curation sheet 2026-12-27,mitnano,shortName,,MIT Nanosafety,IM,curation-sheet.xlsx
+e5b77510-0311-46ce-b61f-e77f7f6e8596,2026-12-27,curation sheet 2026-12-27,msigdb,shortName,,MSigDB,GC,curation-sheet.xlsx
+5ace14c2-e1af-4f8f-be83-c57680a0724e,2026-12-27,curation sheet 2026-12-27,nanoaop,shortName,,nano-AOP RDF,IM,curation-sheet.xlsx
+78df64ea-303d-4904-94fc-1faa9e95a340,2026-12-27,curation sheet 2026-12-27,norman_ecotox,shortName,,NORMAN ECOTOX,IM,curation-sheet.xlsx
+0a58da7f-601a-4eb7-9113-df8c4e864dee,2026-12-27,curation sheet 2026-12-27,norman_susdat,shortName,,NORMAN SusDat,IM,curation-sheet.xlsx
+c8bbf296-8ab5-49ad-91c5-1595dced90ac,2026-12-27,curation sheet 2026-12-27,oauth,shortName,,OAuth,JH,curation-sheet.xlsx
+cad140c7-a48d-47cb-95dc-a0152417defd,2026-12-27,curation sheet 2026-12-27,obi,shortName,,OBI,IM,curation-sheet.xlsx
+fc9f74a9-715b-4ca7-925a-efd89aee1159,2026-12-27,curation sheet 2026-12-27,obo,shortName,,OBO Foundry,IM,curation-sheet.xlsx
+7120b3db-f6e6-4a3f-8590-f5403b9f87bc,2026-12-27,curation sheet 2026-12-27,oht,shortName,,OECD Harmonised Templates,IM,curation-sheet.xlsx
+a061ea04-b4b1-4184-a13f-7daf04a2e738,2026-12-27,curation sheet 2026-12-27,omex,shortName,,OMEX,IM,curation-sheet.xlsx
+b4e7faeb-8189-4b64-ab21-b6e27e9443e5,2026-12-27,curation sheet 2026-12-27,oorf,shortName,,OECD OORF,IM,curation-sheet.xlsx
+4d6e57e3-96f1-4708-8f20-e76a8c4dde2b,2026-12-27,curation sheet 2026-12-27,openfoodtox,shortName,,OpenFoodTox,IM,curation-sheet.xlsx
+22901fbc-2311-4c6c-965d-9eb33c11b8a3,2026-12-27,curation sheet 2026-12-27,openrisknet,shortName,,OpenRiskNet,IM,curation-sheet.xlsx
+72b45480-0abc-487a-af87-32b44c958e23,2026-12-27,curation sheet 2026-12-27,opentox,shortName,,OpenTox data model,IM,curation-sheet.xlsx
+ce4aab89-a703-4151-8183-90e065906365,2026-12-27,curation sheet 2026-12-27,orcid,shortName,,ORCID,JH,curation-sheet.xlsx
+be27da0e-c97b-4431-9887-4db2643e3178,2026-12-27,curation sheet 2026-12-27,osf,shortName,,OSF,IM,curation-sheet.xlsx
+2670bda3-efbe-4ad2-9789-ee37283ae5f5,2026-12-27,curation sheet 2026-12-27,owl,shortName,,OWL,IM,curation-sheet.xlsx
+0c94021a-d84e-446d-9c6b-ef2d152612d0,2026-12-27,curation sheet 2026-12-27,parc_partnership,shortName,,PARC,JH,curation-sheet.xlsx
+02d93166-b77d-4ab5-95d1-d09a4f665c12,2026-12-27,curation sheet 2026-12-27,parcfip,shortName,,PARC Toxicology FIP,MM,curation-sheet.xlsx
+1ca52df5-a7a0-4596-b4db-1e6219855723,2026-12-27,curation sheet 2026-12-27,pride,shortName,,PRIDE,IM,curation-sheet.xlsx
+c76335a3-f71c-4b0c-94c6-352cdc05295e,2026-12-27,curation sheet 2026-12-27,pro,shortName,,Protein Ontology,IM,curation-sheet.xlsx
+2c48f240-0de0-4409-8ac2-6d169a859acb,2026-12-27,curation sheet 2026-12-27,pubchem_cid,shortName,,PubChem CID,JH,curation-sheet.xlsx
+62462e74-b02f-4118-ab3d-78b131dcb8b0,2026-12-27,curation sheet 2026-12-27,qid,shortName,,QID,JH,curation-sheet.xlsx
+f62422f7-c4d8-471d-98e3-25520a70613c,2026-12-27,curation sheet 2026-12-27,rdf,shortName,,RDF,IM,curation-sheet.xlsx
+ddd9c699-5cc7-4663-9521-343386a9f027,2026-12-27,curation sheet 2026-12-27,readedtest,note,"Co-author addition 2 Nov 2026 (JH). Research 2 Nov 2026 (high confidence): Crouzet et al., Environ Int 174:107910 (doi 10.1016/j.envint.2023.107910), received 2023-01-04, available online 2023-03-31, read in the open copy https://hal.science/hal-04094681. The paper gives the tool's address, says that Université Paris Cité developed the questionnaire and maintains the web interface, and that the work was supported by OBERON (H2020 grant 825712) and the Pepper platform, whose expertise shaped the data management questions. The questions draw on the readiness criteria of Bal-Price et al. 2018, the ToxTemp template (Krebs et al. 2019; row toxtemp) and OECD GD 211 (row gd211). The earliest web capture (2022-08-15, the Citation) already shows the questionnaire, so First published is that year, a lower bound. The site answered on 2 Nov 2026; its menu names Contact SysTox and Contact Pepper. Made by: wet-lab research and in silico research, decided by JH on 26 Dec 2026 (wet-lab research only from 4 Nov 2026): in silico research for SysTox, Karine Audouze's computational group at Université Paris Cité (https://ipop.u-paris.fr/systox/), next to wet-lab research for Pepper, the validation platform for endocrine disruptor test methods. Typed like ToxRTool and SciRAP: it checks the information on a test method against what validating bodies request (I5).","Co-author addition 2 Nov 2026 (JH). Research 2 Nov 2026 (high confidence): Crouzet et al., Environ Int 174:107910 (doi 10.1016/j.envint.2023.107910), received 2023-01-04, available online 2023-03-31, read in the open copy https://hal.science/hal-04094681. The paper gives the tool's address, says that Université Paris Cité developed the questionnaire and maintains the web interface, and that the work was supported by OBERON (H2020 grant 825712) and the Pepper platform, whose expertise shaped the data management questions. The questions draw on the readiness criteria of Bal-Price et al. 2018, the ToxTemp template (Krebs et al. 2019; row toxtemp) and OECD GD 211 (row gd211). The earliest web capture (2022-08-15, the Citation) already shows the questionnaire, so First published is that year, a lower bound. The site answered on 2 Nov 2026; its menu names Contact SysTox and Contact Pepper. Made by: wet-lab research and in silico research, decided by JH on 26 Dec 2026 (wet-lab research only from 4 Nov 2026): in silico research for SysTox, a computational group at Université Paris Cité (https://ipop.u-paris.fr/systox/), next to wet-lab research for Pepper, the validation platform for endocrine disruptor test methods. Typed like ToxRTool and SciRAP: it checks the information on a test method against what validating bodies request (I5).",JH,curation-sheet.xlsx
+952b37d4-e6a3-4e16-9c1b-d43e6653e354,2026-12-27,curation sheet 2026-12-27,rodaf,shortName,,R-ODAF,IM,curation-sheet.xlsx
+214cda87-81d4-4357-8ce1-5b8ea8f91c6f,2026-12-27,curation sheet 2026-12-27,ror,shortName,,ROR,JH,curation-sheet.xlsx
+2d7ddbb9-b685-4edf-bc10-885a4937d7c6,2026-12-27,curation sheet 2026-12-27,rrid,shortName,,RRID,GB,curation-sheet.xlsx
+d8622eeb-f472-439f-ac51-f2292fae2657,2026-12-27,curation sheet 2026-12-27,s2cie,shortName,,S2CIE,IM,curation-sheet.xlsx
+c62e656b-5d3c-4fe9-900a-144974f21ae3,2026-12-27,curation sheet 2026-12-27,sbml,shortName,,SBML,IM,curation-sheet.xlsx
+deecdfd6-863e-446e-b4f3-de871bf7678d,2026-12-27,curation sheet 2026-12-27,scirap,shortName,,SciRAP,IM,curation-sheet.xlsx
+a25fdb99-3d7b-44d3-ae20-ebb4112a0caa,2026-12-27,curation sheet 2026-12-27,sedml,shortName,,SED-ML,IM,curation-sheet.xlsx
+ff1332df-9744-4ea9-8235-8bbe66d489c9,2026-12-27,curation sheet 2026-12-27,smiles,shortName,,SMILES,IM,curation-sheet.xlsx
+70033ca7-c6a2-4a1d-a7fa-23572c4e8f8e,2026-12-27,curation sheet 2026-12-27,spin,shortName,,SPIN,IM,curation-sheet.xlsx
+b9601ab0-7e58-4fbc-ba10-4759b3505462,2026-12-27,curation sheet 2026-12-27,t3db,shortName,,T3DB,IM,curation-sheet.xlsx
+9a55e9f8-a443-41cd-86b4-e4586e0fb45b,2026-12-27,curation sheet 2026-12-27,tg236,shortName,,OECD TG 236,JH,curation-sheet.xlsx
+40becbb9-002d-4afa-a060-f32010c22c8a,2026-12-27,curation sheet 2026-12-27,tggates,shortName,,Open TG-GATEs,IM,curation-sheet.xlsx
+80edfff5-5c64-45c5-81b6-faf8f7e2615c,2026-12-27,curation sheet 2026-12-27,toxcoll,shortName,,ELIXIR Toxicology collection,IM,curation-sheet.xlsx
+f46862df-609c-4b87-87fe-810d84030268,2026-12-27,curation sheet 2026-12-27,toxml,shortName,,ToxML,IM,curation-sheet.xlsx
+02512180-fcaf-439b-b71f-8f9190da8d34,2026-12-27,curation sheet 2026-12-27,toxrtool,shortName,,ToxRTool,IM,curation-sheet.xlsx
+0076acf6-c2e8-44a7-a8bc-ee27198d3fef,2026-12-27,curation sheet 2026-12-27,uberon,shortName,,UBERON,JH,curation-sheet.xlsx
+bdf365b3-ecd3-4ef1-9129-6b378f5b9c25,2026-12-27,curation sheet 2026-12-27,xmls,shortName,,XMLS,JH,curation-sheet.xlsx

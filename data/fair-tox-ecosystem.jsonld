@@ -14,6 +14,7 @@
    "@type": "@id"
   },
   "name": "schema:name",
+  "shortName": "dct:alternative",
   "alternateName": {
    "@id": "schema:alternateName",
    "@container": "@set"
@@ -805,6 +806,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "aicis",
    "name": "Australian Industrial Chemicals Introduction Scheme",
+   "shortName": "AICIS",
    "alternateName": [
     "AICIS"
    ],
@@ -954,6 +956,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "aop_ec",
    "name": "Event Components (structured Key Event annotation)",
+   "shortName": "Event Components",
    "alternateName": [
     "Event Components"
    ],
@@ -1038,6 +1041,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "aop_wiki_id",
    "name": "Adverse Outcome Pathways Wiki Identifier",
+   "shortName": "AOP-WIKI-ID",
    "alternateName": [
     "AOP-WIKI-ID"
    ],
@@ -1088,6 +1092,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "aopdb",
    "name": "AOP-DB (Adverse Outcome Pathway Database)",
+   "shortName": "AOP-DB",
    "alternateName": [
     "AOP-DB",
     "US EPA AOP-DB"
@@ -1664,6 +1669,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "aopo",
    "name": "AOP Ontology (AOPO)",
+   "shortName": "AOP Ontology",
    "alternateName": [
     "AOP Ontology"
    ],
@@ -1991,6 +1997,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "aopxml",
    "name": "AOP-XML (AOP-Wiki XML exchange format)",
+   "shortName": "AOP-XML",
    "decision": "include",
    "fairsharingType": "Standard: model/format",
    "fsrType": [
@@ -2095,6 +2102,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "apvma_cr",
    "name": "The Australian Pesticides and Veterinary Medicines Authority (APVMA) database of completed chemical reviews",
+   "shortName": "APVMA-CR",
    "alternateName": [
     "APVMA-CR"
    ],
@@ -2373,6 +2381,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "bao",
    "name": "BioAssay Ontology (BAO)",
+   "shortName": "BAO",
    "alternateName": [
     "BAO",
     "Bioassay Ontology"
@@ -3221,6 +3230,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "biu",
    "name": "Biocides in the environment",
+   "shortName": "BiU",
    "alternateName": [
     "BiU"
    ],
@@ -3420,6 +3430,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "cas_rn",
    "name": "CAS Registry Number",
+   "shortName": "CAS RN",
    "alternateName": [
     "CAS RN"
    ],
@@ -3655,6 +3666,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "cebs",
    "name": "Chemical Effects in Biological Systems",
+   "shortName": "CEBS",
    "alternateName": [
     "CEBS"
    ],
@@ -3802,6 +3814,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "cerif",
    "name": "Common European Research Information Format",
+   "shortName": "CERIF",
    "alternateName": [
     "CERIF"
    ],
@@ -3854,6 +3867,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "cesar",
    "name": "Canada’s Existing Substances Assessment Repository",
+   "shortName": "CESAR",
    "alternateName": [
     "CESAR"
    ],
@@ -3901,6 +3915,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "chebi",
    "name": "ChEBI (Chemical Entities of Biological Interest)",
+   "shortName": "ChEBI",
    "alternateName": [
     "ChEBI"
    ],
@@ -4297,6 +4312,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "cl",
    "name": "Cell Ontology (CL)",
+   "shortName": "Cell Ontology",
    "alternateName": [
     "Cell Ontology"
    ],
@@ -4869,6 +4885,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "cosing",
    "name": "Cosmetic ingredient database",
+   "shortName": "CosIng",
    "alternateName": [
     "CosIng"
    ],
@@ -4991,6 +5008,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "cred",
    "name": "CRED (Criteria for Reporting and Evaluating ecotoxicity Data)",
+   "shortName": "CRED",
    "alternateName": [
     "CRED"
    ],
@@ -5084,6 +5102,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "ctd",
    "name": "Comparative Toxicogenomics Database",
+   "shortName": "CTD",
    "alternateName": [
     "CTD"
    ],
@@ -5224,6 +5243,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "cure",
    "name": "CURE principles for computational models",
+   "shortName": "CURE",
    "alternateName": [
     "CURE",
     "CURE framework",
@@ -5367,6 +5387,7 @@
    "schemaType": "schema:SoftwareApplication",
    "key": "data_stewardship_wizard_ds",
    "name": "Data Stewardship Wizard (DS-Wizard)",
+   "shortName": "DS-Wizard",
    "decision": "include",
    "fairsharingType": "Tool",
    "fsrType": [
@@ -5482,6 +5503,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "db_alm",
    "name": "EURL ECVAM Database Service on Alternative Methods to Animal Experimentation",
+   "shortName": "DB-ALM",
    "alternateName": [
     "DB-ALM"
    ],
@@ -5716,6 +5738,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "dixa",
    "name": "diXa data infrastructure for chemical safety assessment",
+   "shortName": "diXa",
    "alternateName": [
     "diXa",
     "diXa data warehouse"
@@ -5871,6 +5894,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "doi",
    "name": "Digital Object Identifier",
+   "shortName": "DOI",
    "alternateName": [
     "DOI"
    ],
@@ -6000,6 +6024,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "dryad",
    "name": "Dryad Digital Repository",
+   "shortName": "Dryad",
    "alternateName": [
     "Dryad"
    ],
@@ -6135,6 +6160,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "dsld",
    "name": "Dietary Supplement Label Database",
+   "shortName": "DSLD",
    "alternateName": [
     "DSLD"
    ],
@@ -6336,6 +6362,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "echa_bpr",
    "name": "ECHA Biocidal Products Regulation",
+   "shortName": "ECHA-BPR",
    "alternateName": [
     "ECHA-BPR"
    ],
@@ -6737,6 +6764,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "ecotox",
    "name": "ECOTOXicology Knowledgebase",
+   "shortName": "ECOTOX",
    "alternateName": [
     "ECOTOX"
    ],
@@ -6848,6 +6876,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "edam_bioimaging",
    "name": "EDAM Bioimaging Ontology",
+   "shortName": "EDAM-BIOIMAGING",
    "alternateName": [
     "EDAM-BIOIMAGING"
    ],
@@ -7145,6 +7174,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "efsa_fairmem",
    "name": "EFSA statement on the interpretation of FAIR principles for mechanistic effect models in the regulatory environmental risk assessment of pesticides",
+   "shortName": "EFSA FAIR statement",
    "alternateName": [
     "EFSA FAIR statement",
     "EFSA FAIR statement for mechanistic effect models"
@@ -7207,6 +7237,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "ega",
    "name": "The European Genome-phenome Archive",
+   "shortName": "EGA",
    "alternateName": [
     "EGA"
    ],
@@ -7500,6 +7531,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "empiar",
    "name": "Electron Microscopy Public Image Archive",
+   "shortName": "EMPIAR",
    "alternateName": [
     "EMPIAR"
    ],
@@ -7573,6 +7605,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "ena",
    "name": "European Nucleotide Archive",
+   "shortName": "ENA",
    "alternateName": [
     "ENA"
    ],
@@ -7994,6 +8027,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "envo",
    "name": "Environment Ontology",
+   "shortName": "ENVO",
    "alternateName": [
     "ENVO"
    ],
@@ -8157,6 +8191,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "epa_cdr",
    "name": "Chemical Data Reporting (CDR) public data",
+   "shortName": "EPA CDR",
    "decision": "include",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -8200,6 +8235,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "epa_chad",
    "name": "Consolidated Human Activity Database (CHAD)",
+   "shortName": "CHAD",
    "decision": "include",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -8329,6 +8365,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "epa_cpdat",
    "name": "Chemical and Products Database (CPDat)",
+   "shortName": "CPDat",
    "decision": "include",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -8389,6 +8426,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "epa_integrated_risk_information",
    "name": "EPA Integrated Risk Information System",
+   "shortName": "EPA IRIS",
    "alternateName": [
     "EPA IRIS"
    ],
@@ -8684,6 +8722,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "epa_toxrefdb",
    "name": "Toxicity Reference Database (ToxRefDB)",
+   "shortName": "ToxRefDB",
    "decision": "include",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -8745,6 +8784,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "epa_toxvaldb",
    "name": "Toxicity Values Database (ToxValDB)",
+   "shortName": "ToxValDB",
    "decision": "include",
    "fairsharingType": "Database: knowledgebase",
    "fsrType": [
@@ -8907,6 +8947,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "epicrdb",
    "name": "Chromium Epigenomics Toxicology",
+   "shortName": "EpiCrDB",
    "alternateName": [
     "EpiCrDB"
    ],
@@ -9283,6 +9324,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "euon",
    "name": "European Union Observatory for Nanomaterials",
+   "shortName": "EUON",
    "alternateName": [
     "EUON"
    ],
@@ -9449,6 +9491,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "eutr_ki",
    "name": "EU-ToxRisk Knowledge Portal (knowledge infrastructure)",
+   "shortName": "EU-ToxRisk Knowledge Portal",
    "alternateName": [
     "EU-ToxRisk Knowledge Portal",
     "EU-ToxRisk KI",
@@ -9622,6 +9665,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "exo",
    "name": "Exposure Ontology",
+   "shortName": "ExO",
    "alternateName": [
     "ExO"
    ],
@@ -9687,6 +9731,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "experimental_factor_ontology_efo",
    "name": "Experimental Factor Ontology (EFO)",
+   "shortName": "EFO",
    "decision": "include",
    "fairsharingType": "Standard: terminology artefact",
    "fsrType": [
@@ -9915,6 +9960,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "fairaop",
    "name": "Reference AOP FAIR Implementation Profile",
+   "shortName": "Reference AOP FIP",
    "alternateName": [
     "Reference AOP FIP",
     "aopfip"
@@ -10167,6 +10213,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "fairlite",
    "name": "FAIR Lite principles for computational toxicology models",
+   "shortName": "FAIR Lite",
    "alternateName": [
     "FAIR Lite",
     "FAIR Lite framework"
@@ -10319,6 +10366,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "fairprinc",
    "name": "FAIR Guiding Principles",
+   "shortName": "FAIR principles",
    "alternateName": [
     "FAIR principles",
     "FAIR guiding principles",
@@ -10633,6 +10681,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "fipwiz",
    "name": "FAIR Implementation Profile (FIP)",
+   "shortName": "FIP",
    "alternateName": [
     "FIP",
     "FIPs",
@@ -10772,6 +10821,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "ftp",
    "name": "File Transfer Protocol",
+   "shortName": "FTP",
    "alternateName": [
     "FTP"
    ],
@@ -10872,6 +10922,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "gd211",
    "name": "OECD Guidance Document 211 (describing non-guideline in vitro test methods)",
+   "shortName": "OECD Guidance Document 211",
    "alternateName": [
     "OECD Guidance Document 211",
     "GD 211"
@@ -10997,6 +11048,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "gd417",
    "name": "OECD Guidance Document on the Generation, Reporting and Use of Research Data for Regulatory Assessments",
+   "shortName": "OECD research data guidance",
    "alternateName": [
     "OECD research data guidance",
     "OECD Guidance Document on research data"
@@ -11077,6 +11129,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "geo",
    "name": "Gene Expression Omnibus (GEO)",
+   "shortName": "GEO",
    "alternateName": [
     "GEO"
    ],
@@ -11182,6 +11235,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "ghs_j",
    "name": "NITE Japan-GHS",
+   "shortName": "GHS-J",
    "alternateName": [
     "GHS-J"
    ],
@@ -11229,6 +11283,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "givimp",
    "name": "GIVIMP (OECD Guidance Document on Good In Vitro Method Practices)",
+   "shortName": "OECD GIVIMP",
    "alternateName": [
     "GIVIMP"
    ],
@@ -11291,6 +11346,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "glp",
    "name": "Good Laboratory Practice (OECD Principles of GLP)",
+   "shortName": "OECD GLP",
    "alternateName": [
     "GLP",
     "Good Laboratory Practice"
@@ -11343,6 +11399,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "go",
    "name": "Gene Ontology (GO)",
+   "shortName": "GO",
    "alternateName": [
     "Gene Ontology terms"
    ],
@@ -11602,6 +11659,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "hgnc",
    "name": "HGNC gene symbols",
+   "shortName": "HGNC",
    "alternateName": [
     "HGNC",
     "HUGO Gene Nomenclature Committee"
@@ -11649,6 +11707,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "http",
    "name": "Hypertext Transfer Protocol",
+   "shortName": "HTTP",
    "alternateName": [
     "HTTP"
    ],
@@ -11681,6 +11740,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "https",
    "name": "Hypertext Transfer Protocol Secure",
+   "shortName": "HTTPS",
    "alternateName": [
     "HTTPS"
    ],
@@ -11761,6 +11821,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "icscs",
    "name": "ILO-WHO International Chemical Safety Cards",
+   "shortName": "ICSCs",
    "alternateName": [
     "ICSCs"
    ],
@@ -11844,6 +11905,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "igs",
    "name": "IGS - Public Informationssystem für gefährliche Stoffe",
+   "shortName": "IGS",
    "alternateName": [
     "IGS"
    ],
@@ -11934,6 +11996,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "inchi",
    "name": "InChI (IUPAC International Chemical Identifier)",
+   "shortName": "InChI",
    "alternateName": [
     "InChIs",
     "International Chemical Identifier"
@@ -11974,6 +12037,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "inhand",
    "name": "International Harmonization of Nomenclature and Diagnostic criteria",
+   "shortName": "INHAND",
    "alternateName": [
     "INHAND"
    ],
@@ -12020,6 +12084,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "intact",
    "name": "IntAct molecular interaction database",
+   "shortName": "IntAct",
    "alternateName": [
     "IntAct"
    ],
@@ -12221,6 +12286,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "ipchem",
    "name": "Information Platform for Chemical Monitoring",
+   "shortName": "IPCHEM",
    "alternateName": [
     "IPCHEM"
    ],
@@ -12273,6 +12339,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "ipcs_inchem",
    "name": "Internationally Peer Reviewed Chemical Safety Information",
+   "shortName": "IPCS INCHEM",
    "alternateName": [
     "IPCS INCHEM"
    ],
@@ -12397,6 +12464,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "isaconfig_dixa",
    "name": "isaconfig-diXa (ISA-Tab configuration for toxicogenomics)",
+   "shortName": "isaconfig-diXa",
    "alternateName": [
     "isaconfig-diXa",
     "diXa ISA-Tab configuration"
@@ -12493,6 +12561,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "isatab",
    "name": "ISA framework (Investigation-Study-Assay; ISA-Tab)",
+   "shortName": "ISA",
    "alternateName": [
     "ISA",
     "Investigation–Study–Assay",
@@ -12652,6 +12721,7 @@
    "schemaType": "schema:SoftwareApplication",
    "key": "iuclid",
    "name": "IUCLID (International Uniform Chemical Information Database)",
+   "shortName": "IUCLID",
    "alternateName": [
     "IUCLID"
    ],
@@ -12732,6 +12802,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "iupac_immunotox",
    "name": "IUPAC Glossary of terms used in immunotoxicology (IUPAC Recommendations 2012)",
+   "shortName": "IUPAC immunotox glossary",
    "alternateName": [
     "IUPAC immunotox glossary"
    ],
@@ -12786,6 +12857,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "iupac_toxgloss",
    "name": "IUPAC Glossary of terms used in toxicology, 2nd edition (IUPAC Recommendations 2007)",
+   "shortName": "IUPAC toxicology glossary",
    "alternateName": [
     "IUPAC toxicology glossary",
     "Glossary Of Terms Used In Toxicology"
@@ -12831,6 +12903,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "j_check",
    "name": "Japan Chemicals Collaborative Knowledge database",
+   "shortName": "J-CHECK",
    "alternateName": [
     "J-CHECK"
    ],
@@ -12881,6 +12954,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "jecdb",
    "name": "Japan Existing Chemical Database",
+   "shortName": "JECDB",
    "alternateName": [
     "JECDB"
    ],
@@ -12938,6 +13012,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "json_ld",
    "name": "JavaScript Object Notation for Linking Data",
+   "shortName": "JSON-LD",
    "alternateName": [
     "JSON-LD"
    ],
@@ -13033,6 +13108,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "klimisch",
    "name": "Klimisch reliability scoring",
+   "shortName": "Klimisch score",
    "alternateName": [
     "Klimisch score",
     "Klimisch et al. framework",
@@ -13103,6 +13179,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "mageml",
    "name": "MAGE-ML (MicroArray Gene Expression Markup Language)",
+   "shortName": "MAGE-ML",
    "alternateName": [
     "MAGE-ML",
     "MicroArray Gene Expression Markup Language"
@@ -13156,6 +13233,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "magetab",
    "name": "MAGE-TAB (MicroArray Gene Expression Tabular format)",
+   "shortName": "MAGE-TAB",
    "alternateName": [
     "MAGE-TAB",
     "MicroArray Gene Expression Tabular format"
@@ -13297,6 +13375,7 @@
    "schemaType": "schema:SoftwareApplication",
    "key": "mars",
    "name": "MARS (Multi-omics Adapter for Repository Submissions)",
+   "shortName": "MARS",
    "alternateName": [
     "MARS"
    ],
@@ -13361,6 +13440,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "massbank_eu",
    "name": "MassBank Europe",
+   "shortName": "MassBank",
    "alternateName": [
     "MassBank"
    ],
@@ -13423,6 +13503,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "matrixdb",
    "name": "Extracellular Matrix Interaction Database",
+   "shortName": "MatrixDB",
    "alternateName": [
     "MatrixDB"
    ],
@@ -13508,6 +13589,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "mesh",
    "name": "Medical Subject Headings",
+   "shortName": "MeSH",
    "alternateName": [
     "MeSH"
    ],
@@ -13602,6 +13684,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "miame",
    "name": "MIAME (Minimum Information About a Microarray Experiment)",
+   "shortName": "MIAME",
    "alternateName": [
     "MIAME",
     "MIAMI"
@@ -13719,6 +13802,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "miate",
    "name": "Minimum Information about Animal Toxicology Experiments",
+   "shortName": "MIATE",
    "alternateName": [
     "MIATE"
    ],
@@ -13787,6 +13871,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "minseqe",
    "name": "Minimal Information about a high throughput SEQuencing Experiment",
+   "shortName": "MINSEQE",
    "alternateName": [
     "MINSEQE"
    ],
@@ -13851,6 +13936,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "miriam",
    "name": "MIRIAM (Minimum Information Requested in the Annotation of biochemical Models)",
+   "shortName": "MIRIAM",
    "alternateName": [
     "MIRIAM"
    ],
@@ -13901,6 +13987,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "miribel",
    "name": "Minimum Information Reporting in Bio–Nano Experimental Literature",
+   "shortName": "MIRIBEL",
    "decision": "include",
    "fairsharingType": "Standard: reporting guideline",
    "fsrType": [
@@ -13991,6 +14078,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "mitnano",
    "name": "Minimum Information Table for the Safety of Engineered Nanomaterials",
+   "shortName": "MIT Nanosafety",
    "alternateName": [
     "MIT Nanosafety"
    ],
@@ -14114,6 +14202,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "msigdb",
    "name": "Molecular Signatures Database (MSigDB)",
+   "shortName": "MSigDB",
    "alternateName": [
     "MSigDB"
    ],
@@ -14208,6 +14297,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "nanoaop",
    "name": "Nanomaterial physicochemical data integrated with AOP knowledge in RDF",
+   "shortName": "nano-AOP RDF",
    "alternateName": [
     "nano-AOP RDF",
     "vanrijn2024",
@@ -15002,6 +15092,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "norman_ecotox",
    "name": "NORMAN Ecotoxicology Database",
+   "shortName": "NORMAN ECOTOX",
    "alternateName": [
     "NORMAN ECOTOX"
    ],
@@ -15048,6 +15139,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "norman_susdat",
    "name": "NORMAN Substance Database",
+   "shortName": "NORMAN SusDat",
    "alternateName": [
     "NORMAN SusDat"
    ],
@@ -15291,6 +15383,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "oauth",
    "name": "Open Authorization",
+   "shortName": "OAuth",
    "alternateName": [
     "OAuth"
    ],
@@ -15342,6 +15435,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "obi",
    "name": "Ontology for Biomedical Investigations (OBI)",
+   "shortName": "OBI",
    "alternateName": [
     "OBI"
    ],
@@ -15376,6 +15470,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "obo",
    "name": "OBO Foundry ontologies",
+   "shortName": "OBO Foundry",
    "alternateName": [
     "OBO foundry ontologies",
     "OBO Foundry"
@@ -15784,6 +15879,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "oht",
    "name": "OECD Harmonised Templates (OHTs)",
+   "shortName": "OECD Harmonised Templates",
    "alternateName": [
     "OECD harmonized template",
     "OHTs"
@@ -15883,6 +15979,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "omex",
    "name": "OMEX (COMBINE archive format)",
+   "shortName": "OMEX",
    "alternateName": [
     "OMEX",
     "COMBINE archive"
@@ -16011,6 +16108,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "oorf",
    "name": "OECD Omics Reporting Framework (OORF)",
+   "shortName": "OECD OORF",
    "alternateName": [
     "OORF"
    ],
@@ -16245,6 +16343,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "openfoodtox",
    "name": "EFSA OpenFoodTox",
+   "shortName": "OpenFoodTox",
    "alternateName": [
     "OpenFoodTox"
    ],
@@ -16326,6 +16425,7 @@
    "schemaType": "schema:SoftwareApplication",
    "key": "openrisknet",
    "name": "OpenRiskNet e-infrastructure",
+   "shortName": "OpenRiskNet",
    "alternateName": [
     "OpenRiskNet",
     "OpenRiskNet virtual research environment"
@@ -16423,6 +16523,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "opentox",
    "name": "OpenTox data model (API)",
+   "shortName": "OpenTox data model",
    "alternateName": [
     "OpenTox data model",
     "OpenTox"
@@ -16521,6 +16622,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "orcid",
    "name": "Open Researcher and Contributor ID",
+   "shortName": "ORCID",
    "alternateName": [
     "ORCID"
    ],
@@ -16634,6 +16736,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "osf",
    "name": "The Open Science Framework",
+   "shortName": "OSF",
    "alternateName": [
     "OSF"
    ],
@@ -16691,6 +16794,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "owl",
    "name": "OWL (Web Ontology Language)",
+   "shortName": "OWL",
    "alternateName": [
     "OWL"
    ],
@@ -16782,6 +16886,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "parc_partnership",
    "name": "European Partnership for the Assessment of Risks from Chemicals (PARC)",
+   "shortName": "PARC",
    "alternateName": [
     "PARC"
    ],
@@ -16828,6 +16933,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "parcfip",
    "name": "PARC Toxicology FAIR Implementation Profile",
+   "shortName": "PARC Toxicology FIP",
    "alternateName": [
     "PARC Toxicology FIP",
     "Toxicology specific FIPs (PARC)"
@@ -17230,6 +17336,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "pride",
    "name": "PRoteomics IDEntifications database",
+   "shortName": "PRIDE",
    "alternateName": [
     "PRIDE"
    ],
@@ -17289,6 +17396,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "pro",
    "name": "Protein Ontology (PRO)",
+   "shortName": "Protein Ontology",
    "alternateName": [
     "Protein Ontology"
    ],
@@ -17457,6 +17565,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "pubchem_cid",
    "name": "PubChem Compound Identification",
+   "shortName": "PubChem CID",
    "alternateName": [
     "PubChem CID"
    ],
@@ -17535,6 +17644,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "qid",
    "name": "Wikidata Identifier",
+   "shortName": "QID",
    "alternateName": [
     "QID"
    ],
@@ -17692,6 +17802,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "rdf",
    "name": "RDF (Resource Description Framework)",
+   "shortName": "RDF",
    "alternateName": [
     "Resource Description Framework",
     "RDF"
@@ -17879,7 +17990,7 @@
    "manuscript": "absent",
    "fairsharingMatch": "no record",
    "reviewedBy": "JH",
-   "note": "Co-author addition 2 Nov 2026 (JH). Research 2 Nov 2026 (high confidence): Crouzet et al., Environ Int 174:107910 (doi 10.1016/j.envint.2023.107910), received 2023-01-04, available online 2023-03-31, read in the open copy https://hal.science/hal-04094681. The paper gives the tool's address, says that Université Paris Cité developed the questionnaire and maintains the web interface, and that the work was supported by OBERON (H2020 grant 825712) and the Pepper platform, whose expertise shaped the data management questions. The questions draw on the readiness criteria of Bal-Price et al. 2018, the ToxTemp template (Krebs et al. 2019; row toxtemp) and OECD GD 211 (row gd211). The earliest web capture (2022-08-15, the Citation) already shows the questionnaire, so First published is that year, a lower bound. The site answered on 2 Nov 2026; its menu names Contact SysTox and Contact Pepper. Made by: wet-lab research and in silico research, decided by JH on 26 Dec 2026 (wet-lab research only from 4 Nov 2026): in silico research for SysTox, Karine Audouze's computational group at Université Paris Cité (https://ipop.u-paris.fr/systox/), next to wet-lab research for Pepper, the validation platform for endocrine disruptor test methods. Typed like ToxRTool and SciRAP: it checks the information on a test method against what validating bodies request (I5).",
+   "note": "Co-author addition 2 Nov 2026 (JH). Research 2 Nov 2026 (high confidence): Crouzet et al., Environ Int 174:107910 (doi 10.1016/j.envint.2023.107910), received 2023-01-04, available online 2023-03-31, read in the open copy https://hal.science/hal-04094681. The paper gives the tool's address, says that Université Paris Cité developed the questionnaire and maintains the web interface, and that the work was supported by OBERON (H2020 grant 825712) and the Pepper platform, whose expertise shaped the data management questions. The questions draw on the readiness criteria of Bal-Price et al. 2018, the ToxTemp template (Krebs et al. 2019; row toxtemp) and OECD GD 211 (row gd211). The earliest web capture (2022-08-15, the Citation) already shows the questionnaire, so First published is that year, a lower bound. The site answered on 2 Nov 2026; its menu names Contact SysTox and Contact Pepper. Made by: wet-lab research and in silico research, decided by JH on 26 Dec 2026 (wet-lab research only from 4 Nov 2026): in silico research for SysTox, a computational group at Université Paris Cité (https://ipop.u-paris.fr/systox/), next to wet-lab research for Pepper, the validation platform for endocrine disruptor test methods. Typed like ToxRTool and SciRAP: it checks the information on a test method against what validating bodies request (I5).",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Supporting-Resource",
    "qualifiedAttribution": [
     {
@@ -18081,6 +18192,7 @@
    "schemaType": "schema:SoftwareApplication",
    "key": "rodaf",
    "name": "R-ODAF (Omics Data Analysis Framework for Regulatory application)",
+   "shortName": "R-ODAF",
    "alternateName": [
     "R-ODAF",
     "omics data analysis framework for regulatory application"
@@ -18131,6 +18243,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "ror",
    "name": "Research Organization Registry",
+   "shortName": "ROR",
    "alternateName": [
     "ROR"
    ],
@@ -18181,6 +18294,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "rrid",
    "name": "Research Resource Identifier (RRID)",
+   "shortName": "RRID",
    "decision": "include",
    "fairsharingType": "Standard: identifier schema",
    "fsrType": [
@@ -18212,6 +18326,7 @@
    "schemaType": "schema:SoftwareApplication",
    "key": "s2cie",
    "name": "S2CIE (semantic, syntactic, and context-based information extraction)",
+   "shortName": "S2CIE",
    "alternateName": [
     "S2CIE",
     "kumar2026"
@@ -18327,6 +18442,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "sbml",
    "name": "Systems Biology Markup Language (SBML)",
+   "shortName": "SBML",
    "alternateName": [
     "SBML"
    ],
@@ -18430,6 +18546,7 @@
    "schemaType": "schema:SoftwareApplication",
    "key": "scirap",
    "name": "SciRAP (Science in Risk Assessment and Policy)",
+   "shortName": "SciRAP",
    "alternateName": [
     "SciRAP"
    ],
@@ -18492,6 +18609,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "sedml",
    "name": "SED-ML (Simulation Experiment Description Markup Language)",
+   "shortName": "SED-ML",
    "alternateName": [
     "SED-ML"
    ],
@@ -18703,6 +18821,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "smiles",
    "name": "Simplified Molecular Input Line Entry Specification Format",
+   "shortName": "SMILES",
    "alternateName": [
     "SMILES"
    ],
@@ -18847,6 +18966,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "spin",
    "name": "Substances in Preparations In the Nordic countries SPIN",
+   "shortName": "SPIN",
    "alternateName": [
     "SPIN"
    ],
@@ -19003,6 +19123,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "t3db",
    "name": "Toxin and Toxin Target Database",
+   "shortName": "T3DB",
    "alternateName": [
     "T3DB"
    ],
@@ -19303,6 +19424,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "tg236",
    "name": "OECD Test Guideline 236 (Fish Embryo Acute Toxicity test)",
+   "shortName": "OECD TG 236",
    "alternateName": [
     "OECD TG 236"
    ],
@@ -19357,6 +19479,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "tggates",
    "name": "Open Toxicogenomics Project-Genomics Assisted Toxicity Evaluation system",
+   "shortName": "Open TG-GATEs",
    "alternateName": [
     "Open TG-GATEs"
    ],
@@ -19646,6 +19769,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "toxcoll",
    "name": "ELIXIR Toxicology FAIRsharing collection",
+   "shortName": "ELIXIR Toxicology collection",
    "alternateName": [
     "ELIXIR Toxicology collection",
     "FAIRsharing collection 3496"
@@ -19838,6 +19962,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "toxml",
    "name": "Toxicology Data Markup Language",
+   "shortName": "ToxML",
    "alternateName": [
     "ToxML"
    ],
@@ -19888,6 +20013,7 @@
    "schemaType": "schema:SoftwareApplication",
    "key": "toxrtool",
    "name": "ToxRTool (Toxicological data Reliability assessment Tool)",
+   "shortName": "ToxRTool",
    "alternateName": [
     "ToxRTool"
    ],
@@ -20267,6 +20393,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "uberon",
    "name": "Uber Cross-Species Anatomy Ontology",
+   "shortName": "UBERON",
    "alternateName": [
     "UBERON"
    ],
@@ -21186,6 +21313,7 @@
    "schemaType": "schema:CreativeWork",
    "key": "xmls",
    "name": "eXtensible Markup Language Schema",
+   "shortName": "XMLS",
    "alternateName": [
     "XMLS"
    ],

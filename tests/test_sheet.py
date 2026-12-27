@@ -96,7 +96,7 @@ class SheetTest(TempDir):
         next(r for r in doc['hasPart'] if r['key'] == 'exo')['fsr'] = ['http://purl.org/np/RAexo#ExO']
         ws = load_workbook(self.build(doc))['Resources']
         head = [c.value for c in ws[1]]
-        self.assertEqual(head[:7], ['Key', 'Name', 'URL', 'Reviewed by', 'Sub-domains', 'Source', 'Decision'])
+        self.assertEqual(head[:7], ['Key', 'Name', 'Short name', 'URL', 'Reviewed by', 'Sub-domains', 'Source'])
         self.assertEqual(head[head.index('Note') + 1:], list(sheet.FOLDED))   # all context after Note, folded
         row = next(c.row for c in ws['A'] if c.value == 'exo')
         self.assertEqual(ws.cell(row=row, column=head.index('Sub-domains') + 1).value, 'exposome')
@@ -218,6 +218,14 @@ class SheetTest(TempDir):
         new, changes, problems, _, _ = sheet.ingest(doc, p)
         self.assertEqual(changes, [('ctd', 'contactPoint', '', links)])
         self.assertEqual([x['problem'] for x in problems], ["exo: contact 'someone@example.org' must be an ORCID or ROR link"])
+        self.assertEqual(sheet.ingest(new, self.build(new))[1:3], ([], []))   # read back once
+
+    def test_a_short_name_is_read_back(self):
+        doc = model.normalise(fixture())
+        p = self.build(doc)
+        self.edit(p, 'Short name', 'ctd', 'CTD')
+        new, changes, problems, _, _ = sheet.ingest(doc, p)
+        self.assertEqual((changes, problems), ([('ctd', 'shortName', '', 'CTD')], []))
         self.assertEqual(sheet.ingest(new, self.build(new))[1:3], ([], []))   # read back once
 
     def test_a_column_a_curator_adds_is_ignored(self):

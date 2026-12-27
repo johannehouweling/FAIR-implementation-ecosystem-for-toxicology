@@ -428,8 +428,8 @@ def submission(doc):
         ref[k] = f'new: {k}'
         metadata = {'name': r['name'], 'homepage': r['url'], 'description': r['description'],
                     'status': STATUS.get(r.get('maintained'), 'uncertain')}
-        if r.get('alternateName'):
-            metadata['abbreviation'] = r['alternateName'][0]
+        if r.get('shortName') or r.get('alternateName'):
+            metadata['abbreviation'] = r.get('shortName') or r['alternateName'][0]
         if model._year(r):
             metadata['year_creation'] = model._year(r)
         out['records'].append({'key': k, 'fairsharing_record': {'metadata': metadata, 'record_type_id': t[2]},
