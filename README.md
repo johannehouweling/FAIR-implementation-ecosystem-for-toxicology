@@ -23,7 +23,7 @@ Dashboard: https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxi
 - [`src/fairtox/`](src/fairtox/) – The `fairtox` command-line tool, interactive dashboard and local editor, including Cytoscape.js and the CiSE layout for network visualisation.
 - [`figures/`](figures/) – Figures 1 and 2 (SVG and PDF), their generation scripts and RO-Crate metadata.
 
-## Data flow
+## Curation workflow 
 
 The dataset stores only curated resources. FAIRsharing metadata and FIP declarations are retrieved at build time (see the [data dictionary](docs/data-dictionary.md#fields-added-at-build-time)). FAIRsharing credentials are read from `.env` (see `.env.example`). Pull request builds reuse the latest available cache (`FAIRSHARING_CACHE_ANY_DAY`) and publish nothing. FIP declarations and the [FIP ontology](https://w3id.org/fair/fip/terms/) are cached in `build/fip`, and creator names retrieved from ORCID and ROR in `build/pids`. Use `--offline` to reuse caches from a previous build.
 
