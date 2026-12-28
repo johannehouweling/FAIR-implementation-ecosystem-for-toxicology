@@ -129,6 +129,7 @@ jobs:
         run: |
           uv run --group figures python figures/fig1_ecosystem.py
           uv run --group figures python figures/fig2_fers.py
+          uv run --group figures python figures/figS1_relations.py
       - name: Keep the figures with the run
         if: env.DASHBOARD == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
