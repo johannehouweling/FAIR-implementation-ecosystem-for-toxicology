@@ -1,5 +1,5 @@
 """Figure 1: the timeline as the dashboard exports it for publication, as an SVG and a PDF (183 mm wide, Arial). It
-draws the relations that involve a toxicology resource: those among generic and life science resources are switched
+draws the relations that involve a toxicology resource: those among domain-agnostic and life science resources are switched
 off under Relations between, as a visitor would.
 
     uv run --group figures python figures/fig1_ecosystem.py [page]
@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     page = browser.new_page()
     page.goto(sys.argv[1] if sys.argv[1:] else Path('build/site/index.html').resolve().as_uri(),
               wait_until='domcontentloaded')
-    page.get_by_label('Generic and life science resources', exact=True).evaluate('box => box.checked && box.click()')
+    page.get_by_label('Domain-agnostic and life science resources', exact=True).evaluate('box => box.checked && box.click()')
     groups, types = page.evaluate('[[...state.pair].sort().join(), state.rel.size === RELS.length]')
     if (groups, types) != ('0,1', True):   # the two groups that involve toxicology, every relation type
         sys.exit(f'the page does not draw what Figure 1 shows: groups {groups}, every relation type {types}')

@@ -215,11 +215,11 @@ def about_counts(doc):
     edges = [e for e in relations if e['subject'] in drawn and e['target'] in drawn]
     # Both origins and all years count here. The narrower buildsOnFair field is unchanged.
     links = [e for e in edges if e['subject'] in tox and e['hadRole'] in model.BUILDS_ON
-             and drawn[e['target']]['origin'] in ('Generic', 'Life Sciences')]
+             and drawn[e['target']]['origin'] in ('Domain-agnostic', 'Life Sciences')]
     life_links = [e for e in links if drawn[e['target']]['origin'] == 'Life Sciences']
     life = {e['subject'] for e in life_links}
-    generic = {e['subject'] for e in links if drawn[e['target']]['origin'] == 'Generic'}
-    linked = life | generic
+    agnostic = {e['subject'] for e in links if drawn[e['target']]['origin'] == 'Domain-agnostic'}
+    linked = life | agnostic
     phases = {p: {k for k, r in tox.items() if p in r.get('span', [])} for p in model.PHASES}
     spans = {ps: [] for size in range(1, len(phases) + 1) for ps in itertools.combinations(phases, size)}
     for k in sorted(tox):
@@ -244,7 +244,7 @@ def about_counts(doc):
         'types': {t: [sum(r['origin'] == o for r in rs) for o in model.ORIGIN] + [len(rs)] for t, rs in types.items()},
         'spans': [[list(ps), keys] for ps, keys in spans.items()],
         'subdomains': {s: [len(keys & group) for group in phases.values()] + [len(keys)] for s, keys in groups.items()},
-        'links': {p: [len(keys), len(keys & life), len(keys & generic), len(keys & linked)]
+        'links': {p: [len(keys), len(keys & life), len(keys & agnostic), len(keys & linked)]
                   for p, keys in {**phases, 'All phases': set(tox)}.items()},
         'lifeLinks': {role: life_counts([e for e in life_links if e['hadRole'] == role])
                       for role in model.BUILDS_ON} | {'All types': life_counts(life_links)},
@@ -345,7 +345,7 @@ FIELDS = [
                     'Resource (any other FSR). The Class filter uses it; resources without a type always pass it.', None),
     ('principles', 'Derived: the FAIR principles the FSR types enable in the FIP ontology, such as F1; empty when they '
                    'enable none.', None),
-    ('origin', 'Where the resource comes from, what it was made for: generic FAIR, generic life science or toxicology '
+    ('origin', 'Where the resource comes from, what it was made for: domain-agnostic, life science or toxicology '
                'infrastructure.', 'origin'),
     ('phase', 'The earliest data life cycle phase supported by a toxicology resource. It determines the timeline lane.',
      'phase'),
@@ -354,7 +354,7 @@ FIELDS = [
      'layout by creator they set its lane (Made jointly for two or more). In the JSON-LD each is a qualified '
      'attribution whose role (hadRole) is the kind of creator.', 'creatorType'),
     ('buildsOnFair', f'Derived: true for a toxicology resource first published in {model.FAIR_PUBLISHED} or later that implements, '
-                     'extends or profiles a generic resource.', None),
+                     'extends or profiles a domain-agnostic resource.', None),
     ('subdomains', 'Toxicology subdomains the resource serves.', 'subdomains'),
     ('datePublished, dateReleased, dateAdopted, dateCreated, date',
      'When the resource first became public: YYYY, YYYY-MM or YYYY-MM-DD, in the field of what the date refers to '

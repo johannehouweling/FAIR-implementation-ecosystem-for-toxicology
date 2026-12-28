@@ -35,7 +35,7 @@ def fixture():
          'date': '2026', 'manuscript': 'cited',
          'manuscriptEvidence': 'L190'},
         {'key': 'parc', 'name': 'PARC', 'decision': 'exclude', 'exclusionReason': 'E1', 'manuscript': 'named'},
-        {'key': 'tool', 'name': 'A FAIR tool', 'decision': 'undecided', 'fairsharingType': 'Tool', 'origin': 'Generic'},
+        {'key': 'tool', 'name': 'A FAIR tool', 'decision': 'undecided', 'fairsharingType': 'Tool', 'origin': 'Domain-agnostic'},
     ]
     return model.new_document(rs)
 

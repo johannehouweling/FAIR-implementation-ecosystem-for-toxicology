@@ -95,9 +95,9 @@ REGISTRIES = {
 }
 # Where a resource comes from: the layer that others build on.
 ORIGIN = {
-    'Generic': 'Infrastructure not specific to a research domain, including FAIR resources such as the FIP.',
+    'Domain-agnostic': 'Infrastructure not specific to a research domain, including FAIR resources such as the FIP.',
     'Life Sciences': 'Life-science infrastructure, not specific to toxicology, that toxicology uses.',
-    'Toxicology': 'Made for toxicology, including toxicology instances of generic resources.',
+    'Toxicology': 'Made for toxicology, including toxicology instances of domain-agnostic resources.',
 }
 # Who created a toxicology resource; several may apply. Information, plotted as an alternative lane layout.
 STAKEHOLDER = {
@@ -118,7 +118,7 @@ PHASES = {
                              'in relation to a specific regulatory question.',
 }
 LANE_DEF = {
-    'Generic infrastructure': 'Resources not specific to a research domain.',
+    'Domain-agnostic infrastructure': 'Resources not specific to a research domain.',
     'Life sciences infrastructure': 'Life-science resources, not specific to toxicology, that toxicology uses.',
     **{p: f'Toxicology resources whose earliest phase is {p.lower()} ({d[:-1]}).' for p, d in PHASES.items()},
 }
@@ -135,7 +135,7 @@ CREATOR_LANE_DEF = {
     'Made jointly': 'Toxicology resources made by two or more creator types together.',
 }
 CREATOR_LANE_OF = dict(zip(STAKEHOLDER, CREATOR_LANE_DEF))
-# Relation labels that make a toxicology resource count as building on FAIR when they point to a Generic resource;
+# Relation labels that make a toxicology resource count as building on FAIR when they point to a Domain-agnostic resource;
 # recommends is a policy pointing at a resource, not a derivation.
 BUILDS_ON = ('implements', 'extends', 'profiles')
 FAIR_PUBLISHED = 2016   # the FAIR guiding principles: only later resources can build on FAIR
@@ -255,7 +255,7 @@ T4FS, EDAM, MESH = 'http://purl.obolibrary.org/obo/T4FS_', 'http://edamontology.
 WIKIDATA = 'http://www.wikidata.org/entity/'
 VHP = 'https://vhp4safety.github.io/glossary#'   # VHP4Safety glossary
 SAME = {
-    'origin': {'Generic': 'http://www.fairsharing.org/ontology/subject/SRAO_0000401',   # FAIRsharing's subjects
+    'origin': {'Domain-agnostic': 'http://www.fairsharing.org/ontology/subject/SRAO_0000401',   # FAIRsharing's subjects
               'Life Sciences': 'http://aims.fao.org/aos/agrovoc/c_4318', 'Toxicology': NCIT_TOXICOLOGY},
     'subdomains': {'nanotoxicology': IUPAC + '15908', 'eco-toxicology': MESH + 'D054750',
                    'exposome': MESH + 'D000081413', 'toxicogenomics': 'http://purl.obolibrary.org/obo/NCIT_C20179',
@@ -535,10 +535,10 @@ def vocabulary(doc):
 # ---- derived values --------------------------------------------------------------------------------------------------
 
 def lane(r):
-    """Dashboard lane by phase (display only, never stored): generic and life science resources have
+    """Dashboard lane by phase (display only, never stored): domain-agnostic and life science resources have
     their own lanes; a toxicology resource sits in the lane of its phase."""
-    if r.get('origin') == 'Generic':
-        return 'Generic infrastructure'
+    if r.get('origin') == 'Domain-agnostic':
+        return 'Domain-agnostic infrastructure'
     if r.get('origin') == 'Life Sciences':
         return 'Life sciences infrastructure'
     return LANE_OF_PHASE.get(r.get('phase'), '')
@@ -708,7 +708,7 @@ def normalise(doc):
     by_id = {r['@id']: r for r in doc['hasPart']}
     for r in doc['hasPart']:                                # derived: a toxicology resource building on FAIR
         fair = r.get('origin') == 'Toxicology' and (_year(r) or 0) >= FAIR_PUBLISHED and any(
-            q.get('hadRole') in BUILDS_ON and (by_id.get(q['relation']) or {}).get('origin') == 'Generic'
+            q.get('hadRole') in BUILDS_ON and (by_id.get(q['relation']) or {}).get('origin') == 'Domain-agnostic'
             for q in r.get('qualifiedRelation', []))
         if fair:
             r['buildsOnFair'] = True

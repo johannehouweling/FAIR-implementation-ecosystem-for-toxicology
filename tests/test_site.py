@@ -80,7 +80,7 @@ class SiteTest(TempDir):
         self.assertEqual(a['links'], {'Data generation': [0, 0, 0, 0], 'Data integration': [1, 1, 1, 1],
                                       'Regulatory assessment': [2, 1, 1, 1], 'All phases': [2, 1, 1, 1]})
         self.assertEqual(a['lifeLinks']['implements'], [1, 1, 1, 0])
-        self.assertEqual(a['lifeLinks']['extends'], [0, 0, 0, 0])  # the extension targets generic infrastructure
+        self.assertEqual(a['lifeLinks']['extends'], [0, 0, 0, 0])  # the extension targets domain-agnostic infrastructure
 
     def test_life_science_links_count_subjects_targets_and_relations_separately(self):
         doc = fixture()
@@ -164,7 +164,7 @@ class SiteTest(TempDir):
             # Rebuild with an extra resource and relation. Every table and the diagram must reflect the new data.
             doc = fixture()
             doc['hasPart'].append({'key': 's', 'name': 'Standard', 'decision': 'include', 'date': '2002',
-                                   'origin': 'Generic', 'fairsharingType': 'Standard: model/format', 'manuscript': 'named'})
+                                   'origin': 'Domain-agnostic', 'fairsharingType': 'Standard: model/format', 'manuscript': 'named'})
             ctd = next(r for r in doc['hasPart'] if r['key'] == 'ctd')
             ctd.update(phase='Data generation', span=['Data generation'], subdomains=['nanotoxicology'],
                        qualifiedRelation=[{'relation': '#s', 'hadRole': 'implements', 'evidence': 'curator',
@@ -178,7 +178,7 @@ class SiteTest(TempDir):
             self.assertEqual(page.locator('#type-counts tfoot td').all_inner_texts(), ['1', '0', '2', '3'])
             self.assertEqual(page.locator('#domain-counts tfoot td').all_inner_texts(), ['1', '0', '1', '2'])
             self.assertEqual(page.locator('#link-counts thead tr:nth-child(2) th').all_inner_texts(),
-                             ['Generic', 'Life sciences', 'Either, n (%)'])
+                             ['Domain-agnostic', 'Life sciences', 'Either, n (%)'])
             self.assertEqual(page.locator('#link-counts tfoot td').all_inner_texts(), ['2', '1', '0', '1 (50.0%)'])
             self.assertEqual(page.locator('#life-links tfoot td').all_inner_texts(), ['0', '0', '0', '0'])
             self.assertFalse(page.locator('#venn .region').first.evaluate('t => t.classList.contains("empty")'))
@@ -303,9 +303,9 @@ class SiteTest(TempDir):
         by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}]
         by['ctd']['qualifiedRelation'] = [{'relation': '#tool', 'hadRole': 'implements', 'evidence': 'curator'}]
         pairs = {tuple(sorted((i, j))) for i in range(24) for j in ((i * 5 + 2) % 24, (i * 7 + 3) % 24) if j != i}
-        for i in range(24):   # 24 more, generic and life science standards and databases, each related to some others
+        for i in range(24):   # 24 more, domain-agnostic and life science standards and databases, each related to some others
             doc['hasPart'].append({'key': f'r{i:02}', 'name': f'Resource {i}', 'decision': 'include', 'date': str(2001 + i % 20),
-                                   'origin': ('Life Sciences', 'Generic')[i % 2],
+                                   'origin': ('Life Sciences', 'Domain-agnostic')[i % 2],
                                    'fairsharingType': ('Standard: model/format', 'Database: repository')[i % 3 // 2],
                                    'qualifiedRelation': [{'relation': f'#r{b:02}', 'hadRole': 'related_to', 'evidence': 'curator'}
                                                          for a, b in sorted(pairs) if a == i] +
@@ -326,10 +326,10 @@ class SiteTest(TempDir):
                 page.wait_for_function('cy && cy.nodes().length')
                 seen = {}
                 for g in order:
-                    page.evaluate('() => { state.pair = new Set([0, 1]); render(); }')   # no relation between two generic
+                    page.evaluate('() => { state.pair = new Set([0, 1]); render(); }')   # no relation between two domain-agnostic
                     page.select_option('#t-group', g)                                     # or life science resources
                     seen[g] = page.evaluate(homes)
-                    # the relations between two generic or life science resources too, which the view leaves out on opening
+                    # the relations between two domain-agnostic or life science resources too, which the view leaves out on opening
                     page.evaluate('() => { state.pair = new Set([0, 1, 2]); render(); }')
                     seen[g + ', every relation'] = page.evaluate(homes)
                     faint[g] = page.evaluate(within)
@@ -347,15 +347,15 @@ class SiteTest(TempDir):
         self.assertEqual([k for k, *_ in opening], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(10)] + ['tool'])
         self.assertEqual([k for k, *_ in every], ['ctd', 'oecd_gd'] + [f'r{i:02}' for i in range(24)] + ['tool'])
         self.assertNotEqual(opening, [x for x in every if x[0] in {k for k, *_ in opening}])   # laid out again
-        self.assertTrue(note.startswith('Each circle represents a resource origin (generic, life sciences, toxicology or regulatory), shape indicates resource type'))
+        self.assertTrue(note.startswith('Each circle represents a resource origin (domain-agnostic, life sciences, toxicology or regulatory), shape indicates resource type'))
 
     def test_the_print_timeline_draws_the_directed_relations_between_toxicology_resources_bold(self):
         # run in a browser: in print a directed relation between two toxicology resources is strong and over the others,
-        # a related_to one and one that reaches generic infrastructure are light; on screen all are alike. The toxicology
-        # lanes carry their names in print, also by creator, and so does a generic lane too low for its name along the bar.
+        # a related_to one and one that reaches domain-agnostic infrastructure are light; on screen all are alike. The toxicology
+        # lanes carry their names in print, also by creator, and so does a domain-agnostic lane too low for its name along the bar.
         # A line runs from the end of the earlier name to the later marker, round a marker in its way, also on one track;
         # without room it starts at the marker, and two resources of one year are joined by a bracket. The step of the figure script, which the script holds as this
-        # test does, takes the relation among generic resources out of the figure
+        # test does, takes the relation among domain-agnostic resources out of the figure
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -367,11 +367,11 @@ class SiteTest(TempDir):
         by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}]
         doc['hasPart'] += [{**by['ctd'], 'key': 'ctd2', 'name': 'Another database', 'qualifiedRelation': [
                                {'relation': '#ctd', 'hadRole': 'related_to', 'evidence': 'curator'}]},
-                           {'key': 'web', 'name': 'A web standard', 'decision': 'include', 'date': '1999', 'origin': 'Generic',
-                            'fairsharingType': 'Standard: model/format',   # a relation among generic resources
+                           {'key': 'web', 'name': 'A web standard', 'decision': 'include', 'date': '1999', 'origin': 'Domain-agnostic',
+                            'fairsharingType': 'Standard: model/format',   # a relation among domain-agnostic resources
                             'qualifiedRelation': [{'relation': '#tool', 'hadRole': 'related_to', 'evidence': 'curator'}]}]
         self.build(doc)
-        chip = 'Generic and life science resources'   # the figure script finds the group by this name
+        chip = 'Domain-agnostic and life science resources'   # the figure script finds the group by this name
         script = pathlib.Path(__file__).resolve().parents[1].joinpath('figures', 'fig1_ecosystem.py').read_text(encoding='utf-8')
         self.assertIn(f"page.get_by_label('{chip}', exact=True)", script)
         printed = "new DOMParser().parseFromString(publicationSVG(), 'image/svg+xml')"
@@ -402,9 +402,9 @@ class SiteTest(TempDir):
         self.assertRegex(turned, r'^M141 50C179\.\d+ 50 179\.\d+ 90 237 90$')
         self.assertEqual((len(screen), len(set(screen))), (4, 1))
         self.assertEqual(every, [['0.25'] * 3, ['0.4']])
-        self.assertEqual((groups, figure), ([0, 1], [['0.25'] * 2, ['0.4']]))   # without the one among generic resources
-        self.assertEqual((phases, creators), (['Generic infrastructure', 'Data integration', 'Regulatory assessment'],
-                                              ['Generic infrastructure', 'Made by regulators', 'Made jointly']))
+        self.assertEqual((groups, figure), ([0, 1], [['0.25'] * 2, ['0.4']]))   # without the one among domain-agnostic resources
+        self.assertEqual((phases, creators), (['Domain-agnostic infrastructure', 'Data integration', 'Regulatory assessment'],
+                                              ['Domain-agnostic infrastructure', 'Made by regulators', 'Made jointly']))
 
     def test_fields_light_what_they_use_side_by_side_and_escape_returns_to_the_whole_timeline(self):
         # run in a browser: the address #nanotoxicology chooses that field above the timeline; its resource is lit and
@@ -414,7 +414,7 @@ class SiteTest(TempDir):
         # lights their resources, and in the FER typology, which counts theirs alone; a type chosen in the key narrows
         # the timeline and the table within them. The buttons and the Subdomains list are one choice; the subdomains the
         # figure leaves out have no button, but the list and the address choose them. A field leaves out the relations
-        # between two generic or life science resources until no field is chosen. A selected resource lights itself and
+        # between two domain-agnostic or life science resources until no field is chosen. A selected resource lights itself and
         # its neighbours, its relations drawn in full, the others leave no trace, and the overview keeps every name
         try:
             from playwright.sync_api import sync_playwright
@@ -542,7 +542,7 @@ class SiteTest(TempDir):
             'exo': ('Data integration', 'Made by in silico research', False),
             'ctd': ('Data integration', 'Made jointly', False),
             'oecd_gd': ('Regulatory assessment', 'Made by regulators', True),
-            'tool': ('Generic infrastructure', 'Generic infrastructure', False)})
+            'tool': ('Domain-agnostic infrastructure', 'Domain-agnostic infrastructure', False)})
         self.assertEqual((nodes['ctd']['phase'], nodes['ctd']['creatorType']),
                          ('Data integration', ['Wet-lab research', 'In silico research']))
         self.assertEqual((nodes['tool']['phase'], nodes['tool']['creatorType']), ('', []))
@@ -602,7 +602,7 @@ class SiteTest(TempDir):
         self.assertNotIn('data-theme', html)
         self.assertNotIn('C[k]', html)                         # no colour by type: colour gives the infrastructure
         self.assertIn('"Helvetica Neue", Helvetica, Arial, sans-serif', html)
-        for text in ('Generic infrastructure', 'Life sciences infrastructure', 'Data generation', 'Data integration',
+        for text in ('Domain-agnostic infrastructure', 'Life sciences infrastructure', 'Data generation', 'Data integration',
                      'Regulatory assessment', 'Year first published',
                      'Before 2000', 'window.publicationSVG', '183mm', 'Data dictionary',
                      'Data and figures', 'with Creator chosen under Filters', '> Phase</label>',

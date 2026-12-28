@@ -96,7 +96,7 @@ The dashboard lane is derived and not stored; the criteria (section 6) say which
 
 | Lane (by phase) | Meaning |
 |---|---|
-| Generic infrastructure | Resources not specific to a research domain. |
+| Domain-agnostic infrastructure | Resources not specific to a research domain. |
 | Life sciences infrastructure | Life-science resources, not specific to toxicology, that toxicology uses. |
 | Data generation | Toxicology resources whose earliest phase is data generation (planning, conducting and documenting individual studies, and depositing the resulting data with their scientific context). |
 | Data integration | Toxicology resources whose earliest phase is data integration (harmonising and combining research outputs across studies, test systems, stressors, exposures and endpoints, and linking these outputs to mechanistic knowledge and computational models). |
@@ -161,9 +161,9 @@ The IRIs are FAIRsharing's subject terms. Until 5 Nov 2026 the field was called 
 
 | Value | Meaning | IRI |
 |---|---|---|
-| Generic | Infrastructure not specific to a research domain, including FAIR resources such as the FIP. | [SRAO_0000401](http://www.fairsharing.org/ontology/subject/SRAO_0000401) Subject Agnostic |
+| Domain-agnostic | Infrastructure not specific to a research domain, including FAIR resources such as the FIP. | [SRAO_0000401](http://www.fairsharing.org/ontology/subject/SRAO_0000401) Subject Agnostic |
 | Life Sciences | Life-science infrastructure, not specific to toxicology, that toxicology uses. | [AGROVOC c_4318](http://aims.fao.org/aos/agrovoc/c_4318) Life Science |
-| Toxicology | Made for toxicology, including toxicology instances of generic resources. | [NCIT_C17206](http://purl.obolibrary.org/obo/NCIT_C17206) Toxicology |
+| Toxicology | Made for toxicology, including toxicology instances of domain-agnostic resources. | [NCIT_C17206](http://purl.obolibrary.org/obo/NCIT_C17206) Toxicology |
 
 ### Phase (`phase`)
 
