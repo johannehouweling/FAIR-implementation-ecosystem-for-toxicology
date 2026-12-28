@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.0.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.12.0...v2.0.0) (2026-12-28)
+
+
+### ⚠ BREAKING CHANGES
+
+* **data:** the origin "Generic" is now "Domain-agnostic", the lane "Generic infrastructure" is now "Domain-agnostic infrastructure", and the LaTeX count \fersGeneric in figures/fig2_fers.tex is now \fersDomainAgnostic. Scripts and queries that use these names need the new ones.
+
+### Data
+
+* **data:** rename the origin Generic to Domain-agnostic ([08c9d21](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/08c9d21ad8db91354bdc7f727e86c9fef7fb67f3))
+
+
+### Dashboard and code
+
+* **figures:** add a figure of every relation, each origin on a circle ([33f55c2](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/33f55c2c9f976e35240c0936aed135ff1c811b55))
+* **figures:** draw only the relations that involve toxicology in the print timeline ([a48a755](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/a48a75529cff9b26b71b825e71bc594da60402d3))
+
 ## [1.12.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v1.11.0...v1.12.0) (2026-12-27)
 
 
