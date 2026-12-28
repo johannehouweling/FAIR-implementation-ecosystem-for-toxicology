@@ -840,10 +840,11 @@ function layout(shown, links, G) {
       ends[t] = n.r; n.track = t;
     }
     // A toxicology lane has its title, the phase or the creator. A domain-agnostic lane is named along its bar, and by its title
-    // only when it is too low for that name.
+    // only when it is too low for that name. In print the phases of one origin run on as one lane, named in the same way.
     const fits = originWidth(origin(lane), G) + 2 <= G.HEAD * .4 + ends.length * G.TRACK + G.PAD;
-    const title = TOX.has(lane) || !fits ? lane : '';
-    lanes.push({lane, nodes: ns, tracks: ends.length, title, head: title ? G.HEAD : G.HEAD * .4});
+    const phase = G.print && META.toxLanes.includes(lane), runsOn = phase && lanes.length > 0 && origin(lanes.at(-1).lane) === origin(lane);
+    const title = phase ? (fits || runsOn ? '' : origin(lane)) : TOX.has(lane) || !fits ? lane : '';
+    lanes.push({lane, nodes: ns, tracks: ends.length, title, runsOn, head: title ? G.HEAD : runsOn ? -G.PAD - G.SEP : G.HEAD * .4});
   }
   const trackY = (b, t) => b.y0 + b.head + (t + .5) * G.TRACK;
   const place = () => {
@@ -974,6 +975,7 @@ function figure(G, svg) {
 
   const boundaries = el('g', {}, svg);
   for (const [i, b] of lanes.slice(1).entries()) {
+    if (b.runsOn) continue;
     const d = `M${G.M + 4 * u} ${b.y0 - G.SEP / 2}H${G.W - G.RIGHT}`;
     if (G.print || !$('t-links').checked) el('path', {d, stroke: C.grid, 'stroke-width': sw}, boundaries);
     else {
@@ -1091,8 +1093,8 @@ function figure(G, svg) {
   // and its name, reading upwards, where it fits and the title of a domain-agnostic lane does not stand in for it
   const runs = [];
   for (const b of lanes) {
-    const r = runs.at(-1), name = origin(b.lane), said = !!b.title && !TOX.has(b.lane);
-    if (r && r.name === name) { r.y1 = b.y1; r.said &&= said; } else runs.push({name, y0: b.y0, y1: b.y1, said});
+    const r = runs.at(-1), name = origin(b.lane), said = !!b.title && (b.title === name || !TOX.has(b.lane));
+    if (r && r.name === name) r.y1 = b.y1; else runs.push({name, y0: b.y0, y1: b.y1, said});
   }
   for (const {name, y0, y1, said} of runs) {
     const x = G.M - 8 * u, mid = (y0 + y1) / 2, len = originWidth(name, G) + 2;

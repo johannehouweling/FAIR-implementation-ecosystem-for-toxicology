@@ -351,8 +351,9 @@ class SiteTest(TempDir):
 
     def test_the_print_timeline_draws_the_directed_relations_between_toxicology_resources_bold(self):
         # run in a browser: in print a directed relation between two toxicology resources is strong and over the others,
-        # a related_to one and one that reaches domain-agnostic infrastructure are light; on screen all are alike. The toxicology
-        # lanes carry their names in print, also by creator, and so does a domain-agnostic lane too low for its name along the bar.
+        # a related_to one and one that reaches domain-agnostic infrastructure are light; on screen all are alike. In print the phases,
+        # named on screen, have no name and those of toxicology no line between them; the creator lanes carry their names, and
+        # a lane too low for the name of its infrastructure along the bar has it above.
         # A line runs from the end of the earlier name to the later marker, round a marker in its way, also on one track;
         # without room it starts at the marker, and two resources of one year are joined by a bracket. The step of the figure script, which the script holds as this
         # test does, takes the relation among domain-agnostic resources out of the figure
@@ -365,7 +366,8 @@ class SiteTest(TempDir):
         by['tool'].update(decision='include', date='2000')
         by['ctd']['qualifiedRelation'] = [{'relation': '#tool', 'hadRole': 'implements', 'evidence': 'curator'}]
         by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}]
-        doc['hasPart'] += [{**by['ctd'], 'key': 'ctd2', 'name': 'Another database', 'qualifiedRelation': [
+        doc['hasPart'] += [{**by['ctd'], 'key': 'ctd2', 'name': 'Another database', 'phase': 'Data generation',
+                            'span': ['Data generation'], 'qualifiedRelation': [
                                {'relation': '#ctd', 'hadRole': 'related_to', 'evidence': 'curator'}]},
                            {'key': 'web', 'name': 'A web standard', 'decision': 'include', 'date': '1999', 'origin': 'Domain-agnostic',
                             'fairsharingType': 'Standard: model/format',   # a relation among domain-agnostic resources
@@ -381,7 +383,7 @@ class SiteTest(TempDir):
         lines = (f"[...{printed}.querySelectorAll('svg > g[fill=\"none\"]')].map(g => [...g.querySelectorAll('path')]"
                  ".map(p => p.getAttribute('stroke-width')))")
         titles = (f"[...{printed}.querySelectorAll('text')].map(t => t.textContent)"
-                  ".filter(t => [...META.lanes, ...META.creatorLanes].includes(t))")
+                  ".filter(t => [...META.lanes, ...META.creatorLanes, ...Object.keys(HUE)].includes(t))")
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')
             page = browser.new_page(offline=True, viewport={'width': 1440, 'height': 900})
@@ -389,7 +391,10 @@ class SiteTest(TempDir):
             page.wait_for_function('document.querySelector("#fig g.edge")')
             screen = page.evaluate("[...document.querySelectorAll('#fig g.edge path')].map(p => p.getAttribute('stroke-width'))")
             every, phases = page.evaluate(lines), page.evaluate(titles)
+            dividers = page.evaluate(f"{printed}.querySelectorAll(`path[stroke='${{C.grid}}']`).length")
             names = page.evaluate(f"[...{printed}.querySelectorAll('text')].map(t => [t.textContent, t.getAttribute('text-anchor')])")
+            apart = page.evaluate('(publicationSVG(), (byKey.ctd2.y - byKey.ctd.y) / PRINT.TRACK)')
+            shown = page.evaluate(titles.replace(printed, "document.getElementById('fig')"))
             page.evaluate("document.getElementById('by-creator').click()")
             creators = page.evaluate(titles)
             page.evaluate("document.getElementById('by-creator').click()")
@@ -407,8 +412,10 @@ class SiteTest(TempDir):
         self.assertIn(['An old test guideline', 'start'], names)   # in full, on past the axis break
         self.assertEqual(every, [['0.25'] * 3, ['0.4']])
         self.assertEqual((groups, figure), ([0, 1], [['0.25'] * 2, ['0.4']]))   # without the one among domain-agnostic resources
-        self.assertEqual((phases, creators), (['Domain-agnostic infrastructure', 'Data integration', 'Regulatory assessment'],
-                                              ['Domain-agnostic infrastructure', 'Made by regulators', 'Made jointly']))
+        self.assertEqual((phases, creators), (['Domain-agnostic infrastructure', 'Toxicology', 'Regulatory'],
+                                              ['Domain-agnostic infrastructure', 'Made by regulators', 'Made jointly', 'Toxicology']))
+        self.assertEqual((dividers, apart), (2, 1))   # the two phases of toxicology run on: no line, the next track
+        self.assertEqual(shown, ['Domain-agnostic infrastructure', 'Data integration', 'Data generation', 'Regulatory assessment', 'Toxicology'])
 
     def test_fields_light_what_they_use_side_by_side_and_escape_returns_to_the_whole_timeline(self):
         # run in a browser: the address #nanotoxicology chooses that field above the timeline; its resource is lit and
