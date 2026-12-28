@@ -696,8 +696,8 @@ const PRINT = {W: 183 / 25.4 * 72, M: 11, LEFT: 20, RIGHT: 2, TAIL: 65, FS: 5, B
 const ORIGIN = {[GENERIC[0]]: 'Generic', [GENERIC[1]]: 'Life sciences', [META.toxLanes.at(-1)]: 'Regulatory'};
 const origin = lane => ORIGIN[lane] || 'Toxicology';
 const HUE = {Generic: '#eb6834', 'Life sciences': '#1baf7a', Toxicology: '#6250d6', Regulatory: '#a23b8f'};
-const tint = c => '#' + [1, 3, 5].map(i => Math.round(255 - .55 * (255 - parseInt(c.slice(i, i + 2), 16)))
-  .toString(16).padStart(2, '0')).join('');   // 55 % of the colour on white
+const tint = (c, share = .55) => '#' + [1, 3, 5].map(i => Math.round(255 - share * (255 - parseInt(c.slice(i, i + 2), 16)))
+  .toString(16).padStart(2, '0')).join('');   // 55 % of the colour on white, or another share
 const XU = (G, v) => G.LEFT + v / units(Y1) * (G.W - G.LEFT - G.RIGHT - G.TAIL), X = (G, y) => XU(G, units(y));
 // Reserve the marker's outermost extent for labels and relation endpoints.
 const rad = (n, G) => G.R * SVG_WEIGHT[kind(n)] * ({standard: 1, database: .9, policy: 1.25, tool: 1.2}[kind(n)]);
@@ -755,7 +755,8 @@ const mark = () => { for (const n of NODES) { n.pass = passes(n); n.shown = n.pa
 // both lay out from, so that a tick hides lines and moves nothing
 const relOk = label => state.rel.has(label);
 // the kind of a relation under Relations between: how many of its two resources are in the generic and life science lanes
-const pairOk = l => state.pair.has([l.src, l.dst].filter(k => byKey[k] && GENERIC.includes(laneOf(byKey[k]))).length);
+const sharedEnds = l => [l.src, l.dst].filter(k => byKey[k] && GENERIC.includes(laneOf(byKey[k]))).length;
+const pairOk = l => state.pair.has(sharedEnds(l));
 const between = (ok, any = false) => LINKS.filter(l => [l.src, l.dst].every(k => byKey[k] && ok(byKey[k])) && (any || relOk(l.label) && pairOk(l)));
 // Lineage only ticks the relation types by which a resource builds on an earlier one, and only those
 const LINEAGE = new Set(RELS.filter(r => META.relations[r].lineage));
@@ -845,9 +846,9 @@ function layout(shown, links, G) {
       ends[t] = n.r; n.track = t;
     }
     // A toxicology lane has its title, the phase or the creator. A generic lane is named along its bar, and by its title
-    // only when it is too low for that name. In print only the creator lanes have a title, for want of room above the others.
+    // only when it is too low for that name.
     const fits = originWidth(origin(lane), G) + 2 <= G.HEAD * .4 + ends.length * G.TRACK + G.PAD;
-    const title = (G.print ? META.creatorLanes.includes(lane) : TOX.has(lane) || !fits) ? lane : '';
+    const title = TOX.has(lane) || !fits ? lane : '';
     lanes.push({lane, nodes: ns, tracks: ends.length, title, head: title ? G.HEAD : G.HEAD * .4});
   }
   const trackY = (b, t) => b.y0 + b.head + (t + .5) * G.TRACK;
@@ -936,6 +937,24 @@ function reduced(links) {
   return links.filter(l => !l.lineage || !implied(l));
 }
 
+// The line of a relation in print, s being the earlier resource: the curve of a tree diagram, from the end of the earlier name to
+// the start of the later one. Without room between the two it leaves the earlier marker upright, and two markers of about one
+// year are joined from marker to marker, or by a bracket where both names stand on one side. Of five places to turn at, and an
+// arch over its own track, a line takes the first that crosses the fewest other markers.
+function printLine(s, t, shown, G) {
+  const r = 1.5 * G.R, from = s.r + r / 3, to = t.l - r / 3, up = Math.sign(t.y - s.y), y0 = s.y + up * r, y1 = t.y - up * r, ym = (y0 + y1) / 2;
+  const bracket = (dx, dy, w) => `M${s.x + dx} ${s.y + dy}C${s.x + w * dx} ${s.y + w * dy} ${t.x + w * dx} ${t.y + w * dy} ${t.x + dx} ${t.y + dy}`;
+  const lines = to - from > (up && 2 * r) ? [.5, .4, .6, .3, .7].map(a => from + a * (to - from)).map(x => `M${from} ${s.y}C${x} ${s.y} ${x} ${t.y} ${to} ${t.y}`)
+    : !up ? []
+    : to - s.x > r ? [`M${s.x} ${y0}Q${s.x} ${t.y} ${to} ${t.y}`]
+    : s.flip !== t.flip ? [`M${s.x} ${y0}C${s.x} ${ym} ${t.x} ${ym} ${t.x} ${y1}`]
+    : [bracket(s.flip ? r : -r, 0, 3)];
+  if (!up) lines.push(bracket(0, -r, 1.1));
+  ctx.lineWidth = 2 * G.R;   // a line this wide covers the centres of the markers that the line crosses
+  const crossed = d => { const path = new Path2D(d); return shown.filter(n => n !== s && n !== t && ctx.isPointInStroke(path, n.x, n.y)).length; };
+  return lines.map(d => [crossed(d), d]).sort((a, b) => a[0] - b[0])[0][1];
+}
+
 // Draws the timeline as filtered into svg in geometry G, on white: lanes separated by hairlines, year axes, the relations, the
 // resources, then the lane titles on top, and the key. No gridlines, no shaded bands, text in the two inks only.
 function figure(G, svg) {
@@ -1003,6 +1022,7 @@ function figure(G, svg) {
     if (G.print) text(x + 4 * u, G.TOP - G.FS * .6, G.FS, `FAIR principles, ${fair}`, {'font-weight': bold});
   }
 
+  // In print printLine gives the line. On screen:
   // Links run from the left resource of a pair to the right one, whatever the relation's direction, which the details
   // of a selected resource give. Every link ends at its target's marker: from the left, or at 45 degrees
   // from the upper or lower left when the label is on the marker's left, which clears that label and any marker right
@@ -1010,8 +1030,9 @@ function figure(G, svg) {
   // the target still lies to its right, else on the left, and comes round on the left; so it never starts where links
   // into the source end. Between two resources on one track it runs half a track above, clear of labels and markers,
   // when the target is close, labelled on its left or behind other resources of the track.
-  // Every relation is a light line in a tint of the colour of the upper lane it links, without an arrowhead.
-  const gLinks = el('g', {fill: 'none'}, svg), pt = xy => xy.join(' '), q = Math.SQRT1_2, j = 4 * u;
+  // Every relation is a light line in a tint of the colour of the upper lane it links, without an arrowhead. In print a
+  // directed relation, any but related_to, between two toxicology resources is strong, over the others, which are lighter.
+  const gLinks = el('g', {fill: 'none'}, svg), gStrong = G.print ? el('g', {fill: 'none'}, svg) : gLinks, pt = xy => xy.join(' '), q = Math.SQRT1_2, j = 4 * u;
   let nLinks = 0, nDecls = 0;
   const drawn = pairs.filter(l => relOk(l.label) && pairOk(l));   // in print without the relations a drawn chain implies
   if ($('t-links').checked) for (const l of G.print ? reduced(drawn) : drawn) {
@@ -1027,11 +1048,12 @@ function figure(G, svg) {
     const p0 = [s.x + out[0] * rs, s.y + out[1] * rs], e = [t.x - dir[0] * rt, t.y - dir[1] * rt];
     // m: how far back a 45-degree entry reaches, to the labels' left edge (layout) at most, so that no link leaves the figure
     const c = Math.max(k, Math.abs(e[0] - p0[0]) / 2), m = Math.max(k, Math.min(Math.abs(e[1] - p0[1]) / 2, e[0] - G.M - 8 * u)), yr = s.y - G.TRACK / 2;
-    const d = arch ? `M${pt(p0)}Q${pt([p0[0] + side * j, yr])} ${pt([p0[0] + 2 * side * j, yr])}H${e[0] - 2 * j}Q${pt([e[0] - j, yr])} ${pt(e)}`
+    const d = G.print ? printLine(s, t, shown, G) : arch ? `M${pt(p0)}Q${pt([p0[0] + side * j, yr])} ${pt([p0[0] + 2 * side * j, yr])}H${e[0] - 2 * j}Q${pt([e[0] - j, yr])} ${pt(e)}`
       : rise ? `M${pt(p0)}C${pt([p0[0], p0[1] + .55 * (e[1] - p0[1])])} ${pt([e[0] - .55 * (e[0] - p0[0]), e[1]])} ${pt(e)}`   // a quarter ellipse
       : `M${pt(p0)}C${pt([p0[0] + side * c, p0[1]])} ${pt(v ? [e[0] - m, e[1] - v * m] : [e[0] - c, e[1]])} ${pt(e)}`;
-    const g = el('g', G.print ? {} : {class: 'edge', 'data-src': l.src, 'data-dst': l.dst, 'data-draw-src': s.key}, gLinks);
-    el('path', {d, stroke: tint(HUE[origin(laneOf(s.y < t.y ? s : t))]), 'stroke-width': sw * .7}, g);
+    const strong = G.print && l.label !== 'related_to' && !sharedEnds(l), [share, width] = !G.print ? [.55, .7] : strong ? [.85, .8] : [.35, .5];
+    const g = el('g', G.print ? {} : {class: 'edge', 'data-src': l.src, 'data-dst': l.dst, 'data-draw-src': s.key}, strong ? gStrong : gLinks);
+    el('path', {d, stroke: tint(HUE[origin(laneOf(s.y < t.y ? s : t))], share), 'stroke-width': sw * width}, g);
     nLinks++;
   }
   // FIP declarations, on screen only and when switched on: dotted lines from each FIP to the resources it declares

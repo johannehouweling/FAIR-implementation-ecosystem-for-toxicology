@@ -349,6 +349,63 @@ class SiteTest(TempDir):
         self.assertNotEqual(opening, [x for x in every if x[0] in {k for k, *_ in opening}])   # laid out again
         self.assertTrue(note.startswith('Each circle represents a resource origin (generic, life sciences, toxicology or regulatory), shape indicates resource type'))
 
+    def test_the_print_timeline_draws_the_directed_relations_between_toxicology_resources_bold(self):
+        # run in a browser: in print a directed relation between two toxicology resources is strong and over the others,
+        # a related_to one and one that reaches generic infrastructure are light; on screen all are alike. The toxicology
+        # lanes carry their names in print, also by creator, and so does a generic lane too low for its name along the bar.
+        # A line runs from the end of the earlier name to the later marker, round a marker in its way, also on one track;
+        # without room it starts at the marker, and two resources of one year are joined by a bracket. The step of the figure script, which the script holds as this
+        # test does, takes the relation among generic resources out of the figure
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest('needs the figures group and Google Chrome: uv sync --all-groups')
+        doc = fixture()
+        by = {r['key']: r for r in doc['hasPart']}
+        by['tool'].update(decision='include', date='2000')
+        by['ctd']['qualifiedRelation'] = [{'relation': '#tool', 'hadRole': 'implements', 'evidence': 'curator'}]
+        by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'recommends', 'evidence': 'curator'}]
+        doc['hasPart'] += [{**by['ctd'], 'key': 'ctd2', 'name': 'Another database', 'qualifiedRelation': [
+                               {'relation': '#ctd', 'hadRole': 'related_to', 'evidence': 'curator'}]},
+                           {'key': 'web', 'name': 'A web standard', 'decision': 'include', 'date': '1999', 'origin': 'Generic',
+                            'fairsharingType': 'Standard: model/format',   # a relation among generic resources
+                            'qualifiedRelation': [{'relation': '#tool', 'hadRole': 'related_to', 'evidence': 'curator'}]}]
+        self.build(doc)
+        chip = 'Generic and life science resources'   # the figure script finds the group by this name
+        script = pathlib.Path(__file__).resolve().parents[1].joinpath('figures', 'fig1_ecosystem.py').read_text(encoding='utf-8')
+        self.assertIn(f"page.get_by_label('{chip}', exact=True)", script)
+        printed = "new DOMParser().parseFromString(publicationSVG(), 'image/svg+xml')"
+        # the widths of the lines of the print figure, group by group from below
+        lines = (f"[...{printed}.querySelectorAll('svg > g[fill=\"none\"]')].map(g => [...g.querySelectorAll('path')]"
+                 ".map(p => p.getAttribute('stroke-width')))")
+        titles = (f"[...{printed}.querySelectorAll('text')].map(t => t.textContent)"
+                  ".filter(t => [...META.lanes, ...META.creatorLanes].includes(t))")
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel='chrome')
+            page = browser.new_page(offline=True, viewport={'width': 1440, 'height': 900})
+            page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri())
+            page.wait_for_function('document.querySelector("#fig g.edge")')
+            screen = page.evaluate("[...document.querySelectorAll('#fig g.edge path')].map(p => p.getAttribute('stroke-width'))")
+            every, phases = page.evaluate(lines), page.evaluate(titles)
+            page.evaluate("document.getElementById('by-creator').click()")
+            creators = page.evaluate(titles)
+            page.evaluate("document.getElementById('by-creator').click()")
+            page.get_by_label(chip, exact=True).evaluate('box => box.checked && box.click()')   # as the figure script does
+            groups, figure = page.evaluate('[...state.pair].sort()'), page.evaluate(lines)
+            earlier = {'x': 100, 'y': 50, 'l': 98, 'r': 140}
+            free, turned, near, column, over = page.evaluate('([s, ...ts]) => ts.map(([t, ...others]) => printLine(s, t, others, PRINT))', [
+                earlier, [{'x': 240, 'y': 90, 'l': 238}], [{'x': 240, 'y': 90, 'l': 238}, {'x': 189, 'y': 70}],
+                [{'x': 120, 'y': 90, 'l': 118}], [{'x': 100, 'y': 90, 'l': 98}], [{'x': 502, 'y': 50, 'l': 500}, {'x': 216, 'y': 50}]])
+            browser.close()
+        self.assertEqual((free, near, column, over), ('M141 50C189 50 189 90 237 90', 'M100 53Q100 90 117 90', 'M97 50C91 50 91 90 97 90',
+                                                      'M100 47C100 46.7 502 46.7 502 47'))
+        self.assertRegex(turned, r'^M141 50C179\.\d+ 50 179\.\d+ 90 237 90$')
+        self.assertEqual((len(screen), len(set(screen))), (4, 1))
+        self.assertEqual(every, [['0.25'] * 3, ['0.4']])
+        self.assertEqual((groups, figure), ([0, 1], [['0.25'] * 2, ['0.4']]))   # without the one among generic resources
+        self.assertEqual((phases, creators), (['Generic infrastructure', 'Data integration', 'Regulatory assessment'],
+                                              ['Generic infrastructure', 'Made by regulators', 'Made jointly']))
+
     def test_fields_light_what_they_use_side_by_side_and_escape_returns_to_the_whole_timeline(self):
         # run in a browser: the address #nanotoxicology chooses that field above the timeline; its resource is lit and
         # named, and the table under the timeline names it. A click on a second field adds it, to the address and as a
