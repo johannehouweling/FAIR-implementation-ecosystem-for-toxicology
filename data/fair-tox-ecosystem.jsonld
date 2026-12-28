@@ -1502,6 +1502,7 @@
      "hadRole": "uses",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btaf381",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Among them, the AOP repository named AOP-Wiki, which directly links the identified events to existing AOPs, was integrated (https://aopwiki.org).\""
     },
     {
@@ -1509,6 +1510,7 @@
      "hadRole": "uses",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btaf381",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Other databases provide complementary information, such as the Human Protein Atlas (HPA), which details gene expression in different tissues, various signaling pathways databases, e.g. KEGG, Reactome, WikiPathways, Uniprot for human gene-pathway/process associations\""
     }
    ]
@@ -2454,8 +2456,8 @@
    ]
   },
   {
-   "@id": "https://w3id.org/fair-tox/dataset#bio_tools",
-   "identifier": "https://w3id.org/fair-tox/dataset#bio_tools",
+   "@id": "https://doi.org/10.25504/FAIRsharing.63520c",
+   "identifier": "https://doi.org/10.25504/FAIRsharing.63520c",
    "schemaType": "schema:CreativeWork",
    "key": "bio_tools",
    "name": "bio.tools",
@@ -2472,6 +2474,8 @@
    "description": "A registry of software and data services for the life sciences, supported by ELIXIR. Each entry has a persistent identifier and a structured description that uses terms of the EDAM ontology, which makes tools findable and comparable.",
    "maintained": "active",
    "manuscript": "absent",
+   "fairsharingRecord": "FAIRsharing.63520c",
+   "fairsharingMatch": "confirmed",
    "note": "Added on 27 Dec 2026 on JH's request, to be checked. Research 27 Dec 2026 (high confidence): the paper of 3 Nov 2015 is the first describing the registry; the earliest web capture is of 23 Nov 2015. A later paper is doi:10.1186/s13059-019-1772-6 (2019). Use in toxicology: it has entries for ToxTempAssistant, AOP-helpFinder and AOP-Wiki RDF. FAIRsharing not searched.",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
@@ -17306,6 +17310,7 @@
    "description": "An ontology of the terms used in physiologically based (pharmaco)kinetic modelling: models, compartments, parameters and kinetic processes. It is used to annotate kinetic models so that they can be compared, exchanged and reused.",
    "maintained": "active",
    "manuscript": "absent",
+   "fairsharingMatch": "no record",
    "note": "Added on 27 Dec 2026 on JH's request, to be checked. Research 27 Dec 2026 (high confidence): v1.0.0 of 15 Jul 2024 is described as the initial release; the latest release is of 2 Dec 2026, under CC BY 4.0. Described in doi:10.1016/j.comtox.2026.100445 (2026). Creators: the institutions of the people named in the ontology's header. Origin Toxicology because the paper names the PARC grant (101057014) and appeared in Computational Toxicology; the ontology also names pharmaceutical applications, so Life Sciences is possible. FAIRsharing not searched.",
    "buildsOnFair": true,
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
@@ -18017,13 +18022,6 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Supporting-Resource",
    "qualifiedRelation": [
     {
-     "relation": "https://w3id.org/fair-tox/dataset#bio_tools",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://rdmkit.elixir-europe.org/tool_resource_update",
-     "note": "Research 27 Dec 2026 (high confidence). Source: \"Tools and resources can be manually linked to FAIRsharing.org, bio.tools and TeSS. We also run a fully automatic weekly check that links tools and resources with the corresponding registries.\""
-    },
-    {
      "relation": "https://w3id.org/fair-tox/dataset#tess",
      "hadRole": "uses",
      "evidence": "literature",
@@ -18032,6 +18030,13 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2abjs5",
+     "hadRole": "uses",
+     "evidence": "literature",
+     "source": "https://rdmkit.elixir-europe.org/tool_resource_update",
+     "note": "Research 27 Dec 2026 (high confidence). Source: \"Tools and resources can be manually linked to FAIRsharing.org, bio.tools and TeSS. We also run a fully automatic weekly check that links tools and resources with the corresponding registries.\""
+    },
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.63520c",
      "hadRole": "uses",
      "evidence": "literature",
      "source": "https://rdmkit.elixir-europe.org/tool_resource_update",

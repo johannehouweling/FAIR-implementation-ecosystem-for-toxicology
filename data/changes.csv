@@ -6370,3 +6370,8 @@ a05a95b2-56cf-4362-98e9-be03937380e5,2026-12-28,migration 2026-12-28,workflowhub
 a384c779-fbb5-4ac0-927b-f86f4d9cc1a3,2026-12-28,migration 2026-12-28,worldfair,origin,Generic,Domain-agnostic,migration,"decision record, 28 Dec 2026"
 2ad991c6-8b88-4170-b23e-4a1bb3de0de0,2026-12-28,migration 2026-12-28,xmls,origin,Generic,Domain-agnostic,migration,"decision record, 28 Dec 2026"
 da1c8b80-a770-4392-82e6-f994e5b7715d,2026-12-28,migration 2026-12-28,zenodo,origin,Generic,Domain-agnostic,migration,"decision record, 28 Dec 2026"
+dcff1fda-380b-4a5b-9b22-7be17f3e8209,2026-12-28,curation sheet 2026-12-28,bio_tools,fairsharingRecord,,FAIRsharing.63520c,,curation-sheet.xlsx
+5de6a820-1961-4541-bab6-9d4c343a0f68,2026-12-28,curation sheet 2026-12-28,bio_tools,fairsharingMatch,,confirmed,,curation-sheet.xlsx
+db94209a-bc8b-462c-b119-45e228a57729,2026-12-28,curation sheet 2026-12-28,pbpko,fairsharingMatch,,no record,,curation-sheet.xlsx
+59c5b25e-15ab-411e-92fe-521c9b0add5d,2026-12-28,curation sheet 2026-12-28,aophelp_2025,relation uses aopwiki reviewedBy,,IM,IM,curation-sheet.xlsx
+b6cbd2b6-8f04-49f3-a0bd-0121fbb96d5b,2026-12-28,curation sheet 2026-12-28,aophelp_2025,relation uses wikipathways reviewedBy,,IM,IM,curation-sheet.xlsx
