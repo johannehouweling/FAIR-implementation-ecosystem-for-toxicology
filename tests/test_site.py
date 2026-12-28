@@ -369,7 +369,9 @@ class SiteTest(TempDir):
                                {'relation': '#ctd', 'hadRole': 'related_to', 'evidence': 'curator'}]},
                            {'key': 'web', 'name': 'A web standard', 'decision': 'include', 'date': '1999', 'origin': 'Domain-agnostic',
                             'fairsharingType': 'Standard: model/format',   # a relation among domain-agnostic resources
-                            'qualifiedRelation': [{'relation': '#tool', 'hadRole': 'related_to', 'evidence': 'curator'}]}]
+                            'qualifiedRelation': [{'relation': '#tool', 'hadRole': 'related_to', 'evidence': 'curator'}]},
+                           {'key': 'old', 'name': 'An old test guideline', 'decision': 'include', 'date': '1981',
+                            'origin': 'Domain-agnostic', 'fairsharingType': 'Policy: institution'}]   # longer than its column
         self.build(doc)
         chip = 'Domain-agnostic and life science resources'   # the figure script finds the group by this name
         script = pathlib.Path(__file__).resolve().parents[1].joinpath('figures', 'fig1_ecosystem.py').read_text(encoding='utf-8')
@@ -387,6 +389,7 @@ class SiteTest(TempDir):
             page.wait_for_function('document.querySelector("#fig g.edge")')
             screen = page.evaluate("[...document.querySelectorAll('#fig g.edge path')].map(p => p.getAttribute('stroke-width'))")
             every, phases = page.evaluate(lines), page.evaluate(titles)
+            names = page.evaluate(f"[...{printed}.querySelectorAll('text')].map(t => [t.textContent, t.getAttribute('text-anchor')])")
             page.evaluate("document.getElementById('by-creator').click()")
             creators = page.evaluate(titles)
             page.evaluate("document.getElementById('by-creator').click()")
@@ -401,6 +404,7 @@ class SiteTest(TempDir):
                                                       'M100 47C100 46.7 502 46.7 502 47'))
         self.assertRegex(turned, r'^M141 50C179\.\d+ 50 179\.\d+ 90 237 90$')
         self.assertEqual((len(screen), len(set(screen))), (4, 1))
+        self.assertIn(['An old test guideline', 'start'], names)   # in full, on past the axis break
         self.assertEqual(every, [['0.25'] * 3, ['0.4']])
         self.assertEqual((groups, figure), ([0, 1], [['0.25'] * 2, ['0.4']]))   # without the one among domain-agnostic resources
         self.assertEqual((phases, creators), (['Domain-agnostic infrastructure', 'Data integration', 'Regulatory assessment'],
