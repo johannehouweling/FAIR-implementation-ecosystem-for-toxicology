@@ -69,7 +69,7 @@ TASK_COLUMNS = [
      'Instructions tab says how to choose.'),
     ('FAIRsharing type', 'fairsharingType', 'list:FAIRsharing type', 32,
      'FAIRsharing registry and record type, or Tool.'),
-    ('Origin', 'origin', 'list:Origin', 18, 'Where the resource comes from: Generic, Life Sciences or Toxicology.'),
+    ('Origin', 'origin', 'list:Origin', 18, 'Where the resource comes from: Domain-agnostic, Life Sciences or Toxicology.'),
     ('FAIRsharing subjects', None, 'static', 24, GREY_NOTE + "FAIRsharing's subjects of the record, read when the "
      'sheet is made. Compare them with Origin and correct Origin if they disagree.'),
     ('Phase', 'span', 'list:Phase', 26,
@@ -113,7 +113,7 @@ CONTEXT_COLUMNS = [
     ('Declared in', None, 'static', 30, GREY_NOTE + 'the toxicology FIPs that declare the resource, with the '
      'questions. The grey rows on the Relations tab list the same declarations.'),
     ('Builds on FAIR', None, 'static', 10, GREY_NOTE + 'yes when the Relations tab says the resource implements, '
-     'extends or profiles a Generic resource. To change it, edit the Relations tab.'),
+     'extends or profiles a Domain-agnostic resource. To change it, edit the Relations tab.'),
     ('Lane', None, 'lane', 26, GREY_NOTE + 'where the dashboard draws the resource, from Origin and the earliest '
      'Phase. To change it, change Origin or Phase.'),
     ('Warnings', None, 'static', 44, GREY_NOTE + 'checks that will need attention before release, found when the '
@@ -222,7 +222,7 @@ def _header(ws, columns):
     ws.row_dimensions[1].height = 45
 
 
-ORIGIN_HEAD = {'Toxicology': 'Toxicology', 'Life Sciences': 'Life sciences', 'Generic': 'Generic'}
+ORIGIN_HEAD = {'Toxicology': 'Toxicology', 'Life Sciences': 'Life sciences', 'Domain-agnostic': 'Domain-agnostic'}
 
 
 def _principles(ws):
@@ -355,7 +355,7 @@ def build(doc, path, added=()):
             if kind == 'lane':                              # the earliest phase chosen in Phase
                 s, k = f'{col_of["Origin"]}{n}', f'{col_of["Phase"]}{n}'
                 first = ''.join(f'IF(ISNUMBER(FIND("{p}",{k})),"{p}",' for p in model.PHASES) + '""' + ')' * len(model.PHASES)
-                c.value = (f'=IF({s}="Generic","Generic infrastructure",'
+                c.value = (f'=IF({s}="Domain-agnostic","Domain-agnostic infrastructure",'
                            f'IF({s}="Life Sciences","Life sciences infrastructure",IF({s}="Toxicology",{first},"")))')
                 continue
             if kind == 'fslink':

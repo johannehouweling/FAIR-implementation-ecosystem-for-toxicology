@@ -43,7 +43,7 @@ class SheetTest(TempDir):
     def test_principles_tab_counts_from_the_resources_tab(self):
         ws = load_workbook(self.build(model.normalise(fixture())))['Principles']
         rows = [[c.value for c in r] for r in ws.iter_rows(max_row=18)]
-        self.assertEqual(rows[0], ['Principle', 'FSR type', 'Toxicology', 'Life sciences', 'Generic'])
+        self.assertEqual(rows[0], ['Principle', 'FSR type', 'Toxicology', 'Life sciences', 'Domain-agnostic'])
         self.assertEqual([r[0] for r in rows[1:]], [x for g, ps in model.PRINCIPLES.items() for x in [g, *ps]])
         by = {r[0]: r for r in rows}
         self.assertEqual((by['F1'][1], by['F4'][1]), ('Identifier service', 'Registry'))   # its own type only

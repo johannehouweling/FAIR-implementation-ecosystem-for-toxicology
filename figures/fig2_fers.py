@@ -17,7 +17,7 @@ from matplotlib.path import Path as Bezier
 from fairtox import model
 
 OUT = Path(__file__).with_suffix('.pdf')
-COLOUR = {'Generic': '#eb6834', 'Life Sciences': '#1baf7a', 'Toxicology': '#6250d6'}   # as in the timeline
+COLOUR = {'Domain-agnostic': '#eb6834', 'Life Sciences': '#1baf7a', 'Toxicology': '#6250d6'}   # as in the timeline
 ORIGINS = list(COLOUR)                                         # top to bottom on the right
 
 drawn = [r for r in model.normalise(model.load())['hasPart'] if model.in_figure(r)]
@@ -31,7 +31,7 @@ matplotlib.rcParams.update({'font.family': 'Arial', 'font.size': 6, 'pdf.fonttyp
                             'svg.hashsalt': OUT.stem})
 W = 120 / 25.4 * 72                                            # width in pt; x is in pt, y in resources
 U, GAP, GROUP_GAP, MIN_SLOT, PAD = 1.9, 2.2, 6.0, 4.6, 6.0     # pt per resource; gaps, smallest slot, margin
-XB, XC, XL, XR, NW = 15, 21, 160, W - 58, 4                    # bracket, codes, left nodes, right nodes, node width
+XB, XC, XL, XR, NW = 15, 21, 160, W - 70, 4                    # bracket, codes, left nodes, right nodes, node width
 
 left, spans, y = [], [], 0.0
 for i, (group, principles) in enumerate(model.PRINCIPLES.items()):
@@ -56,7 +56,7 @@ ax.set_xlim(0, W)
 ax.set_ylim(H + PAD, -PAD)
 ax.axis('off')
 
-# ribbons: the largest first, a generic one under another of its size; a white edge separates those that cross
+# ribbons: the largest first, a domain-agnostic one under another of its size; a white edge separates those that cross
 at = dict(right)
 for p, y0, _ in left:
     for o in ORIGINS:
@@ -65,7 +65,7 @@ for p, y0, _ in left:
             path = Bezier([(x0, y0), (xm, y0), (xm, b), (x1, b), (x1, b + v), (xm, b + v), (xm, y0 + v), (x0, y0 + v),
                            (x0, y0)], [Bezier.MOVETO, *[Bezier.CURVE4] * 3, Bezier.LINETO, *[Bezier.CURVE4] * 3,
                                        Bezier.CLOSEPOLY])
-            z = -v - 0.5 * (o == 'Generic')
+            z = -v - 0.5 * (o == 'Domain-agnostic')
             ax.add_patch(PathPatch(path, fc='white', ec='white', lw=0.6, zorder=z))
             ax.add_patch(PathPatch(path, fc=[1 - 0.51 * (1 - c) for c in to_rgb(COLOUR[o])], ec='none', zorder=z))
             y0, at[o] = y0 + v, b + v
@@ -95,6 +95,6 @@ assert all(box(code).x1 + 4 < box(text).x0 for code, text in pairs)
 for suffix, date in ('.pdf', 'CreationDate'), ('.svg', 'Date'):   # no build time: the same data, the same files
     fig.savefig(OUT.with_suffix(suffix), metadata={date: None})
 macros = {'Total': sum(resources.values()), 'Assignments': sum(bands.values()),
-          **{o.replace(' ', ''): n for o, n in resources.items()}}
+          **{o.replace('-', ' ').title().replace(' ', ''): n for o, n in resources.items()}}
 OUT.with_suffix('.tex').write_text(''.join(f'\\newcommand{{\\fers{k}}}{{{v}}}\n' for k, v in macros.items()))
 print(OUT, macros)

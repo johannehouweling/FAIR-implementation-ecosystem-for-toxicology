@@ -132,7 +132,7 @@ class ModelTest(TempDir):
         self.assertTrue(built()['buildsOnFair'])
 
     def test_lane_rules(self):
-        self.assertEqual(model.lane({'origin': 'Generic'}), 'Generic infrastructure')
+        self.assertEqual(model.lane({'origin': 'Domain-agnostic'}), 'Domain-agnostic infrastructure')
         self.assertEqual(model.lane({'origin': 'Life Sciences'}), 'Life sciences infrastructure')
         self.assertEqual(sorted(model.FIGURE_LANES), sorted(model.LANES))   # the figure reorders, never adds or drops
         for phase in model.PHASES:   # the toxicology lanes take the phase names

@@ -78,9 +78,9 @@ Each excluded row carries exactly one code.
   hub, ToxDataExplorer) stays undecided until the co-authors confirm it exists or existed (I3).
 - **Guidance, test guidelines and quality systems.** Guidance on how to report, share or describe data is included as
   a policy, and so is a guideline that standardises how an experiment is run (I1).
-- **Generic resource and toxicology instance.** Both are rows when each has its own identity, such as RDMkit and its
+- **Domain-agnostic resource and toxicology instance.** Both are rows when each has its own identity, such as RDMkit and its
   toxicology page, or FAIRsharing and the Toxicology collection. The toxicology instance has origin Toxicology and a
-  relation to the generic resource it builds on.
+  relation to the domain-agnostic resource it builds on.
 - **Versions and successors.** A successor is its own row when it has its own name, identifier or paper (for example
   ISA-JSON after ISA-Tab); otherwise it is covered by the original (E5).
 - **Licences.** A single data usage licence is not a row of its own: the SPDX License List, which lists it, covers
@@ -89,8 +89,8 @@ Each excluded row carries exactly one code.
   AOP-DB RDF).
 - **Programmes and their data.** A screening programme counts only through a named data resource (for example the
   ToxCast and Tox21 data rather than the programmes).
-- **Generic web and semantic-web standards** (RDF, OWL, SPARQL, JSON-LD, nanopublications) and FAIR assessment tools
-  (F-UJI) are resources with origin Generic when the manuscript uses them for toxicology.
+- **Domain-agnostic web and semantic-web standards** (RDF, OWL, SPARQL, JSON-LD, nanopublications) and FAIR assessment tools
+  (F-UJI) are resources with origin Domain-agnostic when the manuscript uses them for toxicology.
 
 ## 6. Classification
 
@@ -114,8 +114,8 @@ Each excluded row carries exactly one code.
   dictionary, Creator types). A resource made by a consortium gets all types that apply; the organisations are named
   in Creator.
 - **Building on FAIR** is derived, not chosen: a toxicology resource builds on FAIR when it was first published in
-  2016 or later and implements, extends or profiles a generic resource, such as a toxicology FAIR Implementation Profile building on the FIP.
-- **Lanes.** The dashboard places Generic resources in Generic infrastructure, Life Sciences resources in Life sciences
+  2016 or later and implements, extends or profiles a domain-agnostic resource, such as a toxicology FAIR Implementation Profile building on the FIP.
+- **Lanes.** The dashboard places Domain-agnostic resources in Domain-agnostic infrastructure, Life Sciences resources in Life sciences
   infrastructure, and toxicology resources in the lane of their phase (data dictionary, Lanes). Data generation and
   Data integration together form the toxicology infrastructure; Regulatory assessment stands apart. The figure draws
   Data integration above Data generation; the phases keep their life-cycle order. The toxicology
@@ -278,6 +278,7 @@ Each excluded row carries exactly one code.
 | 27 Dec 2026 | A resource can carry a short name, the abbreviation or short form it is known by, in a sheet column of its own. The figure shows it, else the name; until now it used a long name's first alias when that looked like a short name. A curator does not coin a short name: without a known one the column stays empty. | Jente Houweling |
 | 28 Dec 2026 | The print figure of the timeline draws the relations of any type that involve a toxicology resource, without the lineage relations that a chain of drawn ones implies, as before: the figure script switches off the relations among generic and life science resources under Relations between. A directed relation, of any type but related_to, between two toxicology resources is bold and lies over the others, which are light; the regulatory lane counts as toxicology, as under Relations between. A line has no arrowhead and runs from the end of the earlier resource's name to the later resource; of a few fixed curves it takes the first that crosses the fewest other markers. The toxicology lanes carry their phase names. On screen the timeline draws every relation, as before. | Jente Houweling |
 | 28 Dec 2026 | A second print figure draws every relation between the resources of the timeline, each origin on a circle of its own, at the places of the Relations view. Its lines follow the rule of the print figure of the timeline: a directed relation between two toxicology resources is bold, any other light, and a line has the colour of the upper origin it joins. A resource with at least ten relations has its name. | Jente Houweling |
+| 28 Dec 2026 | The origin Generic is renamed Domain-agnostic, and its lane Generic infrastructure Domain-agnostic infrastructure, in the dataset, its vocabulary, the queries, the dashboard, the figures and the curation sheet, so that these resources have one name everywhere. Only the name changes: the resources, their definition and the FAIRsharing subject the origin is linked to (Subject Agnostic) stay. The earlier rows of this record, the lines of `data/changes.csv` dated before the rename, curators' notes and every earlier release keep the earlier name. | Jente Houweling |
 
 ## 9. Limitations
 

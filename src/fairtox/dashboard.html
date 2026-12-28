@@ -413,7 +413,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <p>Resources specific to <a href="#g-subdomains-exposome">exposome research</a> or <a href="#g-subdomains-eco-toxicology">ecotoxicology</a> are displayed upon selection of the corresponding subdomain. FAIR Implementation Communities are included in the resource inventory but not shown.</p>
   </div>
   <div class="notes" id="how-net" hidden>
-    <p><span id="net-colour">Colour indicates infrastructure</span> <span class="nw">(<button type="button" class="net-origin" data-origin="Generic" aria-pressed="false"><span class="dot" data-o="Generic" aria-hidden="true"></span>generic</button></span>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> or <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button>), <span id="net-shape">shape indicates resource type</span> <span class="nw">(<button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button></span>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button> or <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>), and size reflects the number of relations drawn. <span id="net-how">The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.</span> Distance does not indicate relationship strength. Select a colour or shape in the legend to toggle highlighting.</p>
+    <p><span id="net-colour">Colour indicates infrastructure</span> <span class="nw">(<button type="button" class="net-origin" data-origin="Domain-agnostic" aria-pressed="false"><span class="dot" data-o="Domain-agnostic" aria-hidden="true"></span>domain-agnostic</button></span>, <button type="button" class="net-origin" data-origin="Life sciences" aria-pressed="false"><span class="dot" data-o="Life sciences" aria-hidden="true"></span>life sciences</button>, <button type="button" class="net-origin" data-origin="Toxicology" aria-pressed="false"><span class="dot" data-o="Toxicology" aria-hidden="true"></span>toxicology</button> or <button type="button" class="net-origin" data-origin="Regulatory" aria-pressed="false"><span class="dot" data-o="Regulatory" aria-hidden="true"></span>regulatory</button>), <span id="net-shape">shape indicates resource type</span> <span class="nw">(<button type="button" class="net-type" data-shape="standard" aria-pressed="false">standard</button></span>, <button type="button" class="net-type" data-shape="database" aria-pressed="false">database or collection</button>, <button type="button" class="net-type" data-shape="policy" aria-pressed="false">policy</button> or <button type="button" class="net-type" data-shape="tool" aria-pressed="false">tool</button>), and size reflects the number of relations drawn. <span id="net-how">The force-directed CoSE (Compound Spring Embedder) layout draws connected resources closer together.</span> Distance does not indicate relationship strength. Select a colour or shape in the legend to toggle highlighting.</p>
     <p>Enabling FIP declarations outlines FAIR Implementation Profiles (FIPs), shows their declarations as dotted lines and adjusts the layout accordingly.</p>
   </div>
 
@@ -444,7 +444,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
         <p>The dashboard provides complementary perspectives on the FAIR implementation ecosystem for toxicology.</p>
         <ul class="views">
           <li><b><a href="#timeline">Timeline</a></b> — Shows the emergence of resources over time, grouped by origin and data life cycle phase.</li>
-          <li><b><a href="#relations">Relations</a></b> — Shows the relationships among toxicology resources and their connections to generic and life science infrastructure.</li>
+          <li><b><a href="#relations">Relations</a></b> — Shows the relationships among toxicology resources and their connections to domain-agnostic and life science infrastructure.</li>
           <li><b><a href="#fer-typology">FER typology</a></b> — Maps FAIR-Enabling Resources (FERs) to the FAIR principles they enable, distinguishing their origins.</li>
           <li><b><a href="#resources">Resources</a></b> — Lists all included resources and their associated metadata.</li>
         </ul>
@@ -627,7 +627,7 @@ const dagger = n => n.maintained === 'discontinued' ? ' †' : '';
 const laneText = n => n.phase || n.lane || '—';   // toxicology resources show their phase
 // creator types in sentence case: "In silico research, regulator"
 const made = n => (n.creatorType || []).join(', ');   // each value as stored, as Span and FSR type
-// The toxicology lanes are arranged by phase (lane) or by creator (creatorLane); the generic lanes stay.
+// The toxicology lanes are arranged by phase (lane) or by creator (creatorLane); the domain-agnostic lanes stay.
 const byCreator = () => $('by-creator').checked;
 const laneOf = n => byCreator() ? n.creatorLane : n.lane;
 const GENERIC = META.lanes.filter(l => !META.toxLanes.includes(l));
@@ -638,7 +638,7 @@ const community = n => n.fsrType.some(t => META.communities.includes(t));   // l
 const outOfScope = n => n.subdomains.length > 0 && n.subdomains.every(s => META.outOfScope.includes(s)) && !n.subdomains.some(s => state.fields.has(s));
 const placed = n => dated(n) && laneNames().includes(laneOf(n)) && !community(n) && !outOfScope(n);
 // The fields a visitor works on, chosen above the timeline, one or several: the own resources of each, the toxicology
-// resources of that subdomain, and those it inherits, the generic and life science resources they relate to. The
+// resources of that subdomain, and those it inherits, the domain-agnostic and life science resources they relate to. The
 // timeline names them and draws their relations in full, and the table under it says what they are for, field by field.
 let fieldOwn = new Set(), fieldInherited = new Set(), lenses = new Map();
 const inField = k => fieldOwn.has(k) || fieldInherited.has(k);
@@ -652,7 +652,7 @@ function lens(field) {   // a field's own resources and those it inherits
   for (const l of LINKS) for (const [a, b] of [[l.src, l.dst], [l.dst, l.src]]) if (own.has(a) && byKey[b] && byKey[b].origin !== 'Toxicology') inherited.add(b);
   return {own, inherited};
 }
-// A field leaves out the relations between two generic or life science resources, and gives them back once no field is
+// A field leaves out the relations between two domain-agnostic or life science resources, and gives them back once no field is
 // chosen, unless the visitor ticked them again in between
 let pairAuto = false;
 function setFields(fields) {   // in the order of the buttons
@@ -693,9 +693,9 @@ const PRINT = {W: 183 / 25.4 * 72, M: 11, LEFT: 20, RIGHT: 2, TAIL: 65, FS: 5, B
   GAP: 4, PAD: 1, SEP: 5, TOP: 11, SW: .5, RING_W: .5, u: .4, print: true, FACES: ['Arial']};
 // Colour gives the infrastructure a lane belongs to and shape the type of a resource, on screen as in print. The lanes
 // of one infrastructure share a bar in its colour at the left, with its name along it.
-const ORIGIN = {[GENERIC[0]]: 'Generic', [GENERIC[1]]: 'Life sciences', [META.toxLanes.at(-1)]: 'Regulatory'};
+const ORIGIN = {[GENERIC[0]]: 'Domain-agnostic', [GENERIC[1]]: 'Life sciences', [META.toxLanes.at(-1)]: 'Regulatory'};
 const origin = lane => ORIGIN[lane] || 'Toxicology';
-const HUE = {Generic: '#eb6834', 'Life sciences': '#1baf7a', Toxicology: '#6250d6', Regulatory: '#a23b8f'};
+const HUE = {'Domain-agnostic': '#eb6834', 'Life sciences': '#1baf7a', Toxicology: '#6250d6', Regulatory: '#a23b8f'};
 const tint = (c, share = .55) => '#' + [1, 3, 5].map(i => Math.round(255 - share * (255 - parseInt(c.slice(i, i + 2), 16)))
   .toString(16).padStart(2, '0')).join('');   // 55 % of the colour on white, or another share
 const XU = (G, v) => G.LEFT + v / units(Y1) * (G.W - G.LEFT - G.RIGHT - G.TAIL), X = (G, y) => XU(G, units(y));
@@ -754,7 +754,7 @@ const mark = () => { for (const n of NODES) { n.pass = passes(n); n.shown = n.pa
 // the relation types and the kinds under Relations between ticked; with every one (any), what
 // both lay out from, so that a tick hides lines and moves nothing
 const relOk = label => state.rel.has(label);
-// the kind of a relation under Relations between: how many of its two resources are in the generic and life science lanes
+// the kind of a relation under Relations between: how many of its two resources are in the domain-agnostic and life science lanes
 const sharedEnds = l => [l.src, l.dst].filter(k => byKey[k] && GENERIC.includes(laneOf(byKey[k]))).length;
 const pairOk = l => state.pair.has(sharedEnds(l));
 const between = (ok, any = false) => LINKS.filter(l => [l.src, l.dst].every(k => byKey[k] && ok(byKey[k])) && (any || relOk(l.label) && pairOk(l)));
@@ -845,7 +845,7 @@ function layout(shown, links, G) {
       if (t < 0) { t = ends.length; ends.push(0); }
       ends[t] = n.r; n.track = t;
     }
-    // A toxicology lane has its title, the phase or the creator. A generic lane is named along its bar, and by its title
+    // A toxicology lane has its title, the phase or the creator. A domain-agnostic lane is named along its bar, and by its title
     // only when it is too low for that name.
     const fits = originWidth(origin(lane), G) + 2 <= G.HEAD * .4 + ends.length * G.TRACK + G.PAD;
     const title = TOX.has(lane) || !fits ? lane : '';
@@ -1094,7 +1094,7 @@ function figure(G, svg) {
   }
   if (!G.print) svg.appendChild(boundaries);   // above relation strokes, so the whole divider remains clickable
   // a bar in the colour of each infrastructure, along its lanes, on screen as wide as the bars of the FER typology,
-  // and its name, reading upwards, where it fits and the title of a generic lane does not stand in for it
+  // and its name, reading upwards, where it fits and the title of a domain-agnostic lane does not stand in for it
   const runs = [];
   for (const b of lanes) {
     const r = runs.at(-1), name = origin(b.lane), said = !!b.title && !TOX.has(b.lane);
@@ -1699,7 +1699,7 @@ const ring = n => { const t = visibleTies(n); return n.union(t).union(t.connecte
 // Names, most related first, each where it overlaps no name already shown and no larger dot: the selected resource and an
 // outlined FIP always; what a selection or search lights, all that fit; otherwise, with the whole drawing in the box,
 // those of TOP dots, half of them the toxicology and regulatory resources with the most relations drawn and half the
-// generic and life science ones, and zoomed in as many more as the screen holds more of the drawing, so that they come
+// domain-agnostic and life science ones, and zoomed in as many more as the screen holds more of the drawing, so that they come
 // a few at a time. A dimmed dot has none.
 const nameSize = new Map();   // the rendered width and height of a name, which zooming leaves alone
 function nameBox(n) {
@@ -2003,7 +2003,7 @@ function network(restoring = false) {
   const [colour, shape, how] = {
     '': ['Colour indicates infrastructure', 'shape indicates resource type', `${cose}.`],
     origin: ['Colour indicates infrastructure', 'shape indicates resource type', `${cose}, while grouping by origin also pulls resources towards their origin's place, left to right in the order of the colour key.`],
-    circles: ['Each circle represents a resource origin', 'shape indicates resource type', `${cise} the generic and life science circles.`],
+    circles: ['Each circle represents a resource origin', 'shape indicates resource type', `${cise} the domain-agnostic and life science circles.`],
     types: ['Colour indicates resource origin', 'each circle represents a resource type', `${cise} a resource type.`],
   }[group];
   $('net-colour').textContent = colour;
@@ -2106,9 +2106,9 @@ function about() {
   };
   matrix('type-counts', ['Type', ...ORIGINS.map(oName), 'Total'], a.types);
   matrix('domain-counts', ['Subdomain', ...phases, 'Distinct'], a.subdomains);
-  matrix('link-counts', ['Phase', 'Total', 'Generic', 'Life sciences', 'Either, n (%)'], Object.fromEntries(
-    Object.entries(a.links).map(([p, [n, life, generic, any]]) =>
-      [p, [n, generic, life, n ? `${any} (${(100 * any / n).toFixed(1)}%)` : '—']])), true);
+  matrix('link-counts', ['Phase', 'Total', 'Domain-agnostic', 'Life sciences', 'Either, n (%)'], Object.fromEntries(
+    Object.entries(a.links).map(([p, [n, life, agnostic, any]]) =>
+      [p, [n, agnostic, life, n ? `${any} (${(100 * any / n).toFixed(1)}%)` : '—']])), true);
   matrix('life-links', ['Relation', 'Toxicology resources', 'Targets', 'Links', 'Confirmed links'], a.lifeLinks);
 
   // One region per exact combination, including empty sets. The corresponding list is accessible without hover.
@@ -2215,7 +2215,7 @@ function addChip(parent, text, on, before = null, checked = true) {
   l.append(i, ' ' + text); parent.insertBefore(l, before);
   return l;
 }
-// lane chips go by the origin or creator type (Generic, Regulators), their tooltips by the lane's name and definition
+// lane chips go by the origin or creator type (Domain-agnostic, Regulators), their tooltips by the lane's name and definition
 for (const lane of [...META.lanes, ...META.creatorLanes]) {
   const text = capital(lane.replace(/ infrastructure$|^Made by /, ''));
   const c = addChip(TOX.has(lane) ? $('f-tox') : $('f-lanes'), text, on => on ? state.lanes.add(lane) : state.lanes.delete(lane),
@@ -2236,8 +2236,8 @@ const MENUS = [['f-type', state.type, ['Standard', 'Database', 'Policy', 'Collec
   ['f-rel', state.rel, RELS, 'relation types']];
 const menuLabel = v => capital(words(v));
 for (const [id, set, values] of MENUS) for (const v of values) addChip($(id).lastChild, menuLabel(v), on => id === 'f-sub' ? chooseField(v, on) : on ? set.add(v) : set.delete(v), null, set.has(v)).dataset.value = v;
-// Relations between: by how many generic or life science resources a relation joins; all three are ticked on open
-['Toxicology resources', 'Toxicology and generic or life science resources', 'Generic and life science resources'].forEach((text, k) =>
+// Relations between: by how many domain-agnostic or life science resources a relation joins; all three are ticked on open
+['Toxicology resources', 'Toxicology and domain-agnostic or life science resources', 'Domain-agnostic and life science resources'].forEach((text, k) =>
   addChip($('f-pair').lastChild, text, on => { if (on) state.pair.add(k); else state.pair.delete(k); if (k === 2) pairAuto = false; }));
 // a list closes on a click outside it; Escape closes it and resets filters
 addEventListener('click', ev => { for (const d of document.querySelectorAll('.menu[open]')) if (!d.contains(ev.target)) d.open = false; });
@@ -2449,7 +2449,7 @@ function uses() {
   box.innerHTML = `<div class="uses-grid" style="--fields: ${cols.length}; --rows: ${rows.length + 1}">` +
     `<div class="row-names"><span></span>${rows.map(([, linked]) => `<span>${linked}</span>`).join('')}</div>` +
     cols.map((c, i) => `<section aria-labelledby="field-uses-${i}"><div class="head"><h4 id="field-uses-${i}"><a href="#g-${esc(dictId('subdomains', c.f))}">${esc(capital(c.f))}</a></h4>` +
-      `<span>${plural(c.own.filter(shows).length + c.inherited.filter(shows).length, 'resource', 'resources')}, ${c.inherited.filter(shows).length} inherited from generic and life science infrastructure</span></div>` +
+      `<span>${plural(c.own.filter(shows).length + c.inherited.filter(shows).length, 'resource', 'resources')}, ${c.inherited.filter(shows).length} inherited from domain-agnostic and life science infrastructure</span></div>` +
       rows.map(([what, , get]) => `<p><span class="what">${what}: </span>${cell(get(c))}</p>`).join('') + '</section>').join('') + '</div>';
 }
 $('field-uses').addEventListener('click', ev => {
