@@ -814,7 +814,7 @@ const offText = ns => {  // why some resources are listed but not drawn in the t
 function layout(shown, links, G) {
   const nb = {}, dx = G.R + 5 * G.u, right = G.W - G.RIGHT;
   // Labels in the column of earlier years end before the axis break: right of the marker when they fit, else left of
-  // it, as the name without its parenthesis or the abbreviation, or cut at a word when neither side holds the label.
+  // it. One that neither side holds runs on past the break.
   const brk = (XU(G, COL) + X(G, YB) - G.GAP) / 2, edge = G.M + 8 * G.u;
   for (const l of links) { (nb[l.src] ||= []).push(l.dst); (nb[l.dst] ||= []).push(l.src); }
   const roomy = n => G.print || !state.fields.size || inField(n.key);
@@ -826,14 +826,8 @@ function layout(shown, links, G) {
       const w = s => textWidth(s, G.FS, '', G.FACES), col = n.year < YB, mark = G.print ? '' : dagger(n);
       n.x = X(G, n.year + .5);
       n.text = short(n) + mark;
-      if (col) {
-        const room = Math.max(brk - n.x - dx, n.x - dx - edge), words = short(n).split(' ');
-        for (const alt of [short(n).replace(/ \(.*\)$/, ''), n.abbr, ...(n.aliases || []).filter(x => /^[A-Z][A-Z0-9-]+$/.test(x))])
-          if (alt && w(n.text) > room && w(alt + mark) < w(n.text)) n.text = alt + mark;
-        while (w(n.text) > room && words.length > 1) { words.pop(); n.text = words.join(' ') + '…' + mark; }
-      }
       n.w = w(n.text);
-      n.flip = n.x + dx + n.w > (col ? brk : right);
+      n.flip = n.x + dx + n.w > (col ? brk : right) && !(col && n.x - dx - n.w < edge);
       n.l = n.flip ? n.x - dx - n.w : n.x - rad(n, G);
       n.r = n.flip ? n.x + rad(n, G) : n.x + dx + n.w;
       if (!roomy(n)) { n.l = n.x - rad(n, G) - 2 * G.u; n.r = n.x + rad(n, G) + 2 * G.u; }   // a name not shown takes no room
