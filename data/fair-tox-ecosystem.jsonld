@@ -251,7 +251,7 @@
  "name": "FAIR implementation ecosystem for toxicology",
  "description": "Standards, databases, policies and tools used in toxicology, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource, curated by the ELIXIR Toxicology Community together with the FAIRsharing Toxicology collection, with first publication dates, FAIRsharing types, lifecycle phases, subdomains and relations.",
  "version": "2.1.0",
- "dateModified": "2026-12-28",
+ "dateModified": "2026-12-29",
  "license": {
   "@id": "https://creativecommons.org/licenses/by-sa/4.0/",
   "@type": "schema:CreativeWork",
@@ -897,10 +897,9 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "curator",
-     "reviewedBy": "JH",
-     "note": "Proposed by Egon as implements; uses, as the indicators are written in RDF. JH, 23 Nov 2026."
+     "note": "Proposed by Egon as implements; uses, as the indicators are written in RDF. JH, 23 Nov 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the indicators are defined as properties files and RDF is one of the formats made from them; no more precise FAIRsharing label applies."
     }
    ]
   },
@@ -1499,19 +1498,17 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#aopwiki",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btaf381",
-     "reviewedBy": "IM",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Among them, the AOP repository named AOP-Wiki, which directly links the identified events to existing AOPs, was integrated (https://aopwiki.org).\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Among them, the AOP repository named AOP-Wiki, which directly links the identified events to existing AOPs, was integrated (https://aopwiki.org).\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.1x53qk",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btaf381",
-     "reviewedBy": "IM",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Other databases provide complementary information, such as the Human Protein Atlas (HPA), which details gene expression in different tissues, various signaling pathways databases, e.g. KEGG, Reactome, WikiPathways, Uniprot for human gene-pathway/process associations\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Other databases provide complementary information, such as the Human Protein Atlas (HPA), which details gene expression in different tissues, various signaling pathways databases, e.g. KEGG, Reactome, WikiPathways, Uniprot for human gene-pathway/process associations\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
   },
@@ -1828,9 +1825,9 @@
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#aop_wiki_id",
-     "hadRole": "uses",
+     "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to implements by JH on 29 Dec 2026: FAIRsharing's label for a database or tool that uses a standard is implements."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#aopdevhandbook",
@@ -2480,6 +2477,16 @@
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
+   ],
+   "qualifiedRelation": [
+    {
+     "relation": "https://doi.org/10.25504/FAIRsharing.991d4e",
+     "hadRole": "implements",
+     "evidence": "FAIRsharing",
+     "source": "https://doi.org/10.25504/FAIRsharing.63520c",
+     "reviewedBy": "JH",
+     "note": "Asserted on FAIRsharing's record of bio.tools, read 29 Dec 2026. Added by JH on 29 Dec 2026."
+    }
    ]
   },
   {
@@ -2516,9 +2523,9 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.a6dcff",
-     "hadRole": "uses",
+     "hadRole": "extends",
      "evidence": "curator",
-     "reviewedBy": "GB"
+     "note": "Relation changed from uses to extends by JH on 29 Dec 2026: FAIRsharing's label for a standard that builds upon another is extends."
     }
    ]
   },
@@ -3221,11 +3228,11 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.6k0kwd",
-     "hadRole": "deprecates",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkaa1062",
      "reviewedBy": "JH",
-     "note": "Sarkans et al. 2021: ArrayExpress is being migrated to BioStudies and all functional genomics data will be archived there; ArrayExpress continues as a BioStudies collection."
+     "note": "Sarkans et al. 2021: ArrayExpress is being migrated to BioStudies and all functional genomics data will be archived there; ArrayExpress continues as a BioStudies collection. Relation changed from deprecates to related_to by JH on 29 Dec 2026: FAIRsharing's record of ArrayExpress gives shares_data_with for BioStudies (read 29 Dec 2026), recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.ewjdq6",
@@ -3783,7 +3790,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkw1077",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"When designating new controlled vocabulary terms, CEBS utilizes standards such as SEND, Ontology for Biomedical Investigations (OBI) and International Harmonization of Nomenclature and Diagnostic Criteria (INHAND) whenever possible.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"When designating new controlled vocabulary terms, CEBS utilizes standards such as SEND, Ontology for Biomedical Investigations (OBI) and International Harmonization of Nomenclature and Diagnostic Criteria (INHAND) whenever possible.\" Relation set back from uses to related_to by JH on 29 Dec 2026: implements would be FAIRsharing's label for a database that uses a vocabulary, but INHAND (2009) was first published after CEBS (2003)."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
@@ -4187,9 +4194,9 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
-     "hadRole": "uses",
+     "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to implements by JH on 29 Dec 2026: FAIRsharing's label for a database or tool that uses a standard is implements."
     }
    ]
   },
@@ -4584,11 +4591,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2abjs5",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1515/jib-2026-0037",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (medium confidence), checked by a second reader. Source: \"A comprehensive overview about the COMBINE core standards, that can be interactively searched and browsed, can be found as COMBINE collection in the FAIRsharing platform (https://fairsharing.org/3495) as well as at the COMBINE website (https://co.mbine.org/).\" Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (medium confidence), checked by a second reader. Source: \"A comprehensive overview about the COMBINE core standards, that can be interactively searched and browsed, can be found as COMBINE collection in the FAIRsharing platform (https://fairsharing.org/3495) as well as at the COMBINE website (https://co.mbine.org/).\" Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     }
    ]
   },
@@ -4686,9 +4692,9 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.ddk9t9",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "curator",
-     "reviewedBy": "JH"
+     "note": "Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.e5c86e",
@@ -4778,21 +4784,22 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1038/sdata.2018.125",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"All CPDat data are available via the ‘Exposure’ tab in the CompTox Dashboard\""
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#epa_toxrefdb",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.epa.gov/comptox-tools/comptox-chemicals-dashboard-release-notes",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"New option “ToxRefDB Details” under Enhanced Data Sheets containing individual ToxRefDB data\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"New option “ToxRefDB Details” under Enhanced Data Sheets containing individual ToxRefDB data\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#epa_toxvaldb",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.epa.gov/comptox-tools/comptox-chemicals-dashboard-release-notes",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Hazard data refresh to ToxValDB v9.7.0 (Sept 2025), ToxRefDB V3.0\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Hazard data refresh to ToxValDB v9.7.0 (Sept 2025), ToxRefDB V3.0\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.9ATgeT",
@@ -5095,14 +5102,8 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://doi.org/10.1186/s12302-016-0073-x",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"The Criteria for Reporting and Evaluating ecotoxicity Data (CRED) project resulted from a 2012 initiative focused on the need for improvement of the Klimisch method\""
-    },
-    {
-     "relation": "https://w3id.org/fair-tox/dataset#oecd_tg",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://doi.org/10.1186/s12302-016-0073-x",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"The CRED evaluation method is based on OECD ecotoxicity test guidelines (e.g., OECD guidelines 201, 210 and 211), existing evaluation methods\""
     }
    ]
   },
@@ -5312,6 +5313,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.nature.com/articles/s41540-026-00651-0",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"These guidelines are meant, where possible, to apply to both machine-readable formats, such as SBML, as well as models distributed in executable code, such as MATLAB, Python or Julia.\""
     },
     {
@@ -5319,6 +5321,7 @@
      "hadRole": "extends",
      "evidence": "literature",
      "source": "https://www.nature.com/articles/s41540-026-00651-0",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"These guidelines are meant to complement the existing but more generically applicable FAIR guidelines. As with FAIR, we propose a four-word moniker, CURE, that defines four core attributes of good modeling practice.\""
     }
    ]
@@ -5446,16 +5449,17 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2abjs5",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://ds-wizard.org/integrations",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"For example, DSW is currently connected to FAIRsharing so you can enjoy their high-quality curated content around databases, standards and policies.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"For example, DSW is currently connected to FAIRsharing so you can enjoy their high-quality curated content around databases, standards and policies.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.WWI10U",
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://ds-wizard.org/fair",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"Answers to the questions are marked with labels determining the FAIRness of the answer. This means, when using the DSW, you do not have to know all the FAIR principles and how they work to make your research FAIR.\""
     }
    ]
@@ -5719,24 +5723,25 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#epa_toxrefdb",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://data.douglasconnect.com/about/",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Three of the most popular toxicologic data sources are already publically available for consumption: The EPA's in vitro ToxCast/Tox21 database, the EPA's in vivo ToxRefDB database and the NIBIOHN's toxicogenomics Open TG-Gates database.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Three of the most popular toxicologic data sources are already publically available for consumption: The EPA's in vitro ToxCast/Tox21 database, the EPA's in vivo ToxRefDB database and the NIBIOHN's toxicogenomics Open TG-Gates database.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#opentox",
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://data.douglasconnect.com/",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"Collection of toxicological data sources exposed via OpenTox\""
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#tggates",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://data.douglasconnect.com/about/",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Three of the most popular toxicologic data sources are already publically available for consumption: The EPA's in vitro ToxCast/Tox21 database, the EPA's in vivo ToxRefDB database and the NIBIOHN's toxicogenomics Open TG-Gates database.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Three of the most popular toxicologic data sources are already publically available for consumption: The EPA's in vitro ToxCast/Tox21 database, the EPA's in vivo ToxRefDB database and the NIBIOHN's toxicogenomics Open TG-Gates database.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
   },
@@ -6492,11 +6497,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#iuclid",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1787/8d49ec1d-en",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"Some of these (e.g., EFSA OpenFoodTox, ECHA CHEM) use IUCLID, a software application developed by ECHA to record, store, maintain and exchange data on intrinsic and hazard properties of chemical substances.\" From OECD guidance No. 417 (2025), p. 43. Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"Some of these (e.g., EFSA OpenFoodTox, ECHA CHEM) use IUCLID, a software application developed by ECHA to record, store, maintain and exchange data on intrinsic and hazard properties of chemical substances.\" From OECD guidance No. 417 (2025), p. 43. Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     }
    ]
   },
@@ -7003,10 +7007,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.wy4egf",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://nivanorge.github.io/STOPeData/reference/index.html",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Helpers for preparing and submitting datasets to Zenodo.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Helpers for preparing and submitting datasets to Zenodo.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
   },
@@ -7063,10 +7067,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#drugmatrix",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://openrisknet.org/e-infrastructure/services/159/",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Processed data (counts and fold changes) based on the transcriptomics data provided by Open TG-GATEs and DrugMatrix\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Processed data (counts and fold changes) based on the transcriptomics data provided by Open TG-GATEs and DrugMatrix\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#openrisknet",
@@ -7077,10 +7081,10 @@
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#tggates",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://storage.googleapis.com/openrisknet/resources/2019/12/11/Case_Study_report_-_Data_curation_and_creation_of_pre-reasoned_datasets_and.pdf",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"The EdelweissData system used to host the OpenRiskNet versions of ToxCast/Tox21 and TG-GATEs offers the full access to data and metadata through REST APIs.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"The EdelweissData system used to host the OpenRiskNet versions of ToxCast/Tox21 and TG-GATEs offers the full access to data and metadata through REST APIs.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
   },
@@ -7504,16 +7508,7 @@
    ],
    "fairsharingMatch": "no record",
    "reviewedBy": "JH",
-   "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Supporting-Resource",
-   "qualifiedRelation": [
-    {
-     "relation": "https://w3id.org/fair-tox/dataset#tess",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://elixir-europe-training.github.io/Learning-Paths-Handbook/chapters/chapter_03/",
-     "note": "Research 25 Dec 2026 (medium confidence); the second reader found it unclear: the handbook names TeSS as one place where learning paths are implemented. Source: \"this protocol wants to be a user-friendly and flexible protocol that can be adapted to various contexts for implementing LPs (TeSS, academic context, institutions, etc.); when implementing a LP in a platform like TeSS, it could be useful to leverage existing keywords and vocabulary\""
-    }
-   ]
+   "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Supporting-Resource"
   },
   {
    "@id": "https://w3id.org/fair-tox/dataset#elixir_tox_fips",
@@ -7603,13 +7598,6 @@
     "F4"
    ],
    "qualifiedRelation": [
-    {
-     "relation": "https://w3id.org/fair-tox/dataset#omero",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://rdmkit.elixir-europe.org/omero_assembly",
-     "note": "Research 25 Dec 2026 (medium confidence); the second reader found it unclear: only RDMkit says so; EMPIAR's own paper and pages do not name OMERO. Source: \"It is the software platform for several public image repositories e.g. Image Data Resource (IDR),EMPIAR\""
-    },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.hFLKCn",
      "hadRole": "implements",
@@ -7782,10 +7770,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#iuclid",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.3762/bjnano.6.165",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"While we support importing files generated from IUCLID5 database and thus all OECD WPMN recommended endpoints, the list of endpoints in the database is not fixed, and arbitrary endpoints can be imported through spreadsheets and further annotated with ontology entries.\""
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"While we support importing files generated from IUCLID5 database and thus all OECD WPMN recommended endpoints, the list of endpoints in the database is not fixed, and arbitrary endpoints can be imported through spreadsheets and further annotated with ontology entries.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#oht",
@@ -8450,10 +8438,10 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.drtwnh",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1038/sdata.2018.125",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"A copy of the MySQL database as of August 2017 is archived in FigShare (Data Citation 1).\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"A copy of the MySQL database as of August 2017 is archived in FigShare (Data Citation 1).\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
   },
@@ -8862,10 +8850,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#epa_toxrefdb",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://github.com/USEPA/CompTox-ToxRefDB/blob/HEAD/README.md",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"ToxRefDB information is summarized with calculated point-of-departure (POD) values for inclusion in the Toxicity Values Database (ToxValDB)\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"ToxRefDB information is summarized with calculated point-of-departure (POD) values for inclusion in the Toxicity Values Database (ToxValDB)\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.80d69d",
@@ -8877,18 +8865,17 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.drtwnh",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://github.com/USEPA/toxvaldbmain/blob/HEAD/README.md",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"[US EPA FigShare Dataset](https://doi.org/10.23645/epacomptox.20394501) - Versioned releases of ToxValDB in XLSX and MySQL dump file format with associated documentation\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"[US EPA FigShare Dataset](https://doi.org/10.23645/epacomptox.20394501) - Versioned releases of ToxValDB in XLSX and MySQL dump file format with associated documentation\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.e1124d",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12931138/",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"Because EPA IRIS is a source in ToxValDB, multiple RfD/RfC records can appear from different sources, though these all represent the initial IRIS assessment.\" The ToxValDB paper (doi:10.1016/j.comtox.2025.100365), read as the author manuscript at PubMed Central. Signed by JH on 26 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"Because EPA IRIS is a source in ToxValDB, multiple RfD/RfC records can appear from different sources, though these all represent the initial IRIS assessment.\" The ToxValDB paper (doi:10.1016/j.comtox.2025.100365), read as the author manuscript at PubMed Central. Signed by JH on 26 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
   },
@@ -9035,10 +9022,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.5hc8vt",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "http://eh4.uc.edu/chromium/www/Home.html",
-     "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"Hexavalent chromium promotes differential binding of CTCF to its cognate sites in Euchromatin GEO Bioproject Metadata Pubmed\""
+     "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"Hexavalent chromium promotes differential binding of CTCF to its cognate sites in Euchromatin GEO Bioproject Metadata Pubmed\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.WWI10U",
@@ -9097,15 +9084,15 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#google_datasetsearch",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2gpf81",
-     "hadRole": "uses",
+     "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to implements by JH on 29 Dec 2026: FAIRsharing's label for a database or tool that uses a standard is implements."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.c26a4e",
@@ -9452,9 +9439,9 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2b0d92",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
@@ -10048,11 +10035,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#fip_wizard",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://w3id.org/np/RAQMnw2u-ZG_zVkVIzEdtYn3o4tYqyhsnOhiWaMLG01Bc",
-     "reviewedBy": "MM",
-     "note": "Checked 30 Oct 2026: the provenance of the FIP nanopublication names the FIP Wizard (https://fip.fair-wizard.com/wizard) as its creator, so the profile was built with that tool."
+     "note": "Checked 30 Oct 2026: the provenance of the FIP nanopublication names the FIP Wizard (https://fip.fair-wizard.com/wizard) as its creator, so the profile was built with that tool. Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.343864",
@@ -10174,19 +10160,17 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#fip_wizard",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://web.archive.org/web/20260613093746/https://fairconnect.pro/search-fair-nanopublications/",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"You can use this search engine to find nanopublications that were created in the FIP Wizard, or nanodash. These nanopublications provide FAIR metadata for FAIR Supporting Resources.\" Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"You can use this search engine to find nanopublications that were created in the FIP Wizard, or nanodash. These nanopublications provide FAIR metadata for FAIR Supporting Resources.\" Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#nanodash",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://web.archive.org/web/20260712060656/https://fairconnect.pro/",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"A growing body of FSR is actively described in a Machine Actionable format on Nanodash. FAIR Connect provides a Human Readable Dashboard and Search Engine for these Resources.\" Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"A growing body of FSR is actively described in a Machine Actionable format on Nanodash. FAIR Connect provides a Human Readable Dashboard and Search Engine for these Resources.\" Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.a6dcff",
@@ -10916,10 +10900,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#spdx-license",
-     "hadRole": "uses",
+     "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.1016/j.patter.2021.100370",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"It uses the SPDX License List to verify the name and the type of the license specified.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"It uses the SPDX License List to verify the name and the type of the license specified.\" Relation changed from uses to implements by JH on 29 Dec 2026: FAIRsharing's label for a database or tool that uses a standard is implements."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.WWI10U",
@@ -12800,11 +12784,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#ec_inventory",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://web.archive.org/web/20240422023234/https://iuclid6.echa.europa.eu/get-iuclid-data",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"For example, the EC Inventory contains chemical identifiers such as EC numbers, CAS numbers and molecular formulae. It is delivered with IUCLID 6 Desktop, but not with IUCLID 6 Server.\" IUCLID's own page \"Get IUCLID data\", as archived on 22 Apr 2024. Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"For example, the EC Inventory contains chemical identifiers such as EC numbers, CAS numbers and molecular formulae. It is delivered with IUCLID 6 Desktop, but not with IUCLID 6 Server.\" IUCLID's own page \"Get IUCLID data\", as archived on 22 Apr 2024. Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#oht",
@@ -13035,11 +13018,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#iuclid",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://dra4.nihs.go.jp/mhlw_data/jsp/SearchPageENG.jsp",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"IUCLID data sets have been provided gradually.\" The search form on the same page lists \"IUCLID Dossier\" and \"IUCLID Export File\" among its options. Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"IUCLID data sets have been provided gradually.\" The search form on the same page lists \"IUCLID Dossier\" and \"IUCLID Export File\" among its options. Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     }
    ]
   },
@@ -15854,17 +15836,17 @@
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#iuclid",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://qsartoolbox.org/features/input/",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Search in IUCLID databases – searching chemicals and/or data within the ECHA and/or other custom IUCLID databases imported in Toolbox.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Search in IUCLID databases – searching chemicals and/or data within the ECHA and/or other custom IUCLID databases imported in Toolbox.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.4b2234",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://qsartoolbox.org/",
-     "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"57 databases with almost 2.5 million measured data points - 2 new databases and the latest versions of EChA CHEM and ECOTOX databases are included\""
+     "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"57 databases with almost 2.5 million measured data points - 2 new databases and the latest versions of EChA CHEM and ECOTOX databases are included\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.qv4b3c",
@@ -15960,16 +15942,6 @@
     {
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
-    }
-   ],
-   "qualifiedRelation": [
-    {
-     "relation": "https://w3id.org/fair-tox/dataset#oecd_tg",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://www.oecd.org/en/topics/sub-issues/assessment-of-chemicals/harmonised-templates.html",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"However, most templates are nevertheless built around the OECD Test Guidelines, as these are internationally agreed standards.\" The OECD's own page on the templates, read as archived on 12 Dec 2026. Signed by JH on 25 Dec 2026."
     }
    ]
   },
@@ -16208,22 +16180,6 @@
    ],
    "qualifiedRelation": [
     {
-     "relation": "https://w3id.org/fair-tox/dataset#givimp",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://one.oecd.org/document/ENV/CBC/MONO(2023)41/en/pdf",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"Much of the reporting guidance is based on the application of good laboratory practice (GLP) principles and good in vitro method practice (GIVIMP) according to an internationally accepted definition, ensuring mutual acceptance of data (MAD) across OECD countries (OECD 1998; OECD 2018d).\" OECD 2018d in its reference list is the guidance on Good In Vitro Method Practices (GIVIMP). Signed by JH on 26 Dec 2026."
-    },
-    {
-     "relation": "https://w3id.org/fair-tox/dataset#glp",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://one.oecd.org/document/ENV/CBC/MONO(2023)41/en/pdf",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"Much of the reporting guidance is based on the application of good laboratory practice (GLP) principles and good in vitro method practice (GIVIMP) according to an internationally accepted definition, ensuring mutual acceptance of data (MAD) across OECD countries (OECD 1998; OECD 2018d).\" OECD 1998 in its reference list is Number 1 of the OECD Series on Principles of Good Laboratory Practice and Compliance Monitoring. Signed by JH on 26 Dec 2026."
-    },
-    {
      "relation": "https://w3id.org/fair-tox/dataset#rodaf",
      "hadRole": "related_to",
      "evidence": "literature",
@@ -16431,11 +16387,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#iuclid",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1787/8d49ec1d-en",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (medium confidence), checked by a second reader. Source: \"Some of these (e.g., EFSA OpenFoodTox, ECHA CHEM) use IUCLID, a software application developed by ECHA to record, store, maintain and exchange data on intrinsic and hazard properties of chemical substances.\" From OECD guidance No. 417 (2025), p. 43. EFSA's own page on OpenFoodTox (https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox) agrees: \"OpenFoodTox 3.0 represents the latest evolution of the database and is built on the full migration of OpenFoodTox 2.0 into the International Uniform Chemical Information Database\" Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (medium confidence), checked by a second reader. Source: \"Some of these (e.g., EFSA OpenFoodTox, ECHA CHEM) use IUCLID, a software application developed by ECHA to record, store, maintain and exchange data on intrinsic and hazard properties of chemical substances.\" From OECD guidance No. 417 (2025), p. 43. EFSA's own page on OpenFoodTox (https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox) agrees: \"OpenFoodTox 3.0 represents the latest evolution of the database and is built on the full migration of OpenFoodTox 2.0 into the International Uniform Chemical Information Database\" Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#oht",
@@ -16616,10 +16571,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.emw61v",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1186/1758-2946-2-7",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Based on our evaluation, we decided to adopt ToxML as the schema for data management and integration within OpenTox, and to support conversion and export to the OECD-HTs for reporting purposes.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Based on our evaluation, we decided to adopt ToxML as the schema for data management and integration within OpenTox, and to support conversion and export to the OECD-HTs for reporting purposes.\" Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     }
    ]
   },
@@ -17030,11 +16985,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#fip_wizard",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://w3id.org/np/RAKa7vUwc8qVbktDqDSpuq7lRrrKcjPKvkB4Tn7WHvr7E",
-     "reviewedBy": "MM",
-     "note": "Checked 30 Oct 2026: the provenance of the PARC Toxicology FIP v0.1.0 nanopublication names the FIP Wizard (https://fip.fair-wizard.com/wizard) as its creator, so the profile was built with that tool."
+     "note": "Checked 30 Oct 2026: the provenance of the PARC Toxicology FIP v0.1.0 nanopublication names the FIP Wizard (https://fip.fair-wizard.com/wizard) as its creator, so the profile was built with that tool. Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.343864",
@@ -17171,7 +17125,9 @@
    "decision": "include",
    "fairsharingType": "Standard: model/format",
    "fsrType": [
-    "https://w3id.org/fair/fip/terms/FAIR-Practice"
+    "https://w3id.org/fair/fip/terms/FAIR-Practice",
+    "https://w3id.org/fair/fip/terms/Knowledge-representation-language",
+    "https://w3id.org/fair/fip/terms/Metadata-schema"
    ],
    "origin": "Toxicology",
    "phase": "Data integration",
@@ -17195,9 +17151,13 @@
    "manuscript": "comment only",
    "manuscriptEvidence": "III Computational (reference notes); Comments [am]; L158, L399",
    "fairsharingMatch": "no record",
-   "reviewedBy": "IM",
+   "reviewedBy": "JH",
    "note": "Research 5 Oct 2026 (medium confidence): Computational Toxicology vol. 39 (Sept 2026), article 100426. The DOI was registered 2026-06-06 and the CC-BY licence runs from 2026-06-09, so the article was online in June 2026 (exact day not in Crossref). No preprint found; the reference list cites the SBML specifications. FAIRsharing: no DOI-bearing record found via DataCite; records without a DOI not checked. Verified 5 Oct 2026: url changed (The standard has its own homepage, the 'FAIR PBK standard' specification site (HTTP 200 on 2026-10-05). It cites the Computational Toxicology paper. Its repository is github.com/fair-pbk/fair-pbk-standard, with v1.0.0 tagged 2026-06-13. The paper DOI should be the URL only when no homepage exists.) Proposed 9 Oct 2026: SBML-based exchange standard specifying how PBK models are encoded and annotated, applied when models are built and when risk assessors reuse them.",
-   "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Supporting-Resource",
+   "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
+   "principles": [
+    "F2",
+    "I1"
+   ],
    "qualifiedAttribution": [
     {
      "@type": "prov:Attribution",
@@ -17211,19 +17171,17 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#pbpko",
-     "hadRole": "uses",
+     "hadRole": "extends",
      "evidence": "literature",
      "source": "https://fair-pbk.github.io/fair-pbk-standard/specification/",
-     "reviewedBy": "JH",
-     "note": "Research 27 Dec 2026 (high confidence). Source: \"Each compartment should be associated with a different PBPKO compartment class.\" The standard asks the same for each parameter."
+     "note": "Research 27 Dec 2026 (high confidence). Source: \"Each compartment should be associated with a different PBPKO compartment class.\" The standard asks the same for each parameter. Relation changed from uses to extends by JH on 29 Dec 2026: FAIRsharing's label for a standard that builds upon another is extends."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.62qk8w",
-     "hadRole": "uses",
+     "hadRole": "extends",
      "evidence": "literature",
      "source": "https://fair-pbk.github.io/fair-pbk-standard/specification/",
-     "reviewedBy": "JH",
-     "note": "Research 27 Dec 2026 (high confidence). Source: \"The chemical applicability domain of the model should be specified using the BQB_HAS_PROPERTY MIRIAM annotation, specifying the model chemical(s) a ChEBI identifier.\""
+     "note": "Research 27 Dec 2026 (high confidence). Source: \"The chemical applicability domain of the model should be specified using the BQB_HAS_PROPERTY MIRIAM annotation, specifying the model chemical(s) a ChEBI identifier.\" Relation changed from uses to extends by JH on 29 Dec 2026: FAIRsharing's label for a standard that builds upon another is extends."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.9qv71f",
@@ -17235,11 +17193,10 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.ap169a",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://fair-pbk.github.io/fair-pbk-standard/specification/",
-     "reviewedBy": "JH",
-     "note": "Research 27 Dec 2026 (medium confidence). Source: \"MIRIAM element annotation linking them to a compartment of the PBPK ontology\" The standard writes its annotations as MIRIAM annotations; it does not name the MIRIAM guideline as a source."
+     "note": "Research 27 Dec 2026 (medium confidence). Source: \"MIRIAM element annotation linking them to a compartment of the PBPK ontology\" The standard writes its annotations as MIRIAM annotations; it does not name the MIRIAM guideline as a source. Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     }
    ]
   },
@@ -18023,24 +17980,24 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#tess",
-     "hadRole": "uses",
+     "hadRole": "recommends",
      "evidence": "literature",
-     "source": "https://rdmkit.elixir-europe.org/tool_resource_update",
-     "note": "Research 27 Dec 2026 (high confidence). Source: \"Tools and resources can be manually linked to FAIRsharing.org, bio.tools and TeSS. We also run a fully automatic weekly check that links tools and resources with the corresponding registries.\""
+     "source": "https://rdmkit.elixir-europe.org/all_tools_and_resources",
+     "note": "Research 27 Dec 2026 (high confidence). Source: \"Tools and resources can be manually linked to FAIRsharing.org, bio.tools and TeSS. We also run a fully automatic weekly check that links tools and resources with the corresponding registries.\" Relation changed from uses to recommends by JH on 29 Dec 2026: RDMkit's page of tools and resources says: \"It is recommended to add: your training materials and events into the training registry TeSS\"."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2abjs5",
-     "hadRole": "uses",
+     "hadRole": "recommends",
      "evidence": "literature",
-     "source": "https://rdmkit.elixir-europe.org/tool_resource_update",
-     "note": "Research 27 Dec 2026 (high confidence). Source: \"Tools and resources can be manually linked to FAIRsharing.org, bio.tools and TeSS. We also run a fully automatic weekly check that links tools and resources with the corresponding registries.\""
+     "source": "https://rdmkit.elixir-europe.org/all_tools_and_resources",
+     "note": "Research 27 Dec 2026 (high confidence). Source: \"Tools and resources can be manually linked to FAIRsharing.org, bio.tools and TeSS. We also run a fully automatic weekly check that links tools and resources with the corresponding registries.\" Relation changed from uses to recommends by JH on 29 Dec 2026: RDMkit's page of tools and resources says: \"It is recommended to add: [...] your standards, databases and policies in fairsharing registry\"."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.63520c",
-     "hadRole": "uses",
+     "hadRole": "recommends",
      "evidence": "literature",
-     "source": "https://rdmkit.elixir-europe.org/tool_resource_update",
-     "note": "Research 27 Dec 2026 (high confidence). Source: \"Tools and resources can be manually linked to FAIRsharing.org, bio.tools and TeSS. We also run a fully automatic weekly check that links tools and resources with the corresponding registries.\""
+     "source": "https://rdmkit.elixir-europe.org/all_tools_and_resources",
+     "note": "Research 27 Dec 2026 (high confidence). Source: \"Tools and resources can be manually linked to FAIRsharing.org, bio.tools and TeSS. We also run a fully automatic weekly check that links tools and resources with the corresponding registries.\" Relation changed from uses to recommends by JH on 29 Dec 2026: RDMkit's page of tools and resources says: \"It is recommended to add: [...] your software tools, databases and services for bioinformatics and the life sciences in bio.tools registry\"."
     }
    ]
   },
@@ -18253,11 +18210,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#aopwiki",
-     "hadRole": "uses",
+     "hadRole": "recommends",
      "evidence": "literature",
      "source": "https://github.com/FAIRplus/the-fair-cookbook/issues/668",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"Technical Requirements: Access to the AOP-Wiki (and an editor account to save annotations). The Key Event editor has a built-in term search that queries the available ontologies directly.\" Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"Technical Requirements: Access to the AOP-Wiki (and an editor account to save annotations). The Key Event editor has a built-in term search that queries the available ontologies directly.\" Signed by JH on 25 Dec 2026. Relation changed from uses to recommends by JH on 29 Dec 2026: the recipe directs its readers to annotate Key Events in the AOP-Wiki."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#cookbook",
@@ -18558,13 +18514,6 @@
      "source": "https://doi.org/10.1016/j.envint.2025.109986",
      "reviewedBy": "JH",
      "note": "Research 25 Dec 2026 (medium confidence), checked by a second reader. Source: \"Third, comparative analysis against AOP-HelpFinder for key event relationships in AOP 220 showed 42.2% increased evidence capture (1,614 vs 1,135 abstracts) with 99% reduced retrieval time.\" Signed by JH on 25 Dec 2026."
-    },
-    {
-     "relation": "https://doi.org/10.25504/FAIRsharing.wy4egf",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://zenodo.org/records/15349080",
-     "note": "Research 25 Dec 2026 (medium confidence); the second reader found it unclear: only a code release is archived there, and the quote is that record's title. Source: \"Crispae/s2cie: Initial release of S2CIE\""
     }
    ]
   },
@@ -18773,13 +18722,6 @@
      "evidence": "literature",
      "source": "https://ki.se/en/imm/scirap-science-in-risk-assessment-and-policy/scirap-tools/about-scirap",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"SciRAP tools are currently available for ecotoxicity studies (the CRED tool)\""
-    },
-    {
-     "relation": "https://w3id.org/fair-tox/dataset#oecd_tg",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://ki.se/en/imm/scirap-science-in-risk-assessment-and-policy/scirap-tools/the-scirap-tool-for-in-vivo-toxicity-studies",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"The SciRAP tool for evaluating the reliability and relevance of in vivo toxicity studies is primarily based on the recommendations and requirements set out in the relevant OECD test guidelines for such tests.\""
     }
    ]
   },
@@ -19780,20 +19722,6 @@
      "evidence": "literature",
      "source": "https://eu-parc.github.io/tox-template-guide/structure.html",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"The fields in the workbook have been modelled on the following resources: [...] OECD Guidance Document on Good In Vitro Method Practices (GIVIMP)\""
-    },
-    {
-     "relation": "https://w3id.org/fair-tox/dataset#oht",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://eu-parc.github.io/tox-template-guide/structure.html",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"The fields in the workbook have been modelled on the following resources: [...] OECD Harmonised Templates\""
-    },
-    {
-     "relation": "https://doi.org/10.25504/FAIRsharing.53gp75",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://eu-parc.github.io/tox-template-guide/structure.html",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"The workbook is based on the Investigation/Study/Assay (ISA) Metadata Framework\""
     }
    ]
   },
@@ -20000,11 +19928,10 @@
    "qualifiedRelation": [
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2abjs5",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.5281/zenodo.15799783",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026. Source: \"this is a summary report describing the ELIXIR Toxicology Community collection in FAIRsharing.\" Recorded as uses, like combine_coll uses fairsharing; the earlier line toxcoll extends fairsharing was removed by JH on 15 Dec 2026. Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026. Source: \"this is a summary report describing the ELIXIR Toxicology Community collection in FAIRsharing.\" Recorded as uses, like combine_coll uses fairsharing; the earlier line toxcoll extends fairsharing was removed by JH on 15 Dec 2026. Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     }
    ]
   },
@@ -20113,27 +20040,24 @@
    "qualifiedRelation": [
     {
      "relation": "https://w3id.org/fair-tox/dataset#aopdb",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://github.com/ToxMCP/toxmcp",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"AOP uses AOP-Wiki and AOP-DB.\" There, AOP is the name of ToxMCP's module for adverse outcome pathways. The page names the database, not how the module reaches it; AOP-DB RDF has a row of its own. Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"AOP uses AOP-Wiki and AOP-DB.\" There, AOP is the name of ToxMCP's module for adverse outcome pathways. The page names the database, not how the module reaches it; AOP-DB RDF has a row of its own. Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#aopwiki",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://github.com/ToxMCP/toxmcp",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"AOP uses AOP-Wiki and AOP-DB.\" There, AOP is the name of ToxMCP's module for adverse outcome pathways. Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"AOP uses AOP-Wiki and AOP-DB.\" There, AOP is the name of ToxMCP's module for adverse outcome pathways. Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#oecd_qsar_toolbox",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://github.com/ToxMCP/toxmcp",
-     "reviewedBy": "JH",
-     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"O-QT connects to a running OECD QSAR Toolbox WebAPI instance that you provide.\" O-QT is ToxMCP's module for the OECD QSAR Toolbox. Signed by JH on 25 Dec 2026."
+     "note": "Research 25 Dec 2026 (high confidence), checked by a second reader. Source: \"O-QT connects to a running OECD QSAR Toolbox WebAPI instance that you provide.\" O-QT is ToxMCP's module for the OECD QSAR Toolbox. Signed by JH on 25 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     }
    ]
   },
@@ -20231,15 +20155,6 @@
      "@type": "prov:Attribution",
      "hadRole": "Regulator"
     }
-   ],
-   "qualifiedRelation": [
-    {
-     "relation": "https://w3id.org/fair-tox/dataset#klimisch",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://doi.org/10.1016/j.toxlet.2009.05.013",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"It is applicable to various types of experimental data, endpoints and studies (study reports, peer-reviewed publications) and leads to the assignment to Klimisch categories 1, 2 or 3.\""
-    }
    ]
   },
   {
@@ -20313,13 +20228,6 @@
      "source": "https://doi.org/10.14573/altex.1909271",
      "reviewedBy": "JH",
      "note": "Checked 5 Oct 2026: ToxTemp was designed to meet all GD211 requirements and adds user guidance, acceptance criteria and description of the cell system, so as one reporting standard built on another it extends GD211 (FAIRsharing allows implements only from a database to a standard)."
-    },
-    {
-     "relation": "https://w3id.org/fair-tox/dataset#givimp",
-     "hadRole": "uses",
-     "evidence": "literature",
-     "source": "https://doi.org/10.1787/8d49ec1d-en",
-     "note": "Research 25 Dec 2026 (medium confidence), checked by a second reader. Source: \"Template to implement GD No 211and GIVIMP guidance (ToxTemp)\" A cell of a table in Annex A of OECD guidance No. 417 (2025): a third party's one-line description; the main text of that guidance ties ToxTemp to GD 211 only. ToxTemp's own paper asks whether GIVIMP is followed and points to it for describing the testing process."
     }
    ]
   },
@@ -20414,9 +20322,9 @@
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#toxtemp",
-     "hadRole": "uses",
+     "hadRole": "implements",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to implements by JH on 29 Dec 2026: the tool writes ToxTemp documents, which FAIRsharing calls outputs; recorded under its parent label implements."
     }
    ]
   },
@@ -20958,11 +20866,10 @@
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#tess",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://platform.vhp4safety.nl/tools/aopwiki_database",
-     "reviewedBy": "JH",
-     "note": "The platform's tool pages show training materials from ELIXIR TeSS through its widget, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+     "note": "The platform's tool pages show training materials from ELIXIR TeSS through its widget, seen 12 Dec 2026. Added by JH on 12 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#toxmcp",
@@ -20990,11 +20897,10 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.6s749p",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://github.com/VHP4Safety/virtual-human-platform/blob/main/README.md",
-     "reviewedBy": "JH",
-     "note": "The platform adds data from Wikidata to its compound pages, as its README says, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+     "note": "The platform adds data from Wikidata to its compound pages, as its README says, seen 12 Dec 2026. Added by JH on 12 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.991d4e",
@@ -21006,19 +20912,17 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.mtjvme",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://platform.vhp4safety.nl/data",
-     "reviewedBy": "JH",
-     "note": "The platform's data page shows the datasets of the project's BioStudies collection, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+     "note": "The platform's data page shows the datasets of the project's BioStudies collection, seen 12 Dec 2026. Added by JH on 12 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.wy4egf",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://platform.vhp4safety.nl/data",
-     "reviewedBy": "JH",
-     "note": "The platform's data page reads datasets and models from the project's Zenodo community, seen 12 Dec 2026. Added by JH on 12 Dec 2026."
+     "note": "The platform's data page reads datasets and models from the project's Zenodo community, seen 12 Dec 2026. Added by JH on 12 Dec 2026. Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
   },
@@ -21465,27 +21369,27 @@
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.2b0d92",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.87ccfd",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to related_to by JH on 29 Dec 2026: no more precise FAIRsharing label applies."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.atygwy",
-     "hadRole": "uses",
+     "hadRole": "extends",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to extends by JH on 29 Dec 2026: FAIRsharing's label for a standard that builds upon another is extends."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.p77ph9",
-     "hadRole": "uses",
+     "hadRole": "extends",
      "evidence": "curator",
-     "reviewedBy": "EW"
+     "note": "Relation changed from uses to extends by JH on 29 Dec 2026: FAIRsharing's label for a standard that builds upon another is extends."
     }
    ]
   },
@@ -21563,10 +21467,10 @@
     },
     {
      "relation": "https://w3id.org/fair-tox/dataset#openaire",
-     "hadRole": "uses",
+     "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://about.zenodo.org/",
-     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Zenodo helps researchers receive credit by making the research results citable and through OpenAIRE integrates them into existing reporting lines to funding agencies like the European Commission.\""
+     "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Zenodo helps researchers receive credit by making the research results citable and through OpenAIRE integrates them into existing reporting lines to funding agencies like the European Commission.\" Relation changed from uses to related_to by JH on 29 Dec 2026: FAIRsharing's record of Zenodo gives shares_data_with for OpenAIRE Graph (read 29 Dec 2026), recorded under its parent label related_to."
     },
     {
      "relation": "https://doi.org/10.25504/FAIRsharing.8f9bbb",
