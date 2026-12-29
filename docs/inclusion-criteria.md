@@ -138,16 +138,18 @@ Each excluded row carries exactly one code.
   its basis (data dictionary, Date basis) and its source. Sources are, in order: the DOI metadata of the describing
   paper, the first software release, the first ontology release, the publisher's or agency's page, the earliest web
   archive capture (as a lower bound only), and, as a last resort, FAIRsharing's year of creation.
-- **Relations** use FAIRsharing's labels, as FAIRsharing documents them (data dictionary, Relations, which also
-  lists the registry pairs FAIRsharing allows for each label), and one label of the dataset's own, uses, for a
-  resource that uses another. A relation that FAIRsharing holds between two included resources under a child label, and
-  that the dataset does not relate yet, is recorded under its parent label with evidence FAIRsharing, its note giving
-  FAIRsharing's label: accepts and outputs as implements, shares_code_with and shares_data_with as related_to. A
+- **Relations** use FAIRsharing's labels only, as FAIRsharing documents them (data dictionary, Relations, which also
+  lists the registry pairs FAIRsharing allows for each label). A relation that FAIRsharing holds between two included
+  resources under a child label, and that the dataset does not relate yet, is recorded under its parent label with
+  evidence FAIRsharing, its note giving FAIRsharing's label: accepts and outputs as implements, shares_code_with and
+  shares_data_with as related_to. A relation found elsewhere that FAIRsharing would give a child label is recorded
+  under the parent label too, its note naming the child label. Where FAIRsharing relates two included resources that
+  the dataset relates under another label, FAIRsharing's label replaces the dataset's. A
   relation must be possible: FAIRsharing allows its label between the FAIRsharing registries
   of its two resources; a Tool, which FAIRsharing does not register, or a Collection also counts as the registry of
   each of its FSR typology columns (FAIR Data Policy as a Policy, FAIR specification as a Standard, FAIR Supporting
   Technology as a Database); and implements is also possible from a FAIR-Enabling Resource to a FAIR specification,
-  the domain and range of `fip:implements`; uses is not constrained. Any relation is possible while an end has no
+  the domain and range of `fip:implements`. Any relation is possible while an end has no
   FAIRsharing type or is a Tool without an FSR type. A relation that is not possible is a warning (section 7); one
   that is possible but that FAIRsharing cannot hold is kept and flagged as not enterable in FAIRsharing. A lineage
   relation to a resource first published in a later year is a warning unless FAIRsharing asserts it. Each relation
@@ -281,6 +283,7 @@ Each excluded row carries exactly one code.
 | 28 Dec 2026 | The origin Generic is renamed Domain-agnostic, and its lane Generic infrastructure Domain-agnostic infrastructure, in the dataset, its vocabulary, the queries, the dashboard, the figures and the curation sheet, so that these resources have one name everywhere. Only the name changes: the resources, their definition and the FAIRsharing subject the origin is linked to (Subject Agnostic) stay. The earlier rows of this record, the lines of `data/changes.csv` dated before the rename, curators' notes and every earlier release keep the earlier name. | Jente Houweling |
 | 28 Dec 2026 | The print figure of the timeline leaves the phases out: Data integration and Data generation have no names and no line between them and read as one toxicology lane, the resources of the first above those of the second. The regulatory lane stays a lane of its own, without its phase name. This amends the first row of 28 Dec 2026, by which these lanes carried their phase names. On screen nothing changes. | Jente Houweling |
 | 28 Dec 2026 | The print figure of the timeline names the phases again, in the style of the screen: in italics above their lanes, smaller than before and not bold, with a thin line between them. This withdraws the previous row, by which print left them out. | Jente Houweling |
+| 29 Dec 2026 | Relations use FAIRsharing's labels only, as FAIRsharing documents them: the label uses, allowed again on 12 Nov 2026, is withdrawn, which restores the rule of 4 Nov 2026. Of its 70 relations, 58 took the label FAIRsharing documents for their kind of pair: implements where a database or tool uses a standard, extends where a standard builds upon another, recommends where a policy recommends a resource, and related_to otherwise, also where two resources share data, which FAIRsharing calls shares_data_with (rule of 23 Dec 2026, the note naming that label). Twelve were removed: for nine, between a policy and a standard or database, FAIRsharing has only recommends, which did not hold, and no label of the dataset's own is made for them; three were not confirmed by their source. A uses relation that took a new label lost its initials, so that a curator confirms the label. Where FAIRsharing relates two included resources that the dataset relates under another label, its label replaces the dataset's: BioStudies and ArrayExpress, deprecates until now, are related_to, as FAIRsharing gives shares_data_with. | Jente Houweling |
 
 ## 9. Limitations
 

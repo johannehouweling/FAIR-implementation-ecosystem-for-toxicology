@@ -23,7 +23,7 @@
   // the labels are FAIRsharing's and are saved as they are; the menu says each in plain words, read along the arrow:
   // "AOP-Wiki follows ISA"
   const SAY = {implements: 'follows', extends: 'builds on', profiles: 'tailors', recommends: 'recommends',
-    deprecates: 'replaces', related_to: 'is related to', uses: 'uses'};
+    deprecates: 'replaces', related_to: 'is related to'};
   let graph = null, eh = null, on = null, wait = 0, up = null, open = null;
   const saved = [];
   const hide = () => { handle.hidden = true; };
