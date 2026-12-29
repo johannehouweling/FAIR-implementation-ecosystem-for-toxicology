@@ -1,5 +1,21 @@
 # Changelog
 
+## [2.2.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v2.1.0...v2.2.0) (2026-12-29)
+
+
+### Data
+
+* **data:** relations take FAIRsharing's labels instead of uses ([157dac4](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/157dac4b1787384025af561bf61942cc5f91817a))
+
+
+### Dashboard and code
+
+* **figures:** leave the phases out of the print timeline ([c5c1234](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/c5c12342be2103b0eaa2b5d1678d5106e2e7b0b3))
+* **figures:** leave the word FERs out of the FER typology's origin labels ([c30d2c6](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/c30d2c6d83b4a503970c12da8a0e1bb2edf71182))
+* **figures:** name the phases in the print timeline as on screen ([21f326b](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/21f326b9a4446b53637b9f3d690ed249b2c37ec7))
+* **site:** show the names of resources from before 2000 in full ([8096935](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/80969356a042c38f679bbc4a5b5500b98268987c))
+* withdraw the relation label uses ([1b9dd86](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/1b9dd868a7c84b674a17914177bc87689389fa52))
+
 ## [2.1.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v2.0.0...v2.1.0) (2026-12-28)
 
 
