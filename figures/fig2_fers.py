@@ -83,7 +83,7 @@ for group, y0, y1 in spans:
     ax.text(XB - 4, (y0 + y1) / 2, group, rotation=90, ha='right', va='center', fontsize=7, color='#333333')
 for o in ORIGINS:                                              # the number is resources, the height their bands
     ax.add_patch(Rectangle((XR, right[o]), NW * 1.5, bands[o], fc=COLOUR[o], ec='none'))
-    ax.text(XR + NW * 1.5 + 5, right[o] + bands[o] / 2, f'{o.capitalize()}\n{resources[o]} FERs', ha='left',
+    ax.text(XR + NW * 1.5 + 5, right[o] + bands[o] / 2, f'{o.capitalize()}\n{resources[o]}', ha='left',
             va='center', fontsize=7, color='#222222')
 for x, side, head in ((XC, 'left', 'FAIR principle'), (XL - 14, 'right', 'FER type'),
                       (XR + NW * 1.5 + 5, 'left', 'Origin')):
