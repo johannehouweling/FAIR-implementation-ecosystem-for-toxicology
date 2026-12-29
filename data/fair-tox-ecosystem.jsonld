@@ -202,8 +202,7 @@
     "profiles": "https://w3id.org/fair-tox/terms#profiles",
     "recommends": "https://w3id.org/fair-tox/terms#recommends",
     "deprecates": "https://w3id.org/fair-tox/terms#deprecates",
-    "related_to": "https://w3id.org/fair-tox/terms#related_to",
-    "uses": "https://w3id.org/fair-tox/terms#uses"
+    "related_to": "https://w3id.org/fair-tox/terms#related_to"
    }
   },
   "fipDeclaration": {
@@ -698,8 +697,7 @@
    "profiles": "The standard is a profile of the target standard.",
    "recommends": "The data policy recommends the target.",
    "deprecates": "The target has been retired and is no longer actively maintained.",
-   "related_to": "The resources are related; no more precise label applies.",
-   "uses": "The subject uses the target."
+   "related_to": "The resources are related; no more precise label applies."
   },
   "declaration": {
    "declares-current-use-of": "The FIP declares that its community uses the target.",

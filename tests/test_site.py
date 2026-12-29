@@ -64,7 +64,7 @@ class SiteTest(TempDir):
         ctd['qualifiedRelation'] += [{'relation': '#tool', 'hadRole': 'extends', 'reviewedBy': 'AB'},
                                      {'relation': '#schema', 'hadRole': 'implements'}]
         by['oecd_gd']['qualifiedRelation'] = [{'relation': '#schema', 'hadRole': 'recommends'},
-                                              {'relation': '#tool', 'hadRole': 'uses'}]
+                                              {'relation': '#tool', 'hadRole': 'related_to'}]
         by['exo']['qualifiedRelation'] = [{'relation': '#schema', 'hadRole': 'implements'}]   # exposome only
         a = site.about_counts(model.normalise(doc))
         self.assertEqual(a['types']['All resources'], [1, 1, 2, 4])
@@ -104,7 +104,7 @@ class SiteTest(TempDir):
         by['ctd'].update(mentionedIn=['FAIRSharing', 'INTOXICOM 4'], reviewedBy='CD')
         by['parc']['mentionedIn'] = ['INTOXICOM 2']
         by['tool']['mentionedIn'] = ['INTOXICOM 3']
-        by['ctd']['qualifiedRelation'].append({'relation': by['tool']['@id'], 'reviewedBy': 'AB', 'hadRole': 'uses'})
+        by['ctd']['qualifiedRelation'].append({'relation': by['tool']['@id'], 'reviewedBy': 'AB', 'hadRole': 'related_to'})
         by['oecd_gd']['declared-by'] = by['parc']['@id']
         by['exo']['declaredIn'] = [by['oecd_gd']['@id']]
         doc['sources'] = {'fip': {'oecd_gd': {'nanopub': 'https://example.org/fip'}}}
@@ -123,7 +123,7 @@ class SiteTest(TempDir):
         doc['sources'] = {'fip': {k: {'nanopub': 'https://example.org/' + k} for k in ('oecd_gd', 'exo')}}
         by['ctd']['subdomains'] = ['nanotoxicology', 'toxicogenomics']
         by['ctd']['mentionedIn'] = ['INTOXICOM 2', 'INTOXICOM 1']
-        by['ctd']['qualifiedRelation'].append({'relation': by['oecd_gd']['@id'], 'hadRole': 'uses'})
+        by['ctd']['qualifiedRelation'].append({'relation': by['oecd_gd']['@id'], 'hadRole': 'related_to'})
         original = json.dumps(site.about_counts(doc))
         doc['hasPart'].reverse()
         doc['sources']['fip'] = dict(reversed(doc['sources']['fip'].items()))
@@ -700,8 +700,7 @@ class SiteTest(TempDir):
                 self.assertIn((c, SKOS.inScheme, s), terms)
         for triple in ((t['subdomains-conventional-toxicology'], SKOS.broadMatch, URIRef(model.NCIT_TOXICOLOGY)),
                        (t.implements, SKOS.closeMatch, URIRef(model.FIP + 'implements')),
-                       (t.deprecates, SKOS.closeMatch, DCTERMS.replaces),
-                       (t.uses, SKOS.broadMatch, DCTERMS.relation)):
+                       (t.deprecates, SKOS.closeMatch, DCTERMS.replaces)):
             self.assertIn(triple, terms, triple)
         html = text['index.html']                              # each field shows its term; a fragment opens its resource
         meta = json.loads(re.search(r'<script id="data" type="application/json">(.*?)</script>', html, re.S).group(1))['meta']

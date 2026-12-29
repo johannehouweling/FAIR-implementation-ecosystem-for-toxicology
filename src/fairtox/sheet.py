@@ -133,7 +133,7 @@ RELATION_COLUMNS = [
      'row, what a FIP declares.'),
     ('Target', 'target', 'keys', 16, 'Key of the earlier or related resource.'),
     ('Vocabulary', None, 'static', 12, GREY_NOTE + 'where the relation label comes from: FAIRsharing on the white '
-     'lines, or this dataset for uses, and a FIP on the grey ones.'),
+     'lines, a FIP on the grey ones.'),
     ('Reads as', None, 'reads', 60, GREY_NOTE + 'the line as a sentence, Resource, Relation, Target, to check that '
      'you have the direction right.'),
     ('Evidence', 'evidence', 'list:Evidence', 13, 'Where the relation is stated.'),
@@ -439,8 +439,7 @@ def build(doc, path, added=()):
                 pair = (model.registry(by_key[x['subject']]), model.registry(by_key[x['target']]))
                 c.value = 'yes' if pair in model.ALLOWED.get(x['hadRole'], set()) else 'no'
             elif head == 'Vocabulary':
-                c.value = ('FIP ontology' if fixed else
-                           'FAIRsharing' if model.RELATIONS[x['hadRole']][0] else 'this dataset')
+                c.value = 'FIP ontology' if fixed else 'FAIRsharing'
             elif kind == 'version' and not fixed:
                 c.value = model.relation_hash(x)
             elif field:
@@ -674,7 +673,9 @@ def ingest(doc, path, force=False, read_back=(), refused=None):
         if subject in waiting or (subject, label, target) in refused:          # waits with its row, or for a fix
             continue
         bad, evidence, reviewed = False, _text(val.get('Evidence')), _text(val.get('Reviewed by'))
-        for h, v, ok in (('Resource', subject, subject in by_key), ('Relation', label, label in model.RELATIONS),
+        keep = _text(val.get('Keep')) or 'keep'               # a removed line may name a label no longer allowed
+        for h, v, ok in (('Resource', subject, subject in by_key),
+                         ('Relation', label, label in model.RELATIONS or keep == 'remove'),
                          ('Target', target, target in by_key and target != subject),
                          ('Evidence', evidence, evidence in ('', *model.EVIDENCE)),
                          ('Reviewed by', reviewed, not reviewed or reviewed.isalpha())):
@@ -683,7 +684,6 @@ def ingest(doc, path, force=False, read_back=(), refused=None):
                 problem('Relations', f'{col}{n}', h, v,
                         NOT_INITIALS if h == 'Reviewed by' else 'missing or not an allowed value')
                 bad = True
-        keep = _text(val.get('Keep')) or 'keep'
         if keep not in LISTS['Keep']:
             problem('Relations', f'{get_column_letter(head["Keep"] + 1)}{n}', 'Keep', keep, 'use keep or remove')
             bad = True
