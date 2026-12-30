@@ -100,7 +100,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .group > legend { flex: none; width: 56px; margin: 0 0 0 -62px; }
 
 .viz { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.figure { background: var(--bg); border: 1px solid var(--grid); border-radius: 8px; overflow-x: auto; }
+.figure { position: relative; background: var(--bg); border: 1px solid var(--grid); border-radius: 8px; overflow-x: auto; }
 /* Only the fixed-width SVG views need scrolling; keep the network canvas inside its viewport. */
 .figure:has(#net:not([hidden])) { overflow: hidden; }
 /* At least 1080 px wide, with labels of 8 px or more; on narrower screens it scrolls at the 1440 units it is drawn in. */
@@ -155,9 +155,10 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 #alluvial.highlighting .band:not(.on) { opacity: .16; }
 #alluvial .band:focus { outline: none; }
 #alluvial .band:focus-visible { stroke: var(--ink); stroke-width: 2px; }
-/* the network is drawn by Cytoscape.js, which needs a box with a height: half its width, as the network is laid out,
-   within limits, and lower than the screen, so that on a phone the page above and below it stays within reach of a finger */
-#net { width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
+/* the network is drawn by Cytoscape.js, which needs a box with a height. From 810 px wide the script gives the Relations
+   and the Inheritance view one frame of the same height (sized); on a narrower screen the rules of the Inheritance view at
+   the end of this sheet do, so that on a phone the page above and below it stays within reach of a finger */
+#net { position: relative; z-index: 0; width: 100%; min-width: 0; height: clamp(260px, 50vw, min(80vh, 720px)); }
 .dot { display: inline-block; width: 9px; height: 9px; margin-right: 3px; border-radius: 50%; }
 /* the fields above the timeline, framed like the other buttons and filled while chosen; several can be chosen */
 .ask, .fields { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
@@ -166,26 +167,7 @@ fieldset { border: 0; padding: 0; margin: 0; min-width: 0; display: flex; flex-w
 .fields button { box-sizing: border-box; height: 32px; font: inherit; font-size: 14px; padding: 4px 12px; border: 1px solid var(--ink); border-radius: 3px; background: var(--bg); color: var(--ink); cursor: pointer; }
 .fields button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .fields button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-/* what the chosen fields use, under the timeline: a column for each field and a row for each purpose, the rows lined up
-   across the columns; on a narrow screen one list for each field, each line naming its purpose */
-.uses { margin: 10px 0 18px; font-size: 14px; }
-.uses h4 { font-size: 14px; font-weight: 600; margin: 0; }
-.uses-grid { display: grid; grid-template-columns: 15em repeat(var(--fields), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), auto); column-gap: 14px; }
-.uses-grid > * { grid-row: span var(--rows); display: grid; grid-template-rows: subgrid; }
-.uses-grid > * > * { margin: 0; padding: 3px 0; border-top: 1px solid var(--grid); }
-.uses-grid > * > :first-child { border-top: 0; padding-top: 0; }
-.row-names, .uses-grid .head span, .uses-grid .none { color: var(--ink-2); }
-.uses-grid .head span { display: block; }
-.uses-grid .what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.uses a[data-key] { color: var(--ink); text-decoration-color: var(--rule); text-underline-offset: 2px; }
-.uses a[data-key]:hover { text-decoration-color: var(--ink); }
 .nw { white-space: nowrap; }   /* keeps a word, a dot or a bracket with what follows */
-@media (max-width: 820px) {
-  .uses-grid, .uses-grid > * { display: block; }
-  .uses-grid .row-names { display: none; }
-  .uses-grid > section { margin-bottom: 10px; }
-  .uses-grid .what { position: static; width: auto; height: auto; clip-path: none; white-space: normal; color: var(--ink-2); }
-}
 .net-type, .net-origin { padding: 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
 .net-type:hover, .net-type[aria-pressed=true], .net-origin:hover, .net-origin[aria-pressed=true] { color: var(--ink); }
 .net-type.dim svg { opacity: .3; }
@@ -353,6 +335,45 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   border: 1px solid var(--rule); border-radius: 6px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); }
 #tip b { display: block; font-weight: 600; }
 #tip > span { color: var(--ink-2); }
+/* the Inheritance view: the arcs, their names and the lines lie behind the dots of the network; the words stand in the
+   corner that a circle leaves free, in a narrower window above it; the key stands under the image */
+#under { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; overflow: hidden; font-family: var(--sans); fill: var(--ink); }
+#under .bar { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke-width .2s; }
+#under .on .bar { stroke-width: 4; }
+#under .name { font-weight: 600; }
+#under .lit .hub:not(.on) .name { font-weight: 400; }
+#under .rel { fill: none; stroke-width: 1.1; opacity: .55; stroke-linecap: round; transition: opacity .15s, stroke-width .15s; }
+#under .rel.adds { stroke-width: 3; opacity: .85; }
+#under .rel.kin { stroke-width: 1.5; stroke-dasharray: .1 4.2; opacity: .8; }
+#under .rel.over { opacity: 1; stroke-width: 2.1; }
+#under .rel.adds.over { stroke-width: 4.2; }
+#under .rel.kin.over { stroke-width: 2.4; }
+#under .over .bar { stroke-width: 3; }
+#under .rel.pale { opacity: .07; }
+#under .rel.pale.over { opacity: .3; }
+#under .rel.on { opacity: 1; }
+#under .rel.on.takes { stroke-width: 1.7; }
+#tell { position: absolute; z-index: 2; top: 20px; left: 20px; width: 310px; pointer-events: none; text-wrap: balance; }
+#tell b { display: block; font-size: 18px; line-height: 1.3; font-weight: 600; }
+#tell span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.45; }
+#how-net.kept { visibility: hidden; }
+.chip.na { opacity: .45; cursor: default; }
+@media (max-width: 1249px) { #tell { position: static; width: auto; min-height: 63px; box-sizing: border-box; padding: 14px 16px 0; } }
+@media (max-width: 809px) { #ways [data-v=ring], #ways [data-v=within] { display: none; } #net { height: 380px; } #net.tall { height: 560px; } #tell { min-height: 106px; } #how-net.kept { display: none; } }
+#ways { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+#ways button { padding: 3px 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 14px; color: var(--ink-2); cursor: pointer; }
+#ways button:hover { color: var(--ink); }
+#ways button[aria-pressed=true] { color: var(--ink); border-color: var(--ink); }
+#origins { display: flex; flex-flow: row wrap; justify-content: center; gap: 6px 24px; padding: 2px 16px 16px; font-size: 13px; }
+#origins button { display: flex; align-items: center; gap: 7px; height: 20px; padding: 0; border: 0; background: none; font: inherit; color: var(--ink); cursor: pointer; }
+#origins button:disabled { opacity: .35; cursor: default; }
+#origins .dot, #origins .sign { width: 26px; height: 10px; margin: 0; }
+#origins .dot { background: radial-gradient(circle closest-side, var(--hue) 96%, transparent); border-radius: 0; }
+#origins .sign { height: auto; text-align: center; }
+#origins i { width: 26px; border-radius: 2px; background: linear-gradient(90deg, var(--ls), var(--tox)); }
+#origins.inner i { background: var(--tox); }
+#origins i.kin, #origins.inner i.kin { height: 0; border-top: 2px dotted var(--tox); background: none; border-radius: 0; }
+#origins[data-only] button:not([aria-pressed=true]) { opacity: .4; }
 </style>
 </head>
 <body>
@@ -375,8 +396,9 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   <fieldset id="view" class="tabs">
     <legend class="sr">View</legend>
     <label><input class="sr" type="radio" name="view" value="timeline" checked> Timeline</label>
-    <label><input class="sr" type="radio" name="view" value="relations" id="v-network"> Relations</label>
     <label><input class="sr" type="radio" name="view" value="fer-typology" id="v-typology"> FER typology</label>
+    <label><input class="sr" type="radio" name="view" value="inheritance" id="v-heirs"> Inheritance</label>
+    <label><input class="sr" type="radio" name="view" value="relations" id="v-network"> Relations</label>
     <label><input class="sr" type="radio" name="view" value="resources" id="v-list"> Resources</label>
     <label><input class="sr" type="radio" name="view" value="about" id="v-about"> About</label>
   </fieldset>
@@ -384,6 +406,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <select id="t-group" aria-label="Group the network by" data-tooltip="Arranges the resources by their relations alone, near a place for each origin, or on a circle for each origin or resource type"><option value="">Ungrouped</option><option value="origin" selected>By origin</option><option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>
     <label class="chip"><input type="checkbox" id="t-links" checked> Show relations</label>
     <label class="chip" data-tooltip="Also show resources with no visible relations. Enabled temporarily when a selected resource needs it; change this setting to keep your choice."><input type="checkbox" id="t-lone"> Isolated</label>
+    <div id="ways" role="group" aria-label="Inheritance views" hidden><button type="button" data-v="ring" aria-pressed="true">From the life sciences</button><button type="button" data-v="within" aria-pressed="false">Within toxicology</button></div>
     <button type="button" id="more-b" class="drop" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
     <p id="count" class="count" aria-live="polite"></p>
   </div>
@@ -401,12 +424,11 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
   <p class="notes" id="notes" aria-live="polite"></p>
   <div class="viz" id="viz">
     <a class="skip fig-skip" href="#list">Skip the figure</a>
-    <div class="figure"><svg id="fig" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Timeline of the FAIR implementation ecosystem for toxicology"></svg><svg id="alluvial" xmlns="http://www.w3.org/2000/svg" role="group" hidden></svg><div id="net" role="img" aria-describedby="how-net" hidden></div></div>
+    <div class="figure"><svg id="fig" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Timeline of the FAIR implementation ecosystem for toxicology"></svg><svg id="alluvial" xmlns="http://www.w3.org/2000/svg" role="group" hidden></svg><div id="tell" hidden></div><div id="net" role="img" aria-describedby="how-net" hidden></div><div id="origins" hidden></div></div>
     <aside id="panel" class="panel" aria-label="Details of the selection" hidden></aside>
     <button type="button" id="panel-side" class="side" aria-label="Move details to the left" data-tooltip="Move details to the left"><svg viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M7.5 2.5 4 6l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <p class="notes" id="typology-notes" aria-live="polite" hidden></p>
-  <section class="uses" id="field-uses" aria-label="Used by the chosen fields" hidden></section>
   <div class="notes" id="how">
     <p>Timeline of the FAIR implementation ecosystem for toxicology. Toxicology is represented as a boundary domain between the <a href="#g-origin-life-sciences">life sciences</a> and regulatory decision-making.</p>
     <p>Resources are positioned by year of first publication and grouped by domain of origin. Toxicology resources are further distinguished by the earliest data life cycle phase they support (<a href="#g-phase-data-generation">data generation</a>, <a href="#g-phase-data-integration">data integration</a> or <a href="#g-phase-regulatory-assessment">regulatory assessment</a>) or, alternatively, by creator type. Lines <span class="key" id="k-light"></span> denote the relationships between resources, in the colour of the upper lane they join; Relation types and Relations between, under Filters, hide groups of them.</p>
@@ -444,8 +466,9 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
         <p>The dashboard provides complementary perspectives on the FAIR implementation ecosystem for toxicology.</p>
         <ul class="views">
           <li><b><a href="#timeline">Timeline</a></b> — Shows the emergence of resources over time, grouped by origin and data life cycle phase.</li>
-          <li><b><a href="#relations">Relations</a></b> — Shows the relationships among toxicology resources and their connections to domain-agnostic and life science infrastructure.</li>
           <li><b><a href="#fer-typology">FER typology</a></b> — Maps FAIR-Enabling Resources (FERs) to the FAIR principles they enable, distinguishing their origins.</li>
+          <li><b><a href="#inheritance">Inheritance</a></b> — Shows which life science resources toxicology builds on, by FER type and subdomain, and how toxicology resources build on one another.</li>
+          <li><b><a href="#relations">Relations</a></b> — Shows the relationships among toxicology resources and their connections to domain-agnostic and life science infrastructure.</li>
           <li><b><a href="#resources">Resources</a></b> — Lists all included resources and their associated metadata.</li>
         </ul>
       </div>
@@ -639,7 +662,7 @@ const outOfScope = n => n.subdomains.length > 0 && n.subdomains.every(s => META.
 const placed = n => dated(n) && laneNames().includes(laneOf(n)) && !community(n) && !outOfScope(n);
 // The fields a visitor works on, chosen above the timeline, one or several: the own resources of each, the toxicology
 // resources of that subdomain, and those it inherits, the domain-agnostic and life science resources they relate to. The
-// timeline names them and draws their relations in full, and the table under it says what they are for, field by field.
+// timeline names them and draws their relations in full.
 let fieldOwn = new Set(), fieldInherited = new Set(), lenses = new Map();
 const inField = k => fieldOwn.has(k) || fieldInherited.has(k);
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');   // the fields in the address: #nanotoxicology+toxicogenomics
@@ -1277,7 +1300,6 @@ function paint(animateNetwork = networkOn()) {
       e.toggleClass('dim', !on).toggleClass('lit', on && me.nonempty());
     });
     naming();
-    if ((me.id() || '') !== at && networkOn()) fit(animateNetwork);   // glide to the resource, or back to the whole network
   });
   if (cy && !animateNetwork) cy.style().selector('node, edge').style('transition-duration', fadeTime()).update();
   if (cy && networkOn()) {
@@ -1287,7 +1309,7 @@ function paint(animateNetwork = networkOn()) {
   }
   light();
   updateCounts();
-  uses();   // the table follows what the timeline lights
+  heirs.paint();
 }
 
 function showTip(title, text, x, y) {
@@ -1462,16 +1484,25 @@ function details(n) {
     list('Related to', LINKS.filter(l => !l.lineage && (l.src === n.key || l.dst === n.key)).map(l => item(l.src === n.key ? l.dst : l.src))),
   ].filter(Boolean).join('');
 }
-// The side is chosen by the viewer and kept while exploring other resources.
-$('panel-side').addEventListener('click', () => {
+// The side is chosen by the viewer and kept while exploring other resources. In a network the details open at the other
+// side when they would cover the chosen resource, and go back when they close.
+let turned = false;
+const covered = key => {
+  const n = cy.getElementById(key), w = document.documentElement.clientWidth, size = Math.min(400, w - 24) + 24, x = net.getBoundingClientRect().left + (n.nonempty() ? n.renderedPosition().x : w / 2);
+  const under = left => left ? x < size : x > w - size, left = $('panel').classList.contains('left');
+  return under(left) && !under(!left);
+};
+function turnPanel() {
   const left = $('panel').classList.toggle('left'), side = left ? 'right' : 'left', button = $('panel-side');
   button.dataset.tooltip = `Move details to the ${side}`;
   button.setAttribute('aria-label', button.dataset.tooltip);
   tooltipDescription(button);
   hideTip();
-});
+}
+$('panel-side').addEventListener('click', () => { turned = false; turnPanel(); });
 function select(key) {
   if (!byKey[key]) return;
+  if (cy && networkOn() && $('panel').hidden && covered(key)) { turnPanel(); turned = true; }
   if (state.sel !== key) { releaseAutoIsolated(); isolatedOptOut = null; }
   state.boundary = null;
   state.selectedLanes.clear();
@@ -1499,8 +1530,9 @@ function closePanel() {
   if (restoreIsolated && networkOn()) network(); else paint();
   notes();
   // Return focus to what was chosen, but leave it in the search box when Escape is used there.
-  if (g && document.activeElement !== $('q')) g.focus();
+  if (g && document.activeElement !== $('q')) g.focus({preventScroll: true});
   light();   // after the focus, restore the persistent selection
+  if (turned) { turned = false; turnPanel(); }
 }
 $('panel').addEventListener('click', ev => {
   const b = ev.target.closest('button');
@@ -1662,12 +1694,10 @@ function pick(s, focus = true) {
 // except in circles, where the resources it leaves are laid out again by the same rule and the dots glide to their new
 // places. Names and lines keep their size on screen at any
 // zoom (px) and dots grow with its square root (dot), so that zooming in parts them. Which dots are named is told with
-// naming, below. The view shows the whole network, or moves to the selected
-// resource and its neighbours, at a zoom of FOCUS at most. A dot can be dragged: the dots it has a relation with come along by PULL
-// of its way and theirs by PULL of that, and on letting go every dot swings back to its own place on the library's own
-// spring, in SWING milliseconds. So a drag leaves the picture as it was.
-const net = $('net'), networkOn = () => $('v-network').checked;
-const N = {W: 1200, H: 600, PAD: 24, TOP: 16, FOCUS: 3, PULL: .5, SWING: 1500, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500, SEP: 6, DOT: [10, 20]};
+// naming, below. The view shows the whole network and stays where it is when a resource is chosen (fit, below). Neither
+// a dot nor the image can be dragged; the wheel scrolls the page, and a pinch zooms in where the mouse is.
+const net = $('net'), networkOn = () => $('v-network').checked || $('v-heirs').checked;
+const N = {W: 1200, H: 600, PAD: 24, TOP: 16, GLIDE: 800, SLOT: 64, GRID: 24, FOCI: 480, TIE: 500, SEP: 6, DOT: [10, 20]};
 const px = v => e => v / e.cy().zoom(), dot = e => e.data('size') * e.data('weight') / Math.sqrt(e.cy().zoom());
 // a dot's width grows in step with its number of relations, from DOT[0] units with one to DOT[1] with the most that a
 // resource has (most), as the library's mapData maps a value; without one it is smaller still
@@ -1675,19 +1705,17 @@ let most = 1;
 const dotSize = count => count ? N.DOT[0] + (N.DOT[1] - N.DOT[0]) * (Math.min(count, most) - 1) / Math.max(1, most - 1) : .7 * N.DOT[0];
 // the circle views
 const CIRCLE_VIEWS = ['circles', 'types'];
-let cy = null, drawn = null, moved = false, focusing = false, at = '', declShown = false, shownLayout = null, where = null, circleOf = {};
+let cy = null, drawn = null, declShown = false, shownLayout = null, where = null, circleOf = {};
 const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
-const fadeTime = () => lessMotion.matches ? 0 : 600;
+const fadeTime = () => lessMotion.matches ? 0 : heirs.quiet() ? 200 : 600;
 lessMotion.addEventListener('change', () => {
   if (cy) {
     if (lessMotion.matches) cy.elements().stop(true, true);
     cy.style().selector('node, edge').style('transition-duration', fadeTime()).update();
-    if (lessMotion.matches && focusing) fit();
   }
 });
 // Only lines with two visible endpoints belong to a dot's neighbourhood.
 const visibleTies = n => n.connectedEdges().not('.off').filter(e => !e.source().hasClass('off') && !e.target().hasClass('off'));
-const ties = n => visibleTies(n).connectedNodes();
 const ring = n => { const t = visibleTies(n); return n.union(t).union(t.connectedNodes()); };
 // Names, most related first, each where it overlaps no name already shown and no larger dot: the selected resource and an
 // outlined FIP always; what a selection or search lights, all that fit; otherwise, with the whole drawing in the box,
@@ -1709,6 +1737,7 @@ function nameBox(n) {
   return [p.x - w / 2, y - h, p.x + w / 2, y];
 }
 const naming = () => {
+  if (heirs.names()) return;   // the Inheritance view sets its own names
   const z = cy.zoom(), shown = cy.nodes().not('.off, .dim'), taken = [], named = new Set();
   const hit = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
   // the dots drawn above a dot (they stack by their relations) would cover its name
@@ -1727,27 +1756,19 @@ const naming = () => {
   for (let i = 0; i < half; i++) for (const n of [own[i], other[i]]) if (n) name(n);   // in turn, so that neither half takes the other's room
   cy.batch(() => cy.nodes().forEach(n => n.toggleClass('named', named.has(n.id()))));
 };
-const home = () => cy.nodes().stop().positions(n => n.scratch('_home'));
-function fit(animate = false) {
-  cy.stop();   // a new selection or resize continues from the current view
-  home();   // the view is taken from the dots in their places, not in a swing
-  const me = cy.getElementById(state.sel || '').not('.off'), hood = ring(me);
-  const view = cy.getFitViewport(me.nonempty() ? hood : cy.elements(':visible'), me.nonempty() ? 2 * N.PAD : N.PAD);
-  at = me.id() || '';
-  moved = false;
-  focusing = false;
-  if (!view) return;
-  if (me.nonempty()) {
-    const p = me.position(), box = hood.boundingBox();
-    // Keep the neighbourhood in view even when its selected resource is not at its centre.
-    const w = 2 * Math.max(p.x - box.x1, box.x2 - p.x), h = 2 * Math.max(p.y - box.y1, box.y2 - p.y);
-    view.zoom = Math.max(cy.minZoom(), Math.min(view.zoom, N.FOCUS, (cy.width() - 4 * N.PAD) / w, (cy.height() - 4 * N.PAD) / h));
-    view.pan = {x: cy.width() / 2 - p.x * view.zoom, y: cy.height() / 2 - p.y * view.zoom};
-  }
-  if (animate && !lessMotion.matches) {
-    focusing = true;
-    cy.animate(view, {duration: fadeTime(), easing: 'ease-in-out-cubic', complete: () => { focusing = false; }});
-  } else cy.viewport(view);
+const home = () => cy.nodes().stop().removeStyle('opacity text-opacity border-color').positions(n => n.scratch('_home'));
+// The view is the whole network, or the drawing of the Inheritance view. It is taken again only when what it depends on has
+// changed: the layout, the declarations, the size of the box or the resources shown. Choosing a resource leaves the image
+// where it is, and so does what Isolated shows for the chosen resource alone.
+const seenNow = () => `${$('t-fip').checked} ${cy.width()} ${cy.height()} ${$('t-lone').checked && !autoIsolated} ${cy.nodes().not('.off').filter(n => !autoIsolated || visibleTies(n).nonempty()).map(n => n.id())}`;
+let seenAt = '', seenTo = null;
+function fit() {
+  if (!$('v-network').checked) { seenAt = ''; seenTo = null; if (heirs.fit()) return; }
+  else { const now = seenNow(); if (shownLayout === seenTo && now === seenAt) return; seenAt = now; seenTo = shownLayout; }
+  cy.stop();   // a resize continues from the current view
+  home();   // the view is taken from the dots in their places, not on their way
+  const view = cy.getFitViewport(cy.elements(':visible'), N.PAD);
+  if (view) cy.viewport(view);
 }
 // the declarations or the grouping were switched, or in circles a filter: the dots move to their places in that
 // layout (to) and the view with them, in step; switched on, the declarations and the resources only they bring fade
@@ -1757,7 +1778,7 @@ function glide(to, decl, animate = true) {
   declShown = decl;
   shownLayout = to;
   cy.stop();
-  cy.elements().stop(true);   // a click while the dots move: they go on from where they are
+  cy.elements().stop(true).removeStyle('opacity text-opacity line-opacity border-color');   // a click while the dots move: they go on from where they are
   const from = cy.nodes().map(n => ({...n.position()})), z = cy.zoom(), p = {...cy.pan()};
   cy.nodes().forEach(n => n.scratch('_home', {...to.at[n.id()]}));
   fit();   // the dots in their places, and the view of them
@@ -1806,11 +1827,12 @@ function network(restoring = false) {
   const set = [all.map(l => `${l.src} ${l.dst}`), lone.map(n => n.key), decls.map(d => `${d.src} ${d.dst}`)].join('|');
   if (set !== drawn) {
     drawn = set;
+    heirs.renew();   // the library empties the box for a new network: the Inheritance view draws from the start again
     // every dot starts at a place of its own, by its turn in the data, so that the layout leaves nothing to chance
     const start = i => ({x: 14 * Math.sqrt(i + .5) * Math.cos(i * 2.4), y: 14 * Math.sqrt(i + .5) * Math.sin(i * 2.4)});
     const keys = [...Object.keys(many), ...lone.map(n => n.key)], across = k => dotSize(many[k]);   // the layout's sizes: the whole graph
     cy = cytoscape({
-      container: net, autounselectify: true, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
+      container: net, autounselectify: true, autoungrabify: true, userPanningEnabled: false, userZoomingEnabled: false, boxSelectionEnabled: false, minZoom: .2, maxZoom: 5,
       elements: [...keys.map((k, i) => ({position: start(i),
           data: {id: k, name: short(byKey[k]), many: many[k] || 0, drawn: drawnBy[k] || 0, size: dotSize(drawnBy[k]), hue: HUE[origin(byKey[k].lane)], shape: NETWORK_SHAPE[kind(byKey[k])], weight: NETWORK_WEIGHT[kind(byKey[k])], lone: !many[k], fip: fips.has(k)}})),
         ...all.map(l => ({data: {source: l.src, target: l.dst, lineage: l.lineage, role: l.label}})),
@@ -1927,36 +1949,21 @@ function network(restoring = false) {
       if (shown) return places[[group, decl, ...shown.keys, ...shown.lines.map(l => `${l.src}>${l.dst}`)].join(' ')] ??= place(group, decl, where(group, false), shown);
       return places[group + decl] ??= place(group, decl, decl ? where(group, false) : null);   // with them, it follows the one without
     };
-    // a dot that is caught takes the dots around it along from where they are, also while they still swing, as far as
-    // the filters show them; with the system setting for less motion all are back at once
-    let was;
     declShown = $('t-fip').checked;
     shownLayout = where($('t-group').value, declShown);
     const first = shownLayout.at;
     cy.nodes().forEach(n => { n.position(first[n.id()]); n.scratch('_home', {...first[n.id()]}); });
-    cy.on('grab', 'node', ev => { hideTip(); cy.nodes().stop(); was = {...ev.target.position()}; });
-    cy.on('drag', 'node', ev => {
-      const me = ev.target, {x, y} = me.position(), dx = x - was.x, dy = y - was.y, near = ties(me).not(me);
-      near.shift({x: N.PULL * dx, y: N.PULL * dy});
-      ties(near).not(near).not(me).shift({x: N.PULL ** 2 * dx, y: N.PULL ** 2 * dy});
-      was = {x, y};
-    });
-    cy.on('free', 'node', () => matchMedia('(prefers-reduced-motion: reduce)').matches ? home()
-      : cy.nodes().forEach(n => n.animate({position: n.scratch('_home')}, {duration: N.SWING, easing: 'spring(200, 10)'})));
     cy.on('tap', 'node', ev => chooseResource(ev.target.id()));
-    // the cursor is set on the library's layers in the box: a change to the box itself is a new size to the library,
-    // and the view would be taken again in the middle of a drag
-    cy.on('mouseover', 'node', ev => { net.firstChild.style.cursor = 'pointer'; tipOf(byKey[ev.target.id()], ev.originalEvent); });
+    // the cursor is set on the library's layers in the box: a change to the box itself is a new size to the library
+    cy.on('mouseover', 'node', ev => { net.firstChild.style.cursor = 'pointer'; heirs.quiet() || tipOf(byKey[ev.target.id()], ev.originalEvent); });
     cy.on('mouseout', () => { net.firstChild.style.cursor = ''; hideTip(); });
-    cy.on('dragpan pinchzoom scrollzoom', () => { cy.stop(); focusing = false; moved = true; });
     cy.on('zoom', () => { cy.style().update(); naming(); });
-    // the details opened beside the box, or the window changed: the whole network again, unless the visitor moved it
-    // or holds a dot; the library also reports a resize when only an attribute of the box changed, such as its counts,
-    // and that leaves the view, and a glide, alone
+    // the window changed: the view is taken again; the library also reports a resize when only an attribute of the
+    // box changed, such as its counts, and that leaves the view, and a glide, alone
     let size = '';
     cy.on('resize', () => {
       if (size === (size = `${cy.width()} ${cy.height()}`)) return;
-      moved || cy.$(':grabbed').nonempty() || fit(focusing);
+      fit();
     });
   }
   // Show filtered resources with visible relations or declarations, plus isolated resources when requested.
@@ -1982,10 +1989,10 @@ function network(restoring = false) {
   grow(drawnBy, !restoring);
   paint(!restoring);
   notes();
-  // choosing the view or a filter shows the whole network again, or the selected resource; a switch of the
+  // choosing the view or a filter shows the whole network again; a switch of the
   // declarations or of the grouping glides to its layout, and so does a filter in circles, where the resources shown
   // are laid out again
-  const group = $('t-group').value, inCircles = CIRCLE_VIEWS.includes(group), named = inCircles && circleOf[group];
+  const heir = heirs.on(), group = heir ? '' : $('t-group').value, inCircles = CIRCLE_VIEWS.includes(group), named = inCircles && circleOf[group];
   cy.batch(() => cy.edges().not('.decl').forEach(e => {
     const a = named && named(e.data('source'));   // faint within a circle, but for toxicology's and regulatory's own
     e.toggleClass('within', !!a && a === named(e.data('target')) && !(group === 'circles' && ['Toxicology', 'Regulatory'].includes(a)));
@@ -1998,15 +2005,25 @@ function network(restoring = false) {
     origin: ['Colour indicates infrastructure', 'shape indicates resource type', `${cose}, while grouping by origin also pulls resources towards their origin's place, left to right in the order of the colour key.`],
     circles: ['Each circle represents a resource origin', 'shape indicates resource type', `${cise} the domain-agnostic and life science circles.`],
     types: ['Colour indicates resource origin', 'each circle represents a resource type', `${cise} a resource type.`],
-  }[group];
+  }[$('t-group').value];   // also under the Inheritance view, where the note keeps its place unseen
   $('net-colour').textContent = colour;
   $('net-shape').textContent = shape;
   $('net-how').textContent = how;
-  const to = where(group, declOn, inCircles ? {keys: new Set(cy.nodes().not('.off').map(n => n.id())), lines: [...lines, ...declared],
+  if (!heir) heirs.leave(restoring);
+  const to = heir ? heirs.places(restoring) : where(group, declOn, inCircles ? {keys: new Set(cy.nodes().not('.off').map(n => n.id())), lines: [...lines, ...declared],
     size: k => dotSize(drawnBy[k])} : null);
-  if (to !== shownLayout) glide(to, declOn, !restoring); else fit();
+  if (to !== shownLayout) heirs.glide(to, declOn, !restoring); else fit();
   window.onNetwork?.(cy);   // the editor of `fairtox edit` draws on the network here; the published page has none
 }
+// the wheel scrolls the page, also over the image; a pinch on a trackpad, where the browser reports it as the wheel with
+// Ctrl (Chrome, Edge, Firefox), zooms the network in where the mouse is, and out again to the whole
+net.addEventListener('wheel', ev => {
+  if (!cy || !$('v-network').checked || !ev.ctrlKey) return;
+  ev.preventDefault();
+  const b = net.getBoundingClientRect(), all = cy.getFitViewport(cy.elements(':visible'), N.PAD), level = cy.zoom() * Math.exp(-ev.deltaY / 100);
+  if (!all) return;   // nothing is shown
+  if (level <= all.zoom) cy.viewport(all); else cy.zoom({level, renderedPosition: {x: ev.clientX - b.left, y: ev.clientY - b.top}});
+}, {passive: false});
 for (const e of document.querySelectorAll('#how-net .dot')) e.style.background = HUE[e.dataset.o];
 for (const e of document.querySelectorAll('#how-net .net-origin')) {
   e.addEventListener('click', () => chooseLane({dataset: {kind: 'origin', name: e.dataset.origin}}));
@@ -2246,7 +2263,7 @@ function resetFilters() {
 }
 // the FIP declarations are off when the timeline or the Relations view opens; each view keeps its own setting from
 // then on
-const fipIn = {timeline: false, relations: false};
+const fipIn = {timeline: false, inheritance: false, relations: false};
 let fipView = null;
 $('t-fip').addEventListener('change', () => { fipIn[fipView] = $('t-fip').checked; });
 const seasonTree = $('season-tree');
@@ -2347,9 +2364,9 @@ $('b-print').addEventListener('click', () => {
 
 function updateCounts() {
   const view = document.querySelector('#view :checked').value;
-  const e = view === 'timeline' ? fig : view === 'relations' ? net : view === 'fer-typology' ? alluv : view === 'resources' ? $('list') : null;
-  if (!e) { $('count').textContent = ''; return; }
-  const interactive = view === 'timeline' || view === 'relations', selectable = interactive || view === 'fer-typology';
+  const e = view === 'timeline' ? fig : networkOn() ? net : view === 'fer-typology' ? alluv : view === 'resources' ? $('list') : null;
+  if (!e || heirs.on()) { $('count').textContent = heirs.count(); return; }
+  const interactive = view === 'timeline' || networkOn(), selectable = interactive || view === 'fer-typology';
   const count = (total, active, one, many) => plural(total, one, many) +
     (selectable && active !== undefined && +active !== total ? ` (${+active} active)` : '');
   $('count').textContent = [count(+e.dataset.nodes || 0, e.dataset.activeNodes, 'resource', 'resources'),
@@ -2359,15 +2376,13 @@ function updateCounts() {
 }
 function render() {
   hideTip();
+  heirs.cross();
   $('f-tox').querySelectorAll('.chip[data-lane]').forEach(c => { c.hidden = !laneNames().includes(c.dataset.lane); });
   // one view at a time: a figure with its note, the list, or the text about the data, which nothing filters
-  const view = document.querySelector('#view :checked').value, timeline = view === 'timeline', on = typologyOn(), web = networkOn();
+  const view = document.querySelector('#view :checked').value, timeline = view === 'timeline', on = typologyOn(), web = networkOn(), heir = heirs.on();
   // relation types matter only where relations are drawn; Lineage only is on while just the lineage types are ticked
   $('f-rel').hidden = $('f-pair').hidden = !timeline && !web;
   $('t-lineage').checked = state.rel.size === LINEAGE.size && [...LINEAGE].every(r => state.rel.has(r));
-  // closed, the fold still says how many of its filters hide resources
-  const set = [...$('more').querySelectorAll('input[type=checkbox]')].filter(i => i.checked !== i.defaultChecked && !i.closest('[hidden]')).length;
-  $('more-n').textContent = set ? ` (${set} active)` : '';
   for (const [id, set, values, many] of MENUS) $(`${id}-v`).textContent = set.size > 1 && set.size < values.length ? `${set.size} ${many}` : menuLabel(set.size === 1 ? [...set][0] : many);
   if (view in fipIn && view !== fipView) { fipView = view; $('t-fip').checked = fipIn[view]; }
   $('more-b').hidden = $('more').hidden = view === 'about';
@@ -2375,6 +2390,8 @@ function render() {
   fig.toggleAttribute('hidden', !timeline);
   alluv.toggleAttribute('hidden', !on);
   net.hidden = $('how-net').hidden = !web;
+  $('ways').hidden = $('tell').hidden = $('origins').hidden = !heir;   // the Inheritance view: its two drawings, its words and its key
+  net.setAttribute('aria-describedby', heir ? 'tell' : 'how-net');
   if (web) net.parentElement.scrollLeft = 0;   // a previously scrolled timeline must not offset the network
   $('viz').hidden = !timeline && !on && !web;
   $('notes').hidden = !timeline && !web;
@@ -2391,9 +2408,14 @@ function render() {
   for (const e of [$('how'), $('t-links').parentNode]) e.hidden = !timeline;
   $('field-question').hidden = !timeline && !web && !on;   // the fields hold across the three figures
   $('f-lines').hidden = !timeline && !web;   // lineage only and the declarations, in the timeline and in the network
-  $('t-lone').parentNode.hidden = $('t-group').hidden = !web;
+  $('t-fip').parentNode.hidden = heir;   // the Inheritance view draws no declarations
+  $('t-lone').parentNode.hidden = $('t-group').hidden = !web || heir;
+  heirs.sized();   // the frame of the two network views, before the network is measured
   if (timeline) draw(); else if (on) alluvial(); else if (web) network(restoreNetwork); else mark();
-  uses();
+  heirs.shell();   // its key, and the origins that the filters offer
+  // closed, the fold still says how many of its filters hide resources
+  const set = [...$('more').querySelectorAll('input[type=checkbox]')].filter(i => i.checked !== i.defaultChecked && !i.closest('[hidden]')).length;
+  $('more-n').textContent = set ? ` (${set} active)` : '';
   table();
   updateCounts();
   if (state.sel && !byKey[state.sel].pass) closePanel();   // a filter hid the selected resource: undim the figure
@@ -2418,40 +2440,414 @@ $('field-buttons').addEventListener('click', ev => {
   chooseField(b.dataset.field, !state.fields.has(b.dataset.field));
   render();
 });
-// Used by the chosen fields, by type: a row for each FER type, the type of resource that enables one FAIR principle, in
-// the order of the FER typology; a column for each field, with its own resources, then those it inherits, the most
-// related first; an empty cell is a type not recorded
 const FER_ROWS = Object.values(META.principles).flatMap(o => Object.entries(o));   // [principle, the FER types that enable it]
-function uses() {
-  const box = $('field-uses'), fields = [...state.fields];
-  box.hidden = !fields.length || document.querySelector('#view :checked').value !== 'timeline';
-  if (box.hidden) return;
-  const order = keys => [...keys].map(k => byKey[k]).sort((a, b) => (DEGREE[b.key] || 0) - (DEGREE[a.key] || 0) || byName(a, b));
-  const aim = n => n.principles || [];
-  // a name links to its resource, as its address does (#ctd), and selects it here; its dot keeps to its first word
-  const names = ns => ns.map(n => { const [first, ...rest] = n.name.split(' ');
-    return `<a href="#${esc(n.key)}" data-key="${esc(n.key)}"><span class="nw"><span class="dot" style="background:${HUE[origin(laneOf(n))]}"></span>${esc(first)}</span>${rest.length ? ' ' + esc(rest.join(' ')) : ''}</a>`; }).join(', ');
-  const shows = n => n.pass && matches(n) && (!state.selectedLanes.size || selectedBy(n, state.selectedLanes)) && (!state.pick || inPick(n, state.pick));
-  const cols = fields.map(f => ({f, own: order(lenses.get(f).own), inherited: order(lenses.get(f).inherited)}));
-  // a row: its name, the same opening each type's nanopublication, and its resources in a column
-  const rows = FER_ROWS.map(([p, types]) => [types.join(', '), types.map(typeLink).join(', '), c => [c.own.filter(n => aim(n).includes(p)), c.inherited.filter(n => aim(n).includes(p))]]);
-  if (cols.some(c => c.own.some(n => !aim(n).length))) rows.push(['Other FAIR supporting resources', 'Other FAIR supporting resources', c => [c.own.filter(n => !aim(n).length), []]]);
-  // an empty cell: none recorded, or none of what the Filters, the search or the key leave
-  const cell = ([a, b]) => { const s = [...a, ...b].filter(shows);
-    return s.length ? names(s) : `<span class="none">${a.length + b.length ? 'None shown' : 'Unrecorded'}</span>`; };
-  box.innerHTML = `<div class="uses-grid" style="--fields: ${cols.length}; --rows: ${rows.length + 1}">` +
-    `<div class="row-names"><span></span>${rows.map(([, linked]) => `<span>${linked}</span>`).join('')}</div>` +
-    cols.map((c, i) => `<section aria-labelledby="field-uses-${i}"><div class="head"><h4 id="field-uses-${i}"><a href="#g-${esc(dictId('subdomains', c.f))}">${esc(capital(c.f))}</a></h4>` +
-      `<span>${plural(c.own.filter(shows).length + c.inherited.filter(shows).length, 'resource', 'resources')}, ${c.inherited.filter(shows).length} inherited from domain-agnostic and life science infrastructure</span></div>` +
-      rows.map(([what, , get]) => `<p><span class="what">${what}: </span>${cell(get(c))}</p>`).join('') + '</section>').join('') + '</div>';
-}
-$('field-uses').addEventListener('click', ev => {
-  const b = ev.target.closest('a[data-key]');
-  if (!b) return;
-  ev.preventDefault();   // the fields stay in the address
-  select(b.dataset.key);
-  $('viz').scrollIntoView({block: 'nearest', behavior: lessMotion.matches ? 'auto' : 'smooth'});
-});
+// ---- The Inheritance view: what toxicology takes from the life sciences, and what toxicology resources take from each
+// other, drawn with the dots of the network. Colour means one thing, the origin of a resource; a group is a fine black
+// arc or bar with its name. The view keeps its names to itself; the page calls what it returns.
+const heirs = (() => {
+  const LS = 'Life sciences', TAU = 2 * Math.PI, DOMS = META.subdomains.filter(s => !META.outOfScope.includes(s));
+  const [CONV, NANO, TGX, AOP, COMP] = ['conventional', 'nano', 'toxicogenomics', 'AOP', 'computational'].map(s => DOMS.find(d => d.startsWith(s)));
+  const NUMBER = ['no', 'one', 'two', 'three', 'four', 'five'];
+  const mean = v => v.reduce((t, x) => t + x, 0) / v.length;
+  const tell = $('tell'), keyBox = $('origins'), tabs = $('ways');   // the words in the corner, the key under the image, the choice of drawing
+  let tab = '', view = 'ring', stage = null, styled = null, laid = '', cache = {}, fresh = false, only = '', held = null, busy = false;   // busy: between two drawings, when the names of neither fit
+
+  // ---- the relations drawn: implements, extends and profiles (the lineage labels), and related_to
+  const TAKE = new Set(['implements', 'extends', 'profiles']), ADDS = new Set(['extends', 'profiles']), KIND = l => ADDS.has(l) ? 'adds' : l === 'related_to' ? 'kin' : 'takes', ORDER = ['kin', 'takes', 'adds'], idOf = l => `${l.src} ${l.dst} ${l.label}`;
+  let data = null, dataFor = null;
+  function facts() {
+    if (dataFor === cy) return data;
+    const ns = cy.nodes().map(n => byKey[n.id()]), L = between(placed, true), tags = n => n.subdomains.filter(s => DOMS.includes(s)), tox = n => n.origin === 'Toxicology';
+    dataFor = cy; cache = {};
+    return data = {ns, tags, tox, inner: L.filter(l => (TAKE.has(l.label) || l.label === 'related_to') && tox(byKey[l.src]) && tox(byKey[l.dst])).map(l => ({...l, id: idOf(l)})), take: L.map(l => ({...l, id: idOf(l)})).map(l => l.label === 'related_to' && tox(byKey[l.src]) ? {...l, src: l.dst, dst: l.src} : l).filter(l => (TAKE.has(l.label) || l.label === 'related_to') && tox(byKey[l.dst]) && origin(byKey[l.src].lane) === LS)};
+  }
+  const chosen = () => DOMS.filter(d => state.fields.has(d));
+  // the links of the inheritance drawings, as far as the filters, the subdomain buttons and the chosen entry of the key show them
+  const ended = k => !!dagger(byKey[k]), sideOf = k => facts().tox(byKey[k]) ? groupOf(byKey[k]) : typed(byKey[k]).id;
+  const linksOf = (key = only) => { const f = facts(), S = chosen();
+    return (view === 'within' && round() ? f.inner : f.take).filter(l => relOk(l.label) && pairOk(l) && byKey[l.src].shown && byKey[l.dst].shown && (!S.length || [l.src, l.dst].some(k => f.tox(byKey[k]) && f.tags(byKey[k]).some(d => S.includes(d))))
+      && (!key || (ORDER.includes(key) ? KIND(l.label) === key : [l.src, l.dst].some(k => key.startsWith('g:') ? sideOf(k) === key.slice(2) : key === 'ended' ? ended(k) : origin(byKey[k].lane) === key)))); };
+  const NONE = {none: true, at: {}, turn: {}, lines: () => [], hubs: [], take: [], size: {}, tag: {}, box: [-200, -90, 200, 90], hit: () => null, under: ''};
+  const full = n => (short(n).endsWith('…') && n.name.length < 46 ? n.name : short(n)) + dagger(n);   // a name in a list is not cut when there is room
+  const wide = (t, size, weight = 400) => { ctx.font = `${weight} ${size}px ${C.sans}`; return ctx.measureText(t).width; };
+
+  const broken = (t, size, weight = 400, most = 110) => t.split(' ').reduce((ls, w) => { const both = `${ls.at(-1)} ${w}`; return ls.length && wide(both, size, weight) <= most ? [...ls.slice(0, -1), both] : [...ls, w]; }, []);   // into lines, as the library does
+  const even = (t, size, weight, most) => { const n = broken(t, size, weight, most).length; let q = most; while (q > 40 && broken(t, size, weight, q - 4).length === n) q -= 4; return broken(t, size, weight, q); };   // no longer than needed, in as few lines
+  // ---- one frame and one place for the image: in both tabs the frame has the same size, and the middle of the image is the
+  // middle of the frame, whatever is chosen or opened; the details slide in over it. The words stand in the corner that a
+  // circle leaves free, in a narrower window above it
+  const WIDE = 1250;
+  const frame = () => innerWidth < 810 ? 0 : Math.max(800, Math.min(1000, Math.round(innerHeight * .95))) + (innerWidth < WIDE ? 124 : 0), span = () => net.offsetWidth;
+
+  const polar = (a, r) => ({x: r * Math.cos(a), y: r * Math.sin(a)}), xy = p => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`, off = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+
+  // ---- inheritance as a graph of its own: left what the life sciences give, right what toxicology makes of it
+  // left by type: the FER types of the typology, one group for each combination of them, and the own type of what is no
+  // FAIR-Enabling Resource; related types stay together, in the order in which the fewest lines cross
+  const FERS = ['I2+I3', 'I2', 'F1', 'I1', 'F2', 'F2+R1.2', 'F4', 'F1+F4'], place = id => (FERS.indexOf(id) + 99) % 99;
+  const typed = n => { const fer = FER_ROWS.filter(([p]) => n.principles.includes(p)), types = fer.length ? fer.flatMap(([, ts]) => ts) : n.fsrType;
+    return {id: fer.map(([p]) => p).join('+') || types.join('+'), says: types.map((s, i) => i && /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s).join(' and ')}; };
+  const curve = ([p, c, d, q]) => `M${xy(p)} C${xy(c)} ${xy(d)} ${xy(q)}`, arc = (mid, half, r) => `M${xy(polar(mid - half, r))} A${r} ${r} 0 ${half > TAU / 4 ? 1 : 0} 1 ${xy(polar(mid + half, r))}`;
+  const wires = (take, way, hue) => { const ways = [], svg = [...take].sort((a, b) => ORDER.indexOf(KIND(a.label)) - ORDER.indexOf(KIND(b.label))).map(l => {
+    const [p, c, d, q] = way(l), pts = [];
+    for (let i = 0; i <= 24; i++) { const v = i / 24, u = 1 - v; pts.push(['x', 'y'].map(k => u * u * u * p[k] + 3 * u * u * v * c[k] + 3 * u * v * v * d[k] + v * v * v * q[k])); }
+    ways.push([l.id, pts]);
+    return `<path class="rel ${KIND(l.label)}"${l.label === 'related_to' ? '' : ' pathLength="1"'} data-k="${esc(l.id)}" stroke="url(#${hue(l)})" d="${curve([p, c, d, q])}"/>`; }).join(''); return {ways, svg}; };
+  let drawings = 0;   // each drawing has its own colours for the lines, as two are on the page while one fades into the other
+  const title = (h, x, y) => `<text class="name" font-size="14.5" text-anchor="${h.amid ? 'middle' : h.side ? 'start' : 'end'}">${h.ws.map((w, i) => `<tspan x="${x}" y="${y + 5 + (i - (h.ws.length - 1) / 2) * 16}">${esc(w)}</tspan>`).join('')}</text>`;
+  const OTHER = {several: 'Several subdomains', none: 'No subdomain'}, groupOf = n => { const ds = facts().tags(n); return ds.length > 1 ? 'several' : ds[0] || 'none'; };
+  const grouped = (ns, order) => order.map(id => ({id, says: OTHER[id] || capital(id), ns: ns.filter(n => groupOf(n) === id)})).filter(g => g.ns.length);
+  // within a group a resource stands where the resources it is linked to are on average (the barycentre method), so that
+  // few lines cross. That order is found once, on the whole drawing, and kept when fewer are shown: none overtakes another
+  function alone(round, take = linksOf()) {
+    const f = facts(), at = {};
+    if (!take.length) return {...NONE};
+    if (!f.order && take !== f.take) alone(round, f.take);
+    const near = {}; for (const l of take) { (near[l.src] ??= []).push(l.dst); (near[l.dst] ??= []).push(l.src); }
+    const uniq = k => [...new Set(take.map(l => l[k]))].map(x => byKey[x]), given = uniq('src'), taking = uniq('dst');
+    const left = [...new Map(given.map(typed).map(g => [g.id, g])).values()].map(g => ({...g, ns: given.filter(n => typed(n).id === g.id)})).sort((a, b) => place(a.id) - place(b.id));
+    const right = grouped(taking, [AOP, NANO, COMP, TGX, CONV, 'several', 'none']);
+    const small = cy.width() < 600, ROW = small ? 23 : 18.5, GAP = small ? 20 : 16, NAME = 190, SAYS = 124, XR = small ? 210 : 260;
+    for (const g of [...left, ...right]) { g.ws = even(g.says, 14.5, 600, SAYS); g.h = Math.max(g.ns.length * ROW, g.ws.length * 16); }
+    const tall = gs => gs.reduce((s, g) => s + g.h + GAP, -GAP), H = Math.max(tall(left), tall(right)), both = [[right, XR], [left, 0]];
+    const lay = (gs, x) => { let y = (H - tall(gs)) / 2; for (const g of gs) { g.y = y; g.ns.forEach((n, i) => { at[n.key] = {x, y: y + g.h / 2 + (i - (g.ns.length - 1) / 2) * ROW}; }); y += g.h + GAP; } };
+    for (const b of both) { if (f.order) for (const g of b[0]) g.ns.sort((a, b) => f.order[a.key] - f.order[b.key]); lay(...b); }
+    if (!f.order) {
+      for (let s = 0; s < 14; s++) for (const b of both) { for (const g of b[0]) { const w = new Map(g.ns.map(n => [n, mean(near[n.key].map(k => at[k].y))])); g.ns.sort((a, b) => w.get(a) - w.get(b) || (a.key < b.key ? -1 : 1)); } lay(...b); }
+      return f.order = Object.fromEntries([...left, ...right].flatMap(g => g.ns.map((n, i) => [n.key, i])));
+    }
+    if (round) return ring([left, right], take);
+    // a bar for each group, beyond the names, like the arcs of the other view; a name that is too long is cut
+    const cut = n => { const t = full(n), sign = dagger(n); if (wide(t, 13) <= NAME) return t; let s = sign ? t.slice(0, -sign.length) : t; while (wide(`${s}…${sign}`, 13) > NAME) s = s.slice(0, -1); return `${s.trimEnd()}…${sign}`; };
+    const reach = small ? 20 : NAME + 34, X = [-reach, XR + reach], all = [...given, ...taking];
+    const hubs = [left, right].flatMap((gs, i) => gs.map(g => ({id: g.id, says: g.says, ws: g.ws, keys: g.ns.map(n => n.key), side: i, y1: g.y + 2, y2: g.y + g.h - 2})));
+    const id = `d${++drawings}`, lines = wires(take, l => { const p = at[l.src], q = at[l.dst]; return [p, {x: .5 * XR, y: p.y}, {x: .5 * XR, y: q.y}, q]; }, l => id + origin(byKey[l.dst].lane));
+    return {at, hubs, take, ways: lines.ways, size: Object.fromEntries(all.map(n => [n.key, 11])), tells: Object.fromEntries(all.map(n => [n.key, cut(n)])), tag: small ? {} : Object.fromEntries([...given.map(n => [n.key, 'tagL']), ...taking.map(n => [n.key, 'tagR'])]), box: [X[0] - SAYS - 14, 0, X[1] + SAYS + 14, H],
+      hit: p => hubs.find(h => p.y > h.y1 - 6 && p.y < h.y2 + 6 && (h.side ? p.x > X[1] - 8 : p.x < X[0] + 8)) || null,
+      under: `<defs>${['Toxicology', 'Regulatory'].map(o => `<linearGradient id="${id}${o}" gradientUnits="userSpaceOnUse" x1="0" x2="${XR}"><stop offset=".15" stop-color="${HUE[LS]}"/><stop offset=".85" stop-color="${HUE[o]}"/></linearGradient>`).join('')}</defs>` +
+        lines.svg + hubs.map(h => `<g class="hub" data-id="${esc(h.id)}"><path class="bar" d="M${X[h.side]} ${h.y1} V${h.y2}"/>${title(h, X[h.side] + (h.side ? 13 : -13), (h.y1 + h.y2) / 2)}</g>`).join('')};
+  }
+
+  // the links between toxicology resources: one list, around the whole circle. The subdomains lie in the order, and the
+  // resources of each in the order, that keep the lines short, again found once on the whole drawing
+  const AROUND = [AOP, NANO, 'none', CONV, COMP, TGX, 'several'];
+  function inner(take = linksOf()) {
+    const f = facts();
+    if (!take.length) return {...NONE, inner: true};
+    const gs = grouped([...new Set(take.flatMap(l => [l.src, l.dst]))].sort().map(k => byKey[k]), AROUND);
+    if (!f.turns && take !== f.inner) inner(f.inner);
+    if (f.turns) { for (const g of gs) g.ns.sort((p, q) => f.turns[p.key] - f.turns[q.key]); return ring([gs], take); }
+    const near = {}, a = {}, n = gs.reduce((t, g) => t + g.ns.length + 1, 0);
+    for (const l of take) { (near[l.src] ??= []).push(l.dst); (near[l.dst] ??= []).push(l.src); }
+    let i = 0; for (const g of gs) { for (const x of g.ns) a[x.key] = TAU * i++ / n; i++; }
+    const cost = (k, but) => near[k].reduce((t, x) => t + (x === but ? 0 : Math.abs(off(a[k], a[x]))), 0);
+    for (let s = 0, moved = true; moved && s < 60; s++) { moved = false; for (const {ns} of gs) for (const p of ns) for (const q of ns) { if (p === q) continue; const [x, y] = [p.key, q.key], was = cost(x, y) + cost(y, x); [a[x], a[y]] = [a[y], a[x]]; if (cost(x, y) + cost(y, x) < was - 1e-9) moved = true; else [a[x], a[y]] = [a[y], a[x]]; } }
+    return f.turns = a;
+  }
+
+  // the same in a circle, the names pointing outwards, the lines through the middle: two lists, each bent around its own
+  // half in the same order, or one all around
+  function ring(parts, take) {
+    const STEP = 17.6, whole = parts.length === 1, ROOM = whole ? TAU : Math.PI - .15, lines = n => even(full(n), 13, 400, 160), high = n => 1 + .62 * (lines(n).length - 1), tall = gs => gs.reduce((t, g) => t + g.ns.reduce((s, n) => s + high(n), 0), 0), long = gs => tall(gs) + gs.length - (whole ? 0 : 1), all = parts.flat().flatMap(g => g.ns);
+    const R = Math.max(110, Math.max(...parts.map(long)) * STEP / ROOM), RB = R + 24 + Math.max(...all.flatMap(lines).map(w => wide(w, 13))), pos = {}, turn = {}, tag = {}, sideOf = a => Math.cos(a) < -1e-9 ? 0 : 1;
+    const hubs = parts.flatMap((gs, i) => { const step = Math.min(ROOM / long(gs), 1.5 * STEP / R), gap = whole ? (TAU / step - tall(gs)) / gs.length : 1, a = whole ? s => -TAU / 4 + (s + gap / 2) * step : i ? s => s * step : s => Math.PI - s * step; let s = whole ? 0 : -long(gs) / 2;
+      return gs.map(g => { const from = s; for (const n of g.ns) { s += high(n) / 2; const b = a(s), right = sideOf(b); pos[n.key] = polar(b, R); turn[n.key] = b - (right ? 0 : Math.PI) || 1e-6; tag[n.key] = right ? 'tagR' : 'tagL'; s += high(n) / 2; } const mid = a((from + s) / 2), side = sideOf(mid), half = (s - from - .3) / 2 * step, up = Math.sin(mid), ws = even(g.says, 14.5, 600, Math.abs(up) > .8 ? 190 : 124), w = Math.max(...ws.map(w => wide(w, 14.5, 600))), q = polar(mid, RB + 14), h = ws.length * 16, amid = whole && Math.abs(Math.cos(mid)) < .25, y = amid ? Math.sign(up) * (Math.sqrt((RB + 14) ** 2 - Math.max(0, Math.abs(q.x) - w / 2) ** 2) + h / 2) : q.y + up * h / 2; s += gap;
+        return {id: g.id, says: g.says, ws, keys: g.ns.map(n => n.key), side, mid, half, amid, x: q.x, y, w, h}; }); });
+    // near the top and the bottom the names of two groups may need the same place: the outer one makes way
+    const boxOf = h => { const x = h.x - (h.amid ? .5 : h.side ? 0 : 1) * h.w; return [x, h.y - h.h / 2, x + h.w, h.y + h.h / 2]; }, set = [];
+    for (const h of [...hubs].sort((g, h) => Math.abs(g.y) - Math.abs(h.y))) {
+      const s = Math.sign(h.y) || 1, near = () => { const b = boxOf(h); return set.find(g => { const c = boxOf(g); return b[0] < c[2] + 10 && c[0] < b[2] + 10 && b[1] < c[3] + 3 && c[1] < b[3] + 3; }); };
+      for (let g = near(), n = 0; g && n < 9; g = near(), n++) h.y = g.y + s * ((g.h + h.h) / 2 + 4);
+      set.push(h); h.box = boxOf(h);
+    }
+    // the closer two resources, the flatter the line between them
+    const edge = i => (i < 2 ? Math.min : Math.max)(i < 2 ? -RB : RB, ...hubs.map(h => h.box[i])), id = `d${++drawings}-`;
+    const shape = (p, q) => { const d = Math.abs(off(Math.atan2(p.y, p.x), Math.atan2(q.y, q.x))), pull = whole ? .26 + .7 * Math.exp(-d / .6) : .62 - .36 * d / Math.PI; return [p, {x: pull * p.x, y: pull * p.y}, {x: pull * q.x, y: pull * q.y}, q]; };
+    const drawn = wires(take, l => shape(pos[l.src], pos[l.dst]), l => id + take.indexOf(l));
+    return {ring: true, inner: whole, mid: [0, 0], shape, RB, at: pos, turn, lines, hubs, take, ways: drawn.ways, size: Object.fromEntries(all.map(n => [n.key, 11])), tag, box: [0, 1, 2, 3].map(edge),
+      hit: p => { const r = Math.hypot(p.x, p.y), b = Math.atan2(p.y, p.x); return hubs.find(h => r > RB - 8 && r < RB + 11 && Math.abs(off(b, h.mid)) < h.half + .01 || p.x > h.box[0] - 4 && p.x < h.box[2] + 4 && p.y > h.box[1] - 4 && p.y < h.box[3] + 4) || null; },
+      under: `<defs>${take.map((l, i) => { const p = pos[l.src], q = pos[l.dst], hue = k => HUE[origin(byKey[k].lane)]; return `<linearGradient id="${id}${i}" gradientUnits="userSpaceOnUse" x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}"><stop offset=".15" stop-color="${hue(l.src)}"/><stop offset=".85" stop-color="${hue(l.dst)}"/></linearGradient>`; }).join('')}</defs>` +
+        drawn.svg + hubs.map(h => `<g class="hub" data-id="${esc(h.id)}"><path class="bar" d="${arc(h.mid, h.half, RB)}"/>${title(h, h.x, h.y)}</g>`).join('')};
+  }
+
+  // ---- on the page: the arcs, their names and the lines of what is pointed at lie behind the dots
+  const under = document.createElementNS(NS, 'svg');
+  under.setAttribute('id', 'under'); under.innerHTML = '<g><g id="still"></g></g>';
+  const rel = e => `${e.data('source')} ${e.data('target')} ${e.data('role')}`;
+  // the line under the mouse: the closest, up to 7 px away
+  const lineAt = p => { let id = null, near = (7 / cy.zoom()) ** 2; for (const [k, q] of stage.ways || []) for (let i = 1; i < q.length; i++) { const [ax, ay] = q[i - 1], dx = q[i][0] - ax, dy = q[i][1] - ay, v = Math.max(0, Math.min(1, ((p.x - ax) * dx + (p.y - ay) * dy) / (dx * dx + dy * dy || 1))), d = (p.x - ax - v * dx) ** 2 + (p.y - ay - v * dy) ** 2; if (d < near) { near = d; id = k; } } return id; };
+  const find = p => { if (!on() || !stage) return null; const h = stage.hit(p), l = !h && lineAt(p); return h ? {id: `h:${h.id}`, hub: h} : l ? {id: `l:${l}`, line: l} : null; };
+  // under the mouse: a resource with its links, a line with its two ends, a group or an entry of the key stands out a
+  // little, once the mouse has been there for a moment; nothing else changes, that takes a click
+  let lifted = '', lifting = 0;
+  const lift = (id, ms) => { clearTimeout(lifting); if (id !== lifted) lifting = setTimeout(() => {
+    if (!on() || !stage) return;
+    lifted = id;
+    const what = id.slice(2), take = stage.take, own = k => take.filter(l => l.src === k || l.dst === k);
+    const h = id.startsWith('h:') && stage.hubs.find(h => h.id === what), kind = id.startsWith('k:') && ORDER.includes(what), entry = k => what === 'ended' ? ended(k) : origin(byKey[k].lane) === what;
+    const lines = !id ? [] : h ? take.filter(l => h.keys.includes(l.src) || h.keys.includes(l.dst)) : kind ? take.filter(l => KIND(l.label) === what) : id.startsWith('l:') ? take.filter(l => l.id === what) : own(id);
+    const keys = new Set(!id || h || kind ? [] : id.startsWith('k:') ? Object.keys(stage.size).filter(entry) : [...id.startsWith('l:') ? [] : [id], ...cy.nodes('.pale').length && !id.startsWith('l:') ? [] : lines.flatMap(l => [l.src, l.dst])]);   // while something is clicked only the one under the mouse, not all it is linked to
+    const ids = new Set(lines.map(l => l.id));
+    soften(() => cy.batch(() => cy.nodes().forEach(n => n.toggleClass('over', keys.has(n.id())))));
+    for (const p of $('still').querySelectorAll('.rel')) p.classList.toggle('over', ids.has(p.dataset.k));
+    for (const g of $('still').querySelectorAll('.hub')) g.classList.toggle('over', !!h && g.dataset.id === h.id);
+  }, ms); };
+  function dress() {
+    if (styled === cy) return;
+    styled = cy;
+    const name = {'text-valign': 'center', 'text-margin-y': 0};
+    // names in a list; in the circle they turn around the middle of their dot: the library takes the margin of a turned
+    // name off again along the name, so minus half a dot puts it at the edge of the dot, and two spaces keep it off (the library trims plain ones)
+    const list = side => ({...name, label: e => { const n = byKey[e.id()]; return stage?.ring ? stage.lines(n).map(l => side < 0 ? `${l}\u00a0\u00a0\u200b` : `\u200b\u00a0\u00a0${l}`).join('\n') : stage?.tells?.[n.key] ?? full(n); }, 'text-halign': side < 0 ? 'left' : 'right', 'text-rotation': e => `${stage?.turn?.[e.id()] || 0}rad`, 'text-margin-x': () => side * (stage?.ring ? -5.5 : 6), 'text-wrap': 'wrap', 'text-max-width': 999, 'text-events': 'yes', 'font-size': 13, 'text-outline-width': 2.5});
+    cy.style()
+      .selector('node.calm').style({width: 'data(d)', height: 'data(d)', shape: 'ellipse', 'border-width': px(1.5), 'border-color': C.bg, 'font-weight': 400, color: C.ink, 'text-outline-width': px(2.5), 'z-index': 'data(d)', 'text-valign': 'bottom', 'text-margin-y': px(3), 'text-max-width': px(110)})
+      .selector('edge.still, edge.gives').style({'line-opacity': 0, events: 'no'})
+      .selector('.gone').style({display: 'none'})
+      .selector('node.pale').style({opacity: .16, color: 'data(hue)'})
+      .selector('node.told').style({label: 'data(name)', 'font-weight': 600, 'font-size': px(13), 'z-index': 3000})
+      .selector('node.tagL').style(list(-1))
+      .selector('node.tagR').style(list(1))
+      .selector('node.over').style({'font-weight': 600, color: C.ink, opacity: 1, 'border-color': C.bg})
+      .selector('node.calm.sel').style({'border-color': C.ink, 'border-width': px(2)})
+      .update();
+    net.append(under);
+    cy.on('render', () => { const p = cy.pan(); under.firstChild.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${cy.zoom()})`); follow?.(); });
+    const hand = yes => { net.firstChild.style.cursor = yes ? 'pointer' : ''; };
+    cy.on('mouseover', 'node', ev => { if (on() && stage) lift(ev.target.id(), 60); });
+    cy.on('mousemove', ev => { if (ev.target !== cy || !on() || !stage) return; const h = find(ev.position); hand(h); lift(h ? h.id : '', h?.hub ? 90 : 140); });
+    let soon; cy.on('resize', () => { clearTimeout(soon); soon = setTimeout(() => { if (on() && laid && keyOf() !== laid) render(); }, 200); });   // another size of the window: the words need other room
+    // a click on a resource opens its details and lights up its links, on a line it lights up that line, on a name around
+    // the drawing it keeps that group; the same click again, or one beside it all, goes back
+    cy.on('tap', ev => {
+      if (!on() || !stage) return;
+      if (ev.target !== cy) return hold(null);   // the dashboard opens its details
+      const what = find(ev.position), h = what?.hub, id = h && `g:${h.id}`;
+      if (!what) return again();
+      if (what.line) { if (state.sel) closePanel(); return hold(cy.edges('.gives').filter(e => rel(e) === what.line)); }
+      if (state.sel) closePanel();
+      if (DOMS.includes(h.id)) chooseField(h.id, !state.fields.has(h.id)); else only = only === id ? '' : id;
+      render();
+    });
+  }
+  const on = () => $('v-heirs').checked;
+  const round = () => !!cy && innerWidth >= 810;   // the limit of the style sheet: below it the lists alone are drawn
+  const keyOf = () => `${view} ${round()} ${chosen()} ${Math.round(span() / 20)} ${Math.round(cy.height() / 20)} ${linksOf().map(l => l.id).join('|')}`;
+  // ---- from one drawing to the next, on one clock. The same circle with other resources changes its shape: what stays goes
+  // round to its new place with its lines, its arc and its name, what leaves fades first and what comes follows last;
+  // another drawing fades in over the last one. In both a line grows from what gives to what builds on it, and nothing
+  // comes flying in. A change in between goes on from where everything is at that moment
+  const TURN = 600, FADE = 200, GROW = 500;
+  let clock = 0, follow = null, now = null, next = null, aim = null;   // follow: draws the lines and arcs where the dots are; now: how far they are; next: what the coming drawing starts from; aim: the view it ends in
+  const around = p => ({a: Math.atan2(p.y, p.x), r: Math.hypot(p.x, p.y)}), middle = b => around({x: (b[0] + b[2]) / 2, y: (b[1] + b[3]) / 2});
+  const face = (n, a) => { const right = Math.cos(a) > -1e-9; n.style('text-rotation', `${a - (right ? 0 : Math.PI) || 1e-6}rad`).toggleClass('tagR', right).toggleClass('tagL', !right); };
+  const poseOf = last => ({zoom: cy.zoom(), dots: Object.fromEntries(cy.nodes().not('.gone').map(n => [n.id(), {...around(n.position()), o: +n.style('opacity')}])),
+    hubs: now?.hubs || Object.fromEntries(last.hubs.map(h => [h.id, {mid: h.mid, half: h.half, r: last.RB, c: middle(h.box), o: 1}])), lines: now?.lines || Object.fromEntries(last.take.map(l => [l.id, 1]))});
+  function halt() { clock++; follow = now = next = null; cy.nodes().removeStyle('opacity text-rotation'); }
+  function renew() { clock++; follow = now = next = null; stage = null; laid = ''; held = null; }
+  // a dot turns pale, or back, on the same clock and from where it is, so that one click after another stays supple
+  function soften(change) {
+    const free = !follow && !next && !lessMotion.matches, ns = cy.nodes().not('.gone'), o = n => +n.style('opacity'), was = free && ns.map(o);
+    change();
+    if (!free) return;   // a drawing that is changing fades its own dots
+    const me = ++clock, t0 = performance.now(), to = ns.removeStyle('opacity').map(o), fading = ns.toArray().map((n, i) => [n, was[i], to[i]]).filter(([, a, b]) => a !== b);
+    const step = at => { if (me !== clock) return; const f = Math.max(0, Math.min(1, (at - t0) / FADE)), e = f * (2 - f); cy.batch(() => { for (const [n, a, b] of fading) n.style('opacity', a + e * (b - a)); }); if (f < 1) requestAnimationFrame(step); else halt(); };
+    if (fading.length) step(t0);
+  }
+  function vanish(els) {   // what is no longer in the drawing, behind it
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'bye'); g.append(...els); under.firstChild.prepend(g);
+    g.animate([{opacity: 1}, {opacity: 0}], {duration: FADE, fill: 'forwards'}).onfinish = () => g.remove();
+  }
+  function play(was) {   // was: where everything stood; nothing for a drawing of its own, in which only the lines grow
+    const me = ++clock, t0 = performance.now(), late = was ? .6 * TURN : 60, part = (t, from, long) => { const x = Math.max(0, Math.min(1, (t - from) / long)); return x * x * (3 - 2 * x); };
+    const dots = !was ? [] : cy.nodes().not('.gone').map(n => { const p = was.dots[n.id()], q = stage.size[n.id()] && around(stage.at[n.id()]); return {n, p: p || q, q: q || p, o: p ? p.o : 0, stays: p && q, comes: !p}; });
+    const ys = stage.take.map(l => stage.at[l.src].y), low = Math.min(...ys), high = Math.max(...ys);   // the lines start from top to bottom
+    const by = Object.fromEntries(stage.take.map(l => [l.id, l]));
+    const lines = [...$('still').querySelectorAll('.rel')].map(path => { const l = by[path.dataset.k], g = was?.lines[l.id] || 0; return {id: l.id, path, a: cy.getElementById(l.src), b: cy.getElementById(l.dst), g, kin: path.classList.contains('kin'), hue: document.getElementById(path.getAttribute('stroke').slice(5, -1)), from: g ? 0 : late + 200 * (stage.at[l.src].y - low) / (high - low || 1)}; });
+    const hubs = !was ? [] : [...$('still').querySelectorAll('.hub')].map(g => { const h = stage.hubs.find(h => h.id === g.dataset.id), q = {mid: h.mid, half: h.half, r: stage.RB, c: middle(h.box), o: 1}, p = was.hubs[h.id]; return {id: h.id, g, p: p || {...q, o: 0}, q, from: p ? 0 : late}; });
+    const end = Math.max(was ? TURN : 0, ...lines.filter(l => l.g < 1).map(l => l.from + GROW));
+    let time = 0;
+    follow = () => {
+      const e = part(time, 0, TURN), mix = (a, b) => a + e * (b - a), turn = (a, b) => a + e * off(b, a);
+      now = {lines: {}, hubs: {}};
+      for (const l of lines) {
+        const g = now.lines[l.id] = l.g + (1 - l.g) * part(time, l.from, GROW), s = l.path.style;
+        if (was) { const p = l.a.position(), q = l.b.position(); l.path.setAttribute('d', curve(stage.shape(p, q))); l.hue.setAttribute('x1', p.x); l.hue.setAttribute('y1', p.y); l.hue.setAttribute('x2', q.x); l.hue.setAttribute('y2', q.y); }
+        if (l.kin) s.strokeOpacity = g < 1 ? g : ''; else { s.strokeDasharray = g < 1 ? 1 : ''; s.strokeDashoffset = g < 1 ? 1 - g : ''; }   // a dotted line cannot grow: it comes into view
+      }
+      for (const {id, g, p, q, from} of hubs) {
+        const h = now.hubs[id] = {mid: turn(p.mid, q.mid), half: mix(p.half, q.half), r: mix(p.r, q.r), c: {a: turn(p.c.a, q.c.a), r: mix(p.c.r, q.c.r)}, o: p.o + (1 - p.o) * part(time, from, TURN - from)}, c = polar(h.c.a, h.c.r), d = polar(q.c.a, q.c.r);
+        g.firstChild.setAttribute('d', arc(h.mid, h.half, h.r)); g.style.opacity = h.o < 1 ? h.o : '';
+        if (e < 1) g.lastChild.setAttribute('transform', `translate(${c.x - d.x} ${c.y - d.y})`); else g.lastChild.removeAttribute('transform');
+      }
+    };
+    const step = at => {
+      if (me !== clock) return;
+      time = Math.min(end, at - t0);
+      const e = part(time, 0, TURN);
+      if (was) cy.batch(() => {
+        for (const {n, p, q, o, stays, comes} of dots) {
+          const a = p.a + e * off(q.a, p.a), full = n.hasClass('pale') ? .16 : 1;
+          n.position(polar(a, p.r + e * (q.r - p.r))); face(n, a);
+          n.style('opacity', comes ? full * part(time, late, TURN - late) : o + ((stays ? full : 0) - o) * part(time, 0, FADE));
+          if (!stays && !comes && time >= FADE) n.addClass('gone');
+        }
+        cy.viewport({zoom: was.zoom + e * (aim.zoom - was.zoom), pan: aim.pan});
+      });
+      if (time < end) { if (was) cy.forceRender(); else follow(); return requestAnimationFrame(step); }   // the library draws the dots, and the lines go with them
+      follow(); halt();
+    };
+    step(lessMotion.matches ? Infinity : t0);
+  }
+  function crossfade() {
+    document.querySelectorAll('.was, .bye').forEach(e => e.remove());
+    if (lessMotion.matches || !net.offsetWidth || !net.querySelector('canvas')) return;
+    const was = net.cloneNode(true), from = net.querySelectorAll('canvas'), time = {duration: 220, easing: 'ease-out'};
+    was.removeAttribute('id'); was.className = 'was'; was.style.cssText = `position: absolute; z-index: 1; pointer-events: none; left: ${net.offsetLeft}px; top: ${net.offsetTop}px; width: ${net.offsetWidth}px; height: ${net.offsetHeight}px;`;
+    was.querySelectorAll('canvas').forEach((c, i) => c.getContext('2d').drawImage(from[i], 0, 0));
+    net.after(was); net.animate([{opacity: 0}, {opacity: 1}], time);
+    was.animate([{opacity: 1}, {opacity: 0}], {...time, fill: 'forwards'}).onfinish = () => was.remove();
+  }
+  function places(unseen) {   // unseen: the box was out of sight until now, so nothing fades over from it
+    const f = facts(), key = keyOf(), last = laid && stage;
+    dress();
+    stage = cache[key] ??= view === 'within' && round() ? inner() : alone(round());
+    if (laid !== key) {
+      const was = last?.ring && stage.ring && last.inner === stage.inner && !lessMotion.matches ? poseOf(last) : null;
+      halt(); next = {was}; if (!was && !unseen) crossfade();
+      laid = key; held = null; busy = true; clearTimeout(lifting); lifted = '';
+      if (!frame()) {   // on a phone as tall as the drawing needs, and no less when a part of it is chosen
+        const pad = cy.width() < 600 ? 8 : 16; net.style.height = `${Math.max(parseFloat(net.style.height) || 0, Math.round((stage.box[3] - stage.box[1]) * Math.min(.92, (cy.width() - 2 * pad) / (stage.box[2] - stage.box[0])) + 2 * pad))}px`; cy.resize();
+        cache[laid = keyOf()] = stage;   // the new height is a new key for the same drawing
+      }
+      const drawn = new Set(stage.take.map(l => l.id));
+      if (!last) cy.elements().style('transition-duration', 0);   // here the clock fades, not the library: a fade of the library that is cut off stays half done
+      cy.batch(() => {
+        cy.nodes().forEach(n => {
+          const k = n.id(), here = !!stage.size[k], had = was && was.dots[k];
+          n.addClass('calm').removeClass('over').toggleClass('gone', !here && !had);
+          if (here || !had) { n.data('d', stage.size[k] || 9); for (const t of ['tagL', 'tagR']) n.toggleClass(t, stage.tag[k] === t); } else face(n, had.a);
+        });
+        cy.edges().not('.decl').forEach(e => { const give = drawn.has(rel(e)); e.removeClass('within').toggleClass('still', !give).toggleClass('gives', give); for (const k of ORDER) e.toggleClass(k, give && KIND(e.data('role')) === k); });
+      });
+      busy = false;
+      cy.style().update();
+      if (was) vanish([...$('still').children].filter(e => e.tagName === 'defs' || e.classList.contains('rel') && !drawn.has(e.dataset.k) || e.classList.contains('hub') && !stage.hubs.some(h => h.id === e.dataset.id)));
+      $('still').innerHTML = stage.under;
+      painted(); shell();   // the page's own marks off, what is chosen lit
+    }
+    net.setAttribute('aria-label', `Inheritance view of ${plural(Object.keys(stage.size).length, 'resource', 'resources')}, linked by ${plural(stage.take.length, 'relation', 'relations')}.`);
+    return stage.to ??= {at: {...Object.fromEntries(cy.nodes().map(n => [n.id(), {...n.position()}])), ...stage.at}, big: new Set()};   // what is not in it stays where it was
+  }
+  function leave(unseen) {
+    if (!cy || !laid) return;
+    if (!unseen) crossfade(); halt(); fresh = true;
+    laid = ''; $('still').innerHTML = '';
+    cy.elements().removeClass('calm gone still gives adds takes kin pale told over tagL tagR');
+    cy.style().update();
+    cy.elements().removeStyle('transition-duration');
+  }
+
+  // ---- looking around: what is pointed at, or chosen, lights up with what belongs to it, and is told in the corner
+  const say = (title, text) => { tell.innerHTML = `<b>${esc(title)}</b><span>${esc(text)}</span>`; };
+  const NAMES = ds => ds.map((d, i) => i ? d : capital(d)).join(', ').replace(/, (?=[^,]*$)/, ' and ');
+  const innerly = (n, lines) => { const own = lines.filter(e => !e.hasClass('kin')), up = own.filter(e => e.data('target') === n.key).length, down = own.length - up, kin = lines.length - own.length, first = [up && `builds on ${up}`, down && `${down} build${down === 1 ? 's' : ''} on it`, kin && `related to ${kin}`].filter(Boolean).join('; ');
+    return `${first[0].toUpperCase()}${first.slice(1)}`; };
+  const builds = (n, lines) => { if (stage.inner) return innerly(n, lines); const kin = lines.filter('.kin').length, adds = lines.filter('.adds').length, k = lines.length - kin, tox = facts().tox(n);
+    const on = !k ? '' : tox ? `Builds on ${plural(k, 'life science resource', 'life science resources')}${adds ? `; extends or profiles ${adds === k ? k > 1 ? 'all of them' : 'it' : `${adds} of them`}` : ''}` : `${plural(k, 'toxicology resource builds', 'toxicology resources build')} on it${adds ? `; ${adds === k && k > 1 ? 'all' : adds} of them extend${adds === 1 ? 's' : ''} or profile${adds === 1 ? 's' : ''} it` : ''}`;
+    return [on, !kin ? '' : on ? `related to ${kin} more` : `Related to ${plural(kin, tox ? 'life science resource' : 'toxicology resource', tox ? 'life science resources' : 'toxicology resources')}`].filter(Boolean).join('; '); };
+  // lit: the keys of the dots, the groups and the relations that stay in colour; nothing lit is everything
+  function show(keys, hubs, lines = cy.collection()) {
+    const bright = keys && new Set(keys);
+    soften(() => cy.batch(() => { cy.nodes().removeClass('pale told'); if (keys) cy.nodes().forEach(n => n.toggleClass('pale', !bright.has(n.id()))); }));
+    const lit = new Set(lines.map(rel));
+    for (const p of $('still').querySelectorAll('.rel')) { p.classList.toggle('pale', !!keys && !lit.has(p.dataset.k)); p.classList.toggle('on', lit.has(p.dataset.k)); }
+    for (const g of $('still').querySelectorAll('.hub')) g.classList.toggle('on', !!keys && hubs.includes(g.dataset.id));
+    $('still').classList.toggle('lit', !!keys && !!hubs.length);
+  }
+  const hold = what => { held = what && held && held.id() === what.id() ? null : what; light(null); naming(); };   // a line, or nothing
+  function light(t) {
+    if (!cy || !on() || !stage) return;
+    const holds = ks => stage.hubs.filter(h => h.keys.some(k => ks.includes(k))).map(h => h.id), ids = c => c.map(n => n.id());
+    if (!t) t = state.sel ? cy.getElementById(state.sel) : held;
+    if (!t || t.empty() || t.hasClass('gone') || t.isNode() && !stage.size[t.id()]) { show(null); return rest(); }   // nothing chosen, or what is chosen is not in this drawing
+    if (t.isEdge()) { const ks = ids(t.connectedNodes()); show(ks, holds(ks), t); return say(`${short(byKey[t.data('target')])} ${words(t.data('role'))} ${short(byKey[t.data('source')])}`, ''); }
+    const n = byKey[t.id()], lines = t.connectedEdges('.gives'), ks = ids(lines.connectedNodes());
+    show(ks, holds(ks), lines); say(full(n), builds(n, lines));
+    t.addClass('told');
+  }
+  function rest() {
+    const S = chosen();
+    if (stage.none) return say('Nothing to show', 'No relation passes the filters');
+    if (only) return say(stage.hubs.find(h => `g:${h.id}` === only)?.says || keyBox.querySelector(`[data-k="${only}"]`).lastChild.textContent, `${plural(Object.keys(stage.size).length, 'resource', 'resources')}, ${plural(stage.take.length, 'relation', 'relations')}`);
+    if (stage.inner) { const own = stage.take.filter(l => TAKE.has(l.label)), k = new Set(own.map(l => l.dst)).size; return say(S.length ? NAMES(S) : 'Within toxicology', `${plural(k, 'toxicology resource builds', 'toxicology resources build')} on another one`); }
+    const theme = S.length > 2 ? `${capital(NUMBER[S.length])} subdomains` : S.length ? NAMES(S) : 'From the life sciences to toxicology';
+    const n = k => new Set(stage.take.filter(l => TAKE.has(l.label)).map(l => l[k])).size;
+    say(theme, `${plural(n('dst'), 'toxicology resource builds', 'toxicology resources build')} on ${plural(n('src'), 'life science resource', 'life science resources')}`);
+  }
+  function names() {   // the names stand in the drawing itself: the dashboard adds none
+    if (busy) return true;
+    if (!laid || !on() || !stage) return false;
+    cy.batch(() => cy.nodes().removeClass('named'));
+    cy.nodes().dirtyBoundingBoxCache();   // a name that changed side has a new box; without this the library cuts it
+    return true;
+  }
+
+  // ---- with the dashboard's own controls: its search, filters, subdomain buttons and details
+  function again() { if (held) return hold(null); if (state.sel) return closePanel(); only = ''; if (state.fields.size) setFields([]); render(); }
+  // after the page has painted its own selection: the drawing follows the filters and lights what is chosen
+  function painted() {
+    if (!cy || !on() || !stage) return;
+    cy.batch(() => { if (!state.q.length) cy.elements().removeClass('dim lit'); cy.edges('.gives').removeClass('off dim'); cy.nodes().forEach(n => n.toggleClass('off', !byKey[n.id()].shown)); });
+    light(null); naming();
+  }
+  const count = () => on() && stage ? `${Object.keys(stage.size).filter(k => byKey[k].shown).length} of ${facts().ns.length} resources` : '';
+  // the view: the middle of the drawing is the middle of the box, whatever is chosen, filtered or opened
+  function centre() {
+    if (!on() || !laid) return false;
+    const W = cy.width(), H = cy.height(), pad = W < 600 ? 8 : 16, [x1, y1, x2, y2] = stage.box, mid = stage.mid || [(x1 + x2) / 2, (y1 + y2) / 2];
+    const zoom = Math.min((W / 2 - pad) / Math.max(mid[0] - x1, x2 - mid[0]), (H / 2 - pad) / Math.max(mid[1] - y1, y2 - mid[1]), .92);
+    aim = {zoom, pan: {x: W / 2 - zoom * mid[0], y: H / 2 - zoom * mid[1]}};
+    cy.stop(); if (!follow) { cy.nodes().positions(n => n.scratch('_home')); cy.viewport(aim); }   // nothing of the library moves here, so nothing is stopped
+    return true;
+  }
+  // the dots go to the places of a layout: in the network in a glide, in this view on the clock above
+  function move(to, decl, animate) { glide(to, decl, animate && !on() && !fresh); fresh = false; if (next) { const {was} = next; next = null; play(was); } }
+  // the frame: the same height for every drawing of the two tabs
+  function sized() {
+    const h = networkOn() && frame();
+    net.classList.toggle('tall', on());
+    if (h) net.style.height = `${h - (on() ? keyBox.offsetHeight + (innerWidth < WIDE ? tell.offsetHeight : 0) : 0)}px`; else if (!on()) net.style.height = '';
+    $('how-net').classList.toggle('kept', on());   // the words of the network keep their place below, so that both tabs are as long
+  }
+  keyBox.innerHTML = [LS, 'Toxicology', 'Regulatory'].map(o => `<button type="button" data-k="${o}"><span class="dot" style="--hue:${HUE[o]}"></span>${o}</button>`).join('') + '<button type="button" data-k="adds"><i style="height:3px"></i>Extends or profiles</button><button type="button" data-k="takes"><i style="height:1.2px"></i>Implements</button><button type="button" data-k="kin"><i class="kin"></i>Related to</button><button type="button" data-k="ended"><span class="sign">†</span>No longer maintained</button>';
+  keyBox.style.setProperty('--ls', HUE[LS]); keyBox.style.setProperty('--tox', HUE.Toxicology);
+  tabs.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; view = b.dataset.v; only = ''; if (state.sel) closePanel(); render(); });
+  keyBox.addEventListener('mouseover', ev => { const b = ev.target.closest('button'); if (b) lift('k:' + b.dataset.k, 90); });
+  keyBox.addEventListener('mouseleave', () => lift('', 140));
+  net.addEventListener('pointerleave', () => lift('', 140));
+  keyBox.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; only = only === b.dataset.k ? '' : b.dataset.k; held = null; if (state.sel) closePanel(); render(); });
+  function shell() {
+    const shown = on(), all = shown && stage ? linksOf(only.startsWith('g:') ? only : '') : [], ks = all.flatMap(l => [l.src, l.dst]), here = new Set([...ks.map(k => origin(byKey[k].lane)), ...ks.some(ended) ? ['ended'] : []]);
+    for (const b of tabs.children) b.setAttribute('aria-pressed', String(b.dataset.v === view));
+    for (const b of keyBox.children) { const k = b.dataset.k, kind = ORDER.includes(k), has = kind ? all.some(l => KIND(l.label) === k) : here.has(k); b.disabled = !has && k !== only; b.setAttribute('aria-pressed', String(k === only)); }   // an entry with nothing to show keeps its place
+    keyBox.toggleAttribute('data-only', !!only && !only.startsWith('g:')); keyBox.classList.toggle('inner', !!stage?.inner);
+    // an origin that the drawing cannot show is switched off in the filters; in another drawing or tab it is as it was set
+    const out = !shown ? [] : view === 'within' && round() ? ['Domain-agnostic', LS] : ['Domain-agnostic'];
+    for (const c of $('f-lanes').querySelectorAll(':scope > .chip[data-lane]')) {
+      const off = out.includes(origin(c.dataset.lane)), i = c.querySelector('input');
+      if (off !== i.disabled) { i.disabled = off; i.defaultChecked = !off; i.checked = !off && state.lanes.has(c.dataset.lane); }
+      c.classList.toggle('na', off);
+    }
+  }
+  // straight from one of the two network tabs to the other: nothing stays chosen
+  function cross() {
+    const to = !networkOn() ? '' : on() ? 'inheritance' : 'relations', across = tab && to && to !== tab;
+    tab = to;
+    if (across) { only = ''; if (state.sel) closePanel(); }
+  }
+  document.addEventListener('keydown', ev => { if (ev.key !== 'Escape') return; if (held) hold(null); if (only) { only = ''; if (on() && stage) render(); } }, true);
+  return {on, quiet: () => on() && !!laid, names, places, leave, renew, cross, sized, shell, glide: move, fit: centre, paint: painted, count, get stage() { return stage; }};
+})();
 header(); dictionary(); describeGlossaryLinks(); render();
 // A link to a view (#network) opens it, as that address does when the page loads; a link into the data dictionary
 // opens the dictionary first
