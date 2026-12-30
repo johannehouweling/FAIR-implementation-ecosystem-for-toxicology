@@ -43,14 +43,16 @@ class SiteTest(TempDir):
         for code in ('const fair = META.fairPublished;', '`FAIR principles, ${fair}`',
                      "$('lic').innerHTML = link(META.license.url, META.license.name);",
                      'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
-                     'value="relations"', '> Relations</label>', '> Show relations</label>', '<div id="net" ',
-                     '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'id="field-question"', 'function uses(', 'markovClustering(', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="origin" selected>',
+                     'value="relations"', '> Relations</label>', 'value="inheritance"', '> Inheritance</label>', '> Show relations</label>', '<div id="net" ',
+                     '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'id="field-question"', 'markovClustering(', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="origin" selected>',
                      '<option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>',
                      # the CiSE layout after the files it builds on
                      '<script src="cytoscape.min.js" defer></script>\n<script src="layout-base.js" defer></script>\n'
                      '<script src="avsdf-base.js" defer></script>\n<script src="cose-base.js" defer></script>\n'
                      '<script src="cytoscape-cise.js" defer></script>'):
             self.assertIn(code, html)
+        self.assertEqual(re.findall(r'name="view" value="([a-z-]+)"', html),   # the tabs, in their order
+                         ['timeline', 'fer-typology', 'inheritance', 'relations', 'resources', 'about'])
 
     def test_about_counts_each_resource_once_per_phase_and_subdomain(self):
         doc = fixture()
@@ -244,7 +246,7 @@ class SiteTest(TempDir):
     def test_the_network_draws_the_relations_between_the_resources_of_the_figure(self):
         # run in a browser: the Network view draws each relation whose two resources the figure draws
         # (model.in_figure) and no other, with the Cytoscape.js the build ships, and places the resources alike
-        # whatever the width of the window; a resource that is dragged takes its neighbour along and both come back
+        # whatever the width of the window; neither a resource nor the image can be dragged
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -270,24 +272,93 @@ class SiteTest(TempDir):
                     '({version: cytoscape.version, at: cy.nodes().map(n => [n.id(), n.position()]), lines: '
                     'cy.edges(":visible").map(e => [e.data("source"), e.data("target")]).sort()})'))
             row = page.evaluate("['ctd', 'oecd_gd'].map(k => where('origin', false).at[k].x)")
-            places = 'cy.nodes().map(n => [n.id(), Math.round(n.position().x), Math.round(n.position().y)])'
+            places = 'JSON.stringify([cy.zoom(), cy.pan(), cy.nodes().map(n => [n.id(), n.position()])])'
             box = page.locator('#net').bounding_box()
             dot = page.evaluate('cy.nodes()[0].renderedPosition()')
-            x, y = box['x'] + dot['x'], box['y'] + dot['y']
-            before = page.evaluate(places)
-            page.mouse.move(x, y)
-            page.mouse.down()
-            page.mouse.move(x + 60, y + 40, steps=6)
-            dragged = page.evaluate(places)
-            page.mouse.up()
-            page.wait_for_timeout(2500)
+            before, pulled = page.evaluate(places), []
+            for x, y in ((box['x'] + dot['x'], box['y'] + dot['y']), (box['x'] + 30, box['y'] + 30)):   # a dot, and the empty corner
+                page.mouse.move(x, y)
+                page.mouse.down()
+                page.mouse.move(x + 60, y + 40, steps=6)
+                pulled.append(page.evaluate(places))
+                page.mouse.up()
+            page.wait_for_timeout(300)
             after, selected = page.evaluate(places), page.evaluate('state.sel')
             browser.close()
         self.assertEqual((got[0]['version'], got[0]['lines']), ('3.35.0', want))
         self.assertEqual(got[0]['at'], got[1]['at'])
         self.assertLess(*row)   # grouped by infrastructure, the toxicology resource lies left of the regulatory one
-        self.assertTrue(all(a[1:] != b[1:] for a, b in zip(before, dragged)), (before, dragged))   # both moved
-        self.assertEqual((after, selected), (before, None))                                       # and are back; no click
+        self.assertEqual((pulled, after, selected), ([before, before], before, None))   # nothing moved, and a pull is no click
+
+    def test_the_inheritance_view_draws_what_toxicology_takes_from_the_life_sciences_and_from_itself(self):
+        # run in a browser: of the relations implements, extends, profiles and related_to, the Inheritance view draws
+        # those between a life science resource and a toxicology resource, and in its second drawing those between two
+        # toxicology resources, each time with their resources and no other. The Origin filter shows as off the origins
+        # a drawing has no place for. Choosing a subdomain that the figure leaves out builds the network anew, and the
+        # drawing with it. A click on a resource opens its details and moves nothing, and neither a resource
+        # nor the image can be dragged. In Relations every resource is at its place again, and the filter is back
+        try:
+            from playwright.sync_api import sync_playwright
+        except ImportError:
+            self.skipTest('needs the figures group and Google Chrome: uv sync --all-groups')
+        doc = fixture()
+        by = {r['key']: r for r in doc['hasPart']}
+        other = {k: v for k, v in by['exo'].items() if k not in ('fairsharingRecord', 'fairsharingMatch')}
+        doc['hasPart'].append(other | {'key': 'exd', 'name': 'Exposome database', 'alternateName': ['EXD']})   # of the exposome alone
+        by['exo']['origin'] = 'Life Sciences'
+        for field in ('phase', 'span', 'creatorType', 'subdomains'):
+            del by['exo'][field]
+        by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'related_to', 'evidence': 'curator'}]
+        self.build(doc)
+        seen = """() => ({dots: cy.nodes().not('.gone').map(n => n.id()).sort(),
+          lines: [...document.querySelectorAll('#still .rel')].map(p => p.dataset.k).sort(),
+          off: [...document.querySelectorAll('#f-lanes > .chip input:disabled')].map(i => i.parentNode.textContent.trim())})"""
+        view = 'JSON.stringify([cy.zoom(), cy.pan(), cy.nodes().not(".gone").map(n => [n.id(), n.position()])])'
+        errors = []
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(channel='chrome')
+            page = browser.new_page(offline=True, viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
+            page.on('pageerror', lambda error: errors.append(str(error)))
+            page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri() + '#inheritance')
+            page.wait_for_function('cy && heirs.stage')
+            got = [page.evaluate(seen)]
+            page.click('#more-b')
+            page.click('#f-sub > summary')
+            page.click('#f-sub [data-value="exposome"] input')   # its resource joins the network, which is built anew
+            page.wait_for_function("cy.getElementById('exd').nonempty() && heirs.stage")
+            got.append(page.evaluate(seen))
+            page.keyboard.press('Escape')   # the filters as they were: the network is built once more
+            page.wait_for_function("cy.getElementById('exd').empty() && heirs.stage")
+            got.append(page.evaluate(seen))
+            page.click('#more-b')
+            before, pulled = page.evaluate(view), []
+            box = page.locator('#net').bounding_box()
+            dot = page.evaluate("cy.getElementById('ctd').renderedPosition()")
+            x, y = box['x'] + dot['x'], box['y'] + dot['y']
+            for a, b in ((x, y), (box['x'] + box['width'] - 30, box['y'] + 60)):   # a dot, and an empty corner
+                page.mouse.move(a, b)
+                page.mouse.down()
+                page.mouse.move(a - 60, b + 40, steps=6)
+                pulled.append(page.evaluate(view))
+                page.mouse.up()
+            page.mouse.click(x, y)
+            page.wait_for_function('state.sel')
+            chosen = [page.evaluate('state.sel'), page.evaluate(view)]
+            page.keyboard.press('Escape')
+            page.click('#ways [data-v="within"]')
+            page.wait_for_function('heirs.stage.inner')
+            got.append(page.evaluate(seen))
+            page.click('#view label:has-text("Relations")')
+            page.wait_for_function('!document.querySelector("#t-group").hidden')
+            relations = page.evaluate("""[document.querySelector('#t-group').value, document.querySelectorAll('#f-lanes > .chip input:disabled').length,
+              cy.nodes().filter(n => { const h = n.scratch('_home'), p = n.position(); return Math.hypot(h.x - p.x, h.y - p.y) > 1; }).length]""")
+            browser.close()
+        first = {'dots': ['ctd', 'exo'], 'lines': ['exo ctd implements'], 'off': ['Domain-agnostic']}
+        self.assertEqual(got, [first, first, first, {'dots': ['ctd', 'oecd_gd'], 'lines': ['ctd oecd_gd related_to'],
+                                                    'off': ['Domain-agnostic', 'Life sciences']}])
+        self.assertEqual(errors, [])
+        self.assertEqual((pulled, chosen), ([before, before], ['ctd', before]))
+        self.assertEqual(relations, ['origin', 0, 0])
 
     def test_the_circle_views_are_the_same_at_every_visit(self):
         # run in a browser: the circle views, laid out by CiSE, place the resources shown
@@ -416,13 +487,12 @@ class SiteTest(TempDir):
                                               ['Domain-agnostic infrastructure', 'Made by regulators', 'Made jointly']))
         self.assertEqual((dividers, italics, shown), (3, phases[1:], phases))
 
-    def test_fields_light_what_they_use_side_by_side_and_escape_returns_to_the_whole_timeline(self):
+    def test_fields_light_what_they_use_and_escape_returns_to_the_whole_timeline(self):
         # run in a browser: the address #nanotoxicology chooses that field above the timeline; its resource is lit and
-        # named, and the table under the timeline names it. A click on a second field adds it, to the address and as a
-        # column of its own, which the address opens again; a click on the first leaves it; Escape returns to the whole
-        # timeline. The fields hold in the Relations view, which
+        # named. A click on a second field adds it, also to the address, which opens both again; a click on the first
+        # leaves it; Escape returns to the whole timeline. The fields hold in the Relations view, which
         # lights their resources, and in the FER typology, which counts theirs alone; a type chosen in the key narrows
-        # the timeline and the table within them. The buttons and the Subdomains list are one choice; the subdomains the
+        # the timeline within them. The buttons and the Subdomains list are one choice; the subdomains the
         # figure leaves out have no button, but the list and the address choose them. A field leaves out the relations
         # between two domain-agnostic or life science resources until no field is chosen. A selected resource lights itself and
         # its neighbours, its relations drawn in full, the others leave no trace, and the overview keeps every name
@@ -436,8 +506,7 @@ class SiteTest(TempDir):
         self.build(doc)
         keys = '[...document.querySelectorAll("#fig .node%s")].map(g => g.dataset.key).sort()'
         seen = """() => ({chosen: [...document.querySelectorAll('#field-buttons [aria-pressed=true]')].map(b => b.textContent),
-          hash: location.hash, columns: [...document.querySelectorAll('#field-uses section')].map(s => [s.querySelector('h4').textContent,
-          [...new Set([...s.querySelectorAll('a[data-key]')].map(b => b.dataset.key))].sort()])})"""
+          hash: location.hash})"""
         got = []
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')
@@ -463,8 +532,7 @@ class SiteTest(TempDir):
             page.click('#view label:has-text("Timeline")')
             database = '#fig .lane-choice[data-kind="type"][data-name="database"]'
             page.click(database)
-            across.append([page.evaluate(keys % ':not(.dim)'), page.evaluate(
-                "[...document.querySelectorAll('#field-uses section')].map(s => [...s.querySelectorAll('a[data-key]')].map(a => a.dataset.key))")])
+            across.append(page.evaluate(keys % ':not(.dim)'))
             page.click(database)
             page.click('#field-buttons [data-field="nanotoxicology"]')
             got.append(page.evaluate(seen))
@@ -473,7 +541,7 @@ class SiteTest(TempDir):
             page.click('#field-buttons [data-field="toxicogenomics"]')
             page.keyboard.press('Escape')
             pairs.append(page.evaluate('[...state.pair].sort()'))
-            after, hidden = page.evaluate(keys % ''), page.locator('#field-uses').is_hidden()
+            after = page.evaluate(keys % '')
             page.evaluate("select('ctd')")
             selected = [page.evaluate(keys % s) for s in ('.dim', '.named')] + [page.evaluate("document.querySelectorAll('#fig g.edge.full').length"),
                                                                              page.evaluate("[...document.querySelectorAll('#fig .edge')].filter(g => g.style.opacity === '0.05').length")]
@@ -489,18 +557,16 @@ class SiteTest(TempDir):
             shared.append(page.evaluate(ticked))
             browser.close()
         self.assertEqual((drawn, lit, named), (['ctd', 'exo', 'oecd_gd'], ['exo'], ['exo']))
-        both = {'chosen': ['Nanotoxicology', 'Toxicogenomics'], 'hash': '#nanotoxicology+toxicogenomics',
-                'columns': [['Nanotoxicology', ['exo']], ['Toxicogenomics', ['ctd']]]}
-        self.assertEqual(got, [{'chosen': ['Nanotoxicology'], 'hash': '#nanotoxicology', 'columns': [['Nanotoxicology', ['exo']]]},
-                               both | {'lit': ['ctd', 'exo']}, both,
-                               {'chosen': ['Toxicogenomics'], 'hash': '#toxicogenomics', 'columns': [['Toxicogenomics', ['ctd']]]}])
-        self.assertEqual((after, hidden), (['ctd', 'exo', 'oecd_gd'], True))
+        both = {'chosen': ['Nanotoxicology', 'Toxicogenomics'], 'hash': '#nanotoxicology+toxicogenomics'}
+        self.assertEqual(got, [{'chosen': ['Nanotoxicology'], 'hash': '#nanotoxicology'}, both | {'lit': ['ctd', 'exo']}, both,
+                               {'chosen': ['Toxicogenomics'], 'hash': '#toxicogenomics'}])
+        self.assertEqual(after, ['ctd', 'exo', 'oecd_gd'])
         self.assertEqual(len(buttons), len(model.SUBDOMAINS) - len(model.OUTSIDE_MANUSCRIPT_SCOPE))
         self.assertFalse(set(buttons) & set(model.OUTSIDE_MANUSCRIPT_SCOPE))
         self.assertEqual(shared, [['nanotoxicology', 'toxicogenomics'], ['Toxicogenomics'], ['exposome']])
         self.assertEqual(pairs, [[0, 1], [0, 1, 2], [0, 1, 2]])
         self.assertEqual(selected, [['oecd_gd'], ['ctd', 'exo', 'oecd_gd'], 1, 0])
-        self.assertEqual(across, [['ctd', 'exo'], ['ctd', 'exo'], True, [['ctd'], [[], ['ctd']]]])
+        self.assertEqual(across, [['ctd', 'exo'], ['ctd', 'exo'], True, ['ctd']])
 
     def test_public_build_holds_included_resources_only(self):
         doc = fixture()
