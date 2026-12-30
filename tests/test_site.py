@@ -43,8 +43,8 @@ class SiteTest(TempDir):
         for code in ('const fair = META.fairPublished;', '`FAIR principles, ${fair}`',
                      "$('lic').innerHTML = link(META.license.url, META.license.name);",
                      'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
-                     'value="relations"', '> Relations</label>', 'value="inheritance"', '> Inheritance</label>', '> Show relations</label>', '<div id="net" ',
-                     '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'id="field-question"', 'markovClustering(', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="origin" selected>',
+                     'value="relations"', '> Relations</label>', 'value="inheritance"', '> Inheritance</label>', '<input type="checkbox" id="t-links"> Show relations</label>', '<div id="net" ',
+                     '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'id="field-question"', 'markovClustering(', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="" selected>Ungrouped</option>',
                      '<option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>',
                      # the CiSE layout after the files it builds on
                      '<script src="cytoscape.min.js" defer></script>\n<script src="layout-base.js" defer></script>\n'
@@ -296,7 +296,7 @@ class SiteTest(TempDir):
         # toxicology resources, each time with their resources and no other. The Origin filter shows as off the origins
         # a drawing has no place for. Choosing a subdomain that the figure leaves out builds the network anew, and the
         # drawing with it. A click on a resource opens its details and moves nothing, and neither a resource
-        # nor the image can be dragged. In Relations every resource is at its place again, and the filter is back
+        # nor the image can be dragged. Relations opens ungrouped, with every resource at its place and the filter back
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -358,7 +358,7 @@ class SiteTest(TempDir):
                                                     'off': ['Domain-agnostic', 'Life sciences']}])
         self.assertEqual(errors, [])
         self.assertEqual((pulled, chosen), ([before, before], ['ctd', before]))
-        self.assertEqual(relations, ['origin', 0, 0])
+        self.assertEqual(relations, ['', 0, 0])
 
     def test_the_circle_views_are_the_same_at_every_visit(self):
         # run in a browser: the circle views, laid out by CiSE, place the resources shown
@@ -449,6 +449,7 @@ class SiteTest(TempDir):
         chip = 'Domain-agnostic and life science resources'   # the figure script finds the group by this name
         script = pathlib.Path(__file__).resolve().parents[1].joinpath('figures', 'fig1_ecosystem.py').read_text(encoding='utf-8')
         self.assertIn(f"page.get_by_label('{chip}', exact=True)", script)
+        self.assertIn("page.get_by_label('Show relations', exact=True)", script)   # and switches the relations on
         printed = "new DOMParser().parseFromString(publicationSVG(), 'image/svg+xml')"
         # the widths of the lines of the print figure, group by group from below
         lines = (f"[...{printed}.querySelectorAll('svg > g[fill=\"none\"]')].map(g => [...g.querySelectorAll('path')]"
@@ -459,6 +460,7 @@ class SiteTest(TempDir):
             browser = pw.chromium.launch(channel='chrome')
             page = browser.new_page(offline=True, viewport={'width': 1440, 'height': 900})
             page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri())
+            page.get_by_label('Show relations', exact=True).evaluate('box => box.checked || box.click()')   # as the figure script does
             page.wait_for_function('document.querySelector("#fig g.edge")')
             screen = page.evaluate("[...document.querySelectorAll('#fig g.edge path')].map(p => p.getAttribute('stroke-width'))")
             every, phases = page.evaluate(lines), page.evaluate(titles)
@@ -542,6 +544,7 @@ class SiteTest(TempDir):
             page.keyboard.press('Escape')
             pairs.append(page.evaluate('[...state.pair].sort()'))
             after = page.evaluate(keys % '')
+            page.check('#t-links')   # the timeline opens without its relations
             page.evaluate("select('ctd')")
             selected = [page.evaluate(keys % s) for s in ('.dim', '.named')] + [page.evaluate("document.querySelectorAll('#fig g.edge.full').length"),
                                                                              page.evaluate("[...document.querySelectorAll('#fig .edge')].filter(g => g.style.opacity === '0.05').length")]

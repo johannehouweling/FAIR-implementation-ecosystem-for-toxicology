@@ -403,8 +403,8 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
     <label><input class="sr" type="radio" name="view" value="about" id="v-about"> About</label>
   </fieldset>
   <div class="local" role="group" aria-label="View options">
-    <select id="t-group" aria-label="Group the network by" data-tooltip="Arranges the resources by their relations alone, near a place for each origin, or on a circle for each origin or resource type"><option value="">Ungrouped</option><option value="origin" selected>By origin</option><option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>
-    <label class="chip"><input type="checkbox" id="t-links" checked> Show relations</label>
+    <select id="t-group" aria-label="Group the network by" data-tooltip="Arranges the resources by their relations alone, near a place for each origin, or on a circle for each origin or resource type"><option value="" selected>Ungrouped</option><option value="origin">By origin</option><option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>
+    <label class="chip"><input type="checkbox" id="t-links"> Show relations</label>
     <label class="chip" data-tooltip="Also show resources with no visible relations. Enabled temporarily when a selected resource needs it; change this setting to keep your choice."><input type="checkbox" id="t-lone"> Isolated</label>
     <div id="ways" role="group" aria-label="Inheritance views" hidden><button type="button" data-v="ring" aria-pressed="true">From the life sciences</button><button type="button" data-v="within" aria-pressed="false">Within toxicology</button></div>
     <button type="button" id="more-b" class="drop" aria-expanded="false" aria-controls="more">Filters<span id="more-n"></span></button>
