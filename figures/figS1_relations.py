@@ -1,7 +1,7 @@
 """Supplementary Figure 1: every relation between the resources of the timeline, each origin on a circle of its own, as an
 SVG and a PDF (183 mm wide, Arial).
 
-The places are those of the dashboard's Relations view, Circles by origin. As in Figure 1 a line has the colour of the
+The places are those of the dashboard's Network view, Circles by origin. As in Figure 1 a line has the colour of the
 upper origin it joins; a directed relation between two toxicology or regulatory resources is bold, any other light. A
 marker grows with the number of relations. A resource with at least NAMED relations has its name, outwards from its
 circle and as far out as it takes to be clear of the other names and the markers; so has one that stands apart from the
@@ -38,8 +38,9 @@ VIEW = '''() => ({
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel='chrome')
     page = browser.new_page()
-    page.goto((sys.argv[1] if sys.argv[1:] else Path('build/site/index.html').resolve().as_uri()) + '#relations',
+    page.goto(sys.argv[1] if sys.argv[1:] else Path('build/site/index.html').resolve().as_uri(),
               wait_until='domcontentloaded')
+    page.locator('label:has(#v-network)').click()   # the tab by its id, the same under each of its names
     page.wait_for_function('document.getElementById("net").dataset.nodes')   # the network is drawn
     page.select_option('#t-group', 'circles')
     view = page.evaluate(VIEW)
