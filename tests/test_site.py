@@ -497,7 +497,8 @@ class SiteTest(TempDir):
         # the timeline within them. The buttons and the Subdomains list are one choice; the subdomains the
         # figure leaves out have no button, but the list and the address choose them. A field leaves out the relations
         # between two domain-agnostic or life science resources until no field is chosen. A selected resource lights itself and
-        # its neighbours, its relations drawn in full, the others leave no trace, and the overview keeps every name
+        # its neighbours, its relations drawn in full, the others leave no trace, and the overview keeps every name; with
+        # Show relations off, as the timeline opens, its relations are the only ones drawn
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -544,7 +545,13 @@ class SiteTest(TempDir):
             page.keyboard.press('Escape')
             pairs.append(page.evaluate('[...state.pair].sort()'))
             after = page.evaluate(keys % '')
-            page.check('#t-links')   # the timeline opens without its relations
+            lines = "[...document.querySelectorAll('#fig g.edge')].filter(g => g.style.opacity !== '0').length"
+            alone = [page.evaluate(lines), page.text_content('#count')]   # the timeline opens without its relations
+            page.evaluate("select('ctd')")
+            alone += [page.evaluate(lines), page.evaluate("document.querySelectorAll('#fig g.edge.full').length"), page.text_content('#count')]
+            page.evaluate('closePanel()')
+            alone.append(page.evaluate(lines))
+            page.check('#t-links')
             page.evaluate("select('ctd')")
             selected = [page.evaluate(keys % s) for s in ('.dim', '.named')] + [page.evaluate("document.querySelectorAll('#fig g.edge.full').length"),
                                                                              page.evaluate("[...document.querySelectorAll('#fig .edge')].filter(g => g.style.opacity === '0.05').length")]
@@ -569,6 +576,7 @@ class SiteTest(TempDir):
         self.assertEqual(shared, [['nanotoxicology', 'toxicogenomics'], ['Toxicogenomics'], ['exposome']])
         self.assertEqual(pairs, [[0, 1], [0, 1, 2], [0, 1, 2]])
         self.assertEqual(selected, [['oecd_gd'], ['ctd', 'exo', 'oecd_gd'], 1, 0])
+        self.assertEqual(alone, [0, '3 resources, 0 relations', 1, 1, '3 resources (2 active), 1 relation', 0])
         self.assertEqual(across, [['ctd', 'exo'], ['ctd', 'exo'], True, ['ctd']])
 
     def test_public_build_holds_included_resources_only(self):
