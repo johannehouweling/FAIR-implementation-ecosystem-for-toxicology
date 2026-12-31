@@ -94,7 +94,7 @@
       .selector('node.eh-source, node.eh-target').style({'border-color': C.ink, 'border-width': px(2.4)})
       .update();
     cy.on('mouseover', 'node', ev => {
-      if (!$('v-network').checked || eh.active) return;   // in the Relations view only
+      if (!$('v-network').checked || eh.active) return;   // in the Network view only
       clearTimeout(wait);
       place(ev.target);
     });

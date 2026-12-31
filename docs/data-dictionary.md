@@ -345,7 +345,7 @@ Each list with terms of the dataset (phase, subdomains, maintained, relation lab
 
 The FAIRsharing type stays text (`schema:additionalType`), as FAIRsharing publishes no IRIs for its registries and record types.
 
-`fairtox site <outdir>` writes the terms as `terms.ttl` and `terms.jsonld`, and the context as `context.jsonld`, next to the dashboard's `index.html`; CI publishes them with the dashboard. In the dashboard's data dictionary each field shows its term and has an anchor, its name; each term of the dataset has an anchor, its name, where its IRI lands (`#phase-data-generation`, `#implements`); a resource's `#key` opens that resource (`#ctd`); and `#timeline`, `#fer-typology`, `#resources` and `#about` show those tabs.
+`fairtox site <outdir>` writes the terms as `terms.ttl` and `terms.jsonld`, and the context as `context.jsonld`, next to the dashboard's `index.html`; CI publishes them with the dashboard. In the dashboard's data dictionary each field shows its term and has an anchor, its name; each term of the dataset has an anchor, its name, where its IRI lands (`#phase-data-generation`, `#implements`); a resource's `#key` opens that resource (`#ctd`); and `#timeline`, `#fer-typology`, `#subdomain-comparison`, `#network`, `#resources` and `#about` show those tabs.
 
 ## Change log
 

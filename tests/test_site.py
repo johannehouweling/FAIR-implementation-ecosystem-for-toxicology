@@ -43,7 +43,7 @@ class SiteTest(TempDir):
         for code in ('const fair = META.fairPublished;', '`FAIR principles, ${fair}`',
                      "$('lic').innerHTML = link(META.license.url, META.license.name);",
                      'Object.entries(META.principles)', 'value="fer-typology"', '> FER typology</label>', 'id="alluvial"',
-                     'value="relations"', '> Relations</label>', 'value="inheritance"', '> Inheritance</label>', '<input type="checkbox" id="t-links"> Show relations</label>', '<div id="net" ',
+                     'value="network"', '> Network</label>', 'value="subdomain-comparison"', '> Subdomain comparison</label>', '<input type="checkbox" id="t-links"> Show relations</label>', '<div id="net" ',
                      '> Lineage only</label>', '<details id="f-rel"', 'between(placed, true)', 'relOk(l.label)', '<details id="f-pair"', 'pairOk(l)', 'pair: new Set([0, 1, 2])', 'id="field-question"', 'markovClustering(', 'rel: new Set(RELS)', "laneChoice('status', 'discontinued', svg)", 'grow(drawnBy, !restoring)', 'function nameBox(', '<option value="" selected>Ungrouped</option>',
                      '<option value="circles">Circles by origin</option><option value="types">Circles by resource type</option></select>',
                      # the CiSE layout after the files it builds on
@@ -52,7 +52,7 @@ class SiteTest(TempDir):
                      '<script src="cytoscape-cise.js" defer></script>'):
             self.assertIn(code, html)
         self.assertEqual(re.findall(r'name="view" value="([a-z-]+)"', html),   # the tabs, in their order
-                         ['timeline', 'fer-typology', 'inheritance', 'relations', 'resources', 'about'])
+                         ['timeline', 'fer-typology', 'subdomain-comparison', 'network', 'resources', 'about'])
 
     def test_about_counts_each_resource_once_per_phase_and_subdomain(self):
         doc = fixture()
@@ -260,7 +260,7 @@ class SiteTest(TempDir):
         want = sorted([x['target'], x['subject']] for x in model.relation_rows(doc)
                       if {x['target'], x['subject']} <= drawn)
         self.assertEqual(want, [['ctd', 'oecd_gd']])                        # ctd implements exo stays out
-        address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#relations'
+        address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#network'
         got = []
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')
@@ -290,13 +290,13 @@ class SiteTest(TempDir):
         self.assertLess(*row)   # grouped by infrastructure, the toxicology resource lies left of the regulatory one
         self.assertEqual((pulled, after, selected), ([before, before], before, None))   # nothing moved, and a pull is no click
 
-    def test_the_inheritance_view_draws_what_toxicology_takes_from_the_life_sciences_and_from_itself(self):
-        # run in a browser: of the relations implements, extends, profiles and related_to, the Inheritance view draws
+    def test_the_subdomain_comparison_draws_what_toxicology_takes_from_the_life_sciences_and_from_itself(self):
+        # run in a browser: of the relations implements, extends, profiles and related_to, the Subdomain comparison draws
         # those between a life science resource and a toxicology resource, and in its second drawing those between two
         # toxicology resources, each time with their resources and no other. The Origin filter shows as off the origins
         # a drawing has no place for. Choosing a subdomain that the figure leaves out builds the network anew, and the
-        # drawing with it. A click on a resource opens its details and moves nothing, and neither a resource
-        # nor the image can be dragged. Relations opens ungrouped, with every resource at its place and the filter back
+        # drawing with it. A click on a resource opens its details and moves nothing, and neither a resource nor the
+        # image can be dragged. The Network view opens ungrouped, with every resource at its place and the filter back
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -319,16 +319,16 @@ class SiteTest(TempDir):
             browser = pw.chromium.launch(channel='chrome')
             page = browser.new_page(offline=True, viewport={'width': 1440, 'height': 900}, reduced_motion='reduce')
             page.on('pageerror', lambda error: errors.append(str(error)))
-            page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri() + '#inheritance')
-            page.wait_for_function('cy && heirs.stage')
+            page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri() + '#subdomain-comparison')
+            page.wait_for_function('cy && comparison.stage')
             got = [page.evaluate(seen)]
             page.click('#more-b')
             page.click('#f-sub > summary')
             page.click('#f-sub [data-value="exposome"] input')   # its resource joins the network, which is built anew
-            page.wait_for_function("cy.getElementById('exd').nonempty() && heirs.stage")
+            page.wait_for_function("cy.getElementById('exd').nonempty() && comparison.stage")
             got.append(page.evaluate(seen))
             page.keyboard.press('Escape')   # the filters as they were: the network is built once more
-            page.wait_for_function("cy.getElementById('exd').empty() && heirs.stage")
+            page.wait_for_function("cy.getElementById('exd').empty() && comparison.stage")
             got.append(page.evaluate(seen))
             page.click('#more-b')
             before, pulled = page.evaluate(view), []
@@ -346,11 +346,11 @@ class SiteTest(TempDir):
             chosen = [page.evaluate('state.sel'), page.evaluate(view)]
             page.keyboard.press('Escape')
             page.click('#ways [data-v="within"]')
-            page.wait_for_function('heirs.stage.inner')
+            page.wait_for_function('comparison.stage.inner')
             got.append(page.evaluate(seen))
-            page.click('#view label:has-text("Relations")')
+            page.click('#view label:has-text("Network")')
             page.wait_for_function('!document.querySelector("#t-group").hidden')
-            relations = page.evaluate("""[document.querySelector('#t-group').value, document.querySelectorAll('#f-lanes > .chip input:disabled').length,
+            network = page.evaluate("""[document.querySelector('#t-group').value, document.querySelectorAll('#f-lanes > .chip input:disabled').length,
               cy.nodes().filter(n => { const h = n.scratch('_home'), p = n.position(); return Math.hypot(h.x - p.x, h.y - p.y) > 1; }).length]""")
             browser.close()
         first = {'dots': ['ctd', 'exo'], 'lines': ['exo ctd implements'], 'off': ['Domain-agnostic']}
@@ -358,7 +358,7 @@ class SiteTest(TempDir):
                                                     'off': ['Domain-agnostic', 'Life sciences']}])
         self.assertEqual(errors, [])
         self.assertEqual((pulled, chosen), ([before, before], ['ctd', before]))
-        self.assertEqual(relations, ['', 0, 0])
+        self.assertEqual(network, ['', 0, 0])
 
     def test_the_circle_views_are_the_same_at_every_visit(self):
         # run in a browser: the circle views, laid out by CiSE, place the resources shown
@@ -382,7 +382,7 @@ class SiteTest(TempDir):
                                                          for a, b in sorted(pairs) if a == i] +
                                    ([{'relation': '#ctd', 'hadRole': 'related_to', 'evidence': 'curator'}] if i < 10 else [])})
         self.build(doc)
-        address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#relations'
+        address = pathlib.Path(self.path('site'), 'index.html').as_uri() + '#network'
         homes = "() => cy.nodes(':visible').map(n => [n.id(), Math.round(n.scratch('_home').x), Math.round(n.scratch('_home').y)]).sort()"
         # a line within a circle is faint (within), in the circle views only
         within = ("() => [cy.edges('.within').length, cy.edges(':visible').not('.decl')"
@@ -492,7 +492,7 @@ class SiteTest(TempDir):
     def test_fields_light_what_they_use_and_escape_returns_to_the_whole_timeline(self):
         # run in a browser: the address #nanotoxicology chooses that field above the timeline; its resource is lit and
         # named. A click on a second field adds it, also to the address, which opens both again; a click on the first
-        # leaves it; Escape returns to the whole timeline. The fields hold in the Relations view, which
+        # leaves it; Escape returns to the whole timeline. The fields hold in the Network view, which
         # lights their resources, and in the FER typology, which counts theirs alone; a type chosen in the key narrows
         # the timeline within them. The buttons and the Subdomains list are one choice; the subdomains the
         # figure leaves out have no button, but the list and the address choose them. A field leaves out the relations
@@ -526,7 +526,7 @@ class SiteTest(TempDir):
             page.reload()
             page.wait_for_function('document.querySelector("#fig .node")')
             got.append(page.evaluate(seen))
-            page.click('#view label:has-text("Relations")')
+            page.click('#view label:has-text("Network")')
             page.wait_for_function('cy && cy.nodes(".lit").length')
             across = [page.evaluate("cy.nodes('.lit').map(n => n.id()).sort()")]
             page.click('#view label:has-text("FER typology")')
