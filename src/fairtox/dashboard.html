@@ -342,6 +342,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 #under .bar { fill: none; stroke: var(--ink); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke-width .2s; }
 #under .on .bar { stroke-width: 4; }
 #under .name { font-weight: 600; }
+#under .name .sub, #tell .sub { font-weight: 400; }
 #under .lit .hub:not(.on) .name { font-weight: 400; }
 #under .rel { fill: none; stroke-width: 1.1; opacity: .55; stroke-linecap: round; transition: opacity .15s, stroke-width .15s; }
 #under .rel.adds { stroke-width: 3; opacity: .85; }
@@ -356,7 +357,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
 #under .rel.on.takes { stroke-width: 1.7; }
 #tell { position: absolute; z-index: 2; top: 20px; left: 20px; width: 310px; pointer-events: none; text-wrap: balance; }
 #tell b { display: block; font-size: 18px; line-height: 1.3; font-weight: 600; }
-#tell span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.45; }
+#tell > span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.45; }
 #how-net.kept { visibility: hidden; }
 .chip.na { opacity: .45; cursor: default; }
 @media (max-width: 1249px) { #tell { position: static; width: auto; min-height: 63px; box-sizing: border-box; padding: 14px 16px 0; } }
@@ -2488,9 +2489,9 @@ const comparison = (() => {
   // ---- the first drawing as a graph of its own: left what the life sciences give, right what toxicology makes of it
   // left by type: the FER types of the typology, one group for each combination of them, and the own type of what is no
   // FAIR-Enabling Resource; related types stay together, in the order in which the fewest lines cross
-  const FERS = ['I2+I3', 'I2', 'F1', 'I1', 'F2', 'F2+R1.2', 'F4', 'F1+F4'], place = id => (FERS.indexOf(id) + 99) % 99;
+  const FERS = ['I2+I3', 'I2', 'I1', 'F1', 'F2', 'F2+R1.2', 'F4', 'F1+F4'], place = id => (FERS.indexOf(id) + 99) % 99;
   const typed = n => { const fer = FER_ROWS.filter(([p]) => n.principles.includes(p)), types = fer.length ? fer.flatMap(([, ts]) => ts) : n.fsrType;
-    return {id: fer.map(([p]) => p).join('+') || types.join('+'), says: types.map((s, i) => i && /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s).join(' and ')}; };
+    return {id: fer.map(([p]) => p).join('+') || types.join('+'), says: types.map((s, i) => i && /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s).join(' and ') + (fer.length ? ` (${fer.map(([p]) => p).join(',\u00a0')})` : '')}; };   // FER types with the FAIR principles they enable, which stay on one line
   const curve = ([p, c, d, q]) => `M${xy(p)} C${xy(c)} ${xy(d)} ${xy(q)}`, arc = (mid, half, r) => `M${xy(polar(mid - half, r))} A${r} ${r} 0 ${half > TAU / 4 ? 1 : 0} 1 ${xy(polar(mid + half, r))}`;
   const wires = (take, way, hue) => { const ways = [], svg = [...take].sort((a, b) => ORDER.indexOf(KIND(a.label)) - ORDER.indexOf(KIND(b.label))).map(l => {
     const [p, c, d, q] = way(l), pts = [];
@@ -2498,7 +2499,9 @@ const comparison = (() => {
     ways.push([l.id, pts]);
     return `<path class="rel ${KIND(l.label)}"${l.label === 'related_to' ? '' : ' pathLength="1"'} data-k="${esc(l.id)}" stroke="url(#${hue(l)})" d="${curve([p, c, d, q])}"/>`; }).join(''); return {ways, svg}; };
   let drawings = 0;   // each drawing has its own colours for the lines, as two are on the page while one fades into the other
-  const title = (h, x, y) => `<text class="name" font-size="14.5" text-anchor="${h.amid ? 'middle' : h.side ? 'start' : 'end'}">${h.ws.map((w, i) => `<tspan x="${x}" y="${y + 5 + (i - (h.ws.length - 1) / 2) * 16}">${esc(w)}</tspan>`).join('')}</text>`;
+  // the FAIR principles behind the FER types of a group are not bold, around the drawing and in the corner
+  const SUB = /\((?:[FAIR]\d(?:\.\d)?,?\u00a0?)+\)$/, lean = (t, tag) => esc(t).replace(SUB, `<${tag} class="sub">$&</${tag}>`);
+  const title = (h, x, y) => `<text class="name" font-size="14.5" text-anchor="${h.amid ? 'middle' : h.side ? 'start' : 'end'}">${h.ws.map((w, i) => `<tspan x="${x}" y="${y + 5 + (i - (h.ws.length - 1) / 2) * 16}">${lean(w, 'tspan')}</tspan>`).join('')}</text>`;
   const OTHER = {several: 'Several subdomains', none: 'No subdomain'}, groupOf = n => { const ds = facts().tags(n); return ds.length > 1 ? 'several' : ds[0] || 'none'; };
   const grouped = (ns, order) => order.map(id => ({id, says: OTHER[id] || capital(id), ns: ns.filter(n => groupOf(n) === id)})).filter(g => g.ns.length);
   // within a group a resource stands where the resources it is linked to are on average (the barycentre method), so that
@@ -2752,7 +2755,7 @@ const comparison = (() => {
   }
 
   // ---- looking around: what is pointed at, or chosen, lights up with what belongs to it, and is told in the corner
-  const say = (title, text) => { tell.innerHTML = `<b>${esc(title)}</b><span>${esc(text)}</span>`; };
+  const say = (title, text) => { tell.innerHTML = `<b>${lean(title, 'span')}</b><span>${esc(text)}</span>`; };
   const NAMES = ds => ds.map((d, i) => i ? d : capital(d)).join(', ').replace(/, (?=[^,]*$)/, ' and ');
   const innerly = (n, lines) => { const own = lines.filter(e => !e.hasClass('kin')), up = own.filter(e => e.data('target') === n.key).length, down = own.length - up, kin = lines.length - own.length, first = [up && `builds on ${up}`, down && `${down} build${down === 1 ? 's' : ''} on it`, kin && `related to ${kin}`].filter(Boolean).join('; ');
     return `${first[0].toUpperCase()}${first.slice(1)}`; };
