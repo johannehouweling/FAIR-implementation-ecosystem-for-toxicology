@@ -2491,7 +2491,7 @@ const comparison = (() => {
   // FAIR-Enabling Resource; related types stay together, in the order in which the fewest lines cross
   const FERS = ['I2+I3', 'I2', 'I1', 'F1', 'F2', 'F2+R1.2', 'F4', 'F1+F4'], place = id => (FERS.indexOf(id) + 99) % 99;
   const typed = n => { const fer = FER_ROWS.filter(([p]) => n.principles.includes(p)), types = fer.length ? fer.flatMap(([, ts]) => ts) : n.fsrType;
-    return {id: fer.map(([p]) => p).join('+') || types.join('+'), says: types.map((s, i) => i && /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s).join(' and ') + (fer.length ? ` (${fer.map(([p]) => p).join(',\u00a0')})` : '')}; };   // FER types with the FAIR principles they enable, which stay on one line
+    return {id: fer.map(([p]) => p).join('+') || types.join('+'), types, says: types.map((s, i) => i && /^[A-Z][a-z]/.test(s) ? s[0].toLowerCase() + s.slice(1) : s).join(' and ') + (fer.length ? ` (${fer.map(([p]) => p).join(',\u00a0')})` : '')}; };   // FER types with the FAIR principles they enable, which stay on one line
   const curve = ([p, c, d, q]) => `M${xy(p)} C${xy(c)} ${xy(d)} ${xy(q)}`, arc = (mid, half, r) => `M${xy(polar(mid - half, r))} A${r} ${r} 0 ${half > TAU / 4 ? 1 : 0} 1 ${xy(polar(mid + half, r))}`;
   const wires = (take, way, hue) => { const ways = [], svg = [...take].sort((a, b) => ORDER.indexOf(KIND(a.label)) - ORDER.indexOf(KIND(b.label))).map(l => {
     const [p, c, d, q] = way(l), pts = [];
@@ -2583,6 +2583,11 @@ const comparison = (() => {
   const rel = e => `${e.data('source')} ${e.data('target')} ${e.data('role')}`;
   // the line under the mouse: the closest, up to 7 px away
   const lineAt = p => { let id = null, near = (7 / cy.zoom()) ** 2; for (const [k, q] of stage.ways || []) for (let i = 1; i < q.length; i++) { const [ax, ay] = q[i - 1], dx = q[i][0] - ax, dy = q[i][1] - ay, v = Math.max(0, Math.min(1, ((p.x - ax) * dx + (p.y - ay) * dy) / (dx * dx + dy * dy || 1))), d = (p.x - ax - v * dx) ** 2 + (p.y - ay - v * dy) ** 2; if (d < near) { near = d; id = k; } } return id; };
+  // under the mouse the name of a group says what it means, in the tooltip of the other views: a subdomain as the glossary
+  // defines it, an FSR type as the FIP ontology does
+  const meaning = h => { if (DOMS.includes(h.id)) return [[h.says], [META.vocab.subdomains[h.id]]]; if (OTHER[h.id]) return null;
+    const ts = typed(byKey[h.keys[0]]).types.filter(t => META.typeDefinition[t]); return ts.length ? [[h.says.replace(SUB, '').trimEnd()], ts.map(t => ts.length > 1 ? `${t}: ${META.typeDefinition[t]}` : META.typeDefinition[t])] : null; };
+  let told = false; const untell = () => { if (told) { told = false; hideTip(); } };
   const find = p => { if (!on() || !stage) return null; const h = stage.hit(p), l = !h && lineAt(p); return h ? {id: `h:${h.id}`, hub: h} : l ? {id: `l:${l}`, line: l} : null; };
   // under the mouse: a resource with its links, a line with its two ends, a group or an entry of the key stands out a
   // little, once the mouse has been there for a moment; nothing else changes, that takes a click
@@ -2620,8 +2625,9 @@ const comparison = (() => {
     net.append(under);
     cy.on('render', () => { const p = cy.pan(); under.firstChild.setAttribute('transform', `translate(${p.x} ${p.y}) scale(${cy.zoom()})`); follow?.(); });
     const hand = yes => { net.firstChild.style.cursor = yes ? 'pointer' : ''; };
-    cy.on('mouseover', 'node', ev => { if (on() && stage) lift(ev.target.id(), 60); });
-    cy.on('mousemove', ev => { if (ev.target !== cy || !on() || !stage) return; const h = find(ev.position); hand(h); lift(h ? h.id : '', h?.hub ? 90 : 140); });
+    cy.on('mouseover', 'node', ev => { if (on() && stage) { untell(); lift(ev.target.id(), 60); } });
+    cy.on('mousemove', ev => { if (ev.target !== cy || !on() || !stage) return; const h = find(ev.position), says = h?.hub && meaning(h.hub), at = ev.originalEvent; hand(h); lift(h ? h.id : '', h?.hub ? 90 : 140);
+      if (says) { showTip(...says, at.clientX, at.clientY); told = true; } else untell(); });
     let soon; cy.on('resize', () => { clearTimeout(soon); soon = setTimeout(() => { if (on() && laid && keyOf() !== laid) render(); }, 200); });   // another size of the window: the words need other room
     // a click on a resource opens its details and lights up its links, on a line it lights up that line, on a name around
     // the drawing it keeps that group; the same click again, or one beside it all, goes back
@@ -2831,7 +2837,7 @@ const comparison = (() => {
   tabs.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; view = b.dataset.v; only = ''; if (state.sel) closePanel(); render(); });
   keyBox.addEventListener('mouseover', ev => { const b = ev.target.closest('button'); if (b) lift('k:' + b.dataset.k, 90); });
   keyBox.addEventListener('mouseleave', () => lift('', 140));
-  net.addEventListener('pointerleave', () => lift('', 140));
+  net.addEventListener('pointerleave', () => { lift('', 140); untell(); });
   keyBox.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; only = only === b.dataset.k ? '' : b.dataset.k; held = null; if (state.sel) closePanel(); render(); });
   function shell() {
     const shown = on(), all = shown && stage ? linksOf(only.startsWith('g:') ? only : '') : [], ks = all.flatMap(l => [l.src, l.dst]), here = new Set([...ks.map(k => origin(byKey[k].lane)), ...ks.some(ended) ? ['ended'] : []]);

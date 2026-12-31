@@ -180,8 +180,11 @@ class FipTest(TempDir):
         self.assertEqual(meta.get('principleIri', {}).get('F1'), 'https://w3id.org/fair/principles/terms/F1')
         self.assertTrue(meta.get('ontologyIri', '').startswith(model.FIP + 'FIP-Ontology_'))   # the version read
         self.assertTrue(meta['typeNanopub']['Registry'].startswith('https://w3id.org/fair/fip/np/Registry/RA'))
+        fer_types = {t for ps in meta['principles'].values() for ts in ps.values() for t in ts}
+        self.assertFalse(fer_types - set(meta['typeDefinition']))   # the FIP ontology defines every FER type
         html = pathlib.Path(ROOT, 'src', 'fairtox', 'dashboard.html').read_text(encoding='utf-8')
         for code in ("row('FSR type', n.fsrType.map(typeLink).join(', '))",   # a type's name opens its nanopublication
+                     '[[h.says], [META.vocab.subdomains[h.id]]]', 'META.typeDefinition[t]',   # a group's name says what it means
                      "[esc(s.p), ENABLED_BY[s.p].map(typeLink).join(', ')]",   # so do a principle's FER types
                      "row('Class', n.fsrCategory !== n.fsrType.join() && termLink(META.typeIri, n.fsrCategory))",
                      "row('Principles', n.principles.map(p => termLink(META.principleIri, p)).join(', '))",

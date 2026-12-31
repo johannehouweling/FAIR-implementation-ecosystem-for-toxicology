@@ -131,6 +131,13 @@ def type_nanopubs():
     return {t: found[t] for t in model.fsr_types() if t in found}
 
 
+def type_definitions():
+    """FSR type -> its definition in the FIP ontology. A type without one is left out."""
+    g = model.fip_ontology()
+    found = {t: g.value(URIRef(t), SKOS.definition) for t in model.fsr_types()}
+    return {t: str(d) for t, d in found.items() if d}
+
+
 def read(offline=False):
     """Walk the FIPs: FIP -> declaration index -> valid declarations -> the latest valid description of each declared
     resource. Online, the query answers are renewed and missing nanopublications fetched; offline, only the cache is
