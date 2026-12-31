@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.3.1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v2.3.0...v2.3.1) (2026-12-31)
+
+
+### Dashboard and code
+
+* **site:** define a group under the mouse in the Subdomain comparison ([ee96229](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/ee962297fefc01fe503623c9232c02d9d2dfedaf))
+* **site:** draw a selected resource's relations with Show relations off ([a4d2e30](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/a4d2e30763927b2001a39f35faa02f6cac502962))
+* **site:** name the FAIR principles of FER types in Subdomain comparison ([919256f](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/919256f7a8c9947f9f2dcb9c3451666ae792b374))
+* **site:** name the group of more than one subdomain Multiple subdomains ([60e4239](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/60e4239f0bbe2afce34a8715ae3821b7f3168170))
+* **site:** name the tabs Subdomain comparison and Network ([e029af1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/e029af1b15193629c5ccd80ac1ccfdb6caff6514))
+* **site:** say that toxicology resources build on each other ([cb9e311](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/cb9e311b8d781bbd98d8d3e6132ce2a8f6c3ca8f))
+
 ## [2.3.0](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v2.2.0...v2.3.0) (2026-12-31)
 
 
