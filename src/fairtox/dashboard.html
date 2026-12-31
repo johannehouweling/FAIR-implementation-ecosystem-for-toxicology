@@ -460,7 +460,7 @@ footer p { margin: 0 0 6px; overflow-wrap: anywhere; }
       <div>
         <h3>Scope</h3>
         <p>This dataset maps the resources used to share and reuse toxicology data in assessments of chemical risks to human health. It covers experimental and computational studies, from data generation and integration to regulatory assessment.</p>
-        <p>Subdomains describe the scientific context of a resource: <span id="scope-subdomains"></span>. Resources specific to <span id="scope-partial"></span> remain in the dataset but appear on the timeline only when that subdomain is selected. Data life cycle phases describe the tasks a resource supports: <span id="scope-phases"></span>. A resource may span several subdomains and phases.</p>
+        <p>Subdomains describe the scientific context of a resource: <span id="scope-subdomains"></span>. Resources specific to <span id="scope-partial"></span> remain in the dataset but appear on the timeline only when that subdomain is selected. Data life cycle phases describe the tasks a resource supports: <span id="scope-phases"></span>. A resource may span multiple subdomains and phases.</p>
         <p>The selection of subdomains reflects the expertise of the contributing curators and is non-exhaustive. We invite contributions from the wider toxicology community to extend coverage.</p>
       </div>
       <div>
@@ -2502,7 +2502,7 @@ const comparison = (() => {
   // the FAIR principles behind the FER types of a group are not bold, around the drawing and in the corner
   const SUB = /\((?:[FAIR]\d(?:\.\d)?,?\u00a0?)+\)$/, lean = (t, tag) => esc(t).replace(SUB, `<${tag} class="sub">$&</${tag}>`);
   const title = (h, x, y) => `<text class="name" font-size="14.5" text-anchor="${h.amid ? 'middle' : h.side ? 'start' : 'end'}">${h.ws.map((w, i) => `<tspan x="${x}" y="${y + 5 + (i - (h.ws.length - 1) / 2) * 16}">${lean(w, 'tspan')}</tspan>`).join('')}</text>`;
-  const OTHER = {several: 'Several subdomains', none: 'No subdomain'}, groupOf = n => { const ds = facts().tags(n); return ds.length > 1 ? 'several' : ds[0] || 'none'; };
+  const OTHER = {multiple: 'Multiple subdomains', none: 'No subdomain'}, groupOf = n => { const ds = facts().tags(n); return ds.length > 1 ? 'multiple' : ds[0] || 'none'; };
   const grouped = (ns, order) => order.map(id => ({id, says: OTHER[id] || capital(id), ns: ns.filter(n => groupOf(n) === id)})).filter(g => g.ns.length);
   // within a group a resource stands where the resources it is linked to are on average (the barycentre method), so that
   // few lines cross. That order is found once, on the whole drawing, and kept when fewer are shown: none overtakes another
@@ -2513,7 +2513,7 @@ const comparison = (() => {
     const near = {}; for (const l of take) { (near[l.src] ??= []).push(l.dst); (near[l.dst] ??= []).push(l.src); }
     const uniq = k => [...new Set(take.map(l => l[k]))].map(x => byKey[x]), given = uniq('src'), taking = uniq('dst');
     const left = [...new Map(given.map(typed).map(g => [g.id, g])).values()].map(g => ({...g, ns: given.filter(n => typed(n).id === g.id)})).sort((a, b) => place(a.id) - place(b.id));
-    const right = grouped(taking, [AOP, NANO, COMP, TGX, CONV, 'several', 'none']);
+    const right = grouped(taking, [AOP, NANO, COMP, TGX, CONV, 'multiple', 'none']);
     const small = cy.width() < 600, ROW = small ? 23 : 18.5, GAP = small ? 20 : 16, NAME = 190, SAYS = 124, XR = small ? 210 : 260;
     for (const g of [...left, ...right]) { g.ws = even(g.says, 14.5, 600, SAYS); g.h = Math.max(g.ns.length * ROW, g.ws.length * 16); }
     const tall = gs => gs.reduce((s, g) => s + g.h + GAP, -GAP), H = Math.max(tall(left), tall(right)), both = [[right, XR], [left, 0]];
@@ -2537,7 +2537,7 @@ const comparison = (() => {
 
   // the links between toxicology resources: one list, around the whole circle. The subdomains lie in the order, and the
   // resources of each in the order, that keep the lines short, again found once on the whole drawing
-  const AROUND = [AOP, NANO, 'none', CONV, COMP, TGX, 'several'];
+  const AROUND = [AOP, NANO, 'none', CONV, COMP, TGX, 'multiple'];
   function inner(take = linksOf()) {
     const f = facts();
     if (!take.length) return {...NONE, inner: true};
