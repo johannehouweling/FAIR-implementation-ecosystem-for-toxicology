@@ -2792,7 +2792,7 @@ const comparison = (() => {
     const S = chosen();
     if (stage.none) return say('Nothing to show', 'No relation passes the filters');
     if (only) return say(stage.hubs.find(h => `g:${h.id}` === only)?.says || keyBox.querySelector(`[data-k="${only}"]`).lastChild.textContent, `${plural(Object.keys(stage.size).length, 'resource', 'resources')}, ${plural(stage.take.length, 'relation', 'relations')}`);
-    if (stage.inner) { const own = stage.take.filter(l => TAKE.has(l.label)), k = new Set(own.map(l => l.dst)).size; return say(S.length ? NAMES(S) : 'Within toxicology', `${plural(k, 'toxicology resource builds', 'toxicology resources build')} on another one`); }
+    if (stage.inner) { const own = stage.take.filter(l => TAKE.has(l.label)), k = new Set(own.map(l => l.dst)).size; return say(S.length ? NAMES(S) : 'Within toxicology', plural(k, 'toxicology resource builds on another one', 'toxicology resources build on each other')); }
     const theme = S.length > 2 ? `${capital(NUMBER[S.length])} subdomains` : S.length ? NAMES(S) : 'From the life sciences to toxicology';
     const n = k => new Set(stage.take.filter(l => TAKE.has(l.label)).map(l => l[k])).size;
     say(theme, `${plural(n('dst'), 'toxicology resource builds', 'toxicology resources build')} on ${plural(n('src'), 'life science resource', 'life science resources')}`);
