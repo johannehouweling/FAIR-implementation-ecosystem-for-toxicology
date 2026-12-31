@@ -293,7 +293,8 @@ class SiteTest(TempDir):
     def test_the_subdomain_comparison_draws_what_toxicology_takes_from_the_life_sciences_and_from_itself(self):
         # run in a browser: of the relations implements, extends, profiles and related_to, the Subdomain comparison draws
         # those between a life science resource and a toxicology resource, and in its second drawing those between two
-        # toxicology resources, each time with their resources and no other. The Origin filter shows as off the origins
+        # toxicology resources, each time with their resources and no other. A group of life science resources is named
+        # by its FER types, with the FAIR principles those types enable. The Origin filter shows as off the origins
         # a drawing has no place for. Choosing a subdomain that the figure leaves out builds the network anew, and the
         # drawing with it. A click on a resource opens its details and moves nothing, and neither a resource nor the
         # image can be dragged. The Network view opens ungrouped, with every resource at its place and the filter back
@@ -306,6 +307,7 @@ class SiteTest(TempDir):
         other = {k: v for k, v in by['exo'].items() if k not in ('fairsharingRecord', 'fairsharingMatch')}
         doc['hasPart'].append(other | {'key': 'exd', 'name': 'Exposome database', 'alternateName': ['EXD']})   # of the exposome alone
         by['exo']['origin'] = 'Life Sciences'
+        by['exo']['fsrType'] = [model.FIP + 'Structured-vocabulary', model.FIP + 'Semantic-model']
         for field in ('phase', 'span', 'creatorType', 'subdomains'):
             del by['exo'][field]
         by['oecd_gd']['qualifiedRelation'] = [{'relation': '#ctd', 'hadRole': 'related_to', 'evidence': 'curator'}]
@@ -322,6 +324,7 @@ class SiteTest(TempDir):
             page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri() + '#subdomain-comparison')
             page.wait_for_function('cy && comparison.stage')
             got = [page.evaluate(seen)]
+            groups = page.evaluate("[...document.querySelectorAll('#still .hub .name')].map(t => [...t.children].map(s => s.textContent).join(' '))")
             page.click('#more-b')
             page.click('#f-sub > summary')
             page.click('#f-sub [data-value="exposome"] input')   # its resource joins the network, which is built anew
@@ -356,6 +359,7 @@ class SiteTest(TempDir):
         first = {'dots': ['ctd', 'exo'], 'lines': ['exo ctd implements'], 'off': ['Domain-agnostic']}
         self.assertEqual(got, [first, first, first, {'dots': ['ctd', 'oecd_gd'], 'lines': ['ctd oecd_gd related_to'],
                                                     'off': ['Domain-agnostic', 'Life sciences']}])
+        self.assertEqual(groups, ['Structured vocabulary and semantic model (I2,\xa0I3)', 'No subdomain'])
         self.assertEqual(errors, [])
         self.assertEqual((pulled, chosen), ([before, before], ['ctd', before]))
         self.assertEqual(network, ['', 0, 0])
