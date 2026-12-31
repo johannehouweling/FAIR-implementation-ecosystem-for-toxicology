@@ -250,7 +250,7 @@
  "name": "FAIR implementation ecosystem for toxicology",
  "description": "Standards, databases, policies and tools used in toxicology, each typed as a FAIR-Enabling Resource or another FAIR Supporting Resource, curated by the ELIXIR Toxicology Community together with the FAIRsharing Toxicology collection, with first publication dates, FAIRsharing types, lifecycle phases, subdomains and relations.",
  "version": "2.2.0",
- "dateModified": "2026-12-29",
+ "dateModified": "2026-12-31",
  "license": {
   "@id": "https://creativecommons.org/licenses/by-sa/4.0/",
   "@type": "schema:CreativeWork",
@@ -1499,6 +1499,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btaf381",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Among them, the AOP repository named AOP-Wiki, which directly links the identified events to existing AOPs, was integrated (https://aopwiki.org).\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
@@ -1506,6 +1507,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/bioinformatics/btaf381",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Other databases provide complementary information, such as the Human Protein Atlas (HPA), which details gene expression in different tissues, various signaling pathways databases, e.g. KEGG, Reactome, WikiPathways, Uniprot for human gene-pathway/process associations\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
@@ -1779,8 +1781,7 @@
     "Regulator"
    ],
    "subdomains": [
-    "AOP-based mechanistic knowledge",
-    "computational and predictive toxicology"
+    "AOP-based mechanistic knowledge"
    ],
    "dateReleased": "2014-09-28",
    "dateSource": "https://web.archive.org/web/20150924160559/https://aopkb.org/aopwiki/index.php/Release_Notes",
@@ -1798,7 +1799,7 @@
    ],
    "fairsharingMatch": "no record",
    "reviewedBy": "IM",
-   "note": "Research 5 Oct 2026 (high confidence): I refined the year 2014 to the Release 1.0 date. The AOP-Wiki release notes (archived 2015) list alpha and beta releases from 2013-06-30, which were login-restricted (a 2013 web capture says 'beta phase, access limited'), and Release 1.0 on 2014-09-28. Patlewicz et al. 2017 (doi:10.1093/toxsci/kfw207) also says 'publicly accessible since September 2014'. The qualifiedRelation FAIRsharing.1x53qk is WikiPathways, not AOP-Wiki. I found no FAIRsharing DOI record for AOP-Wiki through DataCite, and it is not in the Toxicology collection list in the dataset. Proposed 9 Oct 2026: A FIP declares it as the registry for F4; AOPs are built from evidence there and reviewed for OECD regulatory endorsement.",
+   "note": "Research 5 Oct 2026 (high confidence): I refined the year 2014 to the Release 1.0 date. The AOP-Wiki release notes (archived 2015) list alpha and beta releases from 2013-06-30, which were login-restricted (a 2013 web capture says 'beta phase, access limited'), and Release 1.0 on 2014-09-28. Patlewicz et al. 2017 (doi:10.1093/toxsci/kfw207) also says 'publicly accessible since September 2014'. The qualifiedRelation FAIRsharing.1x53qk is WikiPathways, not AOP-Wiki. I found no FAIRsharing DOI record for AOP-Wiki through DataCite, and it is not in the Toxicology collection list in the dataset. Proposed 9 Oct 2026: A FIP declares it as the registry for F4; AOPs are built from evidence there and reviewed for OECD regulatory endorsement. Sub-domains set to AOP-based mechanistic knowledge only by JH on 30 Dec 2026 (was: AOP-based mechanistic knowledge, computational and predictive toxicology).",
    "fsrCategory": "https://w3id.org/fair/fip/terms/FAIR-Enabling-Resource",
    "principles": [
     "F4"
@@ -3788,6 +3789,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1093/nar/gkw1077",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"When designating new controlled vocabulary terms, CEBS utilizes standards such as SEND, Ontology for Biomedical Investigations (OBI) and International Harmonization of Nomenclature and Diagnostic Criteria (INHAND) whenever possible.\" Relation set back from uses to related_to by JH on 29 Dec 2026: implements would be FAIRsharing's label for a database that uses a vocabulary, but INHAND (2009) was first published after CEBS (2003)."
     },
     {
@@ -4790,6 +4792,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.epa.gov/comptox-tools/comptox-chemicals-dashboard-release-notes",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"New option “ToxRefDB Details” under Enhanced Data Sheets containing individual ToxRefDB data\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
@@ -4797,6 +4800,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://www.epa.gov/comptox-tools/comptox-chemicals-dashboard-release-notes",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Hazard data refresh to ToxValDB v9.7.0 (Sept 2025), ToxRefDB V3.0\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
@@ -5099,7 +5103,7 @@
      "relation": "https://w3id.org/fair-tox/dataset#klimisch",
      "hadRole": "extends",
      "evidence": "literature",
-     "source": "https://doi.org/10.1186/s12302-016-0073-x",
+     "source": "https://doi.org/10.1002/etc.3259",
      "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"The Criteria for Reporting and Evaluating ecotoxicity Data (CRED) project resulted from a 2012 initiative focused on the need for improvement of the Klimisch method\""
     }
@@ -5450,6 +5454,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://ds-wizard.org/integrations",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"For example, DSW is currently connected to FAIRsharing so you can enjoy their high-quality curated content around databases, standards and policies.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
@@ -5724,6 +5729,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://data.douglasconnect.com/about/",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Three of the most popular toxicologic data sources are already publically available for consumption: The EPA's in vitro ToxCast/Tox21 database, the EPA's in vivo ToxRefDB database and the NIBIOHN's toxicogenomics Open TG-Gates database.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
@@ -5739,6 +5745,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://data.douglasconnect.com/about/",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Three of the most popular toxicologic data sources are already publically available for consumption: The EPA's in vitro ToxCast/Tox21 database, the EPA's in vivo ToxRefDB database and the NIBIOHN's toxicogenomics Open TG-Gates database.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
@@ -7008,6 +7015,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://nivanorge.github.io/STOPeData/reference/index.html",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Helpers for preparing and submitting datasets to Zenodo.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
@@ -7068,6 +7076,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://openrisknet.org/e-infrastructure/services/159/",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Processed data (counts and fold changes) based on the transcriptomics data provided by Open TG-GATEs and DrugMatrix\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     },
     {
@@ -7075,6 +7084,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://storage.googleapis.com/openrisknet/resources/2019/12/11/Case_Study_report_-_Data_curation_and_creation_of_pre-reasoned_datasets_and.pdf",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"EdelweissData: This platform is a web based data management tool, which is used to provide multiple OpenRiskNet data sources like ToxCast/Tox21, TG-GATEs and the Daphnia dataset.\""
     },
     {
@@ -7082,6 +7092,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://storage.googleapis.com/openrisknet/resources/2019/12/11/Case_Study_report_-_Data_curation_and_creation_of_pre-reasoned_datasets_and.pdf",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"The EdelweissData system used to host the OpenRiskNet versions of ToxCast/Tox21 and TG-GATEs offers the full access to data and metadata through REST APIs.\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
@@ -7658,6 +7669,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://ena-docs.readthedocs.io/en/latest/retrieval/file-download.html",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Files are therefore made available through a public FTP server. [...] Any file you download from ENA will come from one of these two FTP servers.\""
     },
     {
@@ -8016,6 +8028,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://jun2026.archive.ensembl.org/info/data/ftp/index.html",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"You can download via a browser from our FTP site, use a script, or even use rsync from the command line.\""
     },
     {
@@ -8432,6 +8445,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1038/sdata.2018.125",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Each of these chemicals has been mapped to a unique, curated chemical record in the EPA’s Distributed Structure-Searchable Toxicity (DSSTox) Database, which underlies the publicly available CompTox Chemistry Dashboard\""
     },
     {
@@ -8439,6 +8453,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://doi.org/10.1038/sdata.2018.125",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"A copy of the MySQL database as of August 2017 is archived in FigShare (Data Citation 1).\" Relation changed from uses to related_to by JH on 29 Dec 2026: the two share data, which FAIRsharing calls shares_data_with; recorded under its parent label related_to."
     }
    ]
@@ -8539,6 +8554,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.12688/f1000research.141056.1",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"Table 1 lists the publicly available ontologies and vocabularies used the in semantic mapping of NKB, each sources prefix in RDF and associated IRIs.\""
     },
     {
@@ -8546,6 +8562,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.12688/f1000research.141056.1",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"We have implemented the spreadsheet-based format for nanomaterials sharing, ISA-Tab-Nano, which was inspired by the high-throughput genomics community\""
     },
     {
@@ -8553,6 +8570,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://doi.org/10.12688/f1000research.141056.1",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Further, we discuss semantic mapping and the NKB Resource Description Framework (RDF), as well as our creation of the EPA OntoSearcher tool that allows for automated ontology mapping.\""
     }
    ]
@@ -8789,6 +8807,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://github.com/USEPA/CompTox-ToxRefDB/blob/HEAD/README.md",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (medium confidence), checked by a second reader. Source: \"Source chemical information was added as new JSON column with confirmed DSSTox Substance Identifiers (DTXSIDs) mappings stored in the chemical table.\""
     },
     {
@@ -14688,6 +14707,9 @@
    "creatorType": [
     "In silico research"
    ],
+   "subdomains": [
+    "nanotoxicology"
+   ],
    "datePublished": "2020-10-13",
    "dateSource": "https://www.mdpi.com/2079-4991/10/10/2017",
    "contactPoint": [
@@ -19598,7 +19620,7 @@
    "identifier": "https://w3id.org/fair-tox/dataset#tggates",
    "schemaType": "schema:CreativeWork",
    "key": "tggates",
-   "name": "Open Toxicogenomics Project-Genomics Assisted Toxicity Evaluation system",
+   "name": "NIBIOHN Open Toxicogenomics Project-Genomics Assisted Toxicity Evaluation system",
    "shortName": "Open TG-GATEs",
    "alternateName": [
     "Open TG-GATEs"
@@ -21173,7 +21195,6 @@
     "In silico research"
    ],
    "subdomains": [
-    "toxicogenomics",
     "AOP-based mechanistic knowledge"
    ],
    "datePublished": "2018-12-21",
@@ -21461,6 +21482,7 @@
      "hadRole": "implements",
      "evidence": "literature",
      "source": "https://developers.zenodo.org/",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"All API requests must be authenticated and over HTTPS. Any request over plain HTTP will fail. We support authentication with via OAuth 2.0.\""
     },
     {
@@ -21468,6 +21490,7 @@
      "hadRole": "related_to",
      "evidence": "literature",
      "source": "https://about.zenodo.org/",
+     "reviewedBy": "IM",
      "note": "Research 23 Dec 2026 (high confidence), checked by a second reader. Source: \"Zenodo helps researchers receive credit by making the research results citable and through OpenAIRE integrates them into existing reporting lines to funding agencies like the European Commission.\" Relation changed from uses to related_to by JH on 29 Dec 2026: FAIRsharing's record of Zenodo gives shares_data_with for OpenAIRE Graph (read 29 Dec 2026), recorded under its parent label related_to."
     },
     {
