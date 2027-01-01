@@ -1546,19 +1546,21 @@ $('panel').addEventListener('click', ev => {
 
 // The FER typology view: the FAIR principles that the resources of the timeline enable, by origin, as an alluvial. A
 // resource counts under each principle that one of its FSR types enables, so a band is as high as its resources are
-// many, and the numbers on the right count each resource once. Drawn 800 units wide, about a pixel each: U a
+// many, and the numbers on the right count each resource once: BARS are the origins as the timeline colours them, with
+// what is only for regulatory assessment apart from toxicology. Drawn 800 units wide, about a pixel each: U a
 // resource, SLOT the least height of a principle, a line of text; XB the brackets, XC the principles, XL and XR the
 // bars on the left and on the right, NW the width of a bar.
 const alluv = $('alluvial'), typologyOn = () => $('v-typology').checked;
 const ORIGINS = Object.keys(META.vocab.origin), oName = o => capital(o.toLowerCase());   // "Life sciences", as in HUE
+const BARS = Object.keys(HUE), barOf = n => origin(n.lane);
 const ENABLED_BY = Object.assign({}, ...Object.values(META.principles));   // F1 -> the FER types that enable it alone
 // the resources in the timeline that match the search and enable principle p (any, without p), of origin o (any, without o)
-const inPick = (n, s) => (!s.o || n.origin === s.o) &&
+const inPick = (n, s) => (!s.o || barOf(n) === s.o) &&
   (s.p ? n.principles.includes(s.p) : n.principles.some(q => q in ENABLED_BY));
 // what the FER typology counts: the resources shown, matching the search, and of the chosen fields if any
 const counted = n => n.shown && matches(n) && (!state.fields.size || inField(n.key));
 const enablers = (p, o) => NODES.filter(n => counted(n) && inPick(n, {p, o}));
-const heading = s => s.p && s.o ? [s.p, oName(s.o)] : s.p ? [s.p, ENABLED_BY[s.p].join(', ')] : [oName(s.o)];
+const heading = s => s.p && s.o ? [s.p, s.o] : s.p ? [s.p, ENABLED_BY[s.p].join(', ')] : [s.o];
 const A = {W: 800, U: 2.2, SLOT: 16, GAP: 5, GROUP: 14, TOP: 40, XB: 20, XC: 30, XL: 322, XR: 630, NW: 7};
 function alluvial() {
   mark();
@@ -1573,7 +1575,7 @@ function alluvial() {
   for (const [group, ps] of Object.entries(META.principles)) {
     const y0 = y;
     for (const p in ps) {
-      const by = ORIGINS.map(o => enablers(p, o).length), total = by.reduce((a, b) => a + b, 0), h = Math.max(total * U, A.SLOT);
+      const by = BARS.map(o => enablers(p, o).length), total = by.reduce((a, b) => a + b, 0), h = Math.max(total * U, A.SLOT);
       rows.push({p, by, total, y0: y, h, y: y + (h - total * U) / 2});
       y += h + A.GAP;
     }
@@ -1584,8 +1586,8 @@ function alluvial() {
   }
   const bottom = y - A.GROUP;
   // right: a bar for each origin, as high as its bands together, the bars spread over the height of the left
-  const high = ORIGINS.map((o, i) => rows.reduce((s, r) => s + r.by[i], 0) * U), at = [];
-  const free = (bottom - A.TOP - high.reduce((a, b) => a + b, 0)) / Math.max(ORIGINS.length - 1, 1);
+  const high = BARS.map((o, i) => rows.reduce((s, r) => s + r.by[i], 0) * U), at = [];
+  const free = (bottom - A.TOP - high.reduce((a, b) => a + b, 0)) / (BARS.length - 1);
   y = A.TOP;
   for (const h of high) { at.push(y); y += h + free; }
   // the bands, the largest first, so that none hides a smaller one; a white edge parts those that cross
@@ -1594,24 +1596,24 @@ function alluvial() {
     let a = r.y;
     r.by.forEach((v, i) => { if (v) { bands.push({p: r.p, i, v, a, b: to[i]}); a += v * U; to[i] += v * U; } });
   }
-  for (const {p, i, v, a, b} of bands.sort((s, t) => t.v - s.v || s.i - t.i)) el('path', {class: 'band', 'data-p': p, 'data-o': ORIGINS[i],
-    tabindex: 0, role: 'button', 'aria-label': `${p}, ${oName(ORIGINS[i])}: ${plural(v, 'resource', 'resources')}`,
+  for (const {p, i, v, a, b} of bands.sort((s, t) => t.v - s.v || s.i - t.i)) el('path', {class: 'band', 'data-p': p, 'data-o': BARS[i],
+    tabindex: 0, role: 'button', 'aria-label': `${p}, ${BARS[i]}: ${plural(v, 'resource', 'resources')}`,
     d: `M${x0} ${a}C${xm} ${a} ${xm} ${b} ${A.XR} ${b}V${b + v * U}C${xm} ${b + v * U} ${xm} ${a + v * U} ${x0} ${a + v * U}Z`,
-    fill: tint(HUE[oName(ORIGINS[i])]), stroke: C.bg, 'stroke-width': 1, 'paint-order': 'stroke'}, gBands);
+    fill: tint(HUE[BARS[i]]), stroke: C.bg, 'stroke-width': 1, 'paint-order': 'stroke'}, gBands);
   // each principle and each origin is a button to its resources; its whole slot answers the pointer
   for (const r of rows) {
     const ink = r.total ? C.ink : C.ink2, name = ENABLED_BY[r.p].join(', '), base = r.y0 + r.h / 2 + 4;
     const g = el('g', {class: 'pick', 'data-p': r.p, tabindex: 0, role: 'button', 'aria-label': `${r.p}, ${name}: ${plural(r.total, 'resource', 'resources')}` +
-      (r.total ? ` (${r.by.map((k, i) => `${k} ${oName(ORIGINS[i]).toLowerCase()}`).join(', ')})` : '')}, alluv);
+      (r.total ? ` (${r.by.map((k, i) => `${k} ${BARS[i].toLowerCase()}`).join(', ')})` : '')}, alluv);
     el('rect', {x: A.XB + 4, y: r.y0, width: x0 - A.XB - 4, height: r.h, fill: 'transparent'}, g);
     el('rect', {x: A.XL, y: r.y, width: A.NW, height: r.total * U, fill: C.ink}, g);
     text(A.XC, base, SCREEN.BIG, r.p, {'font-weight': 600, fill: ink}, g);
     text(A.XC + 42, base, SCREEN.FS, name, {fill: ink}, g);
     text(A.XL - 6, base, SCREEN.FS, r.total, {'text-anchor': 'end', fill: ink}, g);
   }
-  ORIGINS.forEach((o, i) => {
-    const k = enablers(null, o).length, name = oName(o), mid = at[i] + high[i] / 2;
-    const g = el('g', {class: 'pick', 'data-o': o, tabindex: 0, role: 'button', 'aria-label': `${name}: ${plural(k, 'resource', 'resources')}`}, alluv);
+  BARS.forEach((name, i) => {
+    const k = enablers(null, name).length, mid = at[i] + high[i] / 2;
+    const g = el('g', {class: 'pick', 'data-o': name, tabindex: 0, role: 'button', 'aria-label': `${name}: ${plural(k, 'resource', 'resources')}`}, alluv);
     el('rect', {x: A.XR, y: Math.min(at[i], mid - 16), width: A.W - A.XR - 4, height: Math.max(high[i], 32), fill: 'transparent'}, g);
     el('rect', {x: A.XR, y: at[i], width: A.NW * 1.5, height: high[i], fill: HUE[name]}, g);
     text(xr, mid - 2, SCREEN.BIG, name, {'font-weight': 600, fill: k ? C.ink : C.ink2}, g);
@@ -1640,7 +1642,7 @@ function light(s) {
   const choice = s || state.pick, selected = state.sel && byKey[state.sel];
   const active = !!choice || !!selected;
   const matchesBand = b => choice ? (!choice.p || b.dataset.p === choice.p) && (!choice.o || b.dataset.o === choice.o)
-    : selected && selected.shown && matches(selected) && selected.origin === b.dataset.o && selected.principles.includes(b.dataset.p);
+    : selected && selected.shown && matches(selected) && barOf(selected) === b.dataset.o && selected.principles.includes(b.dataset.p);
   alluv.classList.toggle('highlighting', active);
   alluv.querySelectorAll('.band').forEach(b => b.classList.toggle('on', !!matchesBand(b)));
   const persistent = state.pick;
@@ -1665,7 +1667,7 @@ alluv.addEventListener('keydown', ev => {
 // What is chosen opens its resources in the details panel, by origin, each a button to its own details.
 function pick(s, focus = true) {
   if (focus && state.pick && state.pick.p === s.p && state.pick.o === s.o) { closePanel(); return; }
-  const lists = ORIGINS.filter(o => !s.o || o === s.o).map(o => [o, enablers(s.p, o).sort(byName)]).filter(([, ns]) => ns.length);
+  const lists = BARS.filter(o => !s.o || o === s.o).map(o => [o, enablers(s.p, o).sort(byName)]).filter(([, ns]) => ns.length);
   state.pick = state.last = s;
   state.boundary = null;
   state.selectedLanes.clear();
@@ -1674,7 +1676,7 @@ function pick(s, focus = true) {
   isolatedOptOut = null;
   $('panel').innerHTML = `<div class="p-head"><h2 id="p-name" tabindex="-1">${parts(s.p && !s.o ? [esc(s.p), ENABLED_BY[s.p].map(typeLink).join(', ')] : heading(s).map(esc))}</h2><button type="button" class="close" data-close aria-label="Close the details">×</button></div>` +
     `<p class="m">${plural(lists.reduce((k, [, ns]) => k + ns.length, 0), 'resource', 'resources')} whose FSR types enable ${s.p ? link(META.principleIri[s.p], s.p) : 'a FAIR principle'}</p>` +
-    lists.map(([o, ns]) => (s.o ? '' : `<h3>${parts([esc(oName(o)), ns.length])}</h3>`) +
+    lists.map(([o, ns]) => (s.o ? '' : `<h3>${parts([o, ns.length])}</h3>`) +
       `<ul class="rel">${ns.map(n => `<li><button type="button" data-key="${esc(n.key)}"><u>${esc(n.name)}</u></button></li>`).join('')}</ul>`).join('');
   $('panel').hidden = false;
   if (focus) $('panel').scrollTop = 0;

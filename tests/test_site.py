@@ -204,7 +204,8 @@ class SiteTest(TempDir):
 
     def test_the_page_counts_principles_as_the_figure_script_does(self):
         # run in a browser: the FER typology view of the page counts what figures/fig2_fers.py counts, the resources
-        # the figure draws (model.in_figure) under each principle of theirs, by origin
+        # the figure draws (model.in_figure) under each principle of theirs, by origin, those only for regulatory
+        # assessment apart
         try:
             from playwright.sync_api import sync_playwright
         except ImportError:
@@ -212,19 +213,21 @@ class SiteTest(TempDir):
         doc = fixture()
         by = {r['key']: r for r in doc['hasPart']}
         by['exo']['fsrType'], by['ctd']['fsrType'] = [model.FIP + 'Structured-vocabulary'], [model.FIP + 'Persistency-Policy']
+        by['oecd_gd']['fsrType'] = [model.FIP + 'Metadata-schema']   # only for regulatory assessment
         self.build(doc)
         drawn = [r for r in model.normalise(doc)['hasPart'] if model.in_figure(r)]   # ctd; not exo, exposome only
-        want = {p: {o: sum(p in r.get('principles', []) and r['origin'] == o for r in drawn) for o in model.ORIGIN}
-                for p in model.PRINCIPLE_ORDER}
+        bar = lambda r: 'Regulatory' if model.lane(r) == 'Regulatory assessment' else r['origin'].capitalize()
+        want = {p: {o: sum(p in r.get('principles', []) and bar(r) == o for r in drawn)
+                    for o in (*map(str.capitalize, model.ORIGIN), 'Regulatory')} for p in model.PRINCIPLE_ORDER}
         with sync_playwright() as pw:
             browser = pw.chromium.launch(channel='chrome')
             page = browser.new_page(offline=True)   # the page links FAIRsharing's attribution image: no request
             page.goto(pathlib.Path(self.path('site'), 'index.html').as_uri() + '#fer-typology')
             got = page.evaluate('Object.fromEntries(Object.keys(ENABLED_BY).map(p => '
-                                '[p, Object.fromEntries(ORIGINS.map(o => [o, enablers(p, o).length]))]))')
+                                '[p, Object.fromEntries(BARS.map(o => [o, enablers(p, o).length]))]))')
             browser.close()
         self.assertEqual(got, want)
-        self.assertEqual(want['F4']['Toxicology'], 1)
+        self.assertEqual((want['F4']['Toxicology'], want['F2']['Regulatory'], want['F2']['Toxicology']), (1, 1, 0))
 
     def test_the_build_ships_cytoscape_as_released(self):
         # dist/cytoscape.min.js of cytoscape 3.35.0 as the npm registry publishes it (MIT), which draws the Network

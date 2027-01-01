@@ -1,10 +1,12 @@
 """Figure 2: the FAIR principles that the FAIR-enabling resources of the timeline enable, by origin, as an SVG and a
-PDF (120 mm wide, Arial), with the counts its legend quotes as LaTeX macros (fig2_fers.tex).
+PDF (120 mm wide, Arial), with the counts its legend quotes as LaTeX macros (fig2_fers.tex). With b, Figure 2b
+(fig2_fers_b): the same with the resources only for regulatory assessment apart from toxicology, as in the timeline.
 
 A resource counts under each principle that one of its FSR types enables in the FIP ontology.
 
-    uv run --group figures python figures/fig2_fers.py
+    uv run --group figures python figures/fig2_fers.py [b]
 """
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -16,15 +18,19 @@ from matplotlib.path import Path as Bezier
 
 from fairtox import model
 
-OUT = Path(__file__).with_suffix('.pdf')
+B = sys.argv[1:] == ['b']
+OUT = Path(__file__).with_name('fig2_fers_b.pdf' if B else 'fig2_fers.pdf')
 COLOUR = {'Domain-agnostic': '#eb6834', 'Life Sciences': '#1baf7a', 'Toxicology': '#6250d6'}   # as in the timeline
+if B:
+    COLOUR['Regulatory'] = '#a23b8f'
 ORIGINS = list(COLOUR)                                         # top to bottom on the right
 
 drawn = [r for r in model.normalise(model.load())['hasPart'] if model.in_figure(r)]
 enabling = {p: [r for r in drawn if p in r.get('principles', [])] for p in model.PRINCIPLE_ORDER}
-count = {p: {o: sum(r['origin'] == o for r in rs) for o in ORIGINS} for p, rs in enabling.items()}
+origin = lambda r: 'Regulatory' if B and model.lane(r) == 'Regulatory assessment' else r['origin']
+count = {p: {o: sum(origin(r) == o for r in rs) for o in ORIGINS} for p, rs in enabling.items()}
 label = {p: ', '.join(names) for p, names in model.principle_names().items()}
-resources = {o: len({r['@id'] for rs in enabling.values() for r in rs if r['origin'] == o}) for o in ORIGINS}
+resources = {o: len({r['@id'] for rs in enabling.values() for r in rs if origin(r) == o}) for o in ORIGINS}
 
 font_manager.findfont('Arial', fallback_to_default=False)      # stops here when Arial is missing
 matplotlib.rcParams.update({'font.family': 'Arial', 'font.size': 6, 'pdf.fonttype': 42, 'svg.fonttype': 'none',
