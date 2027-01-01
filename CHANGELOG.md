@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.3.2](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v2.3.1...v2.3.2) (2027-01-01)
+
+
+### Dashboard and code
+
+* **figures:** add the two drawings of the Subdomain comparison as Figure 3 ([4653253](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/465325317b0e81122e96cd3b5973508d89afd127))
+* **site:** give each drawing of the Subdomain comparison its own address ([643db10](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/643db10ee7d7c51af36433f3982c2fc2ff782bf9))
+* **site:** set resources only for regulatory assessment apart in the FER typology ([a0ae2d4](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/commit/a0ae2d4b5245e8e77eabd924ae534c2274c1088c))
+
 ## [2.3.1](https://github.com/johannehouweling/FAIR-implementation-ecosystem-for-toxicology/compare/v2.3.0...v2.3.1) (2026-12-31)
 
 
