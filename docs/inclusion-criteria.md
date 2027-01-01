@@ -291,6 +291,7 @@ Each excluded row carries exactly one code.
 | 31 Dec 2026 | In the Subdomain comparison, the name of a group says what it means under the mouse, in the tooltip of the other views: a subdomain as the glossary defines it, an FSR type as the FIP ontology defines it (`skos:definition`). Neither text is worded here. | Jente Houweling |
 | 31 Dec 2026 | The two drawings of the Subdomain comparison are also a print figure, in two panels at one scale, with the places, the lines and the names they have on the page when nothing is filtered or selected; only the names of the groups are larger. It has no panel letters and no key: a thick line extends or profiles, a thin one implements, a dotted one is related to. Like the other print figures, it is redrawn by every build of `main`, so that it follows a data refresh. | Jente Houweling |
 | 1 Jan 2027 | For consistency with the timeline, the Network and the Subdomain comparison, the FER typology view sets the toxicology resources that are only for regulatory assessment apart from the other toxicology resources, as a fourth bar in the same purple. Their origin in the dataset stays toxicology. Figure 2b shows the same; Figure 2 keeps the three origins of the dataset. | Jente Houweling |
+| 1 Jan 2027 | Each of the two drawings of the Subdomain comparison has its own address, made from its name: `#from-the-life-sciences` and `#within-toxicology`. `#subdomain-comparison` still opens the view, with the first drawing. | Jente Houweling |
 
 ## 9. Limitations
 
