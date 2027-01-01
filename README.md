@@ -56,6 +56,7 @@ uv run --env-file .env fairtox export-fairsharing build/       # what FAIRsharin
 uv run fairtox query queries/hubs.rq                           # a SPARQL query over the resources in the figure; CSV
 uv run --group figures python figures/fig1_ecosystem.py        # Figure 1, the timeline with the relations that involve toxicology, from the dashboard in build/site or at an address given
 uv run --group figures python figures/fig2_fers.py             # Figure 2 and the counts of its legend, from the dataset
+uv run --group figures python figures/fig2_fers.py b           # Figure 2b, the same with the resources only for regulatory assessment apart from toxicology
 uv run --group figures python figures/figS1_relations.py       # Supplementary Figure 1, every relation, each origin on a circle, from the same page as Figure 1
 ```
 

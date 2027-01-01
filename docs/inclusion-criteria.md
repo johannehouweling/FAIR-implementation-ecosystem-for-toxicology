@@ -289,6 +289,7 @@ Each excluded row carries exactly one code.
 | 31 Dec 2026 | With Show relations switched off, as it is when the timeline opens, the timeline draws the relations of a selected resource and no others; closing the details takes them away. This amends the row of 30 Dec 2026, by which only the switch drew relations. The export for publication still follows the switch alone. | Jente Houweling |
 | 31 Dec 2026 | In the first drawing of the Subdomain comparison, a group of life science resources names its FER types and, behind them in brackets, the FAIR principles that those types enable in the FIP ontology, as the FER typology view pairs them. The groups of the Interoperable principles stand together, followed by those of the Findable principles, which leaves the number of lines that cross about the same. | Jente Houweling |
 | 31 Dec 2026 | In the Subdomain comparison, the name of a group says what it means under the mouse, in the tooltip of the other views: a subdomain as the glossary defines it, an FSR type as the FIP ontology defines it (`skos:definition`). Neither text is worded here. | Jente Houweling |
+| 1 Jan 2027 | For consistency with the timeline, the Network and the Subdomain comparison, the FER typology view sets the toxicology resources that are only for regulatory assessment apart from the other toxicology resources, as a fourth bar in the same purple. Their origin in the dataset stays toxicology. Figure 2b shows the same; Figure 2 keeps the three origins of the dataset. | Jente Houweling |
 
 ## 9. Limitations
 
