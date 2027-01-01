@@ -358,6 +358,11 @@ class SiteTest(TempDir):
             page.wait_for_function('!document.querySelector("#t-group").hidden')
             network = page.evaluate("""[document.querySelector('#t-group').value, document.querySelectorAll('#f-lanes > .chip input:disabled').length,
               cy.nodes().filter(n => { const h = n.scratch('_home'), p = n.position(); return Math.hypot(h.x - p.x, h.y - p.y) > 1; }).length]""")
+            for name, inner in (('within-toxicology', True), ('from-the-life-sciences', False)):   # the address of each drawing,
+                page.goto(page.url.split('#')[0] + '#' + name)                                    # in the open page and in a new one
+                for again in (page.reload, lambda: None):
+                    page.wait_for_function('inner => comparison.on() && !!comparison.stage?.inner === inner', arg=inner, timeout=5000)
+                    again()
             browser.close()
         first = {'dots': ['ctd', 'exo'], 'lines': ['exo ctd implements'], 'off': ['Domain-agnostic']}
         self.assertEqual(got, [first, first, first, {'dots': ['ctd', 'oecd_gd'], 'lines': ['ctd oecd_gd related_to'],

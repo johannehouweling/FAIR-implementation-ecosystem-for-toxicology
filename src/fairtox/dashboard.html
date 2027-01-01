@@ -2876,8 +2876,9 @@ addEventListener('click', ev => {
   if (t && $('dict').contains(t)) $('dict').closest('details').open = true;
 });
 // The fragment opens its resource (https://w3id.org/fair-tox/dataset#ctd) or its term in the data dictionary
-// (https://w3id.org/fair-tox/terms#phase-data-generation) or glossary (#g-phase-data-generation), or shows a view (#fer-typology); any other fragment
-// does nothing.
+// (https://w3id.org/fair-tox/terms#phase-data-generation) or glossary (#g-phase-data-generation), or shows a view (#fer-typology) or, by the name on
+// its button, a drawing of the Subdomain comparison (#within-toxicology); any other fragment does nothing.
+const drawing = at => { const b = [...$('ways').children].find(b => slug(b.textContent) === at); if (b) { $('v-comparison').checked = true; b.click(); } };
 const hash = location.hash.slice(1), term = $(hash), view = hash === 'list' ? $('v-list') : document.querySelector(`#view [value="${CSS.escape(hash)}"]`);   // #list: where the skip links lead
 if (Object.hasOwn(byKey, hash)) select(hash);
 else if (fieldsOf(hash)) { setFields(fieldsOf(hash)); render(); }   // one field or several
@@ -2885,9 +2886,10 @@ else if (term && $('dict').contains(term)) { $('v-about').checked = term.closest
 else if (view) { view.checked = true; render(); }
 else if (term && $('about').contains(term)) { $('v-about').checked = true; render(); term.scrollIntoView(); }
 else if (hash.startsWith('g-')) { $('v-about').checked = true; render(); $(hash)?.scrollIntoView(); }   // a glossary term
-addEventListener('hashchange', () => {   // the address of fields opened in a page already open, or Back from the glossary
-  const fs = fieldsOf(location.hash.slice(1));
-  if (!fs) return;
+else drawing(hash);
+addEventListener('hashchange', () => {   // the address of fields or a drawing opened in a page already open, or Back from the glossary
+  const at = location.hash.slice(1), fs = fieldsOf(at);
+  if (!fs) return drawing(at);
   document.querySelector('#view [value="timeline"]').checked = true;
   setFields(fs);
   render();
