@@ -130,6 +130,7 @@ jobs:
           uv run --group figures python figures/fig1_ecosystem.py
           uv run --group figures python figures/fig2_fers.py
           uv run --group figures python figures/fig2_fers.py b
+          uv run --group figures python figures/fig3_subdomains.py
           uv run --group figures python figures/figS1_relations.py
       - name: Keep the figures with the run
         if: env.DASHBOARD == 'true'

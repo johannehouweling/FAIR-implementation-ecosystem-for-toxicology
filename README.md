@@ -21,7 +21,7 @@ Dashboard: https://johannehouweling.github.io/FAIR-implementation-ecosystem-toxi
 - [`queries/`](queries/) – SPARQL queries for relationship counts, network hubs and resources without recorded relationships.
 - [`CHANGELOG.md`](CHANGELOG.md) – Changes by release.
 - [`src/fairtox/`](src/fairtox/) – The `fairtox` command-line tool, interactive dashboard and local editor, including Cytoscape.js and the CiSE layout for network visualisation.
-- [`figures/`](figures/) – Figures 1 and 2 and Supplementary Figure 1 (SVG and PDF), their generation scripts and RO-Crate metadata.
+- [`figures/`](figures/) – Figures 1 to 3 and Supplementary Figure 1 (SVG and PDF), their generation scripts and RO-Crate metadata.
 
 ## Curation workflow 
 
@@ -57,6 +57,7 @@ uv run fairtox query queries/hubs.rq                           # a SPARQL query 
 uv run --group figures python figures/fig1_ecosystem.py        # Figure 1, the timeline with the relations that involve toxicology, from the dashboard in build/site or at an address given
 uv run --group figures python figures/fig2_fers.py             # Figure 2 and the counts of its legend, from the dataset
 uv run --group figures python figures/fig2_fers.py b           # Figure 2b, the same with the resources only for regulatory assessment apart from toxicology
+uv run --group figures python figures/fig3_subdomains.py       # Figure 3, the two drawings of the Subdomain comparison, from the same page as Figure 1
 uv run --group figures python figures/figS1_relations.py       # Supplementary Figure 1, every relation, each origin on a circle, from the same page as Figure 1
 ```
 
